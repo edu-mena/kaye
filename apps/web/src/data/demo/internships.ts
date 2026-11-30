@@ -2,11 +2,16 @@ import type { Internship } from '../types'
 
 /*
  * Real internship and trainee programmes open to young Angolans, checked on 4 November 2026 in official pages
- * (KPMG, Africell, Mota-Engil, TotalEnergies, BAI) and Angolan news (Ver Angola, Expansão, Forbes África Lusófona).
+ * (KPMG, Africell, Mota-Engil, TotalEnergies, BAI; BFA on 30 November) and Angolan news (Ver Angola, Expansão, Forbes África Lusófona).
  * Ages, pay, duration and deadlines only when a source gives them. Sources and gaps: docs/recolha-de-dados.md.
  */
 
 const CHECKED = '2026-11-04'
+const BFA_CHECKED = '2026-11-30'
+
+const BFA_TRAINEE = 'https://careers.bfa.ao/lp/%23Futuro%20BFA/dfd879f1e9b8e653/?locale=pt_PT'
+const BFA_ESTAGIO =
+  'https://careers.bfa.ao/lp/%23PROGRAMA%20DE%20EST%C3%81GIOS/9fcca1f1acbeae67/?locale=pt_PT'
 
 const TAAG_2025 = {
   label: 'Ver Angola (09/01/2025)',
@@ -213,6 +218,51 @@ export const INTERNSHIPS: Internship[] = [
       },
     ],
     checkedAt: CHECKED,
+  },
+  {
+    id: 'bfa-futuro-bfa',
+    name: '#FuturoBFA (Programa de Trainees)',
+    provider: 'BFA',
+    companyId: 'bfa',
+    kind: 'trainee',
+    areas: [],
+    audience: [],
+    paid: true,
+    durationMonths: 12,
+    requirements: [
+      'Em regra, de 2 em 2 anos; cada edição é anunciada nos canais oficiais do banco',
+      'Requisitos, vagas e áreas definidos em cada edição',
+      'Seleção: triagem do CV, provas de conhecimentos, perfil comportamental e, quando se aplica, entrevista ou dinâmica de grupo',
+      'Não garante contrato no fim',
+    ],
+    deadline: null,
+    recurring: true,
+    url: BFA_TRAINEE,
+    sources: [{ label: 'BFA Careers', url: BFA_TRAINEE }],
+    checkedAt: BFA_CHECKED,
+  },
+  {
+    id: 'bfa-estagio-academico',
+    name: 'Programa de Estágio Académico BFA',
+    provider: 'BFA',
+    companyId: 'bfa',
+    kind: 'estagio_profissional',
+    areas: [],
+    audience: ['finalista', 'recem_formado'],
+    minAge: 18,
+    paid: false,
+    durationMonths: 3,
+    requirements: [
+      'Finalistas do ensino superior e recém-licenciados, sem experiência na área do curso',
+      'Candidaturas em dois ciclos por ano: janeiro a fevereiro e agosto a setembro',
+      'Acompanhado por um mentor; certificado de estágio no fim',
+      'Não garante emprego no BFA',
+    ],
+    deadline: null,
+    recurring: true,
+    url: BFA_ESTAGIO,
+    sources: [{ label: 'BFA Careers', url: BFA_ESTAGIO }],
+    checkedAt: BFA_CHECKED,
   },
   {
     id: 'sanlam-meu-futuro',
