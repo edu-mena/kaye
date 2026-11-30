@@ -126,6 +126,33 @@ const withInsights = (kind: Kind, notes: CompanyInsight[]) => {
   return { ...base, insights: [...base.insights, ...notes] }
 }
 
+// Chevron in Angola: World Oil, read on 30/11/2026 (the angola.chevron.com pages refuse automated reads).
+const CHEVRON_2021 = src(
+  'World Oil: concessão do Bloco 0 renovada até 2050 (12/2021)',
+  'https://worldoil.com/news/2021/12/6/chevron-s-angola-subsidiary-signs-20-year-extension-for-block-0/',
+)
+const CHEVRON_2026 = src(
+  'World Oil: descoberta no Bloco 0 (08/2026)',
+  'https://worldoil.com/news/2026/8/17/chevron-strikes-oil-and-gas-in-angola-s-block-0-eyes-tieback-development/',
+)
+const CHEVRON_NOTES: CompanyInsight[] = [
+  {
+    title: 'Blocos 0 e 14',
+    text: 'A CABGOC opera o Bloco 0 com 39,2% (com a Sonangol, 41%, a TotalEnergies, 10%, e a Azule Energy, 9,8%) e o Bloco 14 com 31%. A concessão do Bloco 0 foi renovada em 2021 por 20 anos, até 2050.',
+    source: CHEVRON_2021,
+  },
+  {
+    title: 'Há mais de 60 anos em Angola',
+    text: 'Em 2021 a Chevron dizia trabalhar em Angola há 60 anos. Em 2020, a CABGOC produziu em média 89 mil barris de petróleo e 340 milhões de pés cúbicos de gás por dia.',
+    source: CHEVRON_2021,
+  },
+  {
+    title: 'Ainda a explorar',
+    text: 'Em Agosto de 2026 o poço 105-4X, no Bloco 0, encontrou petróleo e gás no reservatório Pinda, que a Chevron vai estudar ligar às plataformas que já tem. Explora também os Blocos 49, 50, 33 e 14/23.',
+    source: CHEVRON_2026,
+  },
+]
+
 const TIS_NOTE: CompanyInsight = {
   title: 'Estágios e contratação',
   text: 'O programa de estágios ADN TIS integrou 165 estagiários desde 2017 e teve uma taxa de contratação de 77% entre 2017 e 2025. A edição de 2026 tem 30 estagiários e chega a Benguela, Namibe, Malanje e Uíge.',
@@ -355,7 +382,18 @@ const DETAILS: Record<string, Extra> = {
       },
     ],
   },
-  chevron: { ...typical('petroleo') },
+  chevron: {
+    ...withInsights('petroleo', CHEVRON_NOTES),
+    activities: ['Exploração e produção de petróleo e gás (Blocos 0 e 14, Cabinda)'],
+    activitiesSource: CHEVRON_2021,
+    people: [
+      {
+        name: 'Billy Lacobie',
+        role: 'Director-geral da unidade de negócio da Chevron para a África Austral (em 12/2021)',
+        source: CHEVRON_2021,
+      },
+    ],
+  },
   totalenergies: { ...typical('petroleo') },
   halliburton: { ...typical('petroleo') },
   'baker-hughes': { ...typical('petroleo') },

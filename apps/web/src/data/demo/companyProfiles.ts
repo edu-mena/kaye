@@ -11,9 +11,11 @@ import { directoryFor } from './companyDirectory'
 //   No minors, no ordinary employees, no personal contacts. Without a source, the person stays out.
 // Logos and covers: assets/companies/<id>-logo.webp and <id>-banner-800.webp, from scrapers/catalog/company_images.csv.
 
-type Profile = Pick<
-  Company,
-  'activities' | 'activitiesSource' | 'founded' | 'employees' | 'socials' | 'roles' | 'people'
+type Profile = Partial<
+  Pick<
+    Company,
+    'summary' | 'activities' | 'activitiesSource' | 'founded' | 'employees' | 'socials' | 'roles' | 'people'
+  >
 >
 
 const VA = 'https://www.verangola.net/va'
@@ -255,6 +257,11 @@ const PROFILES: Record<string, Profile> = {
         url: 'https://aecweek.com/news/totalenergies-country-managers-join-aew-2026-large-scale-oil-projects-take-shape',
       }),
     ],
+  },
+  // Over the catalogue's "Publicou N vagas…" card, which would otherwise win (World Oil, 12/2021).
+  chevron: {
+    summary:
+      'Petrolífera americana que opera em Angola através da filial Cabinda Gulf Oil Company (CABGOC): o Bloco 0, no mar de Cabinda, e o Bloco 14, em águas profundas a oeste dele.',
   },
   'azule-energy': {
     people: [

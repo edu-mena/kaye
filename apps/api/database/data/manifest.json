@@ -173,17 +173,17 @@
     "pt": {
       "file": "companies.pt.json",
       "records": 252,
-      "sha256": "a9242f59a4190bb369017d32f5d03f5ad0937594a666dd98765566d505157df0"
+      "sha256": "7b3b36f66fda154bfbcf1ad8e0095d46c7f6eeb05c45582e08eb07fc57e7ba41"
     },
     "en": {
       "file": "companies.en.json",
       "records": 252,
-      "sha256": "a9242f59a4190bb369017d32f5d03f5ad0937594a666dd98765566d505157df0"
+      "sha256": "7b3b36f66fda154bfbcf1ad8e0095d46c7f6eeb05c45582e08eb07fc57e7ba41"
     },
     "fr": {
       "file": "companies.fr.json",
       "records": 252,
-      "sha256": "a9242f59a4190bb369017d32f5d03f5ad0937594a666dd98765566d505157df0"
+      "sha256": "7b3b36f66fda154bfbcf1ad8e0095d46c7f6eeb05c45582e08eb07fc57e7ba41"
     }
   },
   "market-jobs": {
