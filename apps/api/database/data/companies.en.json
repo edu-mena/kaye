@@ -9907,7 +9907,7 @@
     "sector": "energia",
     "province": "Luanda",
     "place": "Luanda",
-    "summary": "Publicou 43 vagas do sector petrolífero nos sites de emprego angolanos.",
+    "summary": "Petrolífera americana que opera em Angola através da filial Cabinda Gulf Oil Company (CABGOC): o Bloco 0, no mar de Cabinda, e o Bloco 14, em águas profundas a oeste dele.",
     "careers": [
       "engenheiro-de-petroleos",
       "operador-de-producao-petrolifera",
@@ -9949,6 +9949,14 @@
         "url": "https://www.jobartis.com"
       }
     ],
+    "website": "https://angola.chevron.com",
+    "activities": [
+      "Exploração e produção de petróleo e gás (Blocos 0 e 14, Cabinda)"
+    ],
+    "activitiesSource": {
+      "label": "World Oil: concessão do Bloco 0 renovada até 2050 (12/2021)",
+      "url": "https://worldoil.com/news/2021/12/6/chevron-s-angola-subsidiary-signs-20-year-extension-for-block-0/"
+    },
     "roles": [
       {
         "title": "Engenharia de petróleos e perfuração",
@@ -10076,6 +10084,16 @@
         "estimated": true
       }
     ],
+    "people": [
+      {
+        "name": "Billy Lacobie",
+        "role": "Director-geral da unidade de negócio da Chevron para a África Austral (em 12/2021)",
+        "source": {
+          "label": "World Oil: concessão do Bloco 0 renovada até 2050 (12/2021)",
+          "url": "https://worldoil.com/news/2021/12/6/chevron-s-angola-subsidiary-signs-20-year-extension-for-block-0/"
+        }
+      }
+    ],
     "insights": [
       {
         "title": "Como entrar",
@@ -10091,10 +10109,35 @@
         "title": "Dica Kayé",
         "text": "Ganha vantagem com certificados de segurança e inglês antes de acabar o curso: sem eles, as empresas de serviços nem agendam entrevista.",
         "estimated": true
+      },
+      {
+        "title": "Blocos 0 e 14",
+        "text": "A CABGOC opera o Bloco 0 com 39,2% (com a Sonangol, 41%, a TotalEnergies, 10%, e a Azule Energy, 9,8%) e o Bloco 14 com 31%. A concessão do Bloco 0 foi renovada em 2021 por 20 anos, até 2050.",
+        "source": {
+          "label": "World Oil: concessão do Bloco 0 renovada até 2050 (12/2021)",
+          "url": "https://worldoil.com/news/2021/12/6/chevron-s-angola-subsidiary-signs-20-year-extension-for-block-0/"
+        }
+      },
+      {
+        "title": "Há mais de 60 anos em Angola",
+        "text": "Em 2021 a Chevron dizia trabalhar em Angola há 60 anos. Em 2020, a CABGOC produziu em média 89 mil barris de petróleo e 340 milhões de pés cúbicos de gás por dia.",
+        "source": {
+          "label": "World Oil: concessão do Bloco 0 renovada até 2050 (12/2021)",
+          "url": "https://worldoil.com/news/2021/12/6/chevron-s-angola-subsidiary-signs-20-year-extension-for-block-0/"
+        }
+      },
+      {
+        "title": "Ainda a explorar",
+        "text": "Em Agosto de 2026 o poço 105-4X, no Bloco 0, encontrou petróleo e gás no reservatório Pinda, que a Chevron vai estudar ligar às plataformas que já tem. Explora também os Blocos 49, 50, 33 e 14/23.",
+        "source": {
+          "label": "World Oil: descoberta no Bloco 0 (08/2026)",
+          "url": "https://worldoil.com/news/2026/8/17/chevron-strikes-oil-and-gas-in-angola-s-block-0-eyes-tieback-development/"
+        }
       }
     ],
     "estimated": true,
     "logo": "/src/assets/companies/chevron-logo.webp",
+    "banner": "/src/assets/companies/chevron-banner-800.webp",
     "position": 141
   },
   {

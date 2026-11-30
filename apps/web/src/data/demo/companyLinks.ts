@@ -45,6 +45,8 @@ export const LINKS: Record<string, Pick<Company, 'website' | 'socials'>> = {
   },
   bci: { website: 'https://www.bci.ao' },
   'bolsa-de-divida-e-valores-de-angola-bodiva': { website: 'https://www.bodiva.ao' },
+  // The Angola site of Chevron (CABGOC); it refuses automated reads, so only the address (30/11/2026).
+  chevron: { website: 'https://angola.chevron.com' },
   'clinica-girassol': {
     website: 'https://clinicagirassol.co.ao',
     socials: { instagram: 'https://www.instagram.com/clinicagirassol.saude' },
