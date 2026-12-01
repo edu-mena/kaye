@@ -149,6 +149,8 @@ TagsInput::make('tags')
     ->trim()
 ```
 
+Trimming applies to each tag in PHP state reads (including `$get()`), validation, and submitted input, without changing the raw tag array. Use `$rawState` for untrimmed tags. Trimming runs before custom casts and dehydration callbacks, not on their output. With `separator()`, trimming happens before joining.
+
 You may want to enable trimming globally for all tags inputs, similar to Laravel's `TrimStrings` middleware. You can do this in a service provider using the `configureUsing()` method:
 
 ```php
@@ -158,6 +160,33 @@ TagsInput::configureUsing(function (TagsInput $component): void {
     $component->trim();
 });
 ```
+
+## Customizing the loading placeholder
+
+The tags input displays a loading placeholder while its JavaScript is loaded and initialized. You may customize it using `loadingPlaceholder()`, passing a Blade view or an `Htmlable` instance, such as an `HtmlString` containing trusted HTML:
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::make('tags')
+    ->loadingPlaceholder(fn () => view('forms.tags-input-loading-placeholder'))
+```
+
+<UtilityInjection set="formFields">As well as allowing a static value, the `loadingPlaceholder()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+
+Keep your placeholder HTML decorative and noninteractive. Filament hides it from assistive technologies and supplies an accessible loading status in the surrounding wrapper. If the JavaScript fails to load or initialize, the placeholder remains visible.
+
+To customize the placeholder for all tags inputs, use [`TagsInput::configureUsing()`](overview#global-settings) in a service provider's `boot()` method:
+
+```php
+use Filament\Forms\Components\TagsInput;
+
+TagsInput::configureUsing(function (TagsInput $tagsInput): void {
+    $tagsInput->loadingPlaceholder(fn () => view('forms.tags-input-loading-placeholder'));
+});
+```
+
+You may call `loadingPlaceholder(null)` on an individual tags input to restore the default loading placeholder.
 
 ## Tags validation
 

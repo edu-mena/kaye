@@ -7,6 +7,7 @@ use Filament\Actions\Action;
 use Filament\Schemas\Components\Concerns\CanStripCharactersFromState;
 use Filament\Schemas\Components\Concerns\CanTrimState;
 use Filament\Schemas\Components\StateCasts\StripCharactersStateCast;
+use Filament\Schemas\Components\StateCasts\TrimStateCast;
 use Filament\Support\Components\Contracts\HasEmbeddedView;
 use Filament\Support\Concerns\HasColor;
 use Filament\Support\Concerns\HasExtraAlpineAttributes;
@@ -24,6 +25,7 @@ class TagsInput extends Field implements Contracts\HasAffixes, Contracts\HasNest
     use CanTrimState;
     use Concerns\HasAffixes;
     use Concerns\HasExtraInputAttributes;
+    use Concerns\HasLoadingPlaceholder;
     use Concerns\HasNestedRecursiveValidationRules;
     use Concerns\HasPlaceholder;
     use HasColor;
@@ -55,6 +57,8 @@ class TagsInput extends Field implements Contracts\HasAffixes, Contracts\HasNest
         parent::setUp();
 
         $this->default([]);
+
+        $this->rule('array');
 
         $this->afterStateHydrated(static function (TagsInput $component): void {
             $component->hydrateTags();
@@ -188,20 +192,8 @@ class TagsInput extends Field implements Contracts\HasAffixes, Contracts\HasNest
         return [
             ...parent::getDefaultStateCasts(),
             ...($this->hasStripCharacters() ? [app(StripCharactersStateCast::class, ['characters' => $this->getStripCharacters()])] : []),
+            app(TrimStateCast::class, ['isTrimmed' => $this->isTrimmed(...), 'isArray' => true]),
         ];
-    }
-
-    public function mutateDehydratedState(mixed $state): mixed
-    {
-        if (is_array($state)) {
-            $state = array_map(function (mixed $value): mixed {
-                return $this->trimState($value);
-            }, $state);
-        } else {
-            $state = $this->trimState($state);
-        }
-
-        return parent::mutateDehydratedState($state);
     }
 
     public function mutateStateForValidation(mixed $state): mixed
@@ -255,6 +247,7 @@ class TagsInput extends Field implements Contracts\HasAffixes, Contracts\HasNest
                 'placeholder' => filled($placeholder) ? e($placeholder) : null,
                 'type' => 'text',
                 'x-bind' => 'input',
+                'x-show' => $isDisabled ? '! state?.length' : null,
             ], escape: false)
             ->class([
                 'fi-input',
@@ -296,6 +289,10 @@ class TagsInput extends Field implements Contracts\HasAffixes, Contracts\HasNest
         ob_start(); ?>
 
         <div
+            x-bind:inert="isLoading"
+            x-bind:aria-hidden="isLoading"
+            inert
+            aria-hidden="true"
             x-load
             x-load-src="<?= e(FilamentAsset::getAlpineComponentSrc('tags-input', 'filament/forms')) ?>"
             x-data="tagsInputFormComponent({
@@ -304,7 +301,7 @@ class TagsInput extends Field implements Contracts\HasAffixes, Contracts\HasNest
                         tagAddedMessage: <?= Js::from(__('filament-forms::components.tags_input.tag_added')) ?>,
                         tagRemovedMessage: <?= Js::from(__('filament-forms::components.tags_input.tag_removed')) ?>,
                     })"
-            <?= $this->getExtraAlpineAttributeBag()->toHtml() ?>
+            <?= $this->getExtraAlpineAttributeBag()->class(['fi-async-component-content'])->toHtml() ?>
         >
             <input <?= $inputAttributes->toHtml() ?> />
 
@@ -370,7 +367,10 @@ class TagsInput extends Field implements Contracts\HasAffixes, Contracts\HasNest
             </div>
         </div>
 
-        <?php $slotHtml = ob_get_clean();
+        <?php $slotHtml = $this->wrapAsyncComponentHtml(
+            ob_get_clean(),
+            key: $this->getLivewireKey() . '.' . md5(serialize([$isDisabled, $isReorderable])),
+        );
 
         return $this->wrapEmbeddedHtml(
             $this->wrapInputHtml(
@@ -379,11 +379,6 @@ class TagsInput extends Field implements Contracts\HasAffixes, Contracts\HasNest
             ),
             extraWrapperAttributes: ['class' => 'fi-fo-tags-input-wrp'],
         );
-    }
-
-    public function mutatesDehydratedState(): bool
-    {
-        return parent::mutatesDehydratedState() || $this->isTrimmed();
     }
 
     public function mutatesStateForValidation(): bool

@@ -54,7 +54,7 @@ export default function selectFormComponent({
                 getOptionLabelUsing: () =>
                     this.$callSchemaComponentMethod(
                         'getOptionLabel',
-                        {},
+                        { withDefault: false },
                         { async: true },
                     ),
                 getOptionLabelsUsing: () =>
@@ -138,6 +138,12 @@ export default function selectFormComponent({
                     }
                 })
             })
+
+            this.$dispatch('async-component-ready')
+
+            if (isAutofocused) {
+                this.$nextTick(() => this.select?.selectButton.focus())
+            }
         },
 
         destroy() {

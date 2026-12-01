@@ -10,21 +10,26 @@ use Filament\Schemas\Components\Concerns\CanOpenUrl;
 use Filament\Schemas\Components\Concerns\HasLabel;
 use Filament\Schemas\Components\Concerns\HasName;
 use Filament\Schemas\Schema;
+use Filament\Support\Components\Attributes\Exposed;
+use Filament\Support\Concerns\CanLazyLoadState;
 use Filament\Support\Concerns\HasAlignment;
 use Filament\Support\Concerns\HasPlaceholder;
 use Filament\Support\Concerns\HasRelatedRecord;
 use Filament\Support\Enums\Alignment;
 use Filament\Support\Enums\Size;
+use Filament\Support\State\LazyLoadedState;
 use Filament\Support\View\ComponentAttributeBag as FilamentComponentAttributeBag;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\View\ComponentSlot;
+use Livewire\Attributes\Renderless;
 use LogicException;
 
 use function Filament\Support\generate_href_html;
 
 class Entry extends Component
 {
+    use CanLazyLoadState;
     use CanOpenUrl;
     use Concerns\HasExtraEntryWrapperAttributes;
     use Concerns\HasHelperText;
@@ -92,7 +97,59 @@ class Entry extends Component
 
     public function getState(): mixed
     {
+        if ((! $this->isRenderingLazyLoadedState) && $this->isStateLazyLoaded()) {
+            return null;
+        }
+
         return $this->getConstantState();
+    }
+
+    public function toHtml(): string
+    {
+        if ((! $this->isRenderingLazyLoadedState) && $this->isStateLazyLoaded()) {
+            return $this->generateLazyLoadedStatePlaceholderHtml('callSchemaComponentMethod', [
+                'entry' => $this->getKey(),
+            ], arguments: [$this->getKey(), 'loadState']);
+        }
+
+        return parent::toHtml();
+    }
+
+    /**
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
+     */
+    protected function wrapLazyLoadedStatePlaceholderHtml(string $html): string
+    {
+        return $this->wrapEmbeddedHtml($html);
+    }
+
+    /**
+     * @param  array<string, array{entry: string}>  $targets
+     * @return array<string, string>
+     */
+    #[Exposed]
+    #[Renderless]
+    public function loadState(array $targets): array
+    {
+        $components = [];
+
+        foreach ($targets as $identifier => $target) {
+            $entry = $this->getLivewire()->getSchemaComponent($target['entry']);
+
+            abort_unless(($entry instanceof Entry) && $entry->isStateLazyLoaded(), 403);
+
+            $schema = $entry->getContainer();
+
+            while ($schema !== null) {
+                abort_if($schema->isHidden(), 403);
+
+                $schema = $schema->getParentComponent()?->getContainer();
+            }
+
+            $components[$identifier] = $entry;
+        }
+
+        return app(LazyLoadedState::class)->render($components);
     }
 
     /**
@@ -249,9 +306,6 @@ class Entry extends Component
         return $schema;
     }
 
-    /**
-     * @internal This method is not part of the public API and should not be used. Its parameters may change at any time without notice.
-     */
     public function wrapEmbeddedHtml(string $html): string
     {
         $view = $this->getEntryWrapperAbsoluteView();
@@ -276,7 +330,7 @@ class Entry extends Component
         $hasInlineLabel = $this->hasInlineLabel();
         $alignment = $this->getAlignment();
         $label = $this->getLabel();
-        $labelSrOnly = $this->isLabelHidden();
+        $isLabelHidden = $this->isLabelHidden();
         $action = $this->getAction();
         $url = $this->getUrl();
 
@@ -325,21 +379,21 @@ class Entry extends Component
         ob_start(); ?>
 
         <div <?= $attributes->toHtml() ?>>
-            <?php if (filled($label) && $labelSrOnly) { ?>
+            <?php if (filled($label) && $isLabelHidden) { ?>
                 <div class="fi-in-entry-label fi-sr-only" role="term">
                     <?= e($label) ?>
                 </div>
             <?php } ?>
 
-            <?php if ((filled($label) && (! $labelSrOnly)) || $hasInlineLabel || $aboveLabelSchema || $belowLabelSchema || $beforeLabelSchema || $afterLabelSchema) { ?>
+            <?php if ((filled($label) && (! $isLabelHidden)) || $hasInlineLabel || $aboveLabelSchema || $belowLabelSchema || $beforeLabelSchema || $afterLabelSchema) { ?>
                 <div class="fi-in-entry-label-col">
                     <?= $aboveLabelSchema?->toHtml() ?>
 
-                    <?php if ((filled($label) && (! $labelSrOnly)) || $beforeLabelSchema || $afterLabelSchema) { ?>
+                    <?php if ((filled($label) && (! $isLabelHidden)) || $beforeLabelSchema || $afterLabelSchema) { ?>
                         <div class="fi-in-entry-label-ctn">
                             <?= $beforeLabelSchema?->toHtml() ?>
 
-                            <?php if (filled($label) && (! $labelSrOnly)) { ?>
+                            <?php if (filled($label) && (! $isLabelHidden)) { ?>
                                 <div class="fi-in-entry-label" role="term">
                                     <?= e($label) ?>
                                 </div>
