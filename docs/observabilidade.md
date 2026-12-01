@@ -111,8 +111,9 @@ As 5 métricas do MVP ([roadmap, Anexo B](roadmap.md#anexo-b--as-5-métricas-do-
 ### A fila encravou (chegou o email "a fila está parada")
 
 1. Abre `/api/v1/health?token=…`: se o `cron` também está `stale`, o problema é o cron (hPanel → *Avançado → Cron Jobs*: a linha `schedule:run` tem de estar lá, a cada minuto).
-2. Se o cron está `ok`, há um trabalho que falha ou demora: vê o Sentry e `failed_jobs` (`php artisan queue:failed`).
-3. Depois de corrigir, `php artisan queue:retry all` volta a pôr os falhados na fila.
+2. Se o cron está `ok` mas nada sai da fila, pode ser o trinco de um `queue:work` que o alojamento matou a meio. Dura no máximo 2 minutos (`withoutOverlapping(2)` em `routes/console.php`); antes, durava 24 horas e parou a fila a 1/12/2026. Para o apagar já: `php artisan schedule:clear-cache`.
+3. Se há trabalhos que falham, vê o Sentry e `failed_jobs` (`php artisan queue:failed`). Um `451 4.7.1 Ratelimit` é o limite de envio do email da Hostinger: baixa o `MAIL_HOURLY_LIMIT`.
+4. Depois de corrigir: os emails do Kayé voltam à fila com `php artisan kaye:requeue-failed-mail` (com `--dry-run` primeiro), que os faz passar pelo limite por hora e salta quem já confirmou; os outros trabalhos, com `php artisan queue:retry all`.
 
 ### Um utilizador reporta um erro
 
