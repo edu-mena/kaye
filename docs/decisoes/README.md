@@ -36,6 +36,7 @@ Um ADR regista uma decisão difícil de desfazer: o contexto, o que se decidiu e
 | [0027](0027-ia-por-mcp-e-propostas.md) | A IA liga-se por MCP e só escreve propostas; pesquisa em fila com orçamento diário; o import respeita as aprovações | Aceite |
 | [0028](0028-painel-completo.md) | Painel completo gerado das tabelas (uma classe base), edições do painel protegidas do import, definições cifradas na base de dados, "Colar vaga" | Aceite |
 | [0029](0029-cache-em-ficheiros.md) | As leituras públicas da API não usam a base de dados: respostas, limites de pedidos e definições em ficheiros (contador exato com cadeado), Pulse sem as leituras da cache | Aceite |
+| [0030](0030-mentores-contribuem.md) | Os mentores contribuem dentro do Kayé: mentoria grátis e sem preços, papel `mentor` (revisão de entrevistas e CVs, simulações, publicações), anúncios de terceiros só por ligação externa e fora das recomendações | Aceite |
 
 Modelo para um novo ADR:
 
