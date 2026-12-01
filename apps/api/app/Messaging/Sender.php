@@ -5,6 +5,7 @@ namespace App\Messaging;
 use App\Enums\DeliveryStatus;
 use App\Enums\MessageChannel;
 use App\Enums\MessageStatus;
+use App\Jobs\Middleware\ThrottleEmail;
 use App\Jobs\SendDelivery;
 use App\Models\Contracts\ReceivesNotices;
 use App\Models\Message;
@@ -12,6 +13,7 @@ use App\Models\MessageDelivery;
 use App\Models\User;
 use App\Models\WaitlistEntry;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\RateLimiter;
 
 /**
  * Puts the messages being sent on the queue, in batches (`php artisan kaye:send-messages`, every minute): each
@@ -76,11 +78,18 @@ final class Sender
         return true;
     }
 
-    /** What is left of this channel's hourly limit. */
+    /**
+     * What is left of this channel's hourly limit. For email, the confirmations, welcomes and replies already sent
+     * this hour (ThrottleEmail) count too: they share the hosting's SMTP limit.
+     */
     private function budget(MessageChannel $channel): int
     {
         $limit = Config::integer("kaye.notices.hourly_limit.{$channel->value}");
         $used = MessageDelivery::query()->where('channel', $channel)->where('created_at', '>=', now()->subHour())->count();
+        if ($channel === MessageChannel::Email) {
+            $sent = RateLimiter::attempts(ThrottleEmail::KEY);
+            $used += is_numeric($sent) ? (int) $sent : 0;
+        }
 
         return max(0, $limit - $used);
     }
