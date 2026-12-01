@@ -7,7 +7,8 @@ import { i18n } from '../lib/i18n'
 
 const KAYE_WHATSAPP = '244927450909'
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// No accents before the @: the hosting's SMTP refuses to send to them (same pattern as api Contact::EMAIL).
+const EMAIL = /^[^\s@\u0080-￿]+@[^\s@]+\.[^\s@]+$/
 const PHONE = /^\+?\d{7,16}$/
 
 type SignupSource = 'landing' | 'onboarding' | 'plus'

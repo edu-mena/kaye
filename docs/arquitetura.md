@@ -490,7 +490,7 @@ A lista final do fecho do backend (ADR 0019). Cada rota pública corresponde a u
 | POST | `/public-cards` | `createPublicCard` | Devolve `{slug, secret}` uma só vez |
 | PUT, DELETE | `/public-cards/{slug}` | `updatePublicCard`, `deletePublicCard` | `Authorization: Bearer <secret>` |
 | POST | `/interviews` | `sendInterview` | Devolve `{id}` |
-| POST | `/waitlist` | `data/waitlist.ts` | Campo-isco `website`; consentimento obrigatório |
+| POST | `/waitlist` | `data/waitlist.ts` | Campo-isco `website`; consentimento obrigatório; email sem acentos antes do `@` (o SMTP recusa-os), o mesmo padrão em `Contact::EMAIL` |
 | GET | `/waitlist/confirm/{token}` | | Confirmação dupla do email (URL assinada, 7 dias). Fora de `/api/v1`, como o seguinte: são links dos emails |
 | GET, POST | `/unsubscribe/{token}?kind=…` | | "Deixar de receber" de cada email (URL assinada), sem conta; o `POST` é o botão de um clique do Gmail (`List-Unsubscribe-Post`) |
 | GET | `/push/key` | `data/account.ts` | A chave pública VAPID do Web Push (`null`: push desligado) |
