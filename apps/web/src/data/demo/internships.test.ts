@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { byCompany } from '../../domain/internships'
-import { COMPANIES } from './companies'
+import { listCompanies } from '../source'
 import { INTERNSHIPS } from './internships'
 
 describe('internships data', () => {
-  it('has unique ids, a source each and only companies that exist', () => {
+  it('has unique ids, a source each and only companies that exist', async () => {
     expect(new Set(INTERNSHIPS.map((internship) => internship.id)).size).toBe(INTERNSHIPS.length)
-    const companies = new Set(COMPANIES.map((company) => company.id))
+    const companies = new Set((await listCompanies()).map((company) => company.id))
     expect(INTERNSHIPS.filter((internship) => internship.sources.length === 0)).toEqual([])
     const unknown = INTERNSHIPS.filter(
       (internship) => internship.companyId !== undefined && !companies.has(internship.companyId),

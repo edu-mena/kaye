@@ -135,6 +135,11 @@ const CHEVRON_2026 = src(
   'World Oil: descoberta no Bloco 0 (08/2026)',
   'https://worldoil.com/news/2026/8/17/chevron-strikes-oil-and-gas-in-angola-s-block-0-eyes-tieback-development/',
 )
+// Read on 30/11/2026: the sale signed with Etu Energias (Offshore Magazine, 01/09/2026).
+const CHEVRON_BLOCK_14 = src(
+  'Offshore Magazine: a Chevron vende à Etu Energias as partes dos Blocos 14 e 14K (01/09/2026)',
+  'https://www.offshore-mag.com/field-development/news/55402327/chevron-to-divest-offshore-angola-stakes-to-etu-energias-in-250-million-deal',
+)
 const CHEVRON_NOTES: CompanyInsight[] = [
   {
     title: 'Blocos 0 e 14',
@@ -151,7 +156,145 @@ const CHEVRON_NOTES: CompanyInsight[] = [
     text: 'Em Agosto de 2026 o poço 105-4X, no Bloco 0, encontrou petróleo e gás no reservatório Pinda, que a Chevron vai estudar ligar às plataformas que já tem. Explora também os Blocos 49, 50, 33 e 14/23.',
     source: CHEVRON_2026,
   },
+  {
+    title: 'O Bloco 14 vai mudar de dono',
+    text: 'Em 2026 a Chevron acordou vender os seus 31% do Bloco 14 e 15,5% do Bloco 14K. A angolana Etu Energias, já sócia, usou o direito de preferência sobre um acordo anterior com a Energean e assinou a compra; quer passar a operar o Bloco 14, se a ANPG aprovar. O fecho estava previsto para o início de 2027; o 14K continua a ser operado pela Trident Energy. Quem mira o Bloco 14 deve seguir também a Etu Energias. O Bloco 0 continua com a Chevron.',
+    source: CHEVRON_BLOCK_14,
+  },
 ]
+
+// The other oil, port and health companies asked for in the comments, from the pages read on 30/11/2026.
+const TOTAL_ANGOLA = src('TotalEnergies em Angola', 'https://totalenergies.com/angola')
+const TOTAL_NOTES: CompanyInsight[] = [
+  {
+    title: 'O maior operador do país',
+    text: 'A TotalEnergies está em Angola desde 1953 e diz ser o primeiro operador do país, com cerca de 1 500 trabalhadores. Opera o Bloco 17 (Girassol, Dália, Pazflor e CLOV), o Bloco 32 (Kaombo) e o projecto Begónia (Bloco 17/06); tem ainda uma parte do Bloco 0, operado pela Chevron, quase 50 postos de combustível e a central solar de Quilemba, na Huíla.',
+    source: TOTAL_ANGOLA,
+  },
+]
+const GIRASSOL_2019 = src(
+  'Ver Angola, 20/08/2019',
+  `${VA}/pt/082019/Saude/16181/Grupo-privado-de-sa%C3%BAde-reclama-certifica%C3%A7%C3%A3o-dos-cuidados-no-pa%C3%ADs.htm`,
+)
+const GIRASSOL_NOTES: CompanyInsight[] = [
+  {
+    title: 'Do grupo Sonangol',
+    text: 'A Clínica Girassol pertence à Sonangol: no fim de 2024 era uma das 12 empresas do grupo que trabalham fora do petróleo, ao lado da Sonair e da MS Telcom.',
+    source: src(
+      'Expansão: os negócios da Sonangol fora do petróleo (24/06/2025)',
+      'https://expansao.co.ao/empresas/detalhe/negocios-fora-do-petroleo-dao-850-milhoes-usd-de-prejuizos-em-5-anos-65986.html',
+    ),
+  },
+  {
+    title: 'Hemodiálise',
+    text: 'Em 2024 o centro de hemodiálise e nefrologia foi reabilitado com o apoio da Sonangol e passou de 51 para 70 doentes por dia, com uma equipa de 17 profissionais de saúde.',
+    source: src(
+      'Ver Angola, 05/09/2024',
+      `${VA}/pt/092024/Saude/41357/Sonangol-reabilita-centro-de-hemodi%C3%A1lise-da-cl%C3%ADnica-Girassol-que-passa-a-ser-capaz-de-atender-70-pacientes-por-dia.htm`,
+    ),
+  },
+]
+const OMATAPALO_2026 = src(
+  'Ver Angola, 25/02/2026',
+  `${VA}/pt/022026/Construcao/47856/Angolana-Omatapalo-alarga-actividade-a-Mo%C3%A7ambique-em-2026.htm`,
+)
+const OMATAPALO_NOTES: CompanyInsight[] = [
+  {
+    title: 'Um grupo nascido no Lubango',
+    text: 'A Omatapalo nasceu em 2003 no Lubango (Huíla) e é hoje um dos maiores grupos angolanos: além da construção, tem agro-indústria, imobiliário, minas, pesca e hotelaria. Trabalha também em Portugal, Espanha, Reino Unido, Estados Unidos e Namíbia e anunciou para 2026 a entrada em Moçambique. Há vagas fora de Luanda, sobretudo no Sul.',
+    source: OMATAPALO_2026,
+  },
+]
+const ANPG_INTERNSHIP = src(
+  'OPaís: Programa de Estágio Profissional e Comunitário (20/01/2026)',
+  'https://opais.ao/ultima_hora/programa-de-estagio-profissional-da-dw-vai-beneficiar-150-jovens-finalistas-universitarios/',
+)
+const ANPG_NOTES: CompanyInsight[] = [
+  {
+    title: 'Estágio com a Azule Energy (Bloco 18)',
+    text: 'Além dos concursos públicos, há uma porta para finalistas: o Programa de Estágio Profissional e Comunitário, pago pela ANPG, pela Azule Energy e pelos parceiros do Bloco 18 e gerido pela Development Workshop. Na 8.ª edição (candidaturas de 26 de Janeiro a 1 de Fevereiro de 2026) eram 150 vagas para finalistas dos 18 aos 30 anos sem experiência paga, em 10 províncias, com candidatura só na plataforma Mumala.',
+    source: ANPG_INTERNSHIP,
+  },
+]
+
+// SBM Offshore runs FPSOs (ships that produce and store oil): it neither drills nor explores, so the oil kind's
+// drilling and geoscience posts do not apply. Its own careers site lists the posts below in Luanda (30/11/2026).
+const SBM_CAREERS = src(
+  'SBM Offshore, carreiras em Luanda (técnicos de integridade offshore, contrato local)',
+  'https://careers.sbmoffshore.com/job/Luanda-Be-proactive-&-apply%21-Offshore-Ops-Integrity-Technicians-opportunities-in-Angola-%28local-contract%29-50307/764365802/',
+)
+const SBM_SAFETY = src(
+  'SBM Offshore, carreiras: Assistant Safety Officer, FPSO Saxi Batuque',
+  'https://careers.sbmoffshore.com/job/Luanda-Assistant-Safety-Officer-Fpso-Saxi-Batuque-50307/791102502/',
+)
+const FPSO_LADDER = ['Técnico júnior a bordo', 'Técnico', 'Técnico sénior', 'Supervisor', 'Superintendente']
+const FPSO_PATH = [
+  'Formação técnica (ensino médio técnico ou licenciatura).',
+  'Exame médico offshore e BOSIET.',
+  'Candidatar-se no site de carreiras da SBM ou entrar por uma empresa de serviços que trabalhe nos FPSO.',
+]
+const SBM: Extra = {
+  roles: [
+    {
+      title: 'Operação da produção a bordo',
+      careers: ['operador-de-producao-petrolifera'],
+      requirements: [
+        'Ensino médio técnico ou licenciatura em Química ou Petróleos',
+        'BOSIET',
+        'Inglês técnico',
+      ],
+      path: FPSO_PATH,
+      ladder: FPSO_LADDER,
+      estimated: true,
+    },
+    {
+      title: 'Manutenção e integridade (mecânica, electricidade, instrumentação)',
+      careers: ['tecnico-de-manutencao-mecanica', 'tecnico-de-instrumentacao', 'engenheiro-mecanico'],
+      requirements: ['Ensino médio técnico em Mecânica, Electricidade ou Instrumentação', 'BOSIET'],
+      path: FPSO_PATH,
+      ladder: FPSO_LADDER,
+      source: SBM_CAREERS,
+    },
+    {
+      title: 'Convés, gruas e carga',
+      careers: ['rigger-e-operador-de-grua', 'oficial-da-marinha-mercante'],
+      requirements: ['Certificados de movimentação de cargas ou STCW', 'BOSIET'],
+      path: FPSO_PATH,
+      ladder: FPSO_LADDER,
+      estimated: true,
+    },
+    {
+      title: 'Segurança (HSE)',
+      careers: ['tecnico-de-seguranca-no-trabalho'],
+      requirements: ['Formação em Segurança e Higiene no Trabalho', 'BOSIET'],
+      path: FPSO_PATH,
+      ladder: ['Assistente de segurança', 'Técnico de HSE', 'Supervisor de HSE', 'Coordenador de HSE'],
+      source: SBM_SAFETY,
+    },
+    {
+      title: 'Logística e compras (em terra)',
+      careers: ['tecnico-de-procurement', 'tecnico-de-logistica'],
+      requirements: ['Licenciatura ou curso médio de Logística, Gestão ou Aprovisionamento', 'Inglês'],
+      path: ['Formação em logística ou gestão.', 'Candidatar-se no site de carreiras da SBM.'],
+      ladder: ['Assistente', 'Técnico', 'Coordenador', 'Gestor'],
+      estimated: true,
+    },
+  ],
+  insights: [
+    {
+      title: 'Não perfura, produz',
+      text: 'A SBM opera FPSO: navios ancorados no campo que recebem o petróleo dos poços, o tratam e o guardam até um petroleiro o levar. Não faz perfuração nem exploração. Contrata sobretudo operadores de produção, técnicos de manutenção e integridade, gente de convés e de segurança, quase sempre em regime de rotação a bordo.',
+      estimated: true,
+    },
+    {
+      title: 'Como entrar',
+      text: '1. Fazer um curso técnico de Mecânica, Electricidade, Instrumentação ou Química. 2. Tirar o exame médico offshore e o BOSIET. 3. Seguir as vagas de Luanda no site de carreiras da SBM; muitas são de contrato local.',
+      estimated: true,
+    },
+  ],
+  partners: typical('petroleo').partners,
+  estimated: true,
+}
 
 const TIS_NOTE: CompanyInsight = {
   title: 'Estágios e contratação',
@@ -394,10 +537,43 @@ const DETAILS: Record<string, Extra> = {
       },
     ],
   },
-  totalenergies: { ...typical('petroleo') },
+  totalenergies: {
+    ...withInsights('petroleo', TOTAL_NOTES),
+    activities: [
+      'Exploração e produção em águas profundas (Blocos 17, 32 e 17/06; parte do Bloco 0)',
+      'Gás (sócia da Angola LNG)',
+      'Postos de combustível',
+      'Energia solar (central de Quilemba, Huíla)',
+    ],
+    activitiesSource: TOTAL_ANGOLA,
+    employees: fact('≈ 1 500 em Angola', TOTAL_ANGOLA),
+  },
   halliburton: { ...typical('petroleo') },
   'baker-hughes': { ...typical('petroleo') },
   'angola-lng': { ...typical('petroleo') },
+  'sbm-offshore-angola': SBM,
+  sonils: {
+    ...typical('porto'),
+    activities: [
+      'Base logística da indústria petrolífera (Luanda)',
+      'Armazéns, cais e movimentação de carga',
+      'Comunicações, transporte, energia, água e refeições para os clientes da base',
+    ],
+    activitiesSource: src('SONILS, a organização', 'https://www.sonils.co.ao/en/organization'),
+    founded: fact('1995', src('SONILS, a organização', 'https://www.sonils.co.ao/en/organization')),
+    headquarters: fact(
+      'Rua 6, I. L., Boavista, Luanda',
+      src('SONILS, a organização', 'https://www.sonils.co.ao/en/organization'),
+    ),
+  },
+  sogester: {
+    ...typical('porto'),
+    founded: fact(
+      '2007 (concessão do terminal de Luanda)',
+      src('PortNews (2007)', 'https://en.portnews.ru/news/5696'),
+    ),
+  },
+  'sociedade-gestora-de-aeroportos-sga': { ...typical('transporte') },
   'empresa-nacional-de-distribuicao-de-electricidade-ende': {
     ...typical('electricidade'),
     summary:
@@ -467,6 +643,26 @@ const DETAILS: Record<string, Extra> = {
   },
   'grupo-castel': { ...typical('industria') },
   'mota-engil-angola': { ...typical('construcao') },
+  'grupo-omatapalo': {
+    ...withInsights('construcao', OMATAPALO_NOTES),
+    activities: [
+      'Engenharia e construção, obras públicas',
+      'Agro-indústria',
+      'Imobiliário',
+      'Minas',
+      'Pesca',
+      'Gestão hoteleira',
+    ],
+    activitiesSource: OMATAPALO_2026,
+    founded: fact('2003, no Lubango (Huíla)', OMATAPALO_2026),
+    people: [
+      {
+        name: 'Pedro Vieira Santos',
+        role: 'Presidente do Conselho de Administração',
+        source: OMATAPALO_2026,
+      },
+    ],
+  },
   'teixeira-duarte': { ...typical('construcao') },
 
   // Trade, insurance, consulting, health, hotels
@@ -505,8 +701,8 @@ const DETAILS: Record<string, Extra> = {
   'ey-angola': { ...typical('consultoria') },
   'kpmg-angola': { ...typical('consultoria') },
   'clinica-girassol': {
-    ...typical('saude'),
-    summary: 'Clínica privada de saúde em Luanda, com consultas, exames e urgências.',
+    ...withInsights('saude', GIRASSOL_NOTES),
+    founded: fact('2008', GIRASSOL_2019),
   },
   'clinica-sagrada-esperanca': {
     ...typical('saude'),
@@ -565,6 +761,7 @@ const DETAILS: Record<string, Extra> = {
     ],
   },
   'instituto-nacional-de-emprego-e-formacao-profissional-inefop': { ...typical('estado') },
+  'agencia-nacional-de-petroleo-gas-e-biocombustiveis-anpg': { ...withInsights('estado', ANPG_NOTES) },
 
   // Technology
   'tis-tech-angola': {

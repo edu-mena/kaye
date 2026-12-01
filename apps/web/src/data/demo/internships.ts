@@ -54,6 +54,7 @@ export const INTERNSHIPS: Internship[] = [
     id: 'dw-bloco18-estagio',
     name: 'Programa de Estágio Profissional e Comunitário',
     provider: 'ANPG, Azule Energy e parceiros do Bloco 18 (gerido pela Development Workshop Angola)',
+    companyId: 'agencia-nacional-de-petroleo-gas-e-biocombustiveis-anpg',
     kind: 'estagio_profissional',
     areas: ['health', 'technology', 'agriculture', 'engineering', 'business', 'legal'],
     audience: ['finalista'],
@@ -74,6 +75,10 @@ export const INTERNSHIPS: Internship[] = [
       {
         label: 'Expansão (24/01/2026)',
         url: 'https://expansao.co.ao/universidade/detalhe/dw-angola-abre-150-vagas-de-estagios-profissionais-para-universitarios-69393.html',
+      },
+      {
+        label: 'OPaís: 8.ª edição, candidaturas na Mumala (20/01/2026)',
+        url: 'https://opais.ao/ultima_hora/programa-de-estagio-profissional-da-dw-vai-beneficiar-150-jovens-finalistas-universitarios/',
       },
       {
         label: 'Ver Angola (11/2024)',

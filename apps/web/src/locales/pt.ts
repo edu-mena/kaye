@@ -151,22 +151,6 @@ export const pt = {
   comingSoon: 'Em breve',
   loading: 'A carregar…',
   prelaunch: {
-    welcomeLabel: 'Boas-vindas',
-    welcomeTitle: 'Bem-vindo ao Kayé! Ainda estamos a construí-lo, com carinho.',
-    welcomeText:
-      'O Kayé está a nascer para os jovens angolanos descobrirem o seu caminho: profissões, cursos e o que o mercado procura. Já podes explorar, e a tua opinião ajuda-nos a fazê-lo melhor.',
-    unit_days_one: 'dia',
-    unit_days_other: 'dias',
-    unit_hours_one: 'hora',
-    unit_hours_other: 'horas',
-    unit_minutes_one: 'min',
-    unit_minutes_other: 'min',
-    unit_seconds_one: 'seg',
-    unit_seconds_other: 'seg',
-    launchOn: 'Lançamento oficial: {{date}}',
-    countdownSpoken:
-      'Faltam {{days}} dias, {{hours}} horas e {{minutes}} minutos para o lançamento oficial, a {{date}}.',
-    launchDate: '1 de dezembro de 2026',
     waitlistTitle: 'Entra na lista de espera',
     waitlistText: 'Avisamos-te assim que o Kayé abrir oficialmente. Sem spam, prometido.',
     waitlistName: 'O teu nome (opcional)',

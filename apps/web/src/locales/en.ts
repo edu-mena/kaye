@@ -151,22 +151,6 @@ export const en: Messages = {
   comingSoon: 'Coming soon',
   loading: 'Loading…',
   prelaunch: {
-    welcomeLabel: 'Welcome',
-    welcomeTitle: 'Welcome to Kayé! We are still building it, with care.',
-    welcomeText:
-      'Kayé is being born to help young Angolans find their way: careers, courses and what the job market is looking for. You can already explore, and your opinion helps us make it better.',
-    unit_days_one: 'day',
-    unit_days_other: 'days',
-    unit_hours_one: 'hour',
-    unit_hours_other: 'hours',
-    unit_minutes_one: 'min',
-    unit_minutes_other: 'min',
-    unit_seconds_one: 'sec',
-    unit_seconds_other: 'sec',
-    launchOn: 'Official launch: {{date}}',
-    countdownSpoken:
-      '{{days}} days, {{hours}} hours and {{minutes}} minutes to the official launch on {{date}}.',
-    launchDate: '1 December 2026',
     waitlistTitle: 'Join the waiting list',
     waitlistText: 'We will let you know as soon as Kayé officially opens. No spam, promise.',
     waitlistName: 'Your name (optional)',

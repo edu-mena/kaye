@@ -718,7 +718,12 @@ export const OIL_ACADEMIES: Academy[] = [
       offer('Capacitação Técnico-profissional', OFFSHORE_ALL),
       offer('Gestão e Soft Skills', ['tecnico-de-procurement']),
       {
-        ...offer('Formação marítima e certificação STCW', ['oficial-da-marinha-mercante'], ['ciencias_vida']),
+        // The marine officer sits in "Biologia, mar e ambiente"; the STCW course is also transport and offshore work.
+        ...offer(
+          'Formação marítima e certificação STCW',
+          ['oficial-da-marinha-mercante'],
+          ['ciencias_vida', 'transportes', GROUP],
+        ),
         level: 'certificacao',
       },
     ],
@@ -822,7 +827,7 @@ export const OFFSHORE_COMPANIES: Company[] = [
       ...employer(
         'angola-lng',
         'Angola LNG',
-        'A fábrica de gás natural liquefeito do Soyo, a produzir desde 2013, com capacidade de 5,2 milhões de toneladas por ano. Os sócios são a Sonangol, a Chevron, a TotalEnergies, a BP e a Eni.',
+        'A fábrica de gás natural liquefeito do Soyo, a produzir desde 2013, com capacidade de 5,2 milhões de toneladas por ano. Os sócios são a Chevron, a Sonangol, a TotalEnergies e a Azule Energy, que juntou as partes da BP e da Eni.',
         [
           'engenheiro-de-processos-de-refinacao',
           'operador-de-producao-petrolifera',
@@ -835,6 +840,14 @@ export const OFFSHORE_COMPANIES: Company[] = [
         ),
       ),
       website: 'https://www.angolalng.com',
+      // The partners as Angola LNG states them (read on 30/11/2026): BP's and Eni's stakes are now Azule Energy's.
+      sources: [
+        {
+          label: 'Angorecruta: vagas da Angola LNG (Julho de 2026)',
+          url: 'https://angorecruta.com/a-angola-lng-abre-vagas-de-emprego-em-diversas-areas/',
+        },
+        { label: 'Angola LNG, sobre nós (os sócios)', url: 'https://angolalng.com/about-angola-lng' },
+      ],
     },
     'Zaire',
     'Soyo',

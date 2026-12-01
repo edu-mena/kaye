@@ -37396,6 +37396,8 @@
       "certificacao"
     ],
     "areas": [
+      "oil_mining",
+      "logistics",
       "sciences"
     ],
     "careers": [
@@ -37421,7 +37423,9 @@
             "oficial-da-marinha-mercante"
           ],
           "areas": [
-            "ciencias_vida"
+            "ciencias_vida",
+            "transportes",
+            "mecanica_offshore"
           ],
           "durationMonths": 3,
           "schedule": [

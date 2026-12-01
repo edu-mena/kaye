@@ -250,7 +250,17 @@ const PROFILES: Record<string, Profile> = {
       }),
     ],
   },
+  // Over the catalogue's "Publicou N vagas…" card, which would otherwise win (World Oil, 12/2021; the Block 14
+  // sale: Offshore Magazine, 01/09/2026).
+  chevron: {
+    summary:
+      'Petrolífera americana que opera em Angola através da filial Cabinda Gulf Oil Company (CABGOC): o Bloco 0, no mar de Cabinda, e o Bloco 14, em águas profundas a oeste dele. Em 2026 assinou a venda da sua parte do Bloco 14 à angolana Etu Energias.',
+  },
+  // The descriptions below replace the catalogue's (a job count or one generic line); facts and sources in
+  // companyDirectory.ts (30/11/2026).
   totalenergies: {
+    summary:
+      'Petrolífera francesa, em Angola desde 1953 e o maior operador do país: opera o Bloco 17 (Girassol, Dália, Pazflor e CLOV) e o Bloco 32 (Kaombo), em águas profundas, e tem postos de combustível e energia solar.',
     people: [
       person('Martin Deffontaines', 'Managing Director e Country Chair da TotalEnergies em Angola', {
         label: 'African Energy Week, 10/06/2026',
@@ -258,10 +268,13 @@ const PROFILES: Record<string, Profile> = {
       }),
     ],
   },
-  // Over the catalogue's "Publicou N vagas…" card, which would otherwise win (World Oil, 12/2021).
-  chevron: {
+  'clinica-girassol': {
     summary:
-      'Petrolífera americana que opera em Angola através da filial Cabinda Gulf Oil Company (CABGOC): o Bloco 0, no mar de Cabinda, e o Bloco 14, em águas profundas a oeste dele.',
+      'Clínica privada de Luanda, do grupo Sonangol, aberta em 2008: consultas, exames, urgências e um centro de hemodiálise.',
+  },
+  'grupo-omatapalo': {
+    summary:
+      'Grupo angolano nascido no Lubango em 2003: constrói estradas, pontes e edifícios e trabalha também na agro-indústria, no imobiliário, nas minas, na pesca e na hotelaria, em Angola e noutros países.',
   },
   'azule-energy': {
     people: [
