@@ -19,7 +19,6 @@ use Filament\Support\View\Components\InputComponent\WrapperComponent\IconCompone
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\MessageBag;
-use Illuminate\Support\Str;
 use Illuminate\Support\ViewErrorBag;
 use Illuminate\View\ComponentAttributeBag;
 use Illuminate\View\ComponentSlot;
@@ -43,6 +42,8 @@ class Field extends Component implements Contracts\HasValidationRules
     use HasName;
 
     protected string $viewIdentifier = 'field';
+
+    protected bool $shouldRenderRequiredMarkDescription = true;
 
     const ABOVE_LABEL_SCHEMA_KEY = 'above_label';
 
@@ -323,6 +324,12 @@ class Field extends Component implements Contracts\HasValidationRules
         return null;
     }
 
+    public function shouldRenderRequiredMarkDescription(): bool
+    {
+        return $this->shouldRenderRequiredMarkDescription
+            && (($this->getFieldWrapperView() === 'filament-forms::plain-field-wrapper') || blank($this->getRequiredDescription()));
+    }
+
     /**
      * @return array<string, string | null>
      */
@@ -337,8 +344,6 @@ class Field extends Component implements Contracts\HasValidationRules
     }
 
     /**
-     * @internal This method is not part of the public API and should not be used. Its parameters may change at any time without notice.
-     *
      * @param  array<string, mixed>  $extraWrapperAttributes
      */
     public function wrapEmbeddedHtml(
@@ -428,7 +433,7 @@ class Field extends Component implements Contracts\HasValidationRules
         $id = $this->getId();
         $isDisabled = $this->isDisabled();
         $label = $this->getLabel();
-        $labelSrOnly = $this->isLabelHidden();
+        $isLabelHidden = $this->isLabelHidden();
         $required = $this->isMarkedAsRequired();
 
         $aboveLabelSchema = $this->getChildSchema(static::ABOVE_LABEL_SCHEMA_KEY)?->toHtmlString();
@@ -468,7 +473,7 @@ class Field extends Component implements Contracts\HasValidationRules
         ob_start(); ?>
 
         <div data-field-wrapper <?= $wrapperAttributes->toHtml() ?>>
-            <?php if (filled($label) && $labelSrOnly) { ?>
+            <?php if (filled($label) && $isLabelHidden) { ?>
                 <<?= $labelTag ?>
                     <?php if ($labelTag === 'label') { ?>
                         for="<?= e($id) ?>"
@@ -481,7 +486,7 @@ class Field extends Component implements Contracts\HasValidationRules
                 </<?= $labelTag ?>>
             <?php } ?>
 
-            <?php if ((filled($label) && (! $labelSrOnly)) || $hasInlineLabel || $aboveLabelSchema || $belowLabelSchema || $beforeLabelSchema || $afterLabelSchema || $labelPrefix || $labelSuffix) { ?>
+            <?php if ((filled($label) && (! $isLabelHidden)) || $hasInlineLabel || $aboveLabelSchema || $belowLabelSchema || $beforeLabelSchema || $afterLabelSchema || $labelPrefix || $labelSuffix) { ?>
                 <div
                     <?= (new FilamentComponentAttributeBag)->class([
                         'fi-fo-field-label-col',
@@ -498,7 +503,7 @@ class Field extends Component implements Contracts\HasValidationRules
                     >
                         <?= $beforeLabelSchema?->toHtml() ?>
 
-                        <?php if ((filled($label) && (! $labelSrOnly)) || $labelPrefix || $labelSuffix) { ?>
+                        <?php if ((filled($label) && (! $isLabelHidden)) || $labelPrefix || $labelSuffix) { ?>
                             <<?= $labelTag ?>
                                 <?php if ($labelTag === 'label') { ?>
                                     for="<?= e($id) ?>"
@@ -509,9 +514,9 @@ class Field extends Component implements Contracts\HasValidationRules
                             >
                                 <?= e($labelPrefix) ?>
 
-                                <?php if (filled($label) && (! $labelSrOnly)) { ?>
+                                <?php if (filled($label) && (! $isLabelHidden)) { ?>
                                     <span class="fi-fo-field-label-content">
-                                        <?= e($label) ?><?php if ($required && (! $isDisabled)) { ?><sup class="fi-fo-field-label-required-mark">*</sup>
+                                        <?= e($label) ?><?php if ($required && (! $isDisabled)) { ?><sup aria-hidden="true" class="fi-fo-field-label-required-mark">*</sup><?php if ($this->shouldRenderRequiredMarkDescription()) { ?><span class="fi-sr-only"> <?= e(__('filament::components/required-mark.label')) ?></span><?php } ?>
                                         <?php } ?>
                                     </span>
                                 <?php } ?>
@@ -565,12 +570,12 @@ class Field extends Component implements Contracts\HasValidationRules
 
                         <?php if (filled($errorMessages)) { ?>
                             <ul id="<?= e($id) ?>-error" data-validation-error class="fi-fo-field-wrp-error-list">
-                                <?php foreach ($errorMessages as $errorMsg) { ?>
+                                <?php foreach ($errorMessages as $validationErrorMessage) { ?>
                                     <li class="fi-fo-field-wrp-error-message">
                                         <?php if ($areHtmlErrorMessagesAllowed) { ?>
-                                            <?= $errorMsg ?>
+                                            <?= $validationErrorMessage ?>
                                         <?php } else { ?>
-                                            <?= e($errorMsg) ?>
+                                            <?= e($validationErrorMessage) ?>
                                         <?php } ?>
                                     </li>
                                 <?php } ?>
@@ -599,7 +604,7 @@ class Field extends Component implements Contracts\HasValidationRules
     }
 
     /**
-     * @internal This method is not part of the public API and should not be used. Its parameters may change at any time without notice.
+     * @internal Never call or override this method. It is not part of the public API and may change in minor and patch releases.
      */
     protected function wrapInputHtml(
         string $html,
@@ -649,6 +654,10 @@ class Field extends Component implements Contracts\HasValidationRules
 
         $wrapperAttributes = $attributes
             ->except(['wire:target', 'tabindex'])
+            ->merge([
+                'wire:loading.class.delay.' . $loadingDelay => $hasLoadingIndicator ? $attributes->prepends('fi-loading') : null,
+                'wire:target' => $loadingIndicatorTarget,
+            ], escape: false)
             ->class([
                 'fi-input-wrp',
                 'fi-disabled' => (! $hasAlpineClasses) && $isDisabled,
@@ -682,15 +691,6 @@ class Field extends Component implements Contracts\HasValidationRules
                     'fi-input-wrp-prefix-has-label' => filled($prefix),
                 ]);
 
-                if (! $hasPrefix) {
-                    $prefixDivAttributes = $prefixDivAttributes->merge([
-                        'wire:loading.delay.' . $loadingDelay . '.flex' => true,
-                        'wire:target' => $loadingIndicatorTarget,
-                        // Forces the loading indicator to hide once the request completes.
-                        'wire:key' => Str::random(),
-                    ], escape: false);
-                }
-
                 if ($canClickPrefixAffix) {
                     $prefixDivAttributes = $prefixDivAttributes->merge([
                         'x-on:click' => "if (! \$event.target.closest('.fi-input-wrp-actions')) \$dispatch('focus-input')",
@@ -708,19 +708,11 @@ class Field extends Component implements Contracts\HasValidationRules
 
                     <?= generate_icon_html(
                         $prefixIcon,
-                        attributes: (new FilamentComponentAttributeBag)
-                            ->merge([
-                                'wire:loading.remove.delay.' . $loadingDelay => $hasLoadingIndicator,
-                                'wire:target' => $hasLoadingIndicator ? $loadingIndicatorTarget : false,
-                            ], escape: false)
-                            ->color(IconComponent::class, $prefixIconColor),
+                        attributes: (new FilamentComponentAttributeBag)->color(IconComponent::class, $prefixIconColor),
                     )?->toHtml() ?>
 
                     <?php if ($hasLoadingIndicator) { ?>
-                        <?= generate_loading_indicator_html((new FilamentComponentAttributeBag([
-                            'wire:loading.delay.' . $loadingDelay => $hasPrefix,
-                            'wire:target' => $hasPrefix ? $loadingIndicatorTarget : null,
-                        ]))->color(IconComponent::class, 'gray'))->toHtml() ?>
+                        <?= generate_loading_indicator_html((new FilamentComponentAttributeBag)->color(IconComponent::class, 'gray'))->toHtml() ?>
                     <?php } ?>
 
                     <?php if (filled($prefix)) { ?>
@@ -732,19 +724,12 @@ class Field extends Component implements Contracts\HasValidationRules
             <?php } ?>
 
             <?php
-                $contentCtnAttributes = (new FilamentComponentAttributeBag)->class([
+                $contentContainerAttributes = (new FilamentComponentAttributeBag)->class([
                     'fi-input-wrp-content-ctn',
                     'fi-input-wrp-content-ctn-ps' => $hasLoadingIndicator && (! $hasPrefix) && $hasInlinePrefix,
                 ]);
-
-        if ($hasLoadingIndicator && (! $hasPrefix)) {
-            $contentCtnAttributes = $contentCtnAttributes->merge([
-                'wire:target' => $loadingIndicatorTarget,
-                'wire:loading.delay.' . $loadingDelay . '.class.remove' => $hasInlinePrefix ? 'ps-3' : false,
-            ], escape: false);
-        }
         ?>
-            <div <?= $contentCtnAttributes->toHtml() ?>>
+            <div <?= $contentContainerAttributes->toHtml() ?>>
                 <?= $html ?>
             </div>
 
@@ -770,12 +755,7 @@ class Field extends Component implements Contracts\HasValidationRules
 
                     <?= generate_icon_html(
                         $suffixIcon,
-                        attributes: (new FilamentComponentAttributeBag)
-                            ->merge([
-                                'wire:loading.remove.delay.' . $loadingDelay => $hasLoadingIndicator,
-                                'wire:target' => $hasLoadingIndicator ? $loadingIndicatorTarget : false,
-                            ], escape: false)
-                            ->color(IconComponent::class, $suffixIconColor),
+                        attributes: (new FilamentComponentAttributeBag)->color(IconComponent::class, $suffixIconColor),
                     )?->toHtml() ?>
 
                     <?php if (count($suffixActions)) { ?>

@@ -167,6 +167,10 @@ FileUpload::make('attachment')
 
 <UtilityInjection set="formFields" extras="File;;Livewire\Features\SupportFileUploads\TemporaryUploadedFile;;$file;;The temporary file object being uploaded.">You can inject various utilities into the function passed to `getUploadedFileNameForStorageUsing()` as parameters.</UtilityInjection>
 
+Return a file name relative to the field's `directory()` (or the disk root if none is configured). Nested paths such as `invoices/receipt.pdf` are supported. Absolute paths and paths that resolve outside this directory throw an `InvalidArgumentException`. Use `directory()` to select a different upload directory.
+
+This check applies to new uploads, including preserved file names, not [previously stored path values](#authorizing-existing-file-paths).
+
 ### Storing original file names independently
 
 You can keep the randomly generated file names, while still storing the original file name, using the `storeFileNamesIn()` method:
@@ -522,6 +526,35 @@ FileUpload::make('attachments')
 <AutoScreenshot name="forms/fields/file-upload/multiple-grid" alt="File upload with grid layout" />
 
 <UtilityInjection set="formFields">As well as allowing a static value, the `panelLayout()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+
+### Customizing the loading placeholder
+
+The file upload field displays a loading placeholder while its JavaScript is loaded and initialized. You may customize it using `loadingPlaceholder()`, passing a Blade view or an `Htmlable` instance, such as an `HtmlString` containing trusted HTML:
+
+```php
+use Filament\Forms\Components\FileUpload;
+
+FileUpload::make('attachment')
+    ->loadingPlaceholder(fn () => view('forms.file-upload-loading-placeholder'))
+```
+
+<UtilityInjection set="formFields">As well as allowing a static value, the `loadingPlaceholder()` method also accepts a function to dynamically calculate it. You can inject various utilities into the function as parameters.</UtilityInjection>
+
+This placeholder is separate from the upload progress indicators and the [`uploadingMessage()`](#customizing-the-uploading-message) shown in the form's submit button.
+
+Keep your placeholder HTML decorative and noninteractive. Filament hides it from assistive technologies and supplies an accessible loading status in the surrounding wrapper. If the JavaScript fails to load or initialize, the placeholder remains visible.
+
+To customize the placeholder for all file upload fields, use [`FileUpload::configureUsing()`](overview#global-settings) in a service provider's `boot()` method:
+
+```php
+use Filament\Forms\Components\FileUpload;
+
+FileUpload::configureUsing(function (FileUpload $fileUpload): void {
+    $fileUpload->loadingPlaceholder(fn () => view('forms.file-upload-loading-placeholder'));
+});
+```
+
+You may call `loadingPlaceholder(null)` on an individual file upload field to restore the default loading placeholder.
 
 ## Reordering files
 
