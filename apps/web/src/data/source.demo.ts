@@ -14,6 +14,7 @@ import { withShowcase } from './demo/academyShowcase'
 import { LUANDA_MIDDLE_SCHOOLS } from './demo/luandaMiddleSchools'
 import { withDecrees } from './demo/courseDecrees'
 import { HEALTH_COURSE_DECREES, SPECIALISATION_INSTITUTE } from './demo/healthCourseDecrees'
+import { TEACHING_COURSE_DECREES } from './demo/teachingCourseDecrees'
 import { HEALTH_SCHOOLS } from './demo/healthSchools'
 import { CERTIFICATION_CENTRES } from './demo/certificationCentres'
 import { EDUCATION_COMPANIES } from './demo/educationGuides'
@@ -162,7 +163,9 @@ const AREA_ACADEMIES = withAreas(
   ],
 )
 const ALL_ACADEMIES = withShowcase(
-  withContacts(withImages(withFees(withDecrees(AREA_ACADEMIES, HEALTH_COURSE_DECREES)))),
+  withContacts(
+    withImages(withFees(withDecrees(AREA_ACADEMIES, [...HEALTH_COURSE_DECREES, ...TEACHING_COURSE_DECREES]))),
+  ),
 )
 // Built on first use, not at load: the profiles read the careers, which load the companies in a cycle.
 let allCompanies: Company[] | null = null

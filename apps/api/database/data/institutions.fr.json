@@ -4977,7 +4977,7 @@
     "ownership": "publica",
     "province": "Luanda",
     "place": "Luanda",
-    "summary": "Instituto médio público de cursos industriais. A Expansão (2024) põe-no entre as escolas públicas mais procuradas de Luanda. As inscrições das escolas públicas fazem-se no portal do INFQE, no fim de julho, e há prova de acesso. Uma vaga numa escola pública não se paga: se te pedirem dinheiro, recusa e denuncia. Cursos: Electricidade, Mecânica de Manutenção, Construção Civil e mais 1. A entrada é por prova de acesso, com inscrição no portal do INFQE no fim de julho.",
+    "summary": "Instituto médio público de cursos industriais. A Expansão (2024) põe-no entre as escolas públicas mais procuradas de Luanda. As inscrições das escolas públicas fazem-se no portal do INFQE, no fim de julho, e há prova de acesso. Uma vaga numa escola pública não se paga: se te pedirem dinheiro, recusa e denuncia. Cursos: Electricidade, Mecânica de Manutenção, Metalomecânica e mais 2. A entrada é por prova de acesso, com inscrição no portal do INFQE no fim de julho.",
     "offers": [
       {
         "course": {
@@ -5012,6 +5012,28 @@
         "areas": [
           "mecanica_offshore",
           "transportes"
+        ],
+        "estimated": true,
+        "durationMonths": 48,
+        "schedule": [
+          "diurno"
+        ]
+      },
+      {
+        "course": {
+          "id": "tecnico-de-metalomecanica",
+          "name": "Metalomecânica"
+        },
+        "name": "Metalomecânica",
+        "level": "medio_tecnico",
+        "careers": [
+          "serralheiro",
+          "soldador-industrial",
+          "tecnico-de-manutencao-mecanica"
+        ],
+        "areas": [
+          "mecanica_offshore",
+          "construcao_civil"
         ],
         "estimated": true,
         "durationMonths": 48,
@@ -5145,7 +5167,7 @@
     "ownership": "publica",
     "province": "Luanda",
     "place": "Kilamba Kiaxi, Luanda",
-    "summary": "Instituto médio público. Em 2025 abriu 540 vagas para 2193 candidatos. As inscrições das escolas públicas fazem-se no portal do INFQE, no fim de julho, e há prova de acesso. Uma vaga numa escola pública não se paga: se te pedirem dinheiro, recusa e denuncia. Cursos: Electricidade, Mecânica de Manutenção, Construção Civil e mais 1. A entrada é por prova de acesso, com inscrição no portal do INFQE no fim de julho.",
+    "summary": "Instituto médio público. Em 2025 abriu 540 vagas para 2193 candidatos. As inscrições das escolas públicas fazem-se no portal do INFQE, no fim de julho, e há prova de acesso. Uma vaga numa escola pública não se paga: se te pedirem dinheiro, recusa e denuncia. Cursos: Electricidade, Mecânica de Manutenção, Metalomecânica e mais 2. A entrada é por prova de acesso, com inscrição no portal do INFQE no fim de julho.",
     "offers": [
       {
         "course": {
@@ -5180,6 +5202,28 @@
         "areas": [
           "mecanica_offshore",
           "transportes"
+        ],
+        "estimated": true,
+        "durationMonths": 48,
+        "schedule": [
+          "diurno"
+        ]
+      },
+      {
+        "course": {
+          "id": "tecnico-de-metalomecanica",
+          "name": "Metalomecânica"
+        },
+        "name": "Metalomecânica",
+        "level": "medio_tecnico",
+        "careers": [
+          "serralheiro",
+          "soldador-industrial",
+          "tecnico-de-manutencao-mecanica"
+        ],
+        "areas": [
+          "mecanica_offshore",
+          "construcao_civil"
         ],
         "estimated": true,
         "durationMonths": 48,
@@ -5248,7 +5292,7 @@
     "ownership": "publica",
     "province": "Luanda",
     "place": "Luanda",
-    "summary": "Instituto médio público. Em 2025 abriu 1200 vagas para 6200 candidatos, mais de 5 por vaga, e saiu a nota da prova no próprio dia. As inscrições das escolas públicas fazem-se no portal do INFQE, no fim de julho, e há prova de acesso. Uma vaga numa escola pública não se paga: se te pedirem dinheiro, recusa e denuncia. Cursos: Electricidade, Mecânica de Manutenção, Construção Civil e mais 1. A entrada é por prova de acesso, com inscrição no portal do INFQE no fim de julho.",
+    "summary": "Instituto médio público. Em 2025 abriu 1200 vagas para 6200 candidatos, mais de 5 por vaga, e saiu a nota da prova no próprio dia. As inscrições das escolas públicas fazem-se no portal do INFQE, no fim de julho, e há prova de acesso. Uma vaga numa escola pública não se paga: se te pedirem dinheiro, recusa e denuncia. Cursos: Electricidade, Mecânica de Manutenção, Metalomecânica e mais 2. A entrada é por prova de acesso, com inscrição no portal do INFQE no fim de julho.",
     "offers": [
       {
         "course": {
@@ -5283,6 +5327,28 @@
         "areas": [
           "mecanica_offshore",
           "transportes"
+        ],
+        "estimated": true,
+        "durationMonths": 48,
+        "schedule": [
+          "diurno"
+        ]
+      },
+      {
+        "course": {
+          "id": "tecnico-de-metalomecanica",
+          "name": "Metalomecânica"
+        },
+        "name": "Metalomecânica",
+        "level": "medio_tecnico",
+        "careers": [
+          "serralheiro",
+          "soldador-industrial",
+          "tecnico-de-manutencao-mecanica"
+        ],
+        "areas": [
+          "mecanica_offshore",
+          "construcao_civil"
         ],
         "estimated": true,
         "durationMonths": 48,
@@ -8244,7 +8310,7 @@
     "ownership": "publica",
     "province": "Luanda",
     "place": "Centralidade do Kilamba, Luanda",
-    "summary": "Ensino superior público em Luanda. Em 2023/24 tinha 1422 estudantes nos seus cursos de educação e desporto. Cursos: Ensino da Língua Portuguesa, Ensino Primário, Ensino da Língua Inglesa e mais 13. A entrada é por exame de acesso, com inscrições em agosto; vê as datas de 2026/27 na página de acesso.",
+    "summary": "Ensino superior público em Luanda. Em 2023/24 tinha 1422 estudantes nos seus cursos de educação e desporto. Cursos: Ensino da Língua Portuguesa, Ensino Primário, Ensino da Língua Inglesa e mais 14. A entrada é por exame de acesso, com inscrições em agosto; vê as datas de 2026/27 na página de acesso.",
     "offers": [
       {
         "course": {
@@ -8623,12 +8689,39 @@
           "diurno"
         ],
         "estimated": true
+      },
+      {
+        "course": {
+          "id": "ensino-de-metalomecanica",
+          "name": "Ensino de Metalomecânica"
+        },
+        "name": "Ensino de Metalomecânica",
+        "level": "licenciatura",
+        "careers": [
+          "professor-do-ensino-tecnico"
+        ],
+        "areas": [
+          "ensino_secundario"
+        ],
+        "recognition": {
+          "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+          "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+        },
+        "durationMonths": 48,
+        "schedule": [
+          "diurno"
+        ],
+        "estimated": true
       }
     ],
     "sources": [
       {
         "label": "MESCTI, Anuário Estatístico do Ensino Superior 2023-2024 (INE, agosto de 2026)",
         "url": "https://ine.gov.ao/Arquivos/arquivosCarregados//Carregados/Publicacao_639215989476277608.pdf"
+      },
+      {
+        "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+        "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
       }
     ],
     "logo": "/src/assets/academies/instituto-superior-de-ciencias-de-educacao-de-luanda-logo.webp",

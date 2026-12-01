@@ -154,6 +154,13 @@ const INDUSTRIAL = [
     'tecnico-de-manutencao-mecanica',
     'mecanico-auto',
   ]),
+  // A Mecânica course of the national médio curriculum (Técnico de Metalomecânica); which schools give it is
+  // estimated by type, like the rest of this list.
+  course('tecnico-de-metalomecanica', 'Metalomecânica', 'medio_tecnico', [
+    'serralheiro',
+    'soldador-industrial',
+    'tecnico-de-manutencao-mecanica',
+  ]),
   course('tecnico-de-construcao-civil', 'Construção Civil', 'medio_tecnico', [
     'tecnico-de-obras',
     'canalizador',
