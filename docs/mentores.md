@@ -69,6 +69,10 @@ Guarda a folha digitalizada numa pasta privada, nunca no repositório.
 
 3. Publica (deploy). O item "Mentores" aparece no menu e o link aparece nas páginas das carreiras dele.
 
+## O que vem a seguir (ADR 0030)
+
+Hoje o mentor só tem cartão e recebe pedidos pelo Kayé. O [ADR 0030](decisoes/0030-mentores-contribuem.md) decide que passa a contribuir dentro da app, sempre **grátis e sem preços**: conta com papel `mentor`; revisão de entrevistas e de CVs (sem ver contactos); simulações e publicações propostas por ele e aprovadas pelo Kayé; sessões em grupo. Quem quiser vender algo faz anúncio com ligação externa, marcado e fora das recomendações. Os Kursos continuam do Kayé. Nada disto está construído.
+
 ## Agentes Kayé
 
 Os agentes são técnicos de recursos humanos e profissionais aprovados pelo Kayé que escrevem as simulações de trabalho. Seguem o mesmo processo de aprovação dos mentores (verificação, conversa, referência e consentimento) e só aparece o que cada um autoriza.
