@@ -20,6 +20,15 @@ describe('Metalomecânica in the catalogue', () => {
     expect(offer?.recognition?.url).toContain('decreto-executivo-n-o-55-24')
   })
 
+  it('lists the eight teaching degrees of decree 55/24 at the ISCED de Luanda', async () => {
+    const isced = await getAcademy('instituto-superior-de-ciencias-de-educacao-de-luanda')
+    const fromDecree =
+      isced?.offers.filter((o) => o.recognition?.url.includes('decreto-executivo-n-o-55-24')) ?? []
+    expect(fromDecree.map((o) => o.name)).toEqual(TEACHING_COURSE_DECREES.map((course) => course.name))
+    expect(fromDecree).toHaveLength(8)
+    expect(new Set(fromDecree.map((o) => o.course.id)).size).toBe(8)
+  })
+
   it('links only careers that exist', async () => {
     const slugs = new Set((await listCareers()).map((career) => career.slug))
     const careers = TEACHING_COURSE_DECREES.flatMap((course) => course.careers)

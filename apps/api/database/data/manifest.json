@@ -139,34 +139,34 @@
     "pt": {
       "file": "institutions.pt.json",
       "records": 166,
-      "sha256": "7a2e0ff95ec70d9ba1772814af42345c508564270ba3ad7eee7f6e009b3305c8"
+      "sha256": "797239ee5e69dde8a2ad549fe0a61bebeecd2586fd2f528f180a971be144cc41"
     },
     "en": {
       "file": "institutions.en.json",
       "records": 166,
-      "sha256": "7a2e0ff95ec70d9ba1772814af42345c508564270ba3ad7eee7f6e009b3305c8"
+      "sha256": "797239ee5e69dde8a2ad549fe0a61bebeecd2586fd2f528f180a971be144cc41"
     },
     "fr": {
       "file": "institutions.fr.json",
       "records": 166,
-      "sha256": "7a2e0ff95ec70d9ba1772814af42345c508564270ba3ad7eee7f6e009b3305c8"
+      "sha256": "797239ee5e69dde8a2ad549fe0a61bebeecd2586fd2f528f180a971be144cc41"
     }
   },
   "courses": {
     "pt": {
       "file": "courses.pt.json",
-      "records": 430,
-      "sha256": "b8715cdf49531f7fa16ffabc5fe2a5c6415ebe40e417243f0ce0325a04cfa5d7"
+      "records": 437,
+      "sha256": "4200daaaf52589939065dc7217084bf8818c21fe84521e511c75b5d96e4b9474"
     },
     "en": {
       "file": "courses.en.json",
-      "records": 430,
-      "sha256": "b8715cdf49531f7fa16ffabc5fe2a5c6415ebe40e417243f0ce0325a04cfa5d7"
+      "records": 437,
+      "sha256": "4200daaaf52589939065dc7217084bf8818c21fe84521e511c75b5d96e4b9474"
     },
     "fr": {
       "file": "courses.fr.json",
-      "records": 430,
-      "sha256": "b8715cdf49531f7fa16ffabc5fe2a5c6415ebe40e417243f0ce0325a04cfa5d7"
+      "records": 437,
+      "sha256": "4200daaaf52589939065dc7217084bf8818c21fe84521e511c75b5d96e4b9474"
     }
   },
   "companies": {
