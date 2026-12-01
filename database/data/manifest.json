@@ -139,51 +139,51 @@
     "pt": {
       "file": "institutions.pt.json",
       "records": 166,
-      "sha256": "b352b4eab6e066e3a36c72bd603c81f2aac8e6ee0c9d1750df55af2a2a663e55"
+      "sha256": "3f53da6416790b01dff2cbc4969695cfe0bfc1e4880d772711d04c1950a22a9e"
     },
     "en": {
       "file": "institutions.en.json",
       "records": 166,
-      "sha256": "b352b4eab6e066e3a36c72bd603c81f2aac8e6ee0c9d1750df55af2a2a663e55"
+      "sha256": "3f53da6416790b01dff2cbc4969695cfe0bfc1e4880d772711d04c1950a22a9e"
     },
     "fr": {
       "file": "institutions.fr.json",
       "records": 166,
-      "sha256": "b352b4eab6e066e3a36c72bd603c81f2aac8e6ee0c9d1750df55af2a2a663e55"
+      "sha256": "3f53da6416790b01dff2cbc4969695cfe0bfc1e4880d772711d04c1950a22a9e"
     }
   },
   "courses": {
     "pt": {
       "file": "courses.pt.json",
       "records": 428,
-      "sha256": "14b5fe64562c2daf14da4d5107568311238f5f5745ebf778186fec700007959c"
+      "sha256": "f2d06fdc0eb26f45751e2917f1d0a9665f7dfeacb11093be3933be798dd18410"
     },
     "en": {
       "file": "courses.en.json",
       "records": 428,
-      "sha256": "14b5fe64562c2daf14da4d5107568311238f5f5745ebf778186fec700007959c"
+      "sha256": "f2d06fdc0eb26f45751e2917f1d0a9665f7dfeacb11093be3933be798dd18410"
     },
     "fr": {
       "file": "courses.fr.json",
       "records": 428,
-      "sha256": "14b5fe64562c2daf14da4d5107568311238f5f5745ebf778186fec700007959c"
+      "sha256": "f2d06fdc0eb26f45751e2917f1d0a9665f7dfeacb11093be3933be798dd18410"
     }
   },
   "companies": {
     "pt": {
       "file": "companies.pt.json",
-      "records": 252,
-      "sha256": "7b3b36f66fda154bfbcf1ad8e0095d46c7f6eeb05c45582e08eb07fc57e7ba41"
+      "records": 255,
+      "sha256": "783ba9b992cb9b4569134e6f972be67eb01986a26ccc2a7fe36d75c3906b5fa3"
     },
     "en": {
       "file": "companies.en.json",
-      "records": 252,
-      "sha256": "7b3b36f66fda154bfbcf1ad8e0095d46c7f6eeb05c45582e08eb07fc57e7ba41"
+      "records": 255,
+      "sha256": "783ba9b992cb9b4569134e6f972be67eb01986a26ccc2a7fe36d75c3906b5fa3"
     },
     "fr": {
       "file": "companies.fr.json",
-      "records": 252,
-      "sha256": "7b3b36f66fda154bfbcf1ad8e0095d46c7f6eeb05c45582e08eb07fc57e7ba41"
+      "records": 255,
+      "sha256": "783ba9b992cb9b4569134e6f972be67eb01986a26ccc2a7fe36d75c3906b5fa3"
     }
   },
   "market-jobs": {
@@ -275,17 +275,17 @@
     "pt": {
       "file": "internships.pt.json",
       "records": 15,
-      "sha256": "7c33c44a4702aab8560c045a40b80a611b9d26635bc4844bf196dd82abdde271"
+      "sha256": "58a60ee69adea69176d9e8c88900b72656e8eee43587f5554ee1215fb69aa437"
     },
     "en": {
       "file": "internships.en.json",
       "records": 15,
-      "sha256": "7c33c44a4702aab8560c045a40b80a611b9d26635bc4844bf196dd82abdde271"
+      "sha256": "58a60ee69adea69176d9e8c88900b72656e8eee43587f5554ee1215fb69aa437"
     },
     "fr": {
       "file": "internships.fr.json",
       "records": 15,
-      "sha256": "7c33c44a4702aab8560c045a40b80a611b9d26635bc4844bf196dd82abdde271"
+      "sha256": "58a60ee69adea69176d9e8c88900b72656e8eee43587f5554ee1215fb69aa437"
     }
   },
   "free-courses": {
