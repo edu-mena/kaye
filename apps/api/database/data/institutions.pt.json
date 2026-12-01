@@ -561,7 +561,9 @@
           "oficial-da-marinha-mercante"
         ],
         "areas": [
-          "ciencias_vida"
+          "ciencias_vida",
+          "transportes",
+          "mecanica_offshore"
         ],
         "durationMonths": 3,
         "schedule": [

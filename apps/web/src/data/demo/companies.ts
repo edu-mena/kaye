@@ -717,4 +717,75 @@ export const COMPANIES: Company[] = [
       { label: 'Anúncio na Jobartis', url: 'https://www.jobartis.com/emprego-techfix-angola-tecnico-de-t-i' },
     ],
   }),
+
+  // Ports, airports and the oil supply base, asked for in the TikTok comments (30/11/2026). Facts from the pages
+  // read that day; the careers are our reading of the business (`careersSourced: false`).
+  company({
+    id: 'sonils',
+    name: 'SONILS – Sonangol Integrated Logistic Services',
+    sector: 'energia',
+    place: 'Boavista, Luanda',
+    website: 'https://www.sonils.co.ao',
+    summary:
+      'Empresa do grupo Sonangol que gere, desde 1995, a base logística da indústria petrolífera na Boavista, em Luanda: armazéns, cais, movimentação de carga e apoio às empresas que trabalham no mar. Diz que 99% dos seus trabalhadores são angolanos.',
+    careers: [
+      'tecnico-de-logistica',
+      'gestor-de-logistica',
+      'tecnico-de-procurement',
+      'rigger-e-operador-de-grua',
+      'operador-de-maquinas-pesadas',
+      'tecnico-de-seguranca-no-trabalho',
+    ],
+    sources: [{ label: 'SONILS, a organização', url: 'https://www.sonils.co.ao/en/organization' }],
+  }),
+  company({
+    id: 'sogester',
+    name: 'SOGESTER – Sociedade Gestora de Terminais',
+    sector: 'transportes',
+    place: 'Porto de Luanda',
+    summary:
+      'Opera o terminal de contentores do Porto de Luanda desde 2007. Em Abril de 2026 ganhou, por 20 anos, a concessão do terminal marítimo de Cabinda e do terminal fluvial do Soyo. Não é uma empresa da Sonangol.',
+    careers: [
+      'gestor-portuario',
+      'tecnico-de-logistica',
+      'despachante-aduaneiro',
+      'rigger-e-operador-de-grua',
+      'operador-de-maquinas-pesadas',
+    ],
+    sources: [
+      {
+        label: 'PortNews: o terminal de contentores de Luanda (2007)',
+        url: 'https://en.portnews.ru/news/5696',
+      },
+      {
+        label: 'Ver Angola: terminais de Cabinda e do Soyo (28/04/2026)',
+        url: `${VER_ANGOLA}/pt/042026/Transportes/48609/Angola-concessiona-terminais-de-Cabinda-e-Soyo-%C3%A0-Sogester-por-20-anos.htm`,
+      },
+    ],
+  }),
+  company({
+    id: 'sociedade-gestora-de-aeroportos-sga',
+    name: 'Sociedade Gestora de Aeroportos (SGA)',
+    sector: 'transportes',
+    place: 'Luanda',
+    summary:
+      'A empresa do Estado que gere os aeroportos e aeródromos de Angola (18 em 2022). Em 2022 o Governo lançou a privatização de 51% do capital; em 2026 assinou um acordo de cooperação com a ACSA, que gere os aeroportos da África do Sul.',
+    careers: [
+      'tecnico-de-transportes',
+      'engenheiro-de-transportes',
+      'inspector-de-aviacao-civil',
+      'tecnico-de-seguranca-no-trabalho',
+      'engenheiro-electrotecnico',
+    ],
+    sources: [
+      {
+        label: 'Ver Angola: privatização de 51% da SGA (27/12/2022)',
+        url: `${VER_ANGOLA}/pt/122022/Transportes/33827/Governo-lan%C3%A7a-privatiza%C3%A7%C3%A3o-de-51-por-cento-da-Sociedade-Gestora-de-Aeroportos.htm`,
+      },
+      {
+        label: 'Ver Angola: acordo SGA e ACSA (02/04/2026)',
+        url: `${VER_ANGOLA}/pt/042026/Transportes/48283/Angola-e-%C3%81frica-do-Sul-refor%C3%A7am-parceria-no-sector-da-avia%C3%A7%C3%A3o-com-assinatura-de-acordo.htm`,
+      },
+    ],
+  }),
 ]
