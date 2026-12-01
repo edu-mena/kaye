@@ -272,7 +272,7 @@ O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md):
 ## Fase 4 — Marketplace e parcerias
 
 - **Mentores** ([ADR 0030](decisoes/0030-mentores-contribuem.md)): mentoria sempre grátis dentro do Kayé, sem preços nem taxas. Por ordem:
-  - [ ] papel `mentor`, convite e aprovação no painel;
+  - [x] conta de mentor: a equipa liga uma conta de adulto a um mentor publicado no painel; `GET /me/mentor` (1/12/2026);
   - [ ] revisão de entrevistas e de CVs;
   - [ ] simulações de trabalho escritas por mentores;
   - [ ] publicações curtas por carreira;

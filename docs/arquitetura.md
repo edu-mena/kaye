@@ -508,6 +508,7 @@ Estas escritas vieram das funções do Vercel com as mesmas respostas: `{"error"
 | POST | `/auth/google` | Android: troca o `id_token` Google (assinatura, `aud`, `exp` verificados) por um token Sanctum |
 | POST | `/auth/logout` | Terminar sessão (apaga o token ou o cookie) |
 | GET | `/me` | A conta: nome, email, foto do Google, ano de nascimento, província, escolaridade, língua, `minor` e os consentimentos ativos. O perfil muda-se em `/me/data` (o servidor copia-o para `users`); não há `PATCH /me` |
+| GET | `/me/mentor` | O perfil de mentor da conta (o mesmo formato de `/mentors`). Só para contas ligadas pela equipa a um mentor publicado e maiores de 18 anos; qualquer outra recebe 403 `{"error":"forbidden"}`, e o acesso acaba no dia em que o mentor sai da lista ([ADR 0030](decisoes/0030-mentores-contribuem.md)) |
 | GET, PUT | `/me/data` | `{version, data}`: o `UserData` sem a foto e a capa (até 1 MB). Um `PUT` com uma versão antiga recebe 409 com a cópia atual |
 | POST | `/me/data/merge` | Primeiro login: o aparelho envia o que tem e o servidor funde (nunca apaga) |
 | GET | `/areas/{area}/community` | `{count}`: o total da comunidade da área, só a partir de 50 pessoas (`null` abaixo); nunca devolve pessoas |

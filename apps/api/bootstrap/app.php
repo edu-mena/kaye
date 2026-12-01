@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AssignRequestId;
+use App\Http\Middleware\EnsureMentor;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocaleFromRequest;
 use Illuminate\Foundation\Application;
@@ -35,6 +36,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // crawler): it answers 401. Without this, Laravel looks for a "login" route, which does not exist, and fails
         // with 500. The app signs people in at /entrar.
         $middleware->redirectGuestsTo(fn (Request $request): ?string => $request->is('api/*') ? null : '/entrar');
+
+        $middleware->alias(['mentor' => EnsureMentor::class]);
 
         $middleware->throttleApi();
         $middleware->api(append: [
