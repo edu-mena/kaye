@@ -178,7 +178,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/academia-baxtter-logo.webp",
     "banner": "/src/assets/companies/academia-baxtter-banner-800.webp",
-    "position": 81
+    "position": 84
   },
   {
     "id": "access-bank-angola",
@@ -454,7 +454,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/access-bank-angola-logo.webp",
     "banner": "/src/assets/companies/access-bank-angola-banner-800.webp",
-    "position": 60
+    "position": 63
   },
   {
     "id": "administracao-geral-tributaria-agt",
@@ -624,7 +624,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/administracao-geral-tributaria-agt-banner-800.webp",
-    "position": 69
+    "position": 72
   },
   {
     "id": "africa-global-logistics",
@@ -784,7 +784,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/africa-global-logistics-logo.webp",
-    "position": 89
+    "position": 92
   },
   {
     "id": "african-parks",
@@ -915,7 +915,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/african-parks-logo.webp",
-    "position": 220
+    "position": 223
   },
   {
     "province": "Luanda",
@@ -1296,7 +1296,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/agencia-angola-press-angop-logo.webp",
     "banner": "/src/assets/companies/agencia-angola-press-angop-banner-800.webp",
-    "position": 111
+    "position": 114
   },
   {
     "id": "agencia-angolana-de-regulacao-e-supervisao-de-seguros-arseg",
@@ -1465,7 +1465,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/agencia-angolana-de-regulacao-e-supervisao-de-seguros-arseg-logo.webp",
-    "position": 73
+    "position": 76
   },
   {
     "id": "agencia-maritima-nacional",
@@ -1625,7 +1625,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/agencia-maritima-nacional-logo.webp",
     "banner": "/src/assets/companies/agencia-maritima-nacional-banner-800.webp",
-    "position": 224
+    "position": 227
   },
   {
     "id": "agencia-nacional-de-petroleo-gas-e-biocombustiveis-anpg",
@@ -1790,12 +1790,20 @@
         "title": "Dica Kayé",
         "text": "Prepara os documentos antes de o concurso abrir: os prazos são curtos e a falta de um papel desclassifica.",
         "estimated": true
+      },
+      {
+        "title": "Estágio com a Azule Energy (Bloco 18)",
+        "text": "Além dos concursos públicos, há uma porta para finalistas: o Programa de Estágio Profissional e Comunitário, pago pela ANPG, pela Azule Energy e pelos parceiros do Bloco 18 e gerido pela Development Workshop. Na 8.ª edição (candidaturas de 26 de Janeiro a 1 de Fevereiro de 2026) eram 150 vagas para finalistas dos 18 aos 30 anos sem experiência paga, em 10 províncias, com candidatura só na plataforma Mumala.",
+        "source": {
+          "label": "OPaís: Programa de Estágio Profissional e Comunitário (20/01/2026)",
+          "url": "https://opais.ao/ultima_hora/programa-de-estagio-profissional-da-dw-vai-beneficiar-150-jovens-finalistas-universitarios/"
+        }
       }
     ],
     "estimated": true,
     "logo": "/src/assets/companies/agencia-nacional-de-petroleo-gas-e-biocombustiveis-anpg-logo.webp",
     "banner": "/src/assets/companies/agencia-nacional-de-petroleo-gas-e-biocombustiveis-anpg-banner-800.webp",
-    "position": 135
+    "position": 138
   },
   {
     "id": "agencia-nacional-de-residuos",
@@ -1957,7 +1965,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/agencia-nacional-de-residuos-logo.webp",
-    "position": 245
+    "position": 248
   },
   {
     "id": "alc-advogados",
@@ -2080,7 +2088,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/alc-advogados-logo.webp",
     "banner": "/src/assets/companies/alc-advogados-banner-800.webp",
-    "position": 191
+    "position": 194
   },
   {
     "id": "aldeia-nova",
@@ -2243,7 +2251,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/aldeia-nova-logo.webp",
     "banner": "/src/assets/companies/aldeia-nova-banner-800.webp",
-    "position": 237
+    "position": 240
   },
   {
     "id": "aliva-saude",
@@ -2431,7 +2439,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/aliva-saude-logo.webp",
     "banner": "/src/assets/companies/aliva-saude-banner-800.webp",
-    "position": 53
+    "position": 56
   },
   {
     "id": "alpla-angola",
@@ -2590,7 +2598,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/alpla-angola-banner-800.webp",
-    "position": 183
+    "position": 186
   },
   {
     "id": "ango-alloys",
@@ -2756,7 +2764,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ango-alloys-banner-800.webp",
-    "position": 171
+    "position": 174
   },
   {
     "province": "Luanda",
@@ -3157,7 +3165,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/angola-iron-and-steel-logo.webp",
     "banner": "/src/assets/companies/angola-iron-and-steel-banner-800.webp",
-    "position": 172
+    "position": 175
   },
   {
     "id": "angola-lng",
@@ -3165,7 +3173,7 @@
     "sector": "energia",
     "province": "Zaire",
     "place": "Soyo",
-    "summary": "A fábrica de gás natural liquefeito do Soyo, a produzir desde 2013, com capacidade de 5,2 milhões de toneladas por ano. Os sócios são a Sonangol, a Chevron, a TotalEnergies, a BP e a Eni.",
+    "summary": "A fábrica de gás natural liquefeito do Soyo, a produzir desde 2013, com capacidade de 5,2 milhões de toneladas por ano. Os sócios são a Chevron, a Sonangol, a TotalEnergies e a Azule Energy, que juntou as partes da BP e da Eni.",
     "careers": [
       "engenheiro-de-processos-de-refinacao",
       "operador-de-producao-petrolifera",
@@ -3206,6 +3214,10 @@
       {
         "label": "Angorecruta: vagas da Angola LNG (Julho de 2026)",
         "url": "https://angorecruta.com/a-angola-lng-abre-vagas-de-emprego-em-diversas-areas/"
+      },
+      {
+        "label": "Angola LNG, sobre nós (os sócios)",
+        "url": "https://angolalng.com/about-angola-lng"
       }
     ],
     "website": "https://www.angolalng.com",
@@ -3401,7 +3413,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/angola-lng-logo.webp",
     "banner": "/src/assets/companies/angola-lng-banner-800.webp",
-    "position": 164
+    "position": 167
   },
   {
     "province": "Luanda",
@@ -3769,7 +3781,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/arquivo-nacional-de-angola-banner-800.webp",
-    "position": 217
+    "position": 220
   },
   {
     "id": "assembleia-nacional",
@@ -3931,7 +3943,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/assembleia-nacional-logo.webp",
     "banner": "/src/assets/companies/assembleia-nacional-banner-800.webp",
-    "position": 103
+    "position": 106
   },
   {
     "province": "Luanda",
@@ -4362,7 +4374,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/atlantico-pescaria-logo.webp",
-    "position": 242
+    "position": 245
   },
   {
     "id": "autoridade-nacional-da-aviacao-civil-anac",
@@ -4522,7 +4534,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/autoridade-nacional-da-aviacao-civil-anac-logo.webp",
-    "position": 155
+    "position": 158
   },
   {
     "id": "avm-advogados",
@@ -4645,7 +4657,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/avm-advogados-logo.webp",
     "banner": "/src/assets/companies/avm-advogados-banner-800.webp",
-    "position": 196
+    "position": 199
   },
   {
     "id": "azule-energy",
@@ -4884,7 +4896,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/azule-energy-logo.webp",
-    "position": 140
+    "position": 143
   },
   {
     "id": "back-communication",
@@ -5038,7 +5050,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/back-communication-logo.webp",
-    "position": 226
+    "position": 229
   },
   {
     "province": "Luanda",
@@ -5568,7 +5580,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/baker-hughes-logo.webp",
     "banner": "/src/assets/companies/baker-hughes-banner-800.webp",
-    "position": 145
+    "position": 148
   },
   {
     "province": "Luanda",
@@ -6135,7 +6147,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/banco-de-poupanca-e-credito-bpc-logo.webp",
     "banner": "/src/assets/companies/banco-de-poupanca-e-credito-bpc-banner-800.webp",
-    "position": 59
+    "position": 62
   },
   {
     "id": "banco-nacional-de-angola-bna",
@@ -6326,7 +6338,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/banco-nacional-de-angola-bna-logo.webp",
     "banner": "/src/assets/companies/banco-nacional-de-angola-bna-banner-800.webp",
-    "position": 68
+    "position": 71
   },
   {
     "id": "banco-prestigio",
@@ -6571,7 +6583,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/banco-prestigio-logo.webp",
-    "position": 83
+    "position": 86
   },
   {
     "province": "Luanda",
@@ -7327,7 +7339,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/beatriz-franck-logo.webp",
     "banner": "/src/assets/companies/beatriz-franck-banner-800.webp",
-    "position": 234
+    "position": 237
   },
   {
     "province": "Luanda",
@@ -7807,7 +7819,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/biocom-companhia-de-bioenergia-de-angola-logo.webp",
     "banner": "/src/assets/companies/biocom-companhia-de-bioenergia-de-angola-banner-800.webp",
-    "position": 153
+    "position": 156
   },
   {
     "id": "bolsa-de-divida-e-valores-de-angola-bodiva",
@@ -7969,7 +7981,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/bolsa-de-divida-e-valores-de-angola-bodiva-logo.webp",
-    "position": 71
+    "position": 74
   },
   {
     "id": "brandai-express",
@@ -8117,7 +8129,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/brandai-express-logo.webp",
-    "position": 229
+    "position": 232
   },
   {
     "id": "bsprojectos",
@@ -8253,7 +8265,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/bsprojectos-logo.webp",
-    "position": 180
+    "position": 183
   },
   {
     "id": "caminho-de-ferro-de-benguela-cfb",
@@ -8416,7 +8428,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/caminho-de-ferro-de-benguela-cfb-logo.webp",
     "banner": "/src/assets/companies/caminho-de-ferro-de-benguela-cfb-banner-800.webp",
-    "position": 158
+    "position": 161
   },
   {
     "id": "carter-center-angola",
@@ -8541,7 +8553,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/carter-center-angola-logo.webp",
-    "position": 240
+    "position": 243
   },
   {
     "id": "ceic-ucan",
@@ -8704,7 +8716,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/ceic-ucan-logo.webp",
     "banner": "/src/assets/companies/ceic-ucan-banner-800.webp",
-    "position": 213
+    "position": 216
   },
   {
     "id": "central-de-compras-e-aprovisionamento-de-medicamentos-e-meios-medicos-cecoma",
@@ -8892,7 +8904,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/central-de-compras-e-aprovisionamento-de-medicamentos-e-meios-medicos-cecoma-banner-800.webp",
-    "position": 54
+    "position": 57
   },
   {
     "id": "centro-arbitragem-aia",
@@ -9013,7 +9025,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/centro-arbitragem-aia-logo.webp",
-    "position": 204
+    "position": 207
   },
   {
     "id": "centro-de-medicina-fisica-e-de-reabilitacao-de-luanda",
@@ -9203,7 +9215,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/centro-de-medicina-fisica-e-de-reabilitacao-de-luanda-logo.webp",
     "banner": "/src/assets/companies/centro-de-medicina-fisica-e-de-reabilitacao-de-luanda-banner-800.webp",
-    "position": 33
+    "position": 36
   },
   {
     "id": "centro-nacional-de-investigacao-cientifica-cnic",
@@ -9368,7 +9380,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/centro-nacional-de-investigacao-cientifica-cnic-logo.webp",
     "banner": "/src/assets/companies/centro-nacional-de-investigacao-cientifica-cnic-banner-800.webp",
-    "position": 117
+    "position": 120
   },
   {
     "id": "centro-ortopedico-de-viana",
@@ -9558,7 +9570,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/centro-ortopedico-de-viana-logo.webp",
     "banner": "/src/assets/companies/centro-ortopedico-de-viana-banner-800.webp",
-    "position": 32
+    "position": 35
   },
   {
     "id": "cetep",
@@ -9747,7 +9759,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/cetep-banner-800.webp",
-    "position": 31
+    "position": 34
   },
   {
     "id": "chemonics-international",
@@ -9899,7 +9911,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/chemonics-international-logo.webp",
-    "position": 88
+    "position": 91
   },
   {
     "id": "chevron",
@@ -9907,7 +9919,7 @@
     "sector": "energia",
     "province": "Luanda",
     "place": "Luanda",
-    "summary": "Petrolífera americana que opera em Angola através da filial Cabinda Gulf Oil Company (CABGOC): o Bloco 0, no mar de Cabinda, e o Bloco 14, em águas profundas a oeste dele.",
+    "summary": "Petrolífera americana que opera em Angola através da filial Cabinda Gulf Oil Company (CABGOC): o Bloco 0, no mar de Cabinda, e o Bloco 14, em águas profundas a oeste dele. Em 2026 assinou a venda da sua parte do Bloco 14 à angolana Etu Energias.",
     "careers": [
       "engenheiro-de-petroleos",
       "operador-de-producao-petrolifera",
@@ -10133,12 +10145,20 @@
           "label": "World Oil: descoberta no Bloco 0 (08/2026)",
           "url": "https://worldoil.com/news/2026/8/17/chevron-strikes-oil-and-gas-in-angola-s-block-0-eyes-tieback-development/"
         }
+      },
+      {
+        "title": "O Bloco 14 vai mudar de dono",
+        "text": "Em 2026 a Chevron acordou vender os seus 31% do Bloco 14 e 15,5% do Bloco 14K. A angolana Etu Energias, já sócia, usou o direito de preferência sobre um acordo anterior com a Energean e assinou a compra; quer passar a operar o Bloco 14, se a ANPG aprovar. O fecho estava previsto para o início de 2027; o 14K continua a ser operado pela Trident Energy. Quem mira o Bloco 14 deve seguir também a Etu Energias. O Bloco 0 continua com a Chevron.",
+        "source": {
+          "label": "Offshore Magazine: a Chevron vende à Etu Energias as partes dos Blocos 14 e 14K (01/09/2026)",
+          "url": "https://www.offshore-mag.com/field-development/news/55402327/chevron-to-divest-offshore-angola-stakes-to-etu-energias-in-250-million-deal"
+        }
       }
     ],
     "estimated": true,
     "logo": "/src/assets/companies/chevron-logo.webp",
     "banner": "/src/assets/companies/chevron-banner-800.webp",
-    "position": 141
+    "position": 144
   },
   {
     "id": "clinica-girassol",
@@ -10146,7 +10166,7 @@
     "sector": "saude",
     "province": "Luanda",
     "place": "Luanda",
-    "summary": "Clínica privada de saúde em Luanda, com consultas, exames e urgências.",
+    "summary": "Clínica privada de Luanda, do grupo Sonangol, aberta em 2008: consultas, exames, urgências e um centro de hemodiálise.",
     "careers": [
       "medico-clinica-geral",
       "enfermeiro",
@@ -10206,6 +10226,13 @@
       }
     ],
     "website": "https://clinicagirassol.co.ao",
+    "founded": {
+      "value": "2008",
+      "source": {
+        "label": "Ver Angola, 20/08/2019",
+        "url": "https://www.verangola.net/va/pt/082019/Saude/16181/Grupo-privado-de-sa%C3%BAde-reclama-certifica%C3%A7%C3%A3o-dos-cuidados-no-pa%C3%ADs.htm"
+      }
+    },
     "socials": {
       "instagram": "https://www.instagram.com/clinicagirassol.saude"
     },
@@ -10346,12 +10373,28 @@
         "title": "Dica Kayé",
         "text": "Se vais para o público, acompanha os concursos de saúde por província: há vagas fora de Luanda que quase ninguém concorre.",
         "estimated": true
+      },
+      {
+        "title": "Do grupo Sonangol",
+        "text": "A Clínica Girassol pertence à Sonangol: no fim de 2024 era uma das 12 empresas do grupo que trabalham fora do petróleo, ao lado da Sonair e da MS Telcom.",
+        "source": {
+          "label": "Expansão: os negócios da Sonangol fora do petróleo (24/06/2025)",
+          "url": "https://expansao.co.ao/empresas/detalhe/negocios-fora-do-petroleo-dao-850-milhoes-usd-de-prejuizos-em-5-anos-65986.html"
+        }
+      },
+      {
+        "title": "Hemodiálise",
+        "text": "Em 2024 o centro de hemodiálise e nefrologia foi reabilitado com o apoio da Sonangol e passou de 51 para 70 doentes por dia, com uma equipa de 17 profissionais de saúde.",
+        "source": {
+          "label": "Ver Angola, 05/09/2024",
+          "url": "https://www.verangola.net/va/pt/092024/Saude/41357/Sonangol-reabilita-centro-de-hemodi%C3%A1lise-da-cl%C3%ADnica-Girassol-que-passa-a-ser-capaz-de-atender-70-pacientes-por-dia.htm"
+        }
       }
     ],
     "estimated": true,
     "logo": "/src/assets/companies/clinica-girassol-logo.webp",
     "banner": "/src/assets/companies/clinica-girassol-banner-800.webp",
-    "position": 52
+    "position": 55
   },
   {
     "id": "clinica-multiperfil",
@@ -10560,7 +10603,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/clinica-multiperfil-logo.webp",
-    "position": 50
+    "position": 53
   },
   {
     "id": "clinica-sagrada-esperanca",
@@ -10775,7 +10818,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/clinica-sagrada-esperanca-logo.webp",
     "banner": "/src/assets/companies/clinica-sagrada-esperanca-banner-800.webp",
-    "position": 51
+    "position": 54
   },
   {
     "id": "cms-lbr",
@@ -10907,7 +10950,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/cms-lbr-logo.webp",
-    "position": 193
+    "position": 196
   },
   {
     "id": "cnec-refinaria-do-lobito",
@@ -11096,7 +11139,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/cnec-refinaria-do-lobito-logo.webp",
     "banner": "/src/assets/companies/cnec-refinaria-do-lobito-banner-800.webp",
-    "position": 166
+    "position": 169
   },
   {
     "id": "comissao-do-mercado-de-capitais-cmc",
@@ -11263,7 +11306,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/comissao-do-mercado-de-capitais-cmc-logo.webp",
-    "position": 72
+    "position": 75
   },
   {
     "id": "comissao-nacional-eleitoral-cne",
@@ -11429,7 +11472,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/comissao-nacional-eleitoral-cne-logo.webp",
     "banner": "/src/assets/companies/comissao-nacional-eleitoral-cne-banner-800.webp",
-    "position": 104
+    "position": 107
   },
   {
     "id": "complexo-hospitalar-de-doencas-cardio-pulmonares-cardeal-dom-alexandre-de-nascimento",
@@ -11621,7 +11664,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/complexo-hospitalar-de-doencas-cardio-pulmonares-cardeal-dom-alexandre-de-nascimento-banner-800.webp",
-    "position": 34
+    "position": 37
   },
   {
     "id": "conosenti-angola",
@@ -11769,7 +11812,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/conosenti-angola-logo.webp",
-    "position": 230
+    "position": 233
   },
   {
     "id": "conselho-superior-da-magistratura-judicial-csmj",
@@ -11900,7 +11943,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/conselho-superior-da-magistratura-judicial-csmj-banner-800.webp",
-    "position": 96
+    "position": 99
   },
   {
     "id": "conservation-international",
@@ -12025,7 +12068,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/conservation-international-logo.webp",
-    "position": 221
+    "position": 224
   },
   {
     "id": "crel",
@@ -12147,7 +12190,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/crel-logo.webp",
     "banner": "/src/assets/companies/crel-banner-800.webp",
-    "position": 205
+    "position": 208
   },
   {
     "id": "deloitte-angola",
@@ -12307,7 +12350,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/deloitte-angola-logo.webp",
     "banner": "/src/assets/companies/deloitte-angola-banner-800.webp",
-    "position": 64
+    "position": 67
   },
   {
     "id": "dietsmann-angola",
@@ -12490,7 +12533,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/dietsmann-angola-logo.webp",
-    "position": 177
+    "position": 180
   },
   {
     "id": "dla-piper-africa-angola",
@@ -12622,7 +12665,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/dla-piper-africa-angola-logo.webp",
-    "position": 194
+    "position": 197
   },
   {
     "id": "dp-world-luanda",
@@ -12781,7 +12824,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/dp-world-luanda-logo.webp",
     "banner": "/src/assets/companies/dp-world-luanda-banner-800.webp",
-    "position": 249
+    "position": 252
   },
   {
     "id": "elinga-teatro",
@@ -12937,7 +12980,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/elinga-teatro-logo.webp",
     "banner": "/src/assets/companies/elinga-teatro-banner-800.webp",
-    "position": 233
+    "position": 236
   },
   {
     "id": "elnor-pharma",
@@ -13126,7 +13169,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/elnor-pharma-logo.webp",
-    "position": 56
+    "position": 59
   },
   {
     "province": "Luanda",
@@ -13477,7 +13520,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/empresa-nacional-de-distribuicao-de-electricidade-ende-banner-800.webp",
-    "position": 130
+    "position": 133
   },
   {
     "id": "empresa-publica-de-producao-de-electricidade-prodel",
@@ -13660,7 +13703,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/empresa-publica-de-producao-de-electricidade-prodel-logo.webp",
     "banner": "/src/assets/companies/empresa-publica-de-producao-de-electricidade-prodel-banner-800.webp",
-    "position": 131
+    "position": 134
   },
   {
     "id": "endiama",
@@ -13833,7 +13876,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/endiama-logo.webp",
     "banner": "/src/assets/companies/endiama-banner-800.webp",
-    "position": 138
+    "position": 141
   },
   {
     "id": "ensa-seguros",
@@ -14012,7 +14055,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/ensa-seguros-logo.webp",
     "banner": "/src/assets/companies/ensa-seguros-banner-800.webp",
-    "position": 61
+    "position": 64
   },
   {
     "province": "Luanda",
@@ -14333,7 +14376,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/entidade-reguladora-da-comunicacao-social-de-angola-erca-logo.webp",
-    "position": 113
+    "position": 116
   },
   {
     "id": "escola-camilo-castelo-branco",
@@ -14468,7 +14511,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/escola-camilo-castelo-branco-logo.webp",
     "banner": "/src/assets/companies/escola-camilo-castelo-branco-banner-800.webp",
-    "position": 126
+    "position": 129
   },
   {
     "id": "espaco-agricola",
@@ -14622,7 +14665,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/espaco-agricola-logo.webp",
-    "position": 239
+    "position": 242
   },
   {
     "id": "evc-advogados",
@@ -14744,7 +14787,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/evc-advogados-logo.webp",
-    "position": 198
+    "position": 201
   },
   {
     "id": "expertise-france",
@@ -14869,7 +14912,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/expertise-france-logo.webp",
-    "position": 210
+    "position": 213
   },
   {
     "id": "ey-angola",
@@ -15029,7 +15072,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/ey-angola-logo.webp",
     "banner": "/src/assets/companies/ey-angola-banner-800.webp",
-    "position": 66
+    "position": 69
   },
   {
     "id": "fabrimetal",
@@ -15180,7 +15223,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/fabrimetal-logo.webp",
     "banner": "/src/assets/companies/fabrimetal-banner-800.webp",
-    "position": 182
+    "position": 185
   },
   {
     "id": "fatima-freitas-associados",
@@ -15313,7 +15356,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/fatima-freitas-associados-logo.webp",
     "banner": "/src/assets/companies/fatima-freitas-associados-banner-800.webp",
-    "position": 197
+    "position": 200
   },
   {
     "id": "fazenda-sol-nascente",
@@ -15467,7 +15510,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/fazenda-sol-nascente-banner-800.webp",
-    "position": 238
+    "position": 241
   },
   {
     "id": "fbl-advogados",
@@ -15590,7 +15633,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/fbl-advogados-logo.webp",
     "banner": "/src/assets/companies/fbl-advogados-banner-800.webp",
-    "position": 200
+    "position": 203
   },
   {
     "id": "fidelidade-angola",
@@ -15760,7 +15803,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/fidelidade-angola-logo.webp",
     "banner": "/src/assets/companies/fidelidade-angola-banner-800.webp",
-    "position": 62
+    "position": 65
   },
   {
     "id": "finibanco",
@@ -16006,7 +16049,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/finibanco-logo.webp",
     "banner": "/src/assets/companies/finibanco-banner-800.webp",
-    "position": 87
+    "position": 90
   },
   {
     "id": "freemed-lda",
@@ -16174,7 +16217,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/freemed-lda-logo.webp",
-    "position": 91
+    "position": 94
   },
   {
     "id": "friedlander",
@@ -16359,7 +16402,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/friedlander-logo.webp",
     "banner": "/src/assets/companies/friedlander-banner-800.webp",
-    "position": 178
+    "position": 181
   },
   {
     "id": "ftl-advogados",
@@ -16481,7 +16524,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/ftl-advogados-logo.webp",
-    "position": 199
+    "position": 202
   },
   {
     "id": "fundo-soberano-de-angola",
@@ -16643,7 +16686,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/fundo-soberano-de-angola-logo.webp",
     "banner": "/src/assets/companies/fundo-soberano-de-angola-banner-800.webp",
-    "position": 74
+    "position": 77
   },
   {
     "id": "gabinete-de-gestao-do-programa-espacial-nacional-ggpen",
@@ -16805,7 +16848,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/gabinete-de-gestao-do-programa-espacial-nacional-ggpen-banner-800.webp",
-    "position": 118
+    "position": 121
   },
   {
     "id": "geonorte",
@@ -16939,7 +16982,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/geonorte-logo.webp",
     "banner": "/src/assets/companies/geonorte-banner-800.webp",
-    "position": 179
+    "position": 182
   },
   {
     "id": "geracao-80",
@@ -17093,7 +17136,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/geracao-80-logo.webp",
-    "position": 232
+    "position": 235
   },
   {
     "id": "governo-provincial-do-huambo",
@@ -17251,7 +17294,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/governo-provincial-do-huambo-logo.webp",
-    "position": 209
+    "position": 212
   },
   {
     "id": "grupo-casais",
@@ -17391,7 +17434,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/grupo-casais-logo.webp",
     "banner": "/src/assets/companies/grupo-casais-banner-800.webp",
-    "position": 134
+    "position": 137
   },
   {
     "id": "grupo-castel",
@@ -17568,7 +17611,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/grupo-castel-logo.webp",
-    "position": 92
+    "position": 95
   },
   {
     "id": "grupo-hoteleiro-td-hotels",
@@ -17695,7 +17738,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/grupo-hoteleiro-td-hotels-logo.webp",
     "banner": "/src/assets/companies/grupo-hoteleiro-td-hotels-banner-800.webp",
-    "position": 161
+    "position": 164
   },
   {
     "id": "grupo-legal",
@@ -17816,7 +17859,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/grupo-legal-logo.webp",
-    "position": 201
+    "position": 204
   },
   {
     "id": "grupo-mca",
@@ -17985,7 +18028,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/grupo-mca-logo.webp",
     "banner": "/src/assets/companies/grupo-mca-banner-800.webp",
-    "position": 93
+    "position": 96
   },
   {
     "id": "grupo-nov",
@@ -18134,7 +18177,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/grupo-nov-logo.webp",
     "banner": "/src/assets/companies/grupo-nov-banner-800.webp",
-    "position": 184
+    "position": 187
   },
   {
     "id": "grupo-omatapalo",
@@ -18142,7 +18185,7 @@
     "sector": "industria",
     "province": "Luanda",
     "place": "Luanda",
-    "summary": "Constrói estradas, pontes, edifícios e infra-estruturas em Angola.",
+    "summary": "Grupo angolano nascido no Lubango em 2003: constrói estradas, pontes e edifícios e trabalha também na agro-indústria, no imobiliário, nas minas, na pesca e na hotelaria, em Angola e noutros países.",
     "careers": [
       "engenheiro-civil",
       "tecnico-de-obras",
@@ -18179,6 +18222,25 @@
       }
     ],
     "website": "https://www.omatapalo.com",
+    "activities": [
+      "Engenharia e construção, obras públicas",
+      "Agro-indústria",
+      "Imobiliário",
+      "Minas",
+      "Pesca",
+      "Gestão hoteleira"
+    ],
+    "activitiesSource": {
+      "label": "Ver Angola, 25/02/2026",
+      "url": "https://www.verangola.net/va/pt/022026/Construcao/47856/Angolana-Omatapalo-alarga-actividade-a-Mo%C3%A7ambique-em-2026.htm"
+    },
+    "founded": {
+      "value": "2003, no Lubango (Huíla)",
+      "source": {
+        "label": "Ver Angola, 25/02/2026",
+        "url": "https://www.verangola.net/va/pt/022026/Construcao/47856/Angolana-Omatapalo-alarga-actividade-a-Mo%C3%A7ambique-em-2026.htm"
+      }
+    },
     "socials": {
       "facebook": "https://www.facebook.com/grupoomatapalo",
       "instagram": "https://www.instagram.com/grupoomatapalo",
@@ -18260,6 +18322,16 @@
         "estimated": true
       }
     ],
+    "people": [
+      {
+        "name": "Pedro Vieira Santos",
+        "role": "Presidente do Conselho de Administração",
+        "source": {
+          "label": "Ver Angola, 25/02/2026",
+          "url": "https://www.verangola.net/va/pt/022026/Construcao/47856/Angolana-Omatapalo-alarga-actividade-a-Mo%C3%A7ambique-em-2026.htm"
+        }
+      }
+    ],
     "insights": [
       {
         "title": "Como entrar",
@@ -18275,11 +18347,19 @@
         "title": "Dica Kayé",
         "text": "Aprende AutoCAD e orçamentação cedo: são o que separa o técnico de obra do gestor de projecto.",
         "estimated": true
+      },
+      {
+        "title": "Um grupo nascido no Lubango",
+        "text": "A Omatapalo nasceu em 2003 no Lubango (Huíla) e é hoje um dos maiores grupos angolanos: além da construção, tem agro-indústria, imobiliário, minas, pesca e hotelaria. Trabalha também em Portugal, Espanha, Reino Unido, Estados Unidos e Namíbia e anunciou para 2026 a entrada em Moçambique. Há vagas fora de Luanda, sobretudo no Sul.",
+        "source": {
+          "label": "Ver Angola, 25/02/2026",
+          "url": "https://www.verangola.net/va/pt/022026/Construcao/47856/Angolana-Omatapalo-alarga-actividade-a-Mo%C3%A7ambique-em-2026.htm"
+        }
       }
     ],
     "estimated": true,
     "logo": "/src/assets/companies/grupo-omatapalo-logo.webp",
-    "position": 133
+    "position": 136
   },
   {
     "id": "guanda-pesca",
@@ -18441,7 +18521,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/guanda-pesca-banner-800.webp",
-    "position": 243
+    "position": 246
   },
   {
     "id": "guiche-unico-da-empresa-gue",
@@ -18573,7 +18653,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/guiche-unico-da-empresa-gue-banner-800.webp",
-    "position": 99
+    "position": 102
   },
   {
     "id": "halliburton",
@@ -18771,7 +18851,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/halliburton-logo.webp",
-    "position": 143
+    "position": 146
   },
   {
     "id": "hispatec-globaltec",
@@ -18922,7 +19002,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/hispatec-globaltec-logo.webp",
-    "position": 247
+    "position": 250
   },
   {
     "id": "hmi-camamamanuel-pedro-azancot-de-menezes",
@@ -19114,7 +19194,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/hmi-camamamanuel-pedro-azancot-de-menezes-logo.webp",
     "banner": "/src/assets/companies/hmi-camamamanuel-pedro-azancot-de-menezes-banner-800.webp",
-    "position": 35
+    "position": 38
   },
   {
     "id": "hospital-americo-boa-vida",
@@ -19322,7 +19402,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/hospital-americo-boa-vida-banner-800.webp",
-    "position": 36
+    "position": 39
   },
   {
     "id": "hospital-do-prenda",
@@ -19530,7 +19610,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/hospital-do-prenda-banner-800.webp",
-    "position": 44
+    "position": 47
   },
   {
     "id": "hospital-dr-walter-strangway",
@@ -19743,7 +19823,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/hospital-dr-walter-strangway-banner-800.webp",
-    "position": 37
+    "position": 40
   },
   {
     "id": "hospital-josina-machel",
@@ -19951,7 +20031,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/hospital-josina-machel-banner-800.webp",
-    "position": 38
+    "position": 41
   },
   {
     "id": "hospital-maternidade-lucrecia-paim",
@@ -20143,7 +20223,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/hospital-maternidade-lucrecia-paim-logo.webp",
     "banner": "/src/assets/companies/hospital-maternidade-lucrecia-paim-banner-800.webp",
-    "position": 39
+    "position": 42
   },
   {
     "id": "hospital-neves-bendinha",
@@ -20333,7 +20413,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/hospital-neves-bendinha-banner-800.webp",
-    "position": 40
+    "position": 43
   },
   {
     "id": "hospital-pediatrico-david-bernardino",
@@ -20521,7 +20601,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/hospital-pediatrico-david-bernardino-banner-800.webp",
-    "position": 41
+    "position": 44
   },
   {
     "id": "hospital-psiquiatrico-de-luanda",
@@ -20712,7 +20792,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/hospital-psiquiatrico-de-luanda-logo.webp",
     "banner": "/src/assets/companies/hospital-psiquiatrico-de-luanda-banner-800.webp",
-    "position": 42
+    "position": 45
   },
   {
     "id": "hospital-sanatorio-de-luanda",
@@ -20901,7 +20981,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/hospital-sanatorio-de-luanda-banner-800.webp",
-    "position": 43
+    "position": 46
   },
   {
     "id": "ianorq",
@@ -21063,7 +21143,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ianorq-banner-800.webp",
-    "position": 222
+    "position": 225
   },
   {
     "id": "impact-cloud",
@@ -21214,7 +21294,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/impact-cloud-logo.webp",
-    "position": 235
+    "position": 238
   },
   {
     "province": "Luanda",
@@ -21746,7 +21826,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/instituto-angolano-de-controlo-de-cancer-banner-800.webp",
-    "position": 45
+    "position": 48
   },
   {
     "id": "instituto-de-combate-e-controlo-das-tripanossomiases",
@@ -21937,7 +22017,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/instituto-de-combate-e-controlo-das-tripanossomiases-banner-800.webp",
-    "position": 49
+    "position": 52
   },
   {
     "id": "instituto-de-desenvolvimento-agrario-ida",
@@ -22101,7 +22181,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/instituto-de-desenvolvimento-agrario-ida-logo.webp",
-    "position": 150
+    "position": 153
   },
   {
     "id": "instituto-de-desenvolvimento-florestal-idf",
@@ -22264,7 +22344,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/instituto-de-desenvolvimento-florestal-idf-logo.webp",
     "banner": "/src/assets/companies/instituto-de-desenvolvimento-florestal-idf-banner-800.webp",
-    "position": 151
+    "position": 154
   },
   {
     "id": "instituto-geologico-de-angola-igeo",
@@ -22425,7 +22505,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/instituto-geologico-de-angola-igeo-banner-800.webp",
-    "position": 137
+    "position": 140
   },
   {
     "id": "instituto-nacional-da-biodiversidade-e-areas-de-conservacao-inbac",
@@ -22587,7 +22667,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/instituto-nacional-da-biodiversidade-e-areas-de-conservacao-inbac-logo.webp",
     "banner": "/src/assets/companies/instituto-nacional-da-biodiversidade-e-areas-de-conservacao-inbac-banner-800.webp",
-    "position": 119
+    "position": 122
   },
   {
     "id": "instituto-nacional-de-avaliacao-e-desenvolvimento-da-educacao",
@@ -22722,7 +22802,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/instituto-nacional-de-avaliacao-e-desenvolvimento-da-educacao-logo.webp",
     "banner": "/src/assets/companies/instituto-nacional-de-avaliacao-e-desenvolvimento-da-educacao-banner-800.webp",
-    "position": 121
+    "position": 124
   },
   {
     "id": "instituto-nacional-de-educacao-especial",
@@ -22858,7 +22938,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/instituto-nacional-de-educacao-especial-banner-800.webp",
-    "position": 122
+    "position": 125
   },
   {
     "id": "instituto-nacional-de-emergencia-medica-inema",
@@ -23046,7 +23126,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/instituto-nacional-de-emergencia-medica-inema-logo.webp",
     "banner": "/src/assets/companies/instituto-nacional-de-emergencia-medica-inema-banner-800.webp",
-    "position": 55
+    "position": 58
   },
   {
     "id": "instituto-nacional-de-emprego-e-formacao-profissional-inefop",
@@ -23208,7 +23288,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/instituto-nacional-de-emprego-e-formacao-profissional-inefop-logo.webp",
-    "position": 123
+    "position": 126
   },
   {
     "id": "instituto-nacional-de-estatistica-ine",
@@ -23376,7 +23456,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/instituto-nacional-de-estatistica-ine-banner-800.webp",
-    "position": 107
+    "position": 110
   },
   {
     "id": "instituto-nacional-de-investigacao-pesqueira-e-marinha",
@@ -23538,7 +23618,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/instituto-nacional-de-investigacao-pesqueira-e-marinha-logo.webp",
     "banner": "/src/assets/companies/instituto-nacional-de-investigacao-pesqueira-e-marinha-banner-800.webp",
-    "position": 218
+    "position": 221
   },
   {
     "id": "instituto-nacional-de-investigacoes-em-saude",
@@ -23730,7 +23810,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/instituto-nacional-de-investigacoes-em-saude-logo.webp",
     "banner": "/src/assets/companies/instituto-nacional-de-investigacoes-em-saude-banner-800.webp",
-    "position": 46
+    "position": 49
   },
   {
     "id": "instituto-nacional-de-luta-contra-a-sida",
@@ -23921,7 +24001,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/instituto-nacional-de-luta-contra-a-sida-banner-800.webp",
-    "position": 47
+    "position": 50
   },
   {
     "id": "instituto-nacional-de-meteorologia-e-geofisica-inamet",
@@ -24084,7 +24164,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/instituto-nacional-de-meteorologia-e-geofisica-inamet-logo.webp",
     "banner": "/src/assets/companies/instituto-nacional-de-meteorologia-e-geofisica-inamet-banner-800.webp",
-    "position": 152
+    "position": 155
   },
   {
     "id": "instituto-nacional-de-recursos-hidricos",
@@ -24245,7 +24325,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/instituto-nacional-de-recursos-hidricos-logo.webp",
     "banner": "/src/assets/companies/instituto-nacional-de-recursos-hidricos-banner-800.webp",
-    "position": 219
+    "position": 222
   },
   {
     "id": "instituto-nacional-do-patrimonio-cultural",
@@ -24408,7 +24488,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/instituto-nacional-do-patrimonio-cultural-banner-800.webp",
-    "position": 216
+    "position": 219
   },
   {
     "id": "instituto-oftalmologico-nacional-de-angola",
@@ -24598,7 +24678,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/instituto-oftalmologico-nacional-de-angola-banner-800.webp",
-    "position": 48
+    "position": 51
   },
   {
     "province": "Luanda",
@@ -24932,7 +25012,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/international-beverage-company-logo.webp",
-    "position": 90
+    "position": 93
   },
   {
     "province": "Benguela",
@@ -25215,7 +25295,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/jac-angola-logo.webp",
     "banner": "/src/assets/companies/jac-angola-banner-800.webp",
-    "position": 203
+    "position": 206
   },
   {
     "id": "jornal-de-angola-edicoes-novembro",
@@ -25385,7 +25465,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/jornal-de-angola-edicoes-novembro-logo.webp",
-    "position": 112
+    "position": 115
   },
   {
     "id": "kept-people",
@@ -25547,7 +25627,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/kept-people-logo.webp",
     "banner": "/src/assets/companies/kept-people-banner-800.webp",
-    "position": 214
+    "position": 217
   },
   {
     "id": "kero",
@@ -25710,7 +25790,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/kero-banner-800.webp",
-    "position": 76
+    "position": 79
   },
   {
     "id": "kpmg-angola",
@@ -25873,7 +25953,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/kpmg-angola-logo.webp",
-    "position": 67
+    "position": 70
   },
   {
     "id": "kreatif-comunicacoes",
@@ -26027,7 +26107,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/kreatif-comunicacoes-logo.webp",
-    "position": 228
+    "position": 231
   },
   {
     "id": "laboratorio-de-engenharia-de-angola-lea",
@@ -26190,7 +26270,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/laboratorio-de-engenharia-de-angola-lea-banner-800.webp",
-    "position": 129
+    "position": 132
   },
   {
     "id": "light-for-autism",
@@ -26323,7 +26403,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/light-for-autism-logo.webp",
-    "position": 190
+    "position": 193
   },
   {
     "id": "luanda-international-school-lis",
@@ -26460,7 +26540,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/luanda-international-school-lis-banner-800.webp",
-    "position": 124
+    "position": 127
   },
   {
     "province": "Luanda",
@@ -26846,7 +26926,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/merlahen-logo.webp",
-    "position": 223
+    "position": 226
   },
   {
     "id": "merlion-agentes-de-navegacao",
@@ -26994,7 +27074,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/merlion-agentes-de-navegacao-banner-800.webp",
-    "position": 250
+    "position": 253
   },
   {
     "id": "minea-reclima",
@@ -27162,7 +27242,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/minea-reclima-logo.webp",
-    "position": 108
+    "position": 111
   },
   {
     "id": "ministerio-da-accao-social-familia-e-promocao-da-mulher-masfamu",
@@ -27327,7 +27407,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-da-accao-social-familia-e-promocao-da-mulher-masfamu-banner-800.webp",
-    "position": 106
+    "position": 109
   },
   {
     "id": "ministerio-da-administracao-do-territorio-mat",
@@ -27490,7 +27570,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-da-administracao-do-territorio-mat-banner-800.webp",
-    "position": 105
+    "position": 108
   },
   {
     "id": "ministerio-da-agricultura-e-florestas-minagrif",
@@ -27657,7 +27737,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-da-agricultura-e-florestas-minagrif-banner-800.webp",
-    "position": 148
+    "position": 151
   },
   {
     "id": "ministerio-da-cultura",
@@ -27825,7 +27905,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-da-cultura-banner-800.webp",
-    "position": 115
+    "position": 118
   },
   {
     "id": "ministerio-da-educacao-med",
@@ -27974,7 +28054,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-da-educacao-med-banner-800.webp",
-    "position": 120
+    "position": 123
   },
   {
     "id": "ministerio-da-energia-e-aguas-minea",
@@ -28141,7 +28221,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/ministerio-da-energia-e-aguas-minea-logo.webp",
-    "position": 128
+    "position": 131
   },
   {
     "id": "ministerio-da-justica-e-dos-direitos-humanos",
@@ -28277,7 +28357,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-da-justica-e-dos-direitos-humanos-banner-800.webp",
-    "position": 98
+    "position": 101
   },
   {
     "id": "ministerio-das-financas",
@@ -28439,7 +28519,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/ministerio-das-financas-logo.webp",
     "banner": "/src/assets/companies/ministerio-das-financas-banner-800.webp",
-    "position": 70
+    "position": 73
   },
   {
     "id": "ministerio-das-obras-publicas-urbanismo-e-habitacao-minopuh",
@@ -28607,7 +28687,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-das-obras-publicas-urbanismo-e-habitacao-minopuh-banner-800.webp",
-    "position": 127
+    "position": 130
   },
   {
     "id": "ministerio-das-pescas-e-recursos-marinhos-minpermar",
@@ -28770,7 +28850,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-das-pescas-e-recursos-marinhos-minpermar-banner-800.webp",
-    "position": 149
+    "position": 152
   },
   {
     "id": "ministerio-das-relacoes-exteriores-mirex",
@@ -28933,7 +29013,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/ministerio-das-relacoes-exteriores-mirex-logo.webp",
     "banner": "/src/assets/companies/ministerio-das-relacoes-exteriores-mirex-banner-800.webp",
-    "position": 102
+    "position": 105
   },
   {
     "id": "ministerio-das-telecomunicacoes-tecnologias-de-informacao-e-comunicacao-social-minttics",
@@ -29097,7 +29177,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/ministerio-das-telecomunicacoes-tecnologias-de-informacao-e-comunicacao-social-minttics-logo.webp",
     "banner": "/src/assets/companies/ministerio-das-telecomunicacoes-tecnologias-de-informacao-e-comunicacao-social-minttics-banner-800.webp",
-    "position": 114
+    "position": 117
   },
   {
     "id": "ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao-mescti",
@@ -29265,7 +29345,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao-mescti-banner-800.webp",
-    "position": 116
+    "position": 119
   },
   {
     "id": "ministerio-do-interior",
@@ -29431,7 +29511,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-do-interior-banner-800.webp",
-    "position": 206
+    "position": 209
   },
   {
     "id": "ministerio-do-turismo-mintur",
@@ -29592,7 +29672,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-do-turismo-mintur-banner-800.webp",
-    "position": 159
+    "position": 162
   },
   {
     "id": "ministerio-dos-recursos-minerais-petroleo-e-gas-mirempet",
@@ -29759,7 +29839,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ministerio-dos-recursos-minerais-petroleo-e-gas-mirempet-banner-800.webp",
-    "position": 136
+    "position": 139
   },
   {
     "id": "ministerio-dos-transportes-mintrans",
@@ -29925,7 +30005,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/ministerio-dos-transportes-mintrans-logo.webp",
-    "position": 154
+    "position": 157
   },
   {
     "id": "mota-engil-angola",
@@ -30065,7 +30145,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/mota-engil-angola-logo.webp",
     "banner": "/src/assets/companies/mota-engil-angola-banner-800.webp",
-    "position": 132
+    "position": 135
   },
   {
     "province": "Luanda",
@@ -30449,7 +30529,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/mulemba-re-logo.webp",
     "banner": "/src/assets/companies/mulemba-re-banner-800.webp",
-    "position": 63
+    "position": 66
   },
   {
     "province": "Luanda",
@@ -30812,7 +30892,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/museu-nacional-de-antropologia-banner-800.webp",
-    "position": 215
+    "position": 218
   },
   {
     "id": "neofarma",
@@ -31006,7 +31086,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/neofarma-logo.webp",
-    "position": 58
+    "position": 61
   },
   {
     "id": "novagrolider",
@@ -31164,7 +31244,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/novagrolider-banner-800.webp",
-    "position": 236
+    "position": 239
   },
   {
     "id": "oceaneering-angola",
@@ -31349,7 +31429,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/oceaneering-angola-logo.webp",
     "banner": "/src/assets/companies/oceaneering-angola-banner-800.webp",
-    "position": 173
+    "position": 176
   },
   {
     "id": "organizacoes-kiazop",
@@ -31477,7 +31557,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/organizacoes-kiazop-banner-800.webp",
-    "position": 188
+    "position": 191
   },
   {
     "id": "ozango-minerais",
@@ -31643,7 +31723,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/ozango-minerais-banner-800.webp",
-    "position": 170
+    "position": 173
   },
   {
     "province": "Luanda",
@@ -32000,7 +32080,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/pep-angola-logo.webp",
-    "position": 82
+    "position": 85
   },
   {
     "id": "petro-de-luanda",
@@ -32138,7 +32218,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/petro-de-luanda-logo.webp",
     "banner": "/src/assets/companies/petro-de-luanda-banner-800.webp",
-    "position": 186
+    "position": 189
   },
   {
     "id": "pharmadis",
@@ -32328,7 +32408,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/pharmadis-logo.webp",
     "banner": "/src/assets/companies/pharmadis-banner-800.webp",
-    "position": 57
+    "position": 60
   },
   {
     "id": "pilar-campos",
@@ -32452,7 +32532,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/pilar-campos-logo.webp",
     "banner": "/src/assets/companies/pilar-campos-banner-800.webp",
-    "position": 202
+    "position": 205
   },
   {
     "id": "pinto-e-cruz-angola",
@@ -32590,7 +32670,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/pinto-e-cruz-angola-logo.webp",
-    "position": 163
+    "position": 166
   },
   {
     "id": "plmj-colab-rva-advogados",
@@ -32713,7 +32793,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/plmj-colab-rva-advogados-logo.webp",
     "banner": "/src/assets/companies/plmj-colab-rva-advogados-banner-800.webp",
-    "position": 195
+    "position": 198
   },
   {
     "id": "pnud-angola",
@@ -32850,7 +32930,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/pnud-angola-logo.webp",
     "banner": "/src/assets/companies/pnud-angola-banner-800.webp",
-    "position": 212
+    "position": 215
   },
   {
     "id": "policia-nacional-de-angola",
@@ -33011,7 +33091,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/policia-nacional-de-angola-logo.webp",
     "banner": "/src/assets/companies/policia-nacional-de-angola-banner-800.webp",
-    "position": 207
+    "position": 210
   },
   {
     "id": "porto-de-luanda",
@@ -33176,7 +33256,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/porto-de-luanda-logo.webp",
     "banner": "/src/assets/companies/porto-de-luanda-banner-800.webp",
-    "position": 156
+    "position": 159
   },
   {
     "id": "porto-do-lobito",
@@ -33334,7 +33414,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/porto-do-lobito-logo.webp",
     "banner": "/src/assets/companies/porto-do-lobito-banner-800.webp",
-    "position": 157
+    "position": 160
   },
   {
     "id": "portulang",
@@ -33483,7 +33563,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/portulang-logo.webp",
-    "position": 231
+    "position": 234
   },
   {
     "id": "prefangol-lda-prefangol",
@@ -33652,7 +33732,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/prefangol-lda-prefangol-logo.webp",
     "banner": "/src/assets/companies/prefangol-lda-prefangol-banner-800.webp",
-    "position": 85
+    "position": 88
   },
   {
     "id": "premier-yangue",
@@ -33805,7 +33885,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/premier-yangue-logo.webp",
-    "position": 225
+    "position": 228
   },
   {
     "province": "Luanda",
@@ -34118,7 +34198,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/prime-advogados-banner-800.webp",
-    "position": 192
+    "position": 195
   },
   {
     "id": "prime-engenharia",
@@ -34255,7 +34335,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/prime-engenharia-logo.webp",
     "banner": "/src/assets/companies/prime-engenharia-banner-800.webp",
-    "position": 181
+    "position": 184
   },
   {
     "id": "primeiro-de-agosto",
@@ -34392,7 +34472,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/primeiro-de-agosto-logo.webp",
-    "position": 187
+    "position": 190
   },
   {
     "id": "pro-futuro-academy",
@@ -34520,7 +34600,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/pro-futuro-academy-logo.webp",
     "banner": "/src/assets/companies/pro-futuro-academy-banner-800.webp",
-    "position": 189
+    "position": 192
   },
   {
     "id": "procuradoria-geral-da-republica-pgr",
@@ -34652,7 +34732,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/procuradoria-geral-da-republica-pgr-logo.webp",
     "banner": "/src/assets/companies/procuradoria-geral-da-republica-pgr-banner-800.webp",
-    "position": 97
+    "position": 100
   },
   {
     "id": "provedor-de-justica",
@@ -34791,7 +34871,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/provedor-de-justica-banner-800.webp",
-    "position": 101
+    "position": 104
   },
   {
     "id": "pwc-angola",
@@ -34950,7 +35030,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/pwc-angola-logo.webp",
-    "position": 65
+    "position": 68
   },
   {
     "id": "quinta-do-bagre",
@@ -35112,7 +35192,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/quinta-do-bagre-banner-800.webp",
-    "position": 241
+    "position": 244
   },
   {
     "id": "radio-nacional-de-angola-rna",
@@ -35299,7 +35379,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/radio-nacional-de-angola-rna-logo.webp",
     "banner": "/src/assets/companies/radio-nacional-de-angola-rna-banner-800.webp",
-    "position": 110
+    "position": 113
   },
   {
     "id": "rcs-angola",
@@ -35470,7 +35550,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/rcs-angola-logo.webp",
     "banner": "/src/assets/companies/rcs-angola-banner-800.webp",
-    "position": 77
+    "position": 80
   },
   {
     "id": "refinaria-de-cabinda",
@@ -35671,7 +35751,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/refinaria-de-cabinda-banner-800.webp",
-    "position": 165
+    "position": 168
   },
   {
     "id": "refriango",
@@ -35872,7 +35952,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/refriango-logo.webp",
     "banner": "/src/assets/companies/refriango-banner-800.webp",
-    "position": 78
+    "position": 81
   },
   {
     "id": "restaurante-pimms",
@@ -35997,7 +36077,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/restaurante-pimms-banner-800.webp",
-    "position": 251
+    "position": 254
   },
   {
     "id": "sana-hotels",
@@ -36130,7 +36210,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/sana-hotels-logo.webp",
     "banner": "/src/assets/companies/sana-hotels-banner-800.webp",
-    "position": 160
+    "position": 163
   },
   {
     "id": "sanlam-angola-seguros",
@@ -36282,7 +36362,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/sanlam-angola-seguros-banner-800.webp",
-    "position": 86
+    "position": 89
   },
   {
     "id": "sbm-offshore-angola",
@@ -36319,145 +36399,138 @@
     ],
     "roles": [
       {
-        "title": "Engenharia de petróleos e perfuração",
+        "title": "Operação da produção a bordo",
         "careers": [
-          "engenheiro-de-petroleos",
-          "engenheiro-de-perfuracao"
+          "operador-de-producao-petrolifera"
         ],
         "requirements": [
-          "Licenciatura em Engenharia de Petróleos ou Química",
-          "Inglês técnico",
-          "Cursos de segurança offshore"
-        ],
-        "path": [
-          "Formação: Licenciatura em Engenharia de Petróleos ou Química.",
-          "Seguir as vagas, as bolsas e os programas de trainee da empresa (as petrolíferas e as de serviços anunciam-nos nos sites e portais de emprego).",
-          "Tirar os cursos de segurança exigidos para trabalhar offshore, quando a vaga é no mar.",
-          "Entrar muitas vezes por uma empresa de serviços (subcontratada) e depois passar para a operadora."
-        ],
-        "ladder": [
-          "Estagiário ou trainee",
-          "Engenheiro júnior",
-          "Engenheiro de campo ou de projecto",
-          "Engenheiro sénior",
-          "Gestor de activo"
-        ],
-        "estimated": true
-      },
-      {
-        "title": "Geociências",
-        "careers": [
-          "geologo",
-          "geofisico"
-        ],
-        "requirements": [
-          "Licenciatura em Geologia ou Geofísica",
+          "Ensino médio técnico ou licenciatura em Química ou Petróleos",
+          "BOSIET",
           "Inglês técnico"
         ],
         "path": [
-          "Formação: Licenciatura em Geologia ou Geofísica.",
-          "Seguir as vagas, as bolsas e os programas de trainee da empresa (as petrolíferas e as de serviços anunciam-nos nos sites e portais de emprego).",
-          "Tirar os cursos de segurança exigidos para trabalhar offshore, quando a vaga é no mar.",
-          "Entrar muitas vezes por uma empresa de serviços (subcontratada) e depois passar para a operadora."
+          "Formação técnica (ensino médio técnico ou licenciatura).",
+          "Exame médico offshore e BOSIET.",
+          "Candidatar-se no site de carreiras da SBM ou entrar por uma empresa de serviços que trabalhe nos FPSO."
         ],
         "ladder": [
-          "Trainee",
-          "Geólogo ou geofísico júnior",
-          "Geocientista",
-          "Geocientista sénior",
-          "Gestor de exploração"
-        ],
-        "estimated": true
-      },
-      {
-        "title": "Operação e manutenção",
-        "careers": [
-          "operador-de-producao-petrolifera",
-          "engenheiro-mecanico",
-          "tecnico-de-instrumentacao"
-        ],
-        "requirements": [
-          "Ensino médio técnico ou licenciatura em Mecânica ou Electrotecnia",
-          "Certificados de segurança (BOSIET)"
-        ],
-        "path": [
-          "Formação: Ensino médio técnico ou licenciatura em Mecânica ou Electrotecnia.",
-          "Seguir as vagas, as bolsas e os programas de trainee da empresa (as petrolíferas e as de serviços anunciam-nos nos sites e portais de emprego).",
-          "Tirar os cursos de segurança exigidos para trabalhar offshore, quando a vaga é no mar.",
-          "Entrar muitas vezes por uma empresa de serviços (subcontratada) e depois passar para a operadora."
-        ],
-        "ladder": [
-          "Ajudante técnico",
-          "Operador ou técnico",
+          "Técnico júnior a bordo",
+          "Técnico",
           "Técnico sénior",
           "Supervisor",
-          "Gestor de operações"
+          "Superintendente"
         ],
         "estimated": true
       },
       {
-        "title": "Segurança, saúde e ambiente",
+        "title": "Manutenção e integridade (mecânica, electricidade, instrumentação)",
         "careers": [
-          "tecnico-de-seguranca-no-trabalho",
-          "engenheiro-do-ambiente"
+          "tecnico-de-manutencao-mecanica",
+          "tecnico-de-instrumentacao",
+          "engenheiro-mecanico"
         ],
         "requirements": [
-          "Formação em HSE ou Engenharia"
+          "Ensino médio técnico em Mecânica, Electricidade ou Instrumentação",
+          "BOSIET"
         ],
         "path": [
-          "Formação: Formação em HSE ou Engenharia.",
-          "Seguir as vagas, as bolsas e os programas de trainee da empresa (as petrolíferas e as de serviços anunciam-nos nos sites e portais de emprego).",
-          "Tirar os cursos de segurança exigidos para trabalhar offshore, quando a vaga é no mar.",
-          "Entrar muitas vezes por uma empresa de serviços (subcontratada) e depois passar para a operadora."
+          "Formação técnica (ensino médio técnico ou licenciatura).",
+          "Exame médico offshore e BOSIET.",
+          "Candidatar-se no site de carreiras da SBM ou entrar por uma empresa de serviços que trabalhe nos FPSO."
         ],
         "ladder": [
-          "Técnico de HSE",
-          "Supervisor de HSE",
-          "Coordenador de HSE",
-          "Director de HSE"
+          "Técnico júnior a bordo",
+          "Técnico",
+          "Técnico sénior",
+          "Supervisor",
+          "Superintendente"
+        ],
+        "source": {
+          "label": "SBM Offshore, carreiras em Luanda (técnicos de integridade offshore, contrato local)",
+          "url": "https://careers.sbmoffshore.com/job/Luanda-Be-proactive-&-apply%21-Offshore-Ops-Integrity-Technicians-opportunities-in-Angola-%28local-contract%29-50307/764365802/"
+        }
+      },
+      {
+        "title": "Convés, gruas e carga",
+        "careers": [
+          "rigger-e-operador-de-grua",
+          "oficial-da-marinha-mercante"
+        ],
+        "requirements": [
+          "Certificados de movimentação de cargas ou STCW",
+          "BOSIET"
+        ],
+        "path": [
+          "Formação técnica (ensino médio técnico ou licenciatura).",
+          "Exame médico offshore e BOSIET.",
+          "Candidatar-se no site de carreiras da SBM ou entrar por uma empresa de serviços que trabalhe nos FPSO."
+        ],
+        "ladder": [
+          "Técnico júnior a bordo",
+          "Técnico",
+          "Técnico sénior",
+          "Supervisor",
+          "Superintendente"
         ],
         "estimated": true
       },
       {
-        "title": "Finanças, jurídico e compras",
+        "title": "Segurança (HSE)",
         "careers": [
-          "analista-financeiro",
-          "jurista",
-          "tecnico-de-procurement"
+          "tecnico-de-seguranca-no-trabalho"
         ],
         "requirements": [
-          "Licenciatura em Economia, Direito ou Gestão",
+          "Formação em Segurança e Higiene no Trabalho",
+          "BOSIET"
+        ],
+        "path": [
+          "Formação técnica (ensino médio técnico ou licenciatura).",
+          "Exame médico offshore e BOSIET.",
+          "Candidatar-se no site de carreiras da SBM ou entrar por uma empresa de serviços que trabalhe nos FPSO."
+        ],
+        "ladder": [
+          "Assistente de segurança",
+          "Técnico de HSE",
+          "Supervisor de HSE",
+          "Coordenador de HSE"
+        ],
+        "source": {
+          "label": "SBM Offshore, carreiras: Assistant Safety Officer, FPSO Saxi Batuque",
+          "url": "https://careers.sbmoffshore.com/job/Luanda-Assistant-Safety-Officer-Fpso-Saxi-Batuque-50307/791102502/"
+        }
+      },
+      {
+        "title": "Logística e compras (em terra)",
+        "careers": [
+          "tecnico-de-procurement",
+          "tecnico-de-logistica"
+        ],
+        "requirements": [
+          "Licenciatura ou curso médio de Logística, Gestão ou Aprovisionamento",
           "Inglês"
         ],
         "path": [
-          "Formação: Licenciatura em Economia, Direito ou Gestão.",
-          "Seguir as vagas, as bolsas e os programas de trainee da empresa (as petrolíferas e as de serviços anunciam-nos nos sites e portais de emprego).",
-          "Tirar os cursos de segurança exigidos para trabalhar offshore, quando a vaga é no mar.",
-          "Entrar muitas vezes por uma empresa de serviços (subcontratada) e depois passar para a operadora."
+          "Formação em logística ou gestão.",
+          "Candidatar-se no site de carreiras da SBM."
         ],
         "ladder": [
-          "Trainee",
-          "Analista",
+          "Assistente",
+          "Técnico",
           "Coordenador",
-          "Director da área"
+          "Gestor"
         ],
         "estimated": true
       }
     ],
     "insights": [
       {
+        "title": "Não perfura, produz",
+        "text": "A SBM opera FPSO: navios ancorados no campo que recebem o petróleo dos poços, o tratam e o guardam até um petroleiro o levar. Não faz perfuração nem exploração. Contrata sobretudo operadores de produção, técnicos de manutenção e integridade, gente de convés e de segurança, quase sempre em regime de rotação a bordo.",
+        "estimated": true
+      },
+      {
         "title": "Como entrar",
-        "text": "1. Seguir as vagas, as bolsas e os programas de trainee da empresa (as petrolíferas e as de serviços anunciam-nos nos sites e portais de emprego). 2. Tirar os cursos de segurança exigidos para trabalhar offshore, quando a vaga é no mar. 3. Entrar muitas vezes por uma empresa de serviços (subcontratada) e depois passar para a operadora.",
-        "estimated": true
-      },
-      {
-        "title": "O que valorizam",
-        "text": "Inglês técnico, segurança acima de tudo, disponibilidade para regimes de rotação (por exemplo 28 dias a bordo, 28 em casa) e formação técnica sólida. O conteúdo local obriga as empresas a formar angolanos.",
-        "estimated": true
-      },
-      {
-        "title": "Dica Kayé",
-        "text": "Ganha vantagem com certificados de segurança e inglês antes de acabar o curso: sem eles, as empresas de serviços nem agendam entrevista.",
+        "text": "1. Fazer um curso técnico de Mecânica, Electricidade, Instrumentação ou Química. 2. Tirar o exame médico offshore e o BOSIET. 3. Seguir as vagas de Luanda no site de carreiras da SBM; muitas são de contrato local.",
         "estimated": true
       },
       {
@@ -36467,7 +36540,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/sbm-offshore-angola-logo.webp",
-    "position": 174
+    "position": 177
   },
   {
     "id": "seatag-pesca",
@@ -36629,7 +36702,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/seatag-pesca-banner-800.webp",
-    "position": 244
+    "position": 247
   },
   {
     "id": "selenium-digital-solutions",
@@ -36799,7 +36872,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/selenium-digital-solutions-logo.webp",
-    "position": 162
+    "position": 165
   },
   {
     "id": "sercomoil-group",
@@ -36995,7 +37068,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/sercomoil-group-logo.webp",
-    "position": 147
+    "position": 150
   },
   {
     "id": "servico-de-investigacao-criminal-sic",
@@ -37130,7 +37203,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/servico-de-investigacao-criminal-sic-logo.webp",
-    "position": 100
+    "position": 103
   },
   {
     "id": "shelf-drilling",
@@ -37314,7 +37387,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/shelf-drilling-logo.webp",
-    "position": 175
+    "position": 178
   },
   {
     "id": "shoprite-angola",
@@ -37472,7 +37545,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/shoprite-angola-logo.webp",
     "banner": "/src/assets/companies/shoprite-angola-banner-800.webp",
-    "position": 75
+    "position": 78
   },
   {
     "province": "Luanda",
@@ -37787,7 +37860,166 @@
     "estimated": true,
     "logo": "/src/assets/companies/sncp-logo.webp",
     "banner": "/src/assets/companies/sncp-banner-800.webp",
-    "position": 208
+    "position": 211
+  },
+  {
+    "province": "Luanda",
+    "careersSourced": false,
+    "programs": [],
+    "partners": [
+      "isptec",
+      "uan",
+      "ucan",
+      "instituto-medio-industrial-de-luanda"
+    ],
+    "id": "sociedade-gestora-de-aeroportos-sga",
+    "name": "Sociedade Gestora de Aeroportos (SGA)",
+    "sector": "transportes",
+    "place": "Luanda",
+    "summary": "A empresa do Estado que gere os aeroportos e aeródromos de Angola (18 em 2022). Em 2022 o Governo lançou a privatização de 51% do capital; em 2026 assinou um acordo de cooperação com a ACSA, que gere os aeroportos da África do Sul.",
+    "careers": [
+      "tecnico-de-transportes",
+      "engenheiro-de-transportes",
+      "inspector-de-aviacao-civil",
+      "tecnico-de-seguranca-no-trabalho",
+      "engenheiro-electrotecnico",
+      "engenheiro-de-manutencao",
+      "tecnico-de-manutencao-mecanica",
+      "tecnico-comercial",
+      "contabilista"
+    ],
+    "sources": [
+      {
+        "label": "Ver Angola: privatização de 51% da SGA (27/12/2022)",
+        "url": "https://www.verangola.net/va/pt/122022/Transportes/33827/Governo-lan%C3%A7a-privatiza%C3%A7%C3%A3o-de-51-por-cento-da-Sociedade-Gestora-de-Aeroportos.htm"
+      },
+      {
+        "label": "Ver Angola: acordo SGA e ACSA (02/04/2026)",
+        "url": "https://www.verangola.net/va/pt/042026/Transportes/48283/Angola-e-%C3%81frica-do-Sul-refor%C3%A7am-parceria-no-sector-da-avia%C3%A7%C3%A3o-com-assinatura-de-acordo.htm"
+      }
+    ],
+    "areas": [
+      "contabilidade",
+      "comercial",
+      "engenharia_industrial",
+      "engenharia_electrica",
+      "mecanica_offshore",
+      "transportes"
+    ],
+    "roles": [
+      {
+        "title": "Operações e transportes",
+        "careers": [
+          "tecnico-de-transportes",
+          "engenheiro-de-transportes"
+        ],
+        "requirements": [
+          "Licenciatura em Engenharia ou Gestão de Transportes"
+        ],
+        "path": [
+          "Formação: Licenciatura em Engenharia ou Gestão de Transportes.",
+          "Acompanhar os programas de estágio e de formação da empresa (por exemplo, de pilotos e de técnicos) e os anúncios de vagas.",
+          "Passar em testes técnicos, de inglês e de aptidão física ou médica, conforme a função.",
+          "Entrar como estagiário ou técnico e especializar-se com cursos certificados."
+        ],
+        "ladder": [
+          "Assistente de operações",
+          "Técnico de transportes",
+          "Coordenador de operações",
+          "Director de operações"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Aviação e segurança",
+        "careers": [
+          "inspector-de-aviacao-civil",
+          "tecnico-de-seguranca-no-trabalho"
+        ],
+        "requirements": [
+          "Formação aeronáutica ou em segurança",
+          "Inglês"
+        ],
+        "path": [
+          "Formação: Formação aeronáutica ou em segurança.",
+          "Acompanhar os programas de estágio e de formação da empresa (por exemplo, de pilotos e de técnicos) e os anúncios de vagas.",
+          "Passar em testes técnicos, de inglês e de aptidão física ou médica, conforme a função.",
+          "Entrar como estagiário ou técnico e especializar-se com cursos certificados."
+        ],
+        "ladder": [
+          "Técnico",
+          "Inspector",
+          "Coordenador de segurança",
+          "Director de segurança"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Manutenção",
+        "careers": [
+          "engenheiro-de-manutencao",
+          "tecnico-de-manutencao-mecanica"
+        ],
+        "requirements": [
+          "Ensino médio técnico ou licenciatura em Mecânica"
+        ],
+        "path": [
+          "Formação: Ensino médio técnico ou licenciatura em Mecânica.",
+          "Acompanhar os programas de estágio e de formação da empresa (por exemplo, de pilotos e de técnicos) e os anúncios de vagas.",
+          "Passar em testes técnicos, de inglês e de aptidão física ou médica, conforme a função.",
+          "Entrar como estagiário ou técnico e especializar-se com cursos certificados."
+        ],
+        "ladder": [
+          "Ajudante técnico",
+          "Técnico de manutenção",
+          "Engenheiro de manutenção",
+          "Director técnico"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Comercial e finanças",
+        "careers": [
+          "tecnico-comercial",
+          "contabilista"
+        ],
+        "requirements": [
+          "Formação na área"
+        ],
+        "path": [
+          "Formação: Formação na área.",
+          "Acompanhar os programas de estágio e de formação da empresa (por exemplo, de pilotos e de técnicos) e os anúncios de vagas.",
+          "Passar em testes técnicos, de inglês e de aptidão física ou médica, conforme a função.",
+          "Entrar como estagiário ou técnico e especializar-se com cursos certificados."
+        ],
+        "ladder": [
+          "Assistente",
+          "Técnico",
+          "Coordenador",
+          "Director"
+        ],
+        "estimated": true
+      }
+    ],
+    "insights": [
+      {
+        "title": "Como entrar",
+        "text": "1. Acompanhar os programas de estágio e de formação da empresa (por exemplo, de pilotos e de técnicos) e os anúncios de vagas. 2. Passar em testes técnicos, de inglês e de aptidão física ou médica, conforme a função. 3. Entrar como estagiário ou técnico e especializar-se com cursos certificados.",
+        "estimated": true
+      },
+      {
+        "title": "O que valorizam",
+        "text": "Segurança acima de tudo, pontualidade, inglês e cumprimento rigoroso de procedimentos.",
+        "estimated": true
+      },
+      {
+        "title": "Dica Kayé",
+        "text": "Os cursos certificados (aviação, ferrovia, portos) são o que abre a porta: verifica os requisitos antes de escolheres o curso.",
+        "estimated": true
+      }
+    ],
+    "estimated": true,
+    "position": 33
   },
   {
     "id": "sociedade-mineira-de-catoca",
@@ -37993,7 +38225,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/sociedade-mineira-de-catoca-logo.webp",
     "banner": "/src/assets/companies/sociedade-mineira-de-catoca-banner-800.webp",
-    "position": 139
+    "position": 142
   },
   {
     "id": "sociedade-mineira-de-kaixepa",
@@ -38150,7 +38382,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/sociedade-mineira-de-kaixepa-banner-800.webp",
-    "position": 168
+    "position": 171
   },
   {
     "id": "sociedade-mineira-do-chitotolo",
@@ -38309,7 +38541,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/sociedade-mineira-do-chitotolo-logo.webp",
     "banner": "/src/assets/companies/sociedade-mineira-do-chitotolo-banner-800.webp",
-    "position": 167
+    "position": 170
   },
   {
     "id": "sociedade-mineira-do-lulo",
@@ -38476,7 +38708,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/sociedade-mineira-do-lulo-logo.webp",
     "banner": "/src/assets/companies/sociedade-mineira-do-lulo-banner-800.webp",
-    "position": 169
+    "position": 172
   },
   {
     "id": "socinter",
@@ -38626,7 +38858,174 @@
     "estimated": true,
     "logo": "/src/assets/companies/socinter-logo.webp",
     "banner": "/src/assets/companies/socinter-banner-800.webp",
-    "position": 248
+    "position": 251
+  },
+  {
+    "province": "Luanda",
+    "careersSourced": false,
+    "programs": [],
+    "partners": [
+      "centro-de-formacao-maritima-de-angola",
+      "uan",
+      "isptec",
+      "ucan"
+    ],
+    "id": "sogester",
+    "name": "SOGESTER – Sociedade Gestora de Terminais",
+    "sector": "transportes",
+    "place": "Porto de Luanda",
+    "summary": "Opera o terminal de contentores do Porto de Luanda desde 2007. Em Abril de 2026 ganhou, por 20 anos, a concessão do terminal marítimo de Cabinda e do terminal fluvial do Soyo. Não é uma empresa da Sonangol.",
+    "careers": [
+      "gestor-portuario",
+      "tecnico-de-logistica",
+      "despachante-aduaneiro",
+      "rigger-e-operador-de-grua",
+      "operador-de-maquinas-pesadas",
+      "gestor-de-logistica",
+      "engenheiro-civil",
+      "tecnico-de-seguranca-no-trabalho",
+      "analista-financeiro"
+    ],
+    "sources": [
+      {
+        "label": "PortNews: o terminal de contentores de Luanda (2007)",
+        "url": "https://en.portnews.ru/news/5696"
+      },
+      {
+        "label": "Ver Angola: terminais de Cabinda e do Soyo (28/04/2026)",
+        "url": "https://www.verangola.net/va/pt/042026/Transportes/48609/Angola-concessiona-terminais-de-Cabinda-e-Soyo-%C3%A0-Sogester-por-20-anos.htm"
+      }
+    ],
+    "areas": [
+      "financas",
+      "construcao_civil",
+      "engenharia_industrial",
+      "mecanica_offshore",
+      "logistica",
+      "transportes"
+    ],
+    "founded": {
+      "value": "2007 (concessão do terminal de Luanda)",
+      "source": {
+        "label": "PortNews (2007)",
+        "url": "https://en.portnews.ru/news/5696"
+      }
+    },
+    "roles": [
+      {
+        "title": "Gestão portuária",
+        "careers": [
+          "gestor-portuario",
+          "despachante-aduaneiro"
+        ],
+        "requirements": [
+          "Licenciatura em Gestão, Logística ou Transportes"
+        ],
+        "path": [
+          "Formação: Licenciatura em Gestão, Logística ou Transportes.",
+          "Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais.",
+          "Tirar cursos certificados de operação de equipamentos e de segurança portuária.",
+          "Entrar como técnico ou operador e crescer com certificações."
+        ],
+        "ladder": [
+          "Assistente",
+          "Técnico portuário",
+          "Gestor de terminal",
+          "Director de operações"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Logística",
+        "careers": [
+          "gestor-de-logistica",
+          "tecnico-de-logistica"
+        ],
+        "requirements": [
+          "Formação em Logística"
+        ],
+        "path": [
+          "Formação: Formação em Logística.",
+          "Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais.",
+          "Tirar cursos certificados de operação de equipamentos e de segurança portuária.",
+          "Entrar como técnico ou operador e crescer com certificações."
+        ],
+        "ladder": [
+          "Assistente",
+          "Técnico de logística",
+          "Gestor de logística",
+          "Director de logística"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Obras e equipamentos",
+        "careers": [
+          "engenheiro-civil",
+          "operador-de-maquinas-pesadas",
+          "rigger-e-operador-de-grua"
+        ],
+        "requirements": [
+          "Engenharia Civil ou curso técnico",
+          "Certificado de operador"
+        ],
+        "path": [
+          "Formação: Engenharia Civil ou curso técnico.",
+          "Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais.",
+          "Tirar cursos certificados de operação de equipamentos e de segurança portuária.",
+          "Entrar como técnico ou operador e crescer com certificações."
+        ],
+        "ladder": [
+          "Ajudante",
+          "Operador ou técnico",
+          "Operador sénior",
+          "Supervisor"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Segurança e finanças",
+        "careers": [
+          "tecnico-de-seguranca-no-trabalho",
+          "analista-financeiro"
+        ],
+        "requirements": [
+          "Formação na área"
+        ],
+        "path": [
+          "Formação: Formação na área.",
+          "Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais.",
+          "Tirar cursos certificados de operação de equipamentos e de segurança portuária.",
+          "Entrar como técnico ou operador e crescer com certificações."
+        ],
+        "ladder": [
+          "Técnico",
+          "Analista",
+          "Coordenador",
+          "Director"
+        ],
+        "estimated": true
+      }
+    ],
+    "insights": [
+      {
+        "title": "Como entrar",
+        "text": "1. Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais. 2. Tirar cursos certificados de operação de equipamentos e de segurança portuária. 3. Entrar como técnico ou operador e crescer com certificações.",
+        "estimated": true
+      },
+      {
+        "title": "O que valorizam",
+        "text": "Segurança, trabalho por turnos, disciplina e conhecimento das regras aduaneiras.",
+        "estimated": true
+      },
+      {
+        "title": "Dica Kayé",
+        "text": "Quem junta logística com inglês e conhecimento aduaneiro é muito procurado pelos operadores de terminais.",
+        "estimated": true
+      }
+    ],
+    "estimated": true,
+    "position": 32
   },
   {
     "id": "sol-sorriso-comercio-e-industria-limitada",
@@ -38803,7 +39202,7 @@
     ],
     "estimated": true,
     "banner": "/src/assets/companies/sol-sorriso-comercio-e-industria-limitada-banner-800.webp",
-    "position": 79
+    "position": 82
   },
   {
     "province": "Luanda",
@@ -39228,7 +39627,188 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/sonepral-logo.webp",
-    "position": 176
+    "position": 179
+  },
+  {
+    "province": "Luanda",
+    "careersSourced": false,
+    "programs": [],
+    "partners": [
+      "centro-de-formacao-maritima-de-angola",
+      "uan",
+      "isptec",
+      "ucan"
+    ],
+    "id": "sonils",
+    "name": "SONILS – Sonangol Integrated Logistic Services",
+    "sector": "energia",
+    "place": "Boavista, Luanda",
+    "website": "https://www.sonils.co.ao",
+    "summary": "Empresa do grupo Sonangol que gere, desde 1995, a base logística da indústria petrolífera na Boavista, em Luanda: armazéns, cais, movimentação de carga e apoio às empresas que trabalham no mar. Diz que 99% dos seus trabalhadores são angolanos.",
+    "careers": [
+      "tecnico-de-logistica",
+      "gestor-de-logistica",
+      "tecnico-de-procurement",
+      "rigger-e-operador-de-grua",
+      "operador-de-maquinas-pesadas",
+      "tecnico-de-seguranca-no-trabalho",
+      "gestor-portuario",
+      "despachante-aduaneiro",
+      "engenheiro-civil",
+      "analista-financeiro"
+    ],
+    "sources": [
+      {
+        "label": "SONILS, a organização",
+        "url": "https://www.sonils.co.ao/en/organization"
+      }
+    ],
+    "areas": [
+      "financas",
+      "construcao_civil",
+      "engenharia_industrial",
+      "mecanica_offshore",
+      "logistica",
+      "transportes"
+    ],
+    "activities": [
+      "Base logística da indústria petrolífera (Luanda)",
+      "Armazéns, cais e movimentação de carga",
+      "Comunicações, transporte, energia, água e refeições para os clientes da base"
+    ],
+    "activitiesSource": {
+      "label": "SONILS, a organização",
+      "url": "https://www.sonils.co.ao/en/organization"
+    },
+    "founded": {
+      "value": "1995",
+      "source": {
+        "label": "SONILS, a organização",
+        "url": "https://www.sonils.co.ao/en/organization"
+      }
+    },
+    "headquarters": {
+      "value": "Rua 6, I. L., Boavista, Luanda",
+      "source": {
+        "label": "SONILS, a organização",
+        "url": "https://www.sonils.co.ao/en/organization"
+      }
+    },
+    "roles": [
+      {
+        "title": "Gestão portuária",
+        "careers": [
+          "gestor-portuario",
+          "despachante-aduaneiro"
+        ],
+        "requirements": [
+          "Licenciatura em Gestão, Logística ou Transportes"
+        ],
+        "path": [
+          "Formação: Licenciatura em Gestão, Logística ou Transportes.",
+          "Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais.",
+          "Tirar cursos certificados de operação de equipamentos e de segurança portuária.",
+          "Entrar como técnico ou operador e crescer com certificações."
+        ],
+        "ladder": [
+          "Assistente",
+          "Técnico portuário",
+          "Gestor de terminal",
+          "Director de operações"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Logística",
+        "careers": [
+          "gestor-de-logistica",
+          "tecnico-de-logistica"
+        ],
+        "requirements": [
+          "Formação em Logística"
+        ],
+        "path": [
+          "Formação: Formação em Logística.",
+          "Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais.",
+          "Tirar cursos certificados de operação de equipamentos e de segurança portuária.",
+          "Entrar como técnico ou operador e crescer com certificações."
+        ],
+        "ladder": [
+          "Assistente",
+          "Técnico de logística",
+          "Gestor de logística",
+          "Director de logística"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Obras e equipamentos",
+        "careers": [
+          "engenheiro-civil",
+          "operador-de-maquinas-pesadas",
+          "rigger-e-operador-de-grua"
+        ],
+        "requirements": [
+          "Engenharia Civil ou curso técnico",
+          "Certificado de operador"
+        ],
+        "path": [
+          "Formação: Engenharia Civil ou curso técnico.",
+          "Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais.",
+          "Tirar cursos certificados de operação de equipamentos e de segurança portuária.",
+          "Entrar como técnico ou operador e crescer com certificações."
+        ],
+        "ladder": [
+          "Ajudante",
+          "Operador ou técnico",
+          "Operador sénior",
+          "Supervisor"
+        ],
+        "estimated": true
+      },
+      {
+        "title": "Segurança e finanças",
+        "careers": [
+          "tecnico-de-seguranca-no-trabalho",
+          "analista-financeiro"
+        ],
+        "requirements": [
+          "Formação na área"
+        ],
+        "path": [
+          "Formação: Formação na área.",
+          "Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais.",
+          "Tirar cursos certificados de operação de equipamentos e de segurança portuária.",
+          "Entrar como técnico ou operador e crescer com certificações."
+        ],
+        "ladder": [
+          "Técnico",
+          "Analista",
+          "Coordenador",
+          "Director"
+        ],
+        "estimated": true
+      }
+    ],
+    "insights": [
+      {
+        "title": "Como entrar",
+        "text": "1. Acompanhar os anúncios e os concursos da empresa portuária e dos operadores de terminais. 2. Tirar cursos certificados de operação de equipamentos e de segurança portuária. 3. Entrar como técnico ou operador e crescer com certificações.",
+        "estimated": true
+      },
+      {
+        "title": "O que valorizam",
+        "text": "Segurança, trabalho por turnos, disciplina e conhecimento das regras aduaneiras.",
+        "estimated": true
+      },
+      {
+        "title": "Dica Kayé",
+        "text": "Quem junta logística com inglês e conhecimento aduaneiro é muito procurado pelos operadores de terminais.",
+        "estimated": true
+      }
+    ],
+    "estimated": true,
+    "position": 31
   },
   {
     "id": "southey-contracting-limitada",
@@ -39424,7 +40004,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/southey-contracting-limitada-logo.webp",
-    "position": 144
+    "position": 147
   },
   {
     "id": "spie-oil-gas-services",
@@ -39621,7 +40201,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/spie-oil-gas-services-logo.webp",
     "banner": "/src/assets/companies/spie-oil-gas-services-banner-800.webp",
-    "position": 146
+    "position": 149
   },
   {
     "id": "st-andrews-english-school",
@@ -39758,7 +40338,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/st-andrews-english-school-logo.webp",
-    "position": 125
+    "position": 128
   },
   {
     "province": "Luanda",
@@ -40558,7 +41138,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/teixeira-duarte-logo.webp",
-    "position": 185
+    "position": 188
   },
   {
     "id": "televisao-publica-de-angola-tpa",
@@ -40735,7 +41315,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/televisao-publica-de-angola-tpa-logo.webp",
     "banner": "/src/assets/companies/televisao-publica-de-angola-tpa-banner-800.webp",
-    "position": 109
+    "position": 112
   },
   {
     "province": "Luanda",
@@ -40937,7 +41517,7 @@
     "sector": "energia",
     "province": "Luanda",
     "place": "Luanda",
-    "summary": "Publicou 41 vagas do sector petrolífero nos sites de emprego angolanos.",
+    "summary": "Petrolífera francesa, em Angola desde 1953 e o maior operador do país: opera o Bloco 17 (Girassol, Dália, Pazflor e CLOV) e o Bloco 32 (Kaombo), em águas profundas, e tem postos de combustível e energia solar.",
     "careers": [
       "engenheiro-de-petroleos",
       "operador-de-producao-petrolifera",
@@ -40980,6 +41560,23 @@
       }
     ],
     "website": "https://totalenergies.com",
+    "activities": [
+      "Exploração e produção em águas profundas (Blocos 17, 32 e 17/06; parte do Bloco 0)",
+      "Gás (sócia da Angola LNG)",
+      "Postos de combustível",
+      "Energia solar (central de Quilemba, Huíla)"
+    ],
+    "activitiesSource": {
+      "label": "TotalEnergies em Angola",
+      "url": "https://totalenergies.com/angola"
+    },
+    "employees": {
+      "value": "≈ 1 500 em Angola",
+      "source": {
+        "label": "TotalEnergies em Angola",
+        "url": "https://totalenergies.com/angola"
+      }
+    },
     "people": [
       {
         "name": "Martin Deffontaines",
@@ -41132,12 +41729,20 @@
         "title": "Dica Kayé",
         "text": "Ganha vantagem com certificados de segurança e inglês antes de acabar o curso: sem eles, as empresas de serviços nem agendam entrevista.",
         "estimated": true
+      },
+      {
+        "title": "O maior operador do país",
+        "text": "A TotalEnergies está em Angola desde 1953 e diz ser o primeiro operador do país, com cerca de 1 500 trabalhadores. Opera o Bloco 17 (Girassol, Dália, Pazflor e CLOV), o Bloco 32 (Kaombo) e o projecto Begónia (Bloco 17/06); tem ainda uma parte do Bloco 0, operado pela Chevron, quase 50 postos de combustível e a central solar de Quilemba, na Huíla.",
+        "source": {
+          "label": "TotalEnergies em Angola",
+          "url": "https://totalenergies.com/angola"
+        }
       }
     ],
     "estimated": true,
     "logo": "/src/assets/companies/totalenergies-logo.webp",
     "banner": "/src/assets/companies/totalenergies-banner-800.webp",
-    "position": 142
+    "position": 145
   },
   {
     "province": "Luanda",
@@ -41429,7 +42034,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/tribunal-constitucional-logo.webp",
     "banner": "/src/assets/companies/tribunal-constitucional-banner-800.webp",
-    "position": 95
+    "position": 98
   },
   {
     "id": "tribunal-supremo",
@@ -41566,7 +42171,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/tribunal-supremo-logo.webp",
     "banner": "/src/assets/companies/tribunal-supremo-banner-800.webp",
-    "position": 94
+    "position": 97
   },
   {
     "province": "Luanda",
@@ -41912,7 +42517,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/unicef-angola-logo.webp",
     "banner": "/src/assets/companies/unicef-angola-banner-800.webp",
-    "position": 211
+    "position": 214
   },
   {
     "province": "Luanda",
@@ -42418,7 +43023,7 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/wange-international-angola-lda-logo.webp",
-    "position": 80
+    "position": 83
   },
   {
     "id": "webcor-group",
@@ -42587,7 +43192,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/webcor-group-logo.webp",
     "banner": "/src/assets/companies/webcor-group-banner-800.webp",
-    "position": 84
+    "position": 87
   },
   {
     "province": "Luanda",
@@ -42898,7 +43503,7 @@
     "estimated": true,
     "logo": "/src/assets/companies/yingke-angola-consultoria-logo.webp",
     "banner": "/src/assets/companies/yingke-angola-consultoria-banner-800.webp",
-    "position": 246
+    "position": 249
   },
   {
     "province": "Luanda",
@@ -43249,6 +43854,6 @@
     ],
     "estimated": true,
     "logo": "/src/assets/companies/zwela-angola-logo.webp",
-    "position": 227
+    "position": 230
   }
 ]
