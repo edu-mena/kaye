@@ -364,6 +364,21 @@ Um dia de trabalho de uma carreira, para viver antes de escolher ([mentores.md](
 
 Os comentários às simulações usam a tabela `comments` (`subject_type = simulation`, `subject_id` = `slug`).
 
+#### `institution_accounts` e `ads`
+
+As contas que falam por uma instituição e os anúncios de "Formações e ofertas" ([ADR 0030](decisoes/0030-mentores-contribuem.md)).
+
+`institution_accounts`: `institution_id`, `user_id` (único: uma conta fala por uma só instituição), `linked_by` e as datas. A equipa liga, no painel, até 3 contas de adultos a uma instituição real (`example = false`) e publicada.
+
+| Coluna (`ads`) | Tipo | Notas |
+|---|---|---|
+| `institution_id` ou `mentor_id` | FK, uma das duas | Quem anuncia; apaga com ele |
+| `career_id` | FK, pode ser vazio | A carreira a que o anúncio diz respeito |
+| `title`, `body` | varchar(100), varchar(500) | Sem contactos, ligações nem palavrões no texto |
+| `url` | varchar(300) | A ligação para o site de quem anuncia, só `https://` |
+| `ends_on` | date | Até 90 dias; depois deixa de aparecer |
+| `status`, `note`, `reviewed_by`, `reviewed_at`, `published_at` | | `received`, `published`, `refused`; a nota é lida por quem anunciou |
+
 #### `group_sessions` e `group_session_registrations`
 
 Conversas em grupo com um mentor, que ele propõe e a equipa marca ([ADR 0030](decisoes/0030-mentores-contribuem.md)).
