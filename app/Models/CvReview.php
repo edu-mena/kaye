@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\CvReviewFactory;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * What a mentor wrote about a CV: a score from 1 to 5 and a comment, with the same limits as the interviews'
+ * (`InterviewReview`). The mentor's name and role are copied, as there.
+ *
+ * @property int $cv_submission_id
+ * @property ?int $mentor_id
+ * @property string $mentor_name
+ * @property string $mentor_role
+ * @property int $score
+ * @property string $comment
+ */
+#[Guarded(['id'])]
+class CvReview extends Model
+{
+    /** @use HasFactory<CvReviewFactory> */
+    use HasFactory;
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return ['score' => 'integer'];
+    }
+}
