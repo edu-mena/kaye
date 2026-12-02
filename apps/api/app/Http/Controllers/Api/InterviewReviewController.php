@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Interview;
+use App\Support\ReviewPayload;
 use App\Support\Submission;
 use Illuminate\Http\JsonResponse;
 
@@ -20,16 +21,7 @@ class InterviewReviewController extends Controller
         if (! $interview instanceof Interview) {
             return Submission::json(['error' => 'not_found'], 404);
         }
-        $review = $interview->review;
 
-        return Submission::json($review === null ? ['status' => 'pending', 'review' => null] : [
-            'status' => 'reviewed',
-            'review' => [
-                'score' => $review->score,
-                'comment' => $review->comment,
-                'mentor' => ['name' => $review->mentor_name, 'role' => $review->mentor_role],
-                'at' => $review->created_at?->toIso8601String(),
-            ],
-        ]);
+        return Submission::json(ReviewPayload::of($interview->review));
     }
 }

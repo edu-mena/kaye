@@ -855,6 +855,23 @@ As entrevistas enviadas para revisão (`InterviewSubmission`).
 
 **Retenção:** 12 meses. Uma tarefa diária (02:00, `model:prune` com `App\Models\Interview`) apaga as entrevistas com mais de 12 meses, com as respostas e os contactos.
 
+#### `cv_submissions` e `cv_reviews`
+
+Um CV enviado aos mentores de uma profissão e o que o mentor escreveu ([ADR 0030](decisoes/0030-mentores-contribuem.md)).
+
+| Coluna (`cv_submissions`) | Tipo | Notas |
+|---|---|---|
+| `public_id` | varchar(16), único | O `id` devolvido à app: com ele a pessoa lê a revisão |
+| `career_slug`, `career_name` | varchar(120) | A profissão para que o CV é revisto; decide que mentores o veem |
+| `locale` | varchar(5) | |
+| `candidate` | text, cifrado | Só o primeiro nome, o ano de nascimento e se o encarregado sabe. **Nenhum contacto**: a pessoa volta à app com o `id` |
+| `cv` | longtext, cifrado | O texto do CV (resumo, experiência, formação, projetos, certificações, competências, línguas). O servidor **nunca guarda o contacto nem as ligações** (nem o nome completo): não os lê, por isso não os guarda |
+| `status`, `reviewed_by`, `reviewed_at` | | `received` ou `reviewed`; a conta do mentor e o momento |
+
+`cv_reviews`: `cv_submission_id` (único, apaga com o CV), `mentor_id` (vazio se o mentor sair), `mentor_name` e `mentor_role` (copiados), `score` (1 a 5) e `comment` (20 a 2000 caracteres), como em `interview_reviews`. A primeira revisão ganha, numa só instrução.
+
+**Retenção:** 12 meses (`model:prune` com `App\Models\CvSubmission`, às 02:00, com as entrevistas).
+
 #### `public_cards`
 
 A página pública do cartão (`PublicCard`, ADR 0014).

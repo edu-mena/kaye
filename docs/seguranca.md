@@ -120,6 +120,8 @@ Cada modelo tem uma *policy*, escolhida pelo tipo de dados em `App\Support\Model
 
 **O que o mentor vê das entrevistas** (`MentorReviewController`): só as das profissões a que está ligado e ainda por rever; de cada pessoa o primeiro nome, se é menor e as respostas, nunca o contacto, o ano de nascimento, a província nem o nome completo. Um menor só chega à fila com o encarregado informado (sem ano de nascimento conta como menor). A primeira revisão ganha e fica no registo `mentor` da auditoria, só com os ids; o texto da revisão não vai para o registo. A pessoa lê a revisão com o `id` que recebeu ao enviar.
 
+**CVs** (`CvSubmissionController`, `MentorCvReviewController`): as mesmas regras, e ainda menos dados. O servidor guarda o CV cifrado **sem o contacto, sem as ligações e só com o primeiro nome**, e não guarda nenhum contacto da pessoa: ela volta à app com o `id`. O mentor lê o texto do CV (a experiência traz os nomes dos sítios onde trabalhou, porque é o que se revê) e nada mais. Apaga-se aos 12 meses.
+
 ## Auditoria
 
 Tudo em `activity_log` (`spatie/laravel-activitylog`), guardado um ano (`activitylog:clean`, diário).
