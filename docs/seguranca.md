@@ -124,6 +124,8 @@ Cada modelo tem uma *policy*, escolhida pelo tipo de dados em `App\Support\Model
 
 **Publicações e propostas dos mentores** (`MentorPostController`, `MentorSimulationController`): passam pelo mesmo filtro, cada mentor tem no máximo 3 de cada à espera, e nada é público antes de um editor (`content.edit`) publicar a publicação ou aceitar a proposta; o revisor não vê estas listas. Uma publicação deixa de aparecer quando é retirada ou quando o mentor sai da lista.
 
+**Sessões em grupo** (`GroupSessionController`, `MentorSessionController`): o mentor propõe e um editor marca com a ligação de uma chamada criada pelo Kayé (o Kayé fica sempre no meio; a ligação tem de ser `https://` e fica cifrada). Só quem se inscreveu vê a ligação; o mentor vê quantos são, nunca quem, e não se inscreve na sua. Um menor (ou sem ano de nascimento) só se inscreve com o consentimento `guardian_informed` ativo. A última vaga é tirada dentro de uma transação com a sessão trancada. Com menos de 3 pessoas e menores inscritos, alguém do Kayé entra na chamada ou a sessão é cancelada (regra de [mentores.md](mentores.md)).
+
 **CVs** (`CvSubmissionController`, `MentorCvReviewController`): as mesmas regras, e ainda menos dados. O servidor guarda o CV cifrado **sem o contacto, sem as ligações e só com o primeiro nome**, e não guarda nenhum contacto da pessoa: ela volta à app com o `id`. O mentor lê o texto do CV (a experiência traz os nomes dos sítios onde trabalhou, porque é o que se revê) e nada mais. Apaga-se aos 12 meses.
 
 ## Auditoria

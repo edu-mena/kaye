@@ -7,6 +7,7 @@ use App\Models\InterviewReview;
 use App\Models\Mentor;
 use App\Support\CommentFilter;
 use App\Support\Submission;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -55,5 +56,34 @@ trait ActsAsMentor
     protected static function guardianAllows(bool $minor, array $candidate): bool
     {
         return ! $minor || ($candidate['guardianInformed'] ?? false) === true;
+    }
+
+    /**
+     * The 422 when one of the texts has a contact, a link or swearing; null when they are all fine.
+     *
+     * @param  list<string>  $texts
+     */
+    protected static function refusedText(string $error, array $texts, int $max): ?JsonResponse
+    {
+        foreach ($texts as $text) {
+            $reason = CommentFilter::refusal($text, $max);
+            if ($reason !== null) {
+                return Submission::json(['error' => $error, 'reason' => $reason], 422);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The 409 when the mentor already has `$max` of this kind waiting for the team; null otherwise.
+     *
+     * @param  class-string<Model>  $model
+     */
+    protected static function tooManyWaiting(string $model, Mentor $mentor, int $max): ?JsonResponse
+    {
+        $waiting = $model::query()->where('mentor_id', $mentor->getKey())->where('status', 'received')->count();
+
+        return $waiting >= $max ? Submission::json(['error' => 'too_many_waiting'], 409) : null;
     }
 }
