@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { Icon, type IconName } from '../../components/icons'
+import { ReviewState } from '../../components/ReviewState'
 import { Button } from '../../components/ui/Button'
 import { Chip } from '../../components/ui/Chip'
 import { CheckboxField, SelectField, TextField } from '../../components/ui/Field'
@@ -10,7 +10,6 @@ import { PageHeader } from '../../components/ui/PageHeader'
 import { Panel } from '../../components/ui/Panel'
 import { AREA_QUESTIONS, type InterviewQuestion } from '../../data/demo/interviews'
 import { useCareers } from '../../data/queries'
-import { getInterviewReview } from '../../data/mentor'
 import { getCareer, sendInterview } from '../../data/source'
 import { GROUP_AREAS, MARKET_AREAS, type MarketArea } from '../../data/types'
 import { buildCareerInterview } from '../../domain/careerInterview'
@@ -281,7 +280,11 @@ function Setup({ onStart, onStartCareer }: SetupProps) {
                     {new Date(entry.at).toLocaleDateString(i18n.language)} ·{' '}
                     {entry.career ?? t(`market.area_${entry.area}`)}
                   </span>
-                  {entry.id ? <ReviewState id={entry.id} /> : <Chip>{t('interviews.pending')}</Chip>}
+                  {entry.id ? (
+                    <ReviewState kind="interview" id={entry.id} />
+                  ) : (
+                    <Chip>{t('interviews.pending')}</Chip>
+                  )}
                 </div>
               </li>
             ))}
@@ -299,28 +302,6 @@ function Setup({ onStart, onStartCareer }: SetupProps) {
         <p className="text-sm font-light text-copy">{t('interviews.expertBody')}</p>
       </Panel>
     </div>
-  )
-}
-
-/** Waiting for a mentor, or the mentor's score and words, with the id the server gave when it was sent. */
-function ReviewState({ id }: { id: string }) {
-  const { t } = useTranslation()
-  const result = useQuery({ queryKey: ['interview-review', id], queryFn: () => getInterviewReview(id) })
-  const review = result.data?.review
-  if (!review) return <Chip>{t('interviews.pending')}</Chip>
-  return (
-    <details className="max-w-full text-right">
-      <summary className="cursor-pointer list-none">
-        <Chip tone="gold">{t('interviews.reviewed', { score: review.score })}</Chip>
-      </summary>
-      <div className="mt-2 rounded-2xl bg-ash-100 p-3 text-left text-sm font-light text-copy">
-        <p className="font-normal text-night">
-          {t('interviews.reviewBy', { name: review.mentor.name, role: review.mentor.role })}
-        </p>
-        <p className="mt-1 whitespace-pre-wrap">{review.comment}</p>
-        <p className="mt-2 text-xs text-muted">{t('interviews.reviewNote')}</p>
-      </div>
-    </details>
   )
 }
 

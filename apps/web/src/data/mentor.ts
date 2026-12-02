@@ -63,3 +63,57 @@ export const sendReview = (id: string, input: ReviewInput) =>
 /** GET /interviews/{id}/review: with the id the person got when they sent the practice (null = unknown id). */
 export const getInterviewReview = (id: string) =>
   orNull(api<InterviewReview>(`/interviews/${encodeURIComponent(id)}/review`), 404)
+
+/** A CV waiting for a mentor: the same as a practice, with the profession and no answers. */
+export type CvItem = {
+  id: string
+  career: { slug: string; name: string }
+  locale: string
+  sentAt: string
+  firstName: string
+  minor: boolean
+}
+
+/** The text of the CV the mentor reads (the server never kept a contact or links). */
+export type CvText = {
+  headline: string
+  summary: string
+  experience: CvEntryText[]
+  education: CvEntryText[]
+  projects: CvEntryText[]
+  certifications: CvEntryText[]
+  skills: string[]
+  languages: string[]
+}
+export type CvEntryText = { title: string; place: string; period: string; description: string }
+export type CvDetail = CvItem & { cv: CvText }
+
+export type CvSubmission = {
+  career: { slug: string; name: string }
+  locale: string
+  candidate: { birthYear: number; guardianInformed: boolean }
+  /** What the person typed; the server keeps only the text of the CV and the first name. */
+  cv: Record<string, unknown>
+}
+
+/** POST /cv-reviews: the CV goes to the mentors of a profession; only the id comes back. */
+export const sendCv = (submission: CvSubmission) =>
+  api<{ id: string }>('/cv-reviews', { method: 'POST', body: JSON.stringify(submission) })
+
+/** GET /cv-reviews/{id}: the review of a CV the person sent (null = unknown id). */
+export const getCvReview = (id: string) =>
+  orNull(api<InterviewReview>(`/cv-reviews/${encodeURIComponent(id)}`), 404)
+
+/** GET /me/mentor/cv-reviews: the CVs waiting for this mentor, oldest first. */
+export const listCvReviews = () => api<CvItem[]>('/me/mentor/cv-reviews')
+
+/** GET /me/mentor/cv-reviews/{id} (null = taken by someone else or not theirs). */
+export const getCvDetail = (id: string) =>
+  orNull(api<CvDetail>(`/me/mentor/cv-reviews/${encodeURIComponent(id)}`), 404)
+
+/** POST /me/mentor/cv-reviews/{id}: the first review wins (409 when another mentor was first). */
+export const sendCvReview = (id: string, input: ReviewInput) =>
+  api<{ id: string }>(`/me/mentor/cv-reviews/${encodeURIComponent(id)}`, {
+    method: 'POST',
+    body: JSON.stringify(input),
+  })
