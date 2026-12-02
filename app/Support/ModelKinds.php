@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models;
 use App\Policies\AiTaskPolicy;
 use App\Policies\CommentPolicy;
+use App\Policies\InstitutionClaimPolicy;
 use App\Policies\MentorWorkPolicy;
 use App\Policies\MessagePolicy;
 use App\Policies\RevisionPolicy;
@@ -89,6 +90,8 @@ final class ModelKinds
         Models\MentorPost::class => MentorWorkPolicy::class,
         Models\GroupSession::class => MentorWorkPolicy::class,
         Models\Ad::class => MentorWorkPolicy::class,
+        // Who asks to speak for an institution: personal, seen by who manages the team.
+        Models\InstitutionClaim::class => InstitutionClaimPolicy::class,
         Models\AiTask::class => AiTaskPolicy::class,
     ];
 }
