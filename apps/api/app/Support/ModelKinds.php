@@ -7,6 +7,7 @@ use App\Policies\AiTaskPolicy;
 use App\Policies\CommentPolicy;
 use App\Policies\MessagePolicy;
 use App\Policies\RevisionPolicy;
+use App\Policies\SimulationProposalPolicy;
 use App\Policies\UserPolicy;
 
 /**
@@ -82,6 +83,8 @@ final class ModelKinds
         Models\User::class => UserPolicy::class,
         // The proposals are the history themselves; the tasks keep their own record (cost, status).
         Models\Revision::class => RevisionPolicy::class,
+        // What a mentor proposes: the editors read it and decide, nothing is copied into the audit log.
+        Models\SimulationProposal::class => SimulationProposalPolicy::class,
         Models\AiTask::class => AiTaskPolicy::class,
     ];
 }

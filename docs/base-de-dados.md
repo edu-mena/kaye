@@ -364,6 +364,21 @@ Um dia de trabalho de uma carreira, para viver antes de escolher ([mentores.md](
 
 Os comentários às simulações usam a tabela `comments` (`subject_type = simulation`, `subject_id` = `slug`).
 
+#### `simulation_proposals`
+
+Um dia de trabalho que um mentor escreveu para uma das suas profissões, à espera da equipa ([ADR 0030](decisoes/0030-mentores-contribuem.md)). Não é conteúdo público: só passa a ser quando a equipa o aceita (cria uma `simulations` em rascunho) e um revisor publica.
+
+| Coluna | Tipo | Notas |
+|---|---|---|
+| `mentor_id` | FK `mentors` | Apaga com o mentor |
+| `career_id` | FK `careers` | Uma das carreiras do mentor |
+| `title`, `intro`, `minutes` | varchar(120), text, tinyint | Só em português |
+| `moments`, `asks`, `next_steps` | json | O formato de `simulations` (5 a 8 momentos; decisões com 2 a 4 opções); os `id` dos momentos e das opções são do servidor |
+| `status` | varchar(10) | `received`, `accepted`, `refused` |
+| `note` | varchar(300), pode ser vazio | O que a equipa diz ao mentor quando recusa; o mentor lê-a |
+| `simulation_id` | FK `simulations`, pode ser vazio | A simulação criada ao aceitar |
+| `reviewed_by`, `reviewed_at` | | Quem decidiu e quando |
+
 ### Formação
 
 #### `institutions`
