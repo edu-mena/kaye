@@ -122,6 +122,8 @@ Cada modelo tem uma *policy*, escolhida pelo tipo de dados em `App\Support\Model
 
 **Moderação das revisões** ([ADR 0030](decisoes/0030-mentores-contribuem.md)): o comentário do mentor passa pelo filtro automático dos comentários (contactos, ligações, telefones, palavrões; um intervalo de anos como "2024-2026" não conta como telefone) e é recusado antes de ser guardado, com a razão e nunca a parte que bateu. A revisão de um trabalho de **menor** entra retida (`held`): a pessoa só a lê depois de alguém com `people.view` a aprovar em "Revisões de entrevistas" ou "Revisões de CVs" (Moderação); as de adultos ficam visíveis logo, e a equipa pode tirar qualquer uma ("Tirar e voltar à fila": apaga a revisão e o trabalho volta à fila de outro mentor). Abrir, aprovar e tirar ficam na auditoria só com os ids.
 
+**Publicações e propostas dos mentores** (`MentorPostController`, `MentorSimulationController`): passam pelo mesmo filtro, cada mentor tem no máximo 3 de cada à espera, e nada é público antes de um editor (`content.edit`) publicar a publicação ou aceitar a proposta; o revisor não vê estas listas. Uma publicação deixa de aparecer quando é retirada ou quando o mentor sai da lista.
+
 **CVs** (`CvSubmissionController`, `MentorCvReviewController`): as mesmas regras, e ainda menos dados. O servidor guarda o CV cifrado **sem o contacto, sem as ligações e só com o primeiro nome**, e não guarda nenhum contacto da pessoa: ela volta à app com o `id`. O mentor lê o texto do CV (a experiência traz os nomes dos sítios onde trabalhou, porque é o que se revê) e nada mais. Apaga-se aos 12 meses.
 
 ## Auditoria

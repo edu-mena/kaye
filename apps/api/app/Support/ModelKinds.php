@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models;
 use App\Policies\AiTaskPolicy;
 use App\Policies\CommentPolicy;
+use App\Policies\MentorPostPolicy;
 use App\Policies\MessagePolicy;
 use App\Policies\RevisionPolicy;
 use App\Policies\SimulationProposalPolicy;
@@ -85,6 +86,7 @@ final class ModelKinds
         Models\Revision::class => RevisionPolicy::class,
         // What a mentor proposes: the editors read it and decide, nothing is copied into the audit log.
         Models\SimulationProposal::class => SimulationProposalPolicy::class,
+        Models\MentorPost::class => MentorPostPolicy::class,
         Models\AiTask::class => AiTaskPolicy::class,
     ];
 }
