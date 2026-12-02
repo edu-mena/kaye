@@ -277,7 +277,7 @@ O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md):
   - [x] moderação das revisões: filtro automático, revisões de menores retidas até a equipa aprovar, e a equipa pode tirar qualquer uma (2/12/2026);
   - [x] simulações de trabalho escritas por mentores: o mentor propõe na app, um editor aceita no painel (rascunho) e um revisor publica (2/12/2026);
   - [x] publicações curtas por carreira, moderadas antes de saírem; aparecem na página da carreira (2/12/2026);
-  - [ ] sessões em grupo com agenda.
+  - [x] sessões em grupo com agenda: o mentor propõe, a equipa marca com a chamada do Kayé, as pessoas inscrevem-se em `/sessoes` e recebem lembretes (2/12/2026).
 - **Instituições** (e anúncios de terceiros por ligação externa, numa área "Formações e ofertas" fora das recomendações, ADR 0030):
   - reclamam a sua página e atualizam cursos e preços;
   - o aluno apresenta um código de referência Kayé na matrícula;

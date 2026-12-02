@@ -29,6 +29,7 @@ import {
   listPrograms,
   listTestimonials,
   listMentorPosts,
+  listGroupSessions,
 } from './source'
 
 // One hook per resource, so screens never call the data source directly.
@@ -198,4 +199,12 @@ export function useCatalog() {
 /** The mentors' published posts of a career (none in the demo). */
 export function useMentorPosts(careerSlug: string) {
   return useQuery({ queryKey: ['mentor-posts', careerSlug], queryFn: () => listMentorPosts(careerSlug) })
+}
+
+/** The group sessions to come, of a career or all (none in the demo). */
+export function useGroupSessions(careerSlug?: string) {
+  return useQuery({
+    queryKey: ['group-sessions', careerSlug ?? ''],
+    queryFn: () => listGroupSessions(careerSlug),
+  })
 }

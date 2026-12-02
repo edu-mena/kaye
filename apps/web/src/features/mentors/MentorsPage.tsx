@@ -8,6 +8,7 @@ import { Chip } from '../../components/ui/Chip'
 import { Dialog } from '../../components/ui/Dialog'
 import { SelectField, TextAreaField, TextField } from '../../components/ui/Field'
 import { PageHeader } from '../../components/ui/PageHeader'
+import { ACCOUNTS } from '../../data/account'
 import { useCareers } from '../../data/queries'
 import type { CareerSummary, Mentor } from '../../data/types'
 import { useUrlFilters } from '../../lib/useUrlFilters'
@@ -52,6 +53,12 @@ export default function MentorsPage() {
         <ButtonLink to="/mentor/revisoes" className="mb-4">
           <Icon name="message" className="size-4" />
           {t('mentors.reviewsLink')}
+        </ButtonLink>
+      )}
+      {ACCOUNTS && (
+        <ButtonLink to="/sessoes" variant="secondary" className="mb-4 ml-2">
+          <Icon name="calendar" className="size-4" />
+          {t('sessions.seeAll')}
         </ButtonLink>
       )}
       <Rules />

@@ -1,5 +1,5 @@
 import type { InterviewSubmission } from '../domain/interviews'
-import type { PublishedPost } from './mentor'
+import type { GroupSessionItem, PublishedPost } from './mentor'
 import { api, ApiError } from '../lib/api'
 import { withBuiltAssets } from './assets'
 import type { Locale } from '../lib/i18n'
@@ -97,6 +97,12 @@ export function deletePublicCard(slug: string, secret: string): Promise<void> {
 /** POST /interviews: the answers go to the Kayé team, who review them and get in touch. */
 export function sendInterview(interview: InterviewSubmission): Promise<{ id: string }> {
   return api('/interviews', { method: 'POST', body: JSON.stringify(interview) })
+}
+
+/** GET /group-sessions: the scheduled group sessions to come, of a career or all. Only the server has them. */
+export async function listGroupSessions(careerSlug?: string): Promise<GroupSessionItem[]> {
+  if (!FROM_API) return []
+  return read(`/group-sessions${ofCareer(careerSlug)}`)
 }
 
 /** GET /mentor-posts?occupation=: the mentors' published posts of a career. Only the server has them: none in the demo. */

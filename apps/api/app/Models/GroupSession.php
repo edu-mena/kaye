@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Messaging\SessionReminders;
 use App\Models\Concerns\BelongsToCareer;
 use App\Models\Concerns\FlushesPublicContent;
 use App\Models\Concerns\SentByMentor;
@@ -48,6 +49,16 @@ class GroupSession extends Model
     public const MAX_WAITING = 3;
 
     protected $attributes = ['status' => self::RECEIVED];
+
+    protected static function booted(): void
+    {
+        // The people signed up learn that the team cancelled it.
+        static::updated(function (self $session): void {
+            if ($session->wasChanged('status') && $session->status === self::CANCELLED) {
+                app(SessionReminders::class)->cancelled($session);
+            }
+        });
+    }
 
     /**
      * @return array<string, string>

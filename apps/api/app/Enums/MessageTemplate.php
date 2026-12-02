@@ -11,4 +11,6 @@ enum MessageTemplate: string
     case Notice = 'notice';
     case Digest = 'digest';
     case Deadline = 'deadline';
+    /** A group session the person signed up for: coming up, or cancelled (sent by the scheduler or the panel). */
+    case Session = 'session';
 }

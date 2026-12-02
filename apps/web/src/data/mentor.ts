@@ -125,9 +125,11 @@ export type MentorWorkItem = {
   id: number
   career: string
   title: string
-  status: 'received' | 'accepted' | 'published' | 'refused'
+  status: 'received' | 'accepted' | 'published' | 'scheduled' | 'refused' | 'cancelled'
   note: string | null
   sentAt: string
+  /** A line more under the career, when the kind has one (a session: when and how many signed up). */
+  detail?: string
 }
 
 /** A working day the mentor proposed, and what the team answered. */
@@ -159,3 +161,56 @@ export type PublishedPost = {
   mentor: { id?: string; name?: string; role?: string; company?: string }
   publishedAt: string
 }
+
+/** A group session the mentor proposed, with what the team answered and how many signed up (never who). */
+export type MentorSessionItem = MentorWorkItem & {
+  status: 'received' | 'scheduled' | 'refused' | 'cancelled'
+  startsAt: string
+  minutes: number
+  capacity: number
+  registered: number
+}
+
+/** GET /me/mentor/sessions: the mentor's sessions, the latest first. */
+export const listMySessions = () => api<MentorSessionItem[]>('/me/mentor/sessions')
+
+export type SessionProposal = {
+  career: string
+  title: string
+  description: string
+  /** ISO 8601, with the time zone. */
+  startsAt: string
+  minutes: number
+  capacity: number
+}
+
+/** POST /me/mentor/sessions: 422 when it does not fit or the filter refuses it, 409 with three already waiting. */
+export const proposeSession = (body: SessionProposal) =>
+  api<{ id: number }>('/me/mentor/sessions', { method: 'POST', body: JSON.stringify(body) })
+
+/** A scheduled group session still to come, as anyone sees it: never the link of the call. */
+export type GroupSessionItem = {
+  id: number
+  career: string
+  title: string
+  description: string
+  startsAt: string
+  minutes: number
+  placesLeft: number
+  mentor: { id?: string; name?: string; role?: string }
+}
+
+/** One the person signed up for: with the link while it is on. */
+export type MySessionItem = GroupSessionItem & {
+  status: 'scheduled' | 'cancelled' | 'received' | 'refused'
+  meetingUrl: string | null
+}
+
+/** GET /me/sessions: the sessions the account signed up for. */
+export const listMyRegistrations = () => api<MySessionItem[]>('/me/sessions')
+
+/** POST /group-sessions/{id}/registration: 409 full, 403 guardian_required or own_session, 404 closed. */
+export const signUp = (id: number) => api<unknown>(`/group-sessions/${id}/registration`, { method: 'POST' })
+
+/** DELETE /group-sessions/{id}/registration. */
+export const signOut = (id: number) => api<void>(`/group-sessions/${id}/registration`, { method: 'DELETE' })

@@ -5,7 +5,14 @@ import { Card } from '../../components/ui/Card'
 import { Chip } from '../../components/ui/Chip'
 import type { MentorWorkItem } from '../../data/mentor'
 
-const TONE = { received: 'neutral', accepted: 'success', published: 'success', refused: 'coral' } as const
+const TONE = {
+  received: 'neutral',
+  accepted: 'success',
+  published: 'success',
+  scheduled: 'success',
+  refused: 'coral',
+  cancelled: 'coral',
+} as const
 
 type MentorWorkListProps = {
   /** The list from the server; undefined while it loads. */
@@ -13,7 +20,7 @@ type MentorWorkListProps = {
   failed: boolean
   careerName: (slug: string) => string
   /** The texts of this kind of work: `${prefix}.intro`, `.write`, `.none`, `.status_*` and `.note`. */
-  prefix: 'mentorSim' | 'mentorPost'
+  prefix: 'mentorSim' | 'mentorPost' | 'mentorSession'
   onWrite: () => void
 }
 
@@ -46,6 +53,7 @@ export function MentorWorkList({ items, failed, careerName, prefix, onWrite }: M
                 <p className="text-sm font-light text-copy">
                   {careerName(item.career)} · {new Date(item.sentAt).toLocaleDateString(i18n.language)}
                 </p>
+                {item.detail && <p className="text-sm font-normal text-night">{item.detail}</p>}
                 {item.note && (
                   <p className="rounded-2xl bg-ash-100 p-3 text-sm font-light text-copy">
                     {t(`${prefix}.note`, { note: item.note })}
