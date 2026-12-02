@@ -4,11 +4,11 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToCareer;
 use App\Models\Concerns\FlushesPublicContent;
+use App\Models\Concerns\SentByMentor;
 use Database\Factories\MentorPostFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
@@ -28,7 +28,7 @@ use Illuminate\Support\Carbon;
 class MentorPost extends Model
 {
     /** @use HasFactory<MentorPostFactory> */
-    use BelongsToCareer, FlushesPublicContent, HasFactory;
+    use BelongsToCareer, FlushesPublicContent, HasFactory, SentByMentor;
 
     public const RECEIVED = 'received';
 
@@ -47,13 +47,5 @@ class MentorPost extends Model
     protected function casts(): array
     {
         return ['published_at' => 'datetime', 'reviewed_at' => 'datetime'];
-    }
-
-    /**
-     * @return BelongsTo<Mentor, $this>
-     */
-    public function mentor(): BelongsTo
-    {
-        return $this->belongsTo(Mentor::class);
     }
 }
