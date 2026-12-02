@@ -5,10 +5,9 @@ namespace App\Support;
 use App\Models;
 use App\Policies\AiTaskPolicy;
 use App\Policies\CommentPolicy;
-use App\Policies\MentorPostPolicy;
+use App\Policies\MentorWorkPolicy;
 use App\Policies\MessagePolicy;
 use App\Policies\RevisionPolicy;
-use App\Policies\SimulationProposalPolicy;
 use App\Policies\UserPolicy;
 
 /**
@@ -63,6 +62,7 @@ final class ModelKinds
         Models\CvReview::class,
         Models\CvSubmission::class,
         Models\Feedback::class,
+        Models\GroupSessionRegistration::class,
         Models\Interview::class,
         Models\InterviewReview::class,
         Models\KursoCompletion::class,
@@ -85,8 +85,9 @@ final class ModelKinds
         // The proposals are the history themselves; the tasks keep their own record (cost, status).
         Models\Revision::class => RevisionPolicy::class,
         // What a mentor proposes: the editors read it and decide, nothing is copied into the audit log.
-        Models\SimulationProposal::class => SimulationProposalPolicy::class,
-        Models\MentorPost::class => MentorPostPolicy::class,
+        Models\SimulationProposal::class => MentorWorkPolicy::class,
+        Models\MentorPost::class => MentorWorkPolicy::class,
+        Models\GroupSession::class => MentorWorkPolicy::class,
         Models\AiTask::class => AiTaskPolicy::class,
     ];
 }

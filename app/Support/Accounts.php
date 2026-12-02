@@ -6,6 +6,7 @@ use App\Http\Resources\MeResource;
 use App\Models\AreaMembership;
 use App\Models\Comment;
 use App\Models\Consent;
+use App\Models\GroupSessionRegistration;
 use App\Models\KursoCompletion;
 use App\Models\MessageDelivery;
 use App\Models\User;
@@ -126,6 +127,11 @@ class Accounts
                 'topic' => $done->topic,
                 'completedOn' => $done->completed_on->toDateString(),
                 'score' => $done->score,
+            ])->all(),
+            'groupSessions' => GroupSessionRegistration::query()->where('user_id', $user->getKey())->with('groupSession:id,title,starts_at')->oldest('id')->get()->map(fn (GroupSessionRegistration $registration): array => [
+                'title' => $registration->groupSession->title ?? '',
+                'startsAt' => $registration->groupSession?->starts_at->toIso8601String(),
+                'signedUpAt' => $registration->created_at?->toIso8601String(),
             ])->all(),
             'communities' => AreaMembership::query()->where('user_id', $user->getKey())->oldest('id')->get()->map(fn (AreaMembership $membership): array => [
                 'area' => $membership->area,

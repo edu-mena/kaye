@@ -8,7 +8,6 @@ use App\Models\Career;
 use App\Models\Mentor;
 use App\Models\SimulationProposal;
 use App\Support\AuditLog;
-use App\Support\CommentFilter;
 use App\Support\Submission;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -76,14 +75,10 @@ class MentorSimulationController extends Controller
 
         // Nothing in it may take the person out of the app or insult them.
         $texts = [$title, $intro, ...$asks, ...Arr::flatten($moments), ...array_column($steps, 'text')];
-        foreach ($texts as $text) {
-            $reason = is_string($text) ? CommentFilter::refusal($text, 1000) : null;
-            if ($reason !== null) {
-                return Submission::json(['error' => 'proposal_refused', 'reason' => $reason], 422);
-            }
-        }
-        if (SimulationProposal::query()->where('mentor_id', $mentor->getKey())->where('status', SimulationProposal::RECEIVED)->count() >= SimulationProposal::MAX_WAITING) {
-            return Submission::json(['error' => 'too_many_waiting'], 409);
+        $refused = self::refusedText('proposal_refused', array_values(array_filter($texts, is_string(...))), 1000)
+            ?? self::tooManyWaiting(SimulationProposal::class, $mentor, SimulationProposal::MAX_WAITING);
+        if ($refused !== null) {
+            return $refused;
         }
 
         $proposal = SimulationProposal::query()->create([
