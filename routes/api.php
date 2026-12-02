@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AccessExamController;
+use App\Http\Controllers\Api\AdController;
 use App\Http\Controllers\Api\AdmissionController;
 use App\Http\Controllers\Api\AgentController;
 use App\Http\Controllers\Api\AreaCommunityController;
@@ -19,6 +20,8 @@ use App\Http\Controllers\Api\FigureController;
 use App\Http\Controllers\Api\FreeCourseController;
 use App\Http\Controllers\Api\GroupSessionController;
 use App\Http\Controllers\Api\IngestJobsController;
+use App\Http\Controllers\Api\InstitutionAccountController;
+use App\Http\Controllers\Api\InstitutionAdController;
 use App\Http\Controllers\Api\InstitutionController;
 use App\Http\Controllers\Api\InternshipController;
 use App\Http\Controllers\Api\InterviewController;
@@ -30,6 +33,7 @@ use App\Http\Controllers\Api\MarketWeekController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\MeDataController;
 use App\Http\Controllers\Api\MentorAccountController;
+use App\Http\Controllers\Api\MentorAdController;
 use App\Http\Controllers\Api\MentorController;
 use App\Http\Controllers\Api\MentorCvReviewController;
 use App\Http\Controllers\Api\MentorPostController;
@@ -103,6 +107,7 @@ Route::get('/interview-questions', [InterviewQuestionController::class, 'index']
 Route::get('/mentors', [MentorController::class, 'index']);
 Route::get('/mentor-posts', [PublicMentorPostController::class, 'index']);
 Route::get('/group-sessions', [GroupSessionController::class, 'index']);
+Route::get('/ads', [AdController::class, 'index']);
 Route::get('/agents', [AgentController::class, 'index']);
 Route::get('/simulations', [SimulationController::class, 'index']);
 Route::get('/occupations/{slug}/simulations', [SimulationController::class, 'index']);
@@ -144,11 +149,18 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
         Route::get('/me/sessions', [GroupSessionController::class, 'mine']);
         Route::post('/group-sessions/{id}/registration', [GroupSessionController::class, 'register'])->whereNumber('id')->middleware('throttle:comments');
         Route::delete('/group-sessions/{id}/registration', [GroupSessionController::class, 'unregister'])->whereNumber('id');
+        Route::middleware('institution')->group(function (): void {
+            Route::get('/me/institution', [InstitutionAccountController::class, 'show']);
+            Route::get('/me/institution/ads', [InstitutionAdController::class, 'index']);
+            Route::post('/me/institution/ads', [InstitutionAdController::class, 'store'])->middleware('throttle:comments');
+        });
         Route::middleware('mentor')->group(function (): void {
             Route::get('/me/mentor', [MentorAccountController::class, 'show']);
             Route::get('/me/mentor/reviews', [MentorReviewController::class, 'index']);
             Route::get('/me/mentor/reviews/{id}', [MentorReviewController::class, 'show']);
             Route::post('/me/mentor/reviews/{id}', [MentorReviewController::class, 'store'])->middleware('throttle:comments');
+            Route::get('/me/mentor/ads', [MentorAdController::class, 'index']);
+            Route::post('/me/mentor/ads', [MentorAdController::class, 'store'])->middleware('throttle:comments');
             Route::get('/me/mentor/sessions', [MentorSessionController::class, 'index']);
             Route::post('/me/mentor/sessions', [MentorSessionController::class, 'store'])->middleware('throttle:comments');
             Route::get('/me/mentor/posts', [MentorPostController::class, 'index']);
