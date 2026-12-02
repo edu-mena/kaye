@@ -22,7 +22,9 @@ use App\Http\Controllers\Api\GroupSessionController;
 use App\Http\Controllers\Api\IngestJobsController;
 use App\Http\Controllers\Api\InstitutionAccountController;
 use App\Http\Controllers\Api\InstitutionAdController;
+use App\Http\Controllers\Api\InstitutionClaimController;
 use App\Http\Controllers\Api\InstitutionController;
+use App\Http\Controllers\Api\InstitutionPageController;
 use App\Http\Controllers\Api\InternshipController;
 use App\Http\Controllers\Api\InterviewController;
 use App\Http\Controllers\Api\InterviewQuestionController;
@@ -150,10 +152,14 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
         Route::post('/auth/logout', LogoutController::class);
         Route::get('/me', [MeController::class, 'show']);
         Route::get('/me/sessions', [GroupSessionController::class, 'mine']);
+        Route::get('/me/institution-claims', [InstitutionClaimController::class, 'mine']);
+        Route::post('/institutions/{slug}/claims', [InstitutionClaimController::class, 'store'])->middleware('throttle:comments');
         Route::post('/group-sessions/{id}/registration', [GroupSessionController::class, 'register'])->whereNumber('id')->middleware('throttle:comments');
         Route::delete('/group-sessions/{id}/registration', [GroupSessionController::class, 'unregister'])->whereNumber('id');
         Route::middleware('institution')->group(function (): void {
             Route::get('/me/institution', [InstitutionAccountController::class, 'show']);
+            Route::get('/me/institution/page', [InstitutionPageController::class, 'show']);
+            Route::post('/me/institution/page', [InstitutionPageController::class, 'store'])->middleware('throttle:comments');
             Route::get('/me/institution/ads', [InstitutionAdController::class, 'index']);
             Route::post('/me/institution/ads', [InstitutionAdController::class, 'store'])->middleware('throttle:comments');
         });
