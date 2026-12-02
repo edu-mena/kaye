@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Api\Concerns\ActsAsMentor;
 use App\Http\Controllers\Controller;
 use App\Models\Interview;
 use App\Models\InterviewReview;
 use App\Models\Mentor;
 use App\Support\AuditLog;
-use App\Support\CommentFilter;
 use App\Support\Submission;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -22,6 +22,8 @@ use Illuminate\Support\Str;
  */
 class MentorReviewController extends Controller
 {
+    use ActsAsMentor;
+
     /** How many waiting practices one request looks at. */
     private const QUEUE_LIMIT = 100;
 
@@ -47,19 +49,12 @@ class MentorReviewController extends Controller
     {
         $mentor = self::mentor($request);
         $interview = self::find($request, $id);
-        $request->validate([
-            'score' => ['required', 'integer', 'between:'.InterviewReview::MIN_SCORE.','.InterviewReview::MAX_SCORE],
-            'comment' => ['required', 'string', 'min:'.InterviewReview::MIN_COMMENT, 'max:'.InterviewReview::MAX_COMMENT],
-        ]);
-        $user = MeController::user($request);
-
-        $score = $request->integer('score');
-        $comment = $request->string('comment')->trim()->toString();
-        // No contacts, links or swearing: the person must not be taken out of the app, nor insulted.
-        $reason = CommentFilter::refusal($comment, InterviewReview::MAX_COMMENT);
-        if ($reason !== null) {
-            return Submission::json(['error' => 'comment_refused', 'reason' => $reason], 422);
+        $input = self::reviewInput($request);
+        if ($input instanceof JsonResponse) {
+            return $input;
         }
+        ['score' => $score, 'comment' => $comment] = $input;
+        $user = MeController::user($request);
 
         $review = DB::transaction(function () use ($interview, $mentor, $score, $comment, $user): ?InterviewReview {
             // The status check and the change are one statement: two mentors cannot both take it.
@@ -88,14 +83,6 @@ class MentorReviewController extends Controller
         return Submission::json(['id' => $interview->public_id], 201);
     }
 
-    private static function mentor(Request $request): Mentor
-    {
-        $mentor = MeController::user($request)->mentorProfile();
-        abort_unless($mentor instanceof Mentor, 403);
-
-        return $mentor;
-    }
-
     /**
      * @return \Illuminate\Database\Eloquent\Builder<Interview>
      */
@@ -116,7 +103,7 @@ class MentorReviewController extends Controller
 
     private static function mayBeReviewed(Interview $interview): bool
     {
-        return ! $interview->candidateIsMinor() || ($interview->candidate['guardianInformed'] ?? false) === true;
+        return self::guardianAllows($interview->candidateIsMinor(), $interview->candidate);
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Api\Concerns\ActsAsMentor;
 use App\Http\Controllers\Controller;
 use App\Models\Career;
 use App\Models\Mentor;
@@ -22,6 +23,8 @@ use Illuminate\Validation\Rule;
  */
 class MentorSimulationController extends Controller
 {
+    use ActsAsMentor;
+
     public function index(Request $request): JsonResponse
     {
         $proposals = SimulationProposal::query()->where('mentor_id', self::mentor($request)->getKey())
@@ -96,14 +99,6 @@ class MentorSimulationController extends Controller
         AuditLog::mentor(MeController::user($request), 'simulation_proposed', $proposal, ['mentor_id' => $mentor->id]);
 
         return Submission::json(['id' => $proposal->id], 201);
-    }
-
-    private static function mentor(Request $request): Mentor
-    {
-        $mentor = MeController::user($request)->mentorProfile();
-        abort_unless($mentor instanceof Mentor, 403);
-
-        return $mentor;
     }
 
     private static function text(mixed $value): string
