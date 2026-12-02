@@ -1,0 +1,1 @@
+import{t as e}from"./useQuery-CqS6egEQ.js";import"./account-BNIjZXVD.js";import{a as t}from"./mentor-Dqz_8Yrj.js";import{s as n}from"./accountSync-FGOoP81i.js";function r(){let r=n(),i=r.status===`signedIn`,a=e({queryKey:[`mentor`,`me`,r.me?.id],queryFn:t,enabled:i});return{isMentor:i&&a.data===!0,isPending:i&&a.isPending}}export{r as t};
