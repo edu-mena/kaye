@@ -493,9 +493,10 @@ As **propinas** publicadas (`PublishedFee`). Sem linha, a app estima (`domain/fe
 | `monthly_aoa` | int | |
 | `basis` | varchar(8) | `course`, `average` |
 | `academic_year` | varchar(9) | |
+| `stated_by_institution` | bool | A instituição indicou-a e um revisor aprovou ([ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md)); a app diz "Indicado pela instituição" e o `kaye:import` não lhe toca |
 | `source` | json | |
 
-Índice único (`institution_id`, `course_offer_id`, `academic_year`).
+Índice único (`institution_id`, `course_offer_id`, `academic_year`). Um curso pode ter uma propina por ano letivo; a API mostra a do ano mais recente.
 
 #### `admissions` e `admission_course`
 

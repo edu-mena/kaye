@@ -160,6 +160,7 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
             Route::get('/me/institution', [InstitutionAccountController::class, 'show']);
             Route::get('/me/institution/page', [InstitutionPageController::class, 'show']);
             Route::post('/me/institution/page', [InstitutionPageController::class, 'store'])->middleware('throttle:comments');
+            Route::post('/me/institution/offers/{slug}', [InstitutionPageController::class, 'offer'])->middleware('throttle:comments');
             Route::get('/me/institution/ads', [InstitutionAdController::class, 'index']);
             Route::post('/me/institution/ads', [InstitutionAdController::class, 'store'])->middleware('throttle:comments');
         });

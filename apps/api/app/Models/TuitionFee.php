@@ -27,6 +27,7 @@ class TuitionFee extends Model
     {
         return [
             'monthly_aoa' => 'integer',
+            'stated_by_institution' => 'boolean',
             'source' => 'array',
         ];
     }

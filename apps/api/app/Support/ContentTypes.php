@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Career;
 use App\Models\Company;
+use App\Models\CourseOffer;
 use App\Models\FreeCourse;
 use App\Models\Institution;
 use App\Models\Internship;
@@ -41,6 +42,18 @@ final class ContentTypes
             'create' => ['name', 'type', 'province', 'place', 'summary'],
             'defaults' => ['sources' => []],
             'important' => ['website', 'phone', 'email', 'address', 'logo'],
+        ],
+        'course_offer' => [
+            'model' => CourseOffer::class,
+            'label' => 'Curso numa instituição',
+            'fields' => [
+                'faculty' => 'text:191', 'duration_months' => 'integer:1:120',
+                // Not columns: an approval writes them to tuition_fees (ADR 0032).
+                'monthly_fee' => 'integer:1000:10000000', 'fee_year' => 'text:9',
+            ],
+            'create' => null,
+            'defaults' => [],
+            'important' => ['duration_months', 'monthly_fee'],
         ],
         'company' => [
             'model' => Company::class,
