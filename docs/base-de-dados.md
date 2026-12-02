@@ -364,6 +364,23 @@ Um dia de trabalho de uma carreira, para viver antes de escolher ([mentores.md](
 
 Os comentários às simulações usam a tabela `comments` (`subject_type = simulation`, `subject_id` = `slug`).
 
+#### `group_sessions` e `group_session_registrations`
+
+Conversas em grupo com um mentor, que ele propõe e a equipa marca ([ADR 0030](decisoes/0030-mentores-contribuem.md)).
+
+| Coluna (`group_sessions`) | Tipo | Notas |
+|---|---|---|
+| `mentor_id`, `career_id` | FK | Uma das carreiras do mentor; apaga com o mentor |
+| `title`, `description` | varchar(120), text | Sem contactos, ligações nem palavrões |
+| `starts_at`, `minutes` | timestamp, tinyint | De 3 a 90 dias à frente quando é proposta; 30 a 120 minutos |
+| `capacity` | tinyint | 3 a 30 pessoas |
+| `status` | varchar(10) | `received`, `scheduled`, `refused`, `cancelled` |
+| `note` | varchar(300), pode ser vazio | O que a equipa diz ao mentor quando recusa ou cancela |
+| `meeting_url` | text, cifrado | A ligação da chamada que a equipa cria; só os inscritos a veem, e só enquanto a sessão está marcada e não acabou |
+| `reviewed_by`, `reviewed_at` | | |
+
+`group_session_registrations`: `group_session_id`, `user_id` (únicos juntos; apagam com a sessão ou a conta) e as datas. Vêm no "Descarregar os meus dados". O mentor vê quantos são, nunca quem.
+
 #### `mentor_posts`
 
 Textos curtos que um mentor escreve sobre uma das suas carreiras ("o que eu queria saber aos 18"), públicos só depois de um editor os ler ([ADR 0030](decisoes/0030-mentores-contribuem.md)).

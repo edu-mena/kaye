@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Career;
 use App\Models\MentorPost;
 use App\Support\AuditLog;
-use App\Support\CommentFilter;
 use App\Support\Submission;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -48,14 +47,10 @@ class MentorPostController extends Controller
         $title = $request->string('title')->trim()->toString();
         $body = $request->string('body')->trim()->toString();
 
-        foreach ([$title, $body] as $text) {
-            $reason = CommentFilter::refusal($text, 1500);
-            if ($reason !== null) {
-                return Submission::json(['error' => 'post_refused', 'reason' => $reason], 422);
-            }
-        }
-        if (MentorPost::query()->where('mentor_id', $mentor->getKey())->where('status', MentorPost::RECEIVED)->count() >= MentorPost::MAX_WAITING) {
-            return Submission::json(['error' => 'too_many_waiting'], 409);
+        $refused = self::refusedText('post_refused', [$title, $body], 1500)
+            ?? self::tooManyWaiting(MentorPost::class, $mentor, MentorPost::MAX_WAITING);
+        if ($refused !== null) {
+            return $refused;
         }
 
         $post = MentorPost::query()->create([

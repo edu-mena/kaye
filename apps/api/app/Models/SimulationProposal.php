@@ -3,11 +3,11 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToCareer;
+use App\Models\Concerns\SentByMentor;
 use Database\Factories\SimulationProposalFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * A working day a mentor wrote for one of their professions (ADR 0030). The team reads it, and accepting it makes a
@@ -29,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class SimulationProposal extends Model
 {
     /** @use HasFactory<SimulationProposalFactory> */
-    use BelongsToCareer, HasFactory;
+    use BelongsToCareer, HasFactory, SentByMentor;
 
     public const RECEIVED = 'received';
 
@@ -48,13 +48,5 @@ class SimulationProposal extends Model
     protected function casts(): array
     {
         return ['moments' => 'array', 'asks' => 'array', 'next_steps' => 'array', 'minutes' => 'integer', 'reviewed_at' => 'datetime'];
-    }
-
-    /**
-     * @return BelongsTo<Mentor, $this>
-     */
-    public function mentor(): BelongsTo
-    {
-        return $this->belongsTo(Mentor::class);
     }
 }
