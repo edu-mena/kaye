@@ -140,6 +140,7 @@ export const router = createBrowserRouter([
       { path: 'bolsas', Component: () => <KeepQuery to="bolsas" /> },
       { path: 'sem-universidade', lazy: page(() => import('../features/noDegree/NoDegreePage')) },
       { path: 'mentores', lazy: page(() => import('../features/mentors/MentorsPage')) },
+      { path: 'mentor/revisoes', lazy: personalPage(() => import('../features/mentors/MentorReviewPage')) },
       { path: 'simulacoes', lazy: page(() => import('../features/simulations/SimulationsPage')) },
       { path: 'simulacoes/:id', lazy: page(() => import('../features/simulations/SimulationPage')) },
       { path: 'agentes/:id', lazy: page(() => import('../features/simulations/AgentPage')) },

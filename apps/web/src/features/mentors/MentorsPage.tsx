@@ -2,7 +2,7 @@ import { useState, type SyntheticEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Icon } from '../../components/icons'
-import { Button } from '../../components/ui/Button'
+import { Button, ButtonLink } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Chip } from '../../components/ui/Chip'
 import { Dialog } from '../../components/ui/Dialog'
@@ -12,6 +12,7 @@ import { useCareers } from '../../data/queries'
 import type { CareerSummary, Mentor } from '../../data/types'
 import { useUrlFilters } from '../../lib/useUrlFilters'
 import { canRequest, requestChannels, requestHref, sessionKind, type RequestChannel } from './mentorRequest'
+import { useIsMentor } from './useIsMentor'
 import { useMinor, useVisibleMentors } from './useVisibleMentors'
 
 const PHOTOS = import.meta.glob<string>('../../assets/mentors/*.{webp,jpg,jpeg,png}', {
@@ -25,6 +26,7 @@ export default function MentorsPage() {
   const { data: careers = [] } = useCareers()
   const [params, setParam] = useUrlFilters()
   const [asking, setAsking] = useState<Mentor | null>(null)
+  const { isMentor } = useIsMentor()
 
   const careerOf = (slug: string) => careers.find((career) => career.slug === slug)
   const groupsOf = (mentor: Mentor) =>
@@ -46,6 +48,12 @@ export default function MentorsPage() {
   return (
     <>
       <PageHeader title={t('mentors.title')} subtitle={t('mentors.subtitle')} />
+      {isMentor && (
+        <ButtonLink to="/mentor/revisoes" className="mb-4">
+          <Icon name="message" className="size-4" />
+          {t('mentors.reviewsLink')}
+        </ButtonLink>
+      )}
       <Rules />
       {mentors.length === 0 ? (
         <Card tone="gray" className="mt-6 flex items-start gap-3">

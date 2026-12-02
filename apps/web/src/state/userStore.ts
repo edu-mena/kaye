@@ -58,7 +58,14 @@ export type PsychotechResult = { at: string; mode: Mode; level: Level; scores: S
 export type AccessExamResult = { at: string; subject: ExamSubject; mode: ExamMode; topics: TopicScores }
 
 /** One interview sent for review: only when and which area; the answers live with the Kayé team. */
-export type InterviewResult = { at: string; area: MarketArea; questions: number; career?: string }
+/** `id` is what the server gave back: with it the person reads the mentor's review (older entries have none). */
+export type InterviewResult = {
+  at: string
+  area: MarketArea
+  questions: number
+  career?: string
+  id?: string
+}
 
 /** One try at a course's final exam: the grade and the grade per unit, never the answers. */
 export type KursoExamAttempt = { at: string; score: number; units: Record<string, number> }
