@@ -3367,6 +3367,7 @@ export const en: Messages = {
     kindInterview: 'Interviews',
     kindCv: 'CVs',
     kindSimulation: 'Simulations',
+    kindPost: 'Posts',
     emptyCv: 'No CVs are waiting for a review. Thank you for your help!',
     fromCv: '{{name}} sent their CV.',
     theCv: 'The CV',
@@ -3378,6 +3379,23 @@ export const en: Messages = {
     cv_skills: 'Skills',
     cv_languages: 'Languages',
   },
+  mentorPost: {
+    intro:
+      'Write a short text about your profession: what you wish you had known at 18, a piece of advice, what a day is like. The Kayé team reads it before it appears on the career page, with your name.',
+    write: 'Write a post',
+    none: 'You have not written a post yet.',
+    status_received: 'Waiting',
+    status_published: 'Published',
+    status_accepted: 'Accepted',
+    status_refused: 'Refused',
+    note: 'Note from the team: {{note}}',
+    titleHint: 'For example: what I wish I had known at 18.',
+    body: 'The text',
+    rules:
+      'Write from your experience, with no contacts, links or names of real people. Do not promise jobs or sell courses or services.',
+    tooMany: 'You already have 3 posts waiting. Wait for the team to answer before sending another.',
+    fromMentors: 'From the mentors',
+  },
   mentorSim: {
     intro:
       'Write a working day of your profession, as it is in Angola: the moments, the hard decisions and what the profession asks. The Kayé team reads it and, if it accepts, publishes it with your name.',
@@ -3385,6 +3403,7 @@ export const en: Messages = {
     none: 'You have not proposed a simulation yet.',
     status_received: 'Waiting',
     status_accepted: 'Accepted',
+    status_published: 'Published',
     status_refused: 'Refused',
     note: 'Note from the team: {{note}}',
     aboutTitle: 'The simulation',

@@ -1,4 +1,5 @@
 import type { InterviewSubmission } from '../domain/interviews'
+import type { PublishedPost } from './mentor'
 import { api, ApiError } from '../lib/api'
 import { withBuiltAssets } from './assets'
 import type { Locale } from '../lib/i18n'
@@ -96,6 +97,12 @@ export function deletePublicCard(slug: string, secret: string): Promise<void> {
 /** POST /interviews: the answers go to the Kayé team, who review them and get in touch. */
 export function sendInterview(interview: InterviewSubmission): Promise<{ id: string }> {
   return api('/interviews', { method: 'POST', body: JSON.stringify(interview) })
+}
+
+/** GET /mentor-posts?occupation=: the mentors' published posts of a career. Only the server has them: none in the demo. */
+export async function listMentorPosts(careerSlug: string): Promise<PublishedPost[]> {
+  if (!FROM_API) return []
+  return read(`/mentor-posts${ofCareer(careerSlug)}`)
 }
 
 /** GET /skills: each skill once, whichever careers ask for it (as the last of them names it). */

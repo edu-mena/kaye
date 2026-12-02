@@ -3,10 +3,9 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../../components/icons'
 import { Button } from '../../components/ui/Button'
-import { Card } from '../../components/ui/Card'
-import { Chip } from '../../components/ui/Chip'
 import { CheckboxField, SelectField, TextAreaField, TextField } from '../../components/ui/Field'
 import { Panel } from '../../components/ui/Panel'
+import { MentorWorkList } from './MentorWorkList'
 import { listSimulationProposals, sendSimulationProposal } from '../../data/mentor'
 import { useCareers } from '../../data/queries'
 import {
@@ -25,7 +24,6 @@ import {
 } from '../../domain/simulationDraft'
 import { ApiError } from '../../lib/api'
 
-const STATUS_TONE = { received: 'neutral', accepted: 'success', refused: 'coral' } as const
 const STEP_KINDS: StepKind[] = ['course', 'academy', 'internship']
 
 /**
@@ -34,7 +32,6 @@ const STEP_KINDS: StepKind[] = ['course', 'academy', 'internship']
  * publishes it.
  */
 export function MentorSimulations({ careers }: { careers: string[] }) {
-  const { t, i18n } = useTranslation()
   const [writing, setWriting] = useState(false)
   const proposals = useQuery({ queryKey: ['mentor', 'simulations'], queryFn: listSimulationProposals })
   const { data: catalogue = [] } = useCareers()
@@ -49,39 +46,13 @@ export function MentorSimulations({ careers }: { careers: string[] }) {
     )
   }
   return (
-    <div className="mt-6 space-y-4">
-      <Card tone="gray" className="space-y-3">
-        <p className="text-sm font-light text-copy">{t('mentorSim.intro')}</p>
-        <Button size="sm" onClick={() => setWriting(true)}>
-          <Icon name="plus" className="size-4" />
-          {t('mentorSim.write')}
-        </Button>
-      </Card>
-      {proposals.isError && <p className="text-sm font-normal text-coral">{t('mentorReview.loadFailed')}</p>}
-      {proposals.data?.length === 0 && <p className="text-sm font-light text-muted">{t('mentorSim.none')}</p>}
-      {proposals.data && proposals.data.length > 0 && (
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {proposals.data.map((proposal) => (
-            <li key={proposal.id}>
-              <Card className="flex h-full flex-col gap-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-base font-semibold text-night">{proposal.title}</h2>
-                  <Chip tone={STATUS_TONE[proposal.status]}>{t(`mentorSim.status_${proposal.status}`)}</Chip>
-                </div>
-                <p className="text-sm font-light text-copy">
-                  {nameOf(proposal.career)} · {new Date(proposal.sentAt).toLocaleDateString(i18n.language)}
-                </p>
-                {proposal.note && (
-                  <p className="rounded-2xl bg-ash-100 p-3 text-sm font-light text-copy">
-                    {t('mentorSim.note', { note: proposal.note })}
-                  </p>
-                )}
-              </Card>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <MentorWorkList
+      items={proposals.data}
+      failed={proposals.isError}
+      careerName={nameOf}
+      prefix="mentorSim"
+      onWrite={() => setWriting(true)}
+    />
   )
 }
 

@@ -21,6 +21,7 @@ import {
   type ReviewInput,
 } from '../../data/mentor'
 import { ApiError } from '../../lib/api'
+import { MentorPosts } from './MentorPosts'
 import { MentorSimulations } from './MentorSimulations'
 import { useIsMentor } from './useIsMentor'
 
@@ -29,7 +30,7 @@ const MIN_COMMENT = 20
 const MAX_COMMENT = 2000
 const SCORES = ['1', '2', '3', '4', '5'] as const
 
-type Kind = 'interview' | 'cv' | 'simulation'
+type Kind = 'interview' | 'cv' | 'simulation' | 'post'
 
 /** What the two queues share: who, which profession, when. */
 type QueueItem = {
@@ -73,11 +74,14 @@ export default function MentorReviewPage() {
                 { value: 'interview', label: t('mentorReview.kindInterview') },
                 { value: 'cv', label: t('mentorReview.kindCv') },
                 { value: 'simulation', label: t('mentorReview.kindSimulation') },
+                { value: 'post', label: t('mentorReview.kindPost') },
               ]}
             />
           )}
           {kind === 'simulation' ? (
             <MentorSimulations careers={profile?.careers ?? []} />
+          ) : kind === 'post' ? (
+            <MentorPosts careers={profile?.careers ?? []} />
           ) : openId ? (
             kind === 'cv' ? (
               <CvReview id={openId} onBack={() => setOpenId(null)} />
