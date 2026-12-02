@@ -18,6 +18,8 @@ use Illuminate\Http\Request;
  */
 trait ActsAsMentor
 {
+    use ChecksSentWork;
+
     protected static function mentor(Request $request): Mentor
     {
         $mentor = MeController::user($request)->mentorProfile();
@@ -59,31 +61,12 @@ trait ActsAsMentor
     }
 
     /**
-     * The 422 when one of the texts has a contact, a link or swearing; null when they are all fine.
-     *
-     * @param  list<string>  $texts
-     */
-    protected static function refusedText(string $error, array $texts, int $max): ?JsonResponse
-    {
-        foreach ($texts as $text) {
-            $reason = CommentFilter::refusal($text, $max);
-            if ($reason !== null) {
-                return Submission::json(['error' => $error, 'reason' => $reason], 422);
-            }
-        }
-
-        return null;
-    }
-
-    /**
      * The 409 when the mentor already has `$max` of this kind waiting for the team; null otherwise.
      *
      * @param  class-string<Model>  $model
      */
     protected static function tooManyWaiting(string $model, Mentor $mentor, int $max): ?JsonResponse
     {
-        $waiting = $model::query()->where('mentor_id', $mentor->getKey())->where('status', 'received')->count();
-
-        return $waiting >= $max ? Submission::json(['error' => 'too_many_waiting'], 409) : null;
+        return self::waitingLimit($model, 'mentor_id', $mentor->id, $max);
     }
 }

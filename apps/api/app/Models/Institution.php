@@ -23,6 +23,16 @@ class Institution extends Model
     use HasContentStatus, HasFactory, HasTranslations, LogsContentChanges;
 
     /**
+     * The accounts that speak for it (`institution_accounts`, ADR 0030).
+     *
+     * @return BelongsToMany<User, $this>
+     */
+    public function accounts(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'institution_accounts')->withTimestamps();
+    }
+
+    /**
      * Stored as {"pt": …, "en": …, "fr": …}; a missing language falls back to Portuguese.
      *
      * @var list<string>

@@ -279,6 +279,7 @@ O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md):
   - [x] publicações curtas por carreira, moderadas antes de saírem; aparecem na página da carreira (2/12/2026);
   - [x] sessões em grupo com agenda: o mentor propõe, a equipa marca com a chamada do Kayé, as pessoas inscrevem-se em `/sessoes` e recebem lembretes (2/12/2026).
 - **Instituições** (e anúncios de terceiros por ligação externa, numa área "Formações e ofertas" fora das recomendações, ADR 0030):
+  - [x] contas de instituição ligadas pela equipa e anúncios moderados com ligação externa, de instituições e de mentores (API, 2/12/2026; faltam os ecrãs);
   - reclamam a sua página e atualizam cursos e preços;
   - o aluno apresenta um código de referência Kayé na matrícula;
   - o conteúdo pago aparece sempre marcado "Patrocinado" e fica fora da fórmula de recomendação.

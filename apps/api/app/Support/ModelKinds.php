@@ -88,6 +88,7 @@ final class ModelKinds
         Models\SimulationProposal::class => MentorWorkPolicy::class,
         Models\MentorPost::class => MentorWorkPolicy::class,
         Models\GroupSession::class => MentorWorkPolicy::class,
+        Models\Ad::class => MentorWorkPolicy::class,
         Models\AiTask::class => AiTaskPolicy::class,
     ];
 }
