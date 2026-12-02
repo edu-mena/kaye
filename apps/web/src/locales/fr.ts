@@ -3396,7 +3396,7 @@ export const fr: Messages = {
     back: 'Retour',
     gone: 'Cet entretien a déjà été évalué par un autre mentor ou n’est plus disponible.',
     minorNote:
-      'Cette personne a moins de 18 ans et son tuteur est au courant. Sois respectueux et parle seulement de ses réponses.',
+      'Cette personne a moins de 18 ans et son tuteur est au courant. Sois respectueux et parle seulement de ses réponses. L’équipe de Kayé lit ton évaluation avant que la personne la voie.',
     answers: 'Les réponses',
     noAnswer: 'Pas de réponse.',
     seconds_one: '{{count}} seconde',
@@ -3414,6 +3414,8 @@ export const fr: Messages = {
     send: 'Envoyer l’évaluation',
     sending: 'Envoi…',
     alreadyTaken: 'Un autre mentor a été plus rapide : cet entretien a déjà une évaluation.',
+    refused:
+      'Kayé n’accepte pas ce commentaire : retire les contacts, les liens, les numéros de téléphone et les mots offensants.',
     sendFailed: 'Impossible d’envoyer. Réessaie.',
     kind: 'Quoi évaluer',
     kindInterview: 'Entretiens',

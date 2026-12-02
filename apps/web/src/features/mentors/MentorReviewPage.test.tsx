@@ -153,6 +153,22 @@ describe('MentorReviewPage', () => {
     expect(await screen.findByText('Não foi possível enviar. Tenta outra vez.')).toBeInTheDocument()
   })
 
+  it('says the filter refused the comment, and keeps the text to be changed', async () => {
+    server({ post: 422 })
+    renderWithApp(<MentorReviewPage />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Ler e rever' }))
+    await userEvent.click(await screen.findByRole('button', { name: '4' }))
+    await userEvent.type(
+      screen.getByLabelText('O teu comentário'),
+      'Escreve-me para ana@gmail.com e falamos disto.',
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Enviar revisão' }))
+    expect(await screen.findByText(/não aceita este comentário/)).toBeInTheDocument()
+    expect(screen.getByLabelText('O teu comentário')).toHaveValue(
+      'Escreve-me para ana@gmail.com e falamos disto.',
+    )
+  })
+
   it('tells when the practice is gone and goes back to the queue', async () => {
     server({ detail: null })
     renderWithApp(<MentorReviewPage />)
@@ -167,6 +183,7 @@ describe('MentorReviewPage', () => {
     renderWithApp(<MentorReviewPage />)
     await userEvent.click(await screen.findByRole('button', { name: 'Ler e rever' }))
     expect(await screen.findByText(/menos de 18 anos e o encarregado de educação sabe/)).toBeInTheDocument()
+    expect(screen.getByText(/A equipa do Kayé lê a tua revisão antes de a pessoa a ver/)).toBeInTheDocument()
     expect(screen.getByText(/Não peças contactos nem dados pessoais/)).toBeInTheDocument()
   })
 })

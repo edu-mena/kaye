@@ -120,6 +120,8 @@ Cada modelo tem uma *policy*, escolhida pelo tipo de dados em `App\Support\Model
 
 **O que o mentor vê das entrevistas** (`MentorReviewController`): só as das profissões a que está ligado e ainda por rever; de cada pessoa o primeiro nome, se é menor e as respostas, nunca o contacto, o ano de nascimento, a província nem o nome completo. Um menor só chega à fila com o encarregado informado (sem ano de nascimento conta como menor). A primeira revisão ganha e fica no registo `mentor` da auditoria, só com os ids; o texto da revisão não vai para o registo. A pessoa lê a revisão com o `id` que recebeu ao enviar.
 
+**Moderação das revisões** ([ADR 0030](decisoes/0030-mentores-contribuem.md)): o comentário do mentor passa pelo filtro automático dos comentários (contactos, ligações, telefones, palavrões; um intervalo de anos como "2024-2026" não conta como telefone) e é recusado antes de ser guardado, com a razão e nunca a parte que bateu. A revisão de um trabalho de **menor** entra retida (`held`): a pessoa só a lê depois de alguém com `people.view` a aprovar em "Revisões de entrevistas" ou "Revisões de CVs" (Moderação); as de adultos ficam visíveis logo, e a equipa pode tirar qualquer uma ("Tirar e voltar à fila": apaga a revisão e o trabalho volta à fila de outro mentor). Abrir, aprovar e tirar ficam na auditoria só com os ids.
+
 **CVs** (`CvSubmissionController`, `MentorCvReviewController`): as mesmas regras, e ainda menos dados. O servidor guarda o CV cifrado **sem o contacto, sem as ligações e só com o primeiro nome**, e não guarda nenhum contacto da pessoa: ela volta à app com o `id`. O mentor lê o texto do CV (a experiência traz os nomes dos sítios onde trabalhou, porque é o que se revê) e nada mais. Apaga-se aos 12 meses.
 
 ## Auditoria

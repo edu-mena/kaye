@@ -3333,7 +3333,7 @@ export const en: Messages = {
     back: 'Back',
     gone: 'This interview was already reviewed by another mentor or is no longer available.',
     minorNote:
-      'This person is under 18 and their guardian knows. Be respectful and talk only about what they answered.',
+      'This person is under 18 and their guardian knows. Be respectful and talk only about what they answered. The Kayé team reads your review before the person sees it.',
     answers: 'The answers',
     noAnswer: 'No answer.',
     seconds_one: '{{count}} second',
@@ -3350,6 +3350,8 @@ export const en: Messages = {
     send: 'Send review',
     sending: 'Sending…',
     alreadyTaken: 'Another mentor was faster: this interview already has a review.',
+    refused:
+      'Kayé does not accept this comment: take out contacts, links, phone numbers and offensive words.',
     sendFailed: 'It could not be sent. Try again.',
     kind: 'What to review',
     kindInterview: 'Interviews',
