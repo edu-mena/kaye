@@ -116,6 +116,8 @@ No painel ([design.md](design.md#painel-de-administração-admin)), cada página
 
 Cada modelo tem uma *policy*, escolhida pelo tipo de dados em `App\Support\ModelKinds`: `ContentPolicy` (catálogo), `PersonalDataPolicy` (dados de uma pessoa: só se veem, nunca se editam no painel), e `MessagePolicy`, `CommentPolicy`, `UserPolicy`. O `StaffPermissionsTest` falha se aparecer um modelo sem lista ou sem *policy*.
 
+**Mentor** ([ADR 0030](decisoes/0030-mentores-contribuem.md)) não é um papel da equipa: não está em `StaffRole`, não abre o painel (`isStaff()` é falso e o `canAccessPanel` recusa) e não tem permissões `spatie`. É uma conta que a equipa liga, com `staff.manage`, a um mentor publicado (`mentor_accounts`). O acesso (`User::mentorProfile()`, middleware `mentor`) exige as três condições ao mesmo tempo: ligação, mentor publicado e conta de maior de 18 anos (sem ano de nascimento, falha). Tirar o mentor da lista ou desligar a conta corta o acesso no pedido seguinte. Ligar e desligar ficam na auditoria, só com o id da conta.
+
 ## Auditoria
 
 Tudo em `activity_log` (`spatie/laravel-activitylog`), guardado um ano (`activitylog:clean`, diário).
