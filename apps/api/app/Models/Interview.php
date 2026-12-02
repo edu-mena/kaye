@@ -3,11 +3,10 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToUser;
+use App\Models\Concerns\SentForReview;
 use Database\Factories\InterviewFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
@@ -22,7 +21,6 @@ use Illuminate\Support\Carbon;
  * @property ?string $career_name
  * @property string $locale
  * @property Carbon $started_at
- * @property array<string, mixed> $candidate
  * @property list<array<string, mixed>> $answers
  * @property string $status
  * @property Carbon $created_at
@@ -31,9 +29,7 @@ use Illuminate\Support\Carbon;
 class Interview extends Model
 {
     /** @use HasFactory<InterviewFactory> */
-    use BelongsToUser, HasFactory, MassPrunable;
-
-    public const KEPT_MONTHS = 12;
+    use BelongsToUser, HasFactory, SentForReview;
 
     protected $attributes = [
         'status' => 'received',
@@ -60,21 +56,5 @@ class Interview extends Model
     public function review(): HasOne
     {
         return $this->hasOne(InterviewReview::class);
-    }
-
-    /** Under 18 when sent. Without a birth year it counts as a minor: the rules fail closed. */
-    public function candidateIsMinor(): bool
-    {
-        $year = $this->candidate['birthYear'] ?? null;
-
-        return ! is_int($year) || now()->year - $year < User::ADULT_AGE;
-    }
-
-    /**
-     * @return Builder<self>
-     */
-    public function prunable(): Builder
-    {
-        return self::query()->where('created_at', '<', now()->subMonths(self::KEPT_MONTHS));
     }
 }

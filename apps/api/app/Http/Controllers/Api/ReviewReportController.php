@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\CvReview;
+use App\Models\Bases\MentorReview;
 use App\Models\CvSubmission;
 use App\Models\Interview;
 use App\Models\InterviewReview;
@@ -36,7 +36,7 @@ class ReviewReportController extends Controller
         return $this->report($request, $review);
     }
 
-    private function report(Request $request, InterviewReview|CvReview|null $review): JsonResponse
+    private function report(Request $request, ?MentorReview $review): JsonResponse
     {
         if ($review === null) {
             return Submission::json(['error' => 'not_found'], 404);

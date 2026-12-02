@@ -6,8 +6,9 @@ import { Button } from '../../components/ui/Button'
 import { CheckboxField, SelectField, TextAreaField, TextField } from '../../components/ui/Field'
 import { Panel } from '../../components/ui/Panel'
 import { MentorWorkList } from './MentorWorkList'
+import { useCareerName } from './useCareerName'
+import { WorkFormFooter } from './WorkFormFooter'
 import { listSimulationProposals, sendSimulationProposal } from '../../data/mentor'
-import { useCareers } from '../../data/queries'
 import {
   clearDraft,
   draftProblems,
@@ -25,7 +26,6 @@ import {
   type SimulationDraft,
   type StepKind,
 } from '../../domain/simulationDraft'
-import { ApiError } from '../../lib/api'
 
 const STEP_KINDS: StepKind[] = ['course', 'academy', 'internship']
 
@@ -37,8 +37,7 @@ const STEP_KINDS: StepKind[] = ['course', 'academy', 'internship']
 export function MentorSimulations({ careers }: { careers: string[] }) {
   const [writing, setWriting] = useState(false)
   const proposals = useQuery({ queryKey: ['mentor', 'simulations'], queryFn: listSimulationProposals })
-  const { data: catalogue = [] } = useCareers()
-  const nameOf = (slug: string) => catalogue.find((career) => career.slug === slug)?.name ?? slug
+  const nameOf = useCareerName()
 
   if (writing) {
     return (
@@ -80,7 +79,6 @@ function ProposalForm({ careers, onDone }: { careers: Option[]; onDone: () => vo
       onDone()
     },
   })
-  const status = send.error instanceof ApiError ? send.error.status : 0
   const change = (patch: Partial<SimulationDraft>) => setDraft((current) => ({ ...current, ...patch }))
   const setMoment = (index: number, patch: Partial<DraftMoment>) =>
     change({ moments: draft.moments.map((moment, at) => (at === index ? { ...moment, ...patch } : moment)) })
@@ -260,31 +258,18 @@ function ProposalForm({ careers, onDone }: { careers: Option[]; onDone: () => vo
         </div>
       </Panel>
 
-      <p className="text-xs font-light text-muted">{t('mentorSim.rules')}</p>
       {tried && problems.length > 0 && (
         <p role="alert" className="text-sm font-normal text-coral">
           {t('mentorSim.fixFirst', { count: problems.length })}
         </p>
       )}
-      {send.isError && (
-        <p className="text-sm font-normal text-coral">
-          {t(
-            status === 422
-              ? 'mentorSim.refused'
-              : status === 409
-                ? 'mentorSim.tooMany'
-                : 'mentorSim.sendFailed',
-          )}
-        </p>
-      )}
-      <div className="flex flex-wrap gap-3">
-        <Button type="submit" disabled={send.isPending}>
-          {t(send.isPending ? 'mentorSim.sending' : 'mentorSim.send')}
-        </Button>
-        <Button type="button" variant="ghost" onClick={onDone} disabled={send.isPending}>
-          {t('mentorSim.cancel')}
-        </Button>
-      </div>
+      <WorkFormFooter
+        rules={t('mentorSim.rules')}
+        error={send.error}
+        tooMany={t('mentorSim.tooMany')}
+        pending={send.isPending}
+        onCancel={onDone}
+      />
     </form>
   )
 }

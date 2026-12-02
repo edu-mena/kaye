@@ -1,13 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '../../components/ui/Button'
 import { SelectField, TextAreaField, TextField } from '../../components/ui/Field'
 import { Panel } from '../../components/ui/Panel'
 import { listMyAds, sendAd, type Advertiser } from '../../data/ads'
 import { useCareers } from '../../data/queries'
-import { ApiError } from '../../lib/api'
 import { MentorWorkList } from '../mentors/MentorWorkList'
+import { useCareerName } from '../mentors/useCareerName'
+import { WorkFormFooter } from '../mentors/WorkFormFooter'
 
 /** What the server takes (WritesAds). */
 const TITLE = { min: 5, max: 100 }
@@ -27,7 +27,7 @@ export function MyAds({ by, careers }: { by: Advertiser; careers?: string[] }) {
   const [writing, setWriting] = useState(false)
   const ads = useQuery({ queryKey: ['my-ads', by], queryFn: () => listMyAds(by) })
   const { data: catalogue = [] } = useCareers()
-  const nameOf = (slug: string) => catalogue.find((career) => career.slug === slug)?.name ?? slug
+  const nameOf = useCareerName()
   const options = (careers ?? catalogue.filter((career) => career.detailed).map((career) => career.slug))
     .map((slug) => ({ value: slug, label: nameOf(slug) }))
     .toSorted((a, b) => a.label.localeCompare(b.label))
@@ -83,7 +83,6 @@ function AdForm({ by, careers, onDone }: AdFormProps) {
       onDone()
     },
   })
-  const status = send.error instanceof ApiError ? send.error.status : 0
 
   return (
     <Panel id="ad-write" icon="megaphone" title={t('ads.write')} className="mt-6">
@@ -137,20 +136,14 @@ function AdForm({ by, careers, onDone }: AdFormProps) {
           error={tried && !ok.endsOn ? t('ads.endsOnRange', { days: MAX_DAYS }) : null}
           onChange={(event) => setEndsOn(event.target.value)}
         />
-        <p className="text-xs font-light text-muted">{t('ads.rules')}</p>
-        {send.isError && (
-          <p className="text-sm font-normal text-coral">
-            {t(status === 422 ? 'ads.refused' : status === 409 ? 'ads.tooMany' : 'mentorSim.sendFailed')}
-          </p>
-        )}
-        <div className="flex flex-wrap gap-3">
-          <Button type="submit" disabled={send.isPending}>
-            {t(send.isPending ? 'mentorSim.sending' : 'mentorSim.send')}
-          </Button>
-          <Button type="button" variant="ghost" onClick={onDone} disabled={send.isPending}>
-            {t('mentorSim.cancel')}
-          </Button>
-        </div>
+        <WorkFormFooter
+          rules={t('ads.rules')}
+          error={send.error}
+          tooMany={t('ads.tooMany')}
+          refused={t('ads.refused')}
+          pending={send.isPending}
+          onCancel={onDone}
+        />
       </form>
     </Panel>
   )

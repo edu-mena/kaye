@@ -1,6 +1,7 @@
 import { seeded, type Random } from '../../../domain/daily'
 import { choice, decision, fill, order, output } from '../../../domain/exercises/build'
 import type { Exercise } from '../../../domain/exercises/types'
+import { topicUnit } from '../topicUnit'
 import type { Block, ChoiceItem, UnitContent } from '../types'
 import { TOPICS } from './topics'
 
@@ -99,33 +100,17 @@ export function defineTopic(spec: TopicSpec): UnitContent {
   const meta = TOPICS.find((topic) => topic.id === spec.id)
   if (!meta) throw new Error(`Unknown topic ${spec.id}`)
   const bank = spec.exercises.map((build, at) => exercise(spec.id, at + 1, build))
-  return {
-    lessons: [
-      {
-        id: 'l1',
-        title: meta.title,
-        estimatedMinutes: 5,
-        blocks: [
-          { type: 'text', title: meta.title, body: spec.intro },
-          { type: 'rule', title: 'Regra', body: spec.rule },
-          { type: 'code', language: 'Python', caption: spec.code.caption, code: spec.code.lines.join('\n') },
-          ...(spec.extra ?? []),
-          ...bank
-            .slice(0, 5)
-            .map((make, at): Block => ({ type: 'practice', id: `${spec.id}-p${at + 1}`, make })),
-          { type: 'summary', points: spec.points },
-        ],
-      },
+  return topicUnit({
+    id: spec.id,
+    title: meta.title,
+    intro: spec.intro,
+    rule: spec.rule,
+    blocks: [
+      { type: 'code', language: 'Python', caption: spec.code.caption, code: spec.code.lines.join('\n') },
+      ...(spec.extra ?? []),
     ],
-    review: [
-      {
-        type: 'exercise',
-        id: `${spec.id}-r`,
-        kind: 'choice',
-        instruction: 'Escolhe a resposta certa.',
-        items: spec.quiz,
-      },
-    ],
+    points: spec.points,
+    quiz: spec.quiz,
     bank,
-  }
+  })
 }
