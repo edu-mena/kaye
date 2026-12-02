@@ -7,6 +7,7 @@ use App\Models\Interview;
 use App\Models\InterviewReview;
 use App\Models\Mentor;
 use App\Support\AuditLog;
+use App\Support\CommentFilter;
 use App\Support\Submission;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -54,6 +55,11 @@ class MentorReviewController extends Controller
 
         $score = $request->integer('score');
         $comment = $request->string('comment')->trim()->toString();
+        // No contacts, links or swearing: the person must not be taken out of the app, nor insulted.
+        $reason = CommentFilter::refusal($comment, InterviewReview::MAX_COMMENT);
+        if ($reason !== null) {
+            return Submission::json(['error' => 'comment_refused', 'reason' => $reason], 422);
+        }
 
         $review = DB::transaction(function () use ($interview, $mentor, $score, $comment, $user): ?InterviewReview {
             // The status check and the change are one statement: two mentors cannot both take it.
@@ -70,6 +76,8 @@ class MentorReviewController extends Controller
                 'mentor_role' => $mentor->role,
                 'score' => $score,
                 'comment' => $comment,
+                // A minor's work is read by the team before the person sees what the mentor wrote.
+                'moderation' => $interview->candidateIsMinor() ? InterviewReview::HELD : InterviewReview::VISIBLE,
             ]);
         });
         if ($review === null) {

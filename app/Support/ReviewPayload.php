@@ -16,7 +16,8 @@ final class ReviewPayload
      */
     public static function of(InterviewReview|CvReview|null $review): array
     {
-        if ($review === null) {
+        // A review the team still holds is not there yet for the person.
+        if ($review === null || $review->moderation !== InterviewReview::VISIBLE) {
             return ['status' => 'pending', 'review' => null];
         }
 
