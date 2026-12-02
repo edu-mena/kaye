@@ -3632,6 +3632,8 @@ export const fr: Messages = {
     send: 'Envoyer à l’équipe',
     sending: 'Envoi…',
     cancel: 'Annuler',
+    startOver: 'Recommencer',
+    resumed: 'Tu reprends là où tu t’étais arrêté : le brouillon a été gardé sur cet appareil.',
   },
   cvReview: {
     title: 'Demander l’avis d’un mentor',

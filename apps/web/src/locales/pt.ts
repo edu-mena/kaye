@@ -3564,6 +3564,8 @@ export const pt = {
     send: 'Enviar para a equipa',
     sending: 'A enviar…',
     cancel: 'Cancelar',
+    startOver: 'Começar de novo',
+    resumed: 'Continuas de onde ficaste: o rascunho ficou guardado neste aparelho.',
   },
   cvReview: {
     title: 'Pedir revisão a um mentor',
