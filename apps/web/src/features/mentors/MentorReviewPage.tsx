@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../../components/icons'
 import { Button } from '../../components/ui/Button'
@@ -9,22 +9,47 @@ import { TextAreaField } from '../../components/ui/Field'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { Panel } from '../../components/ui/Panel'
 import { Segmented } from '../../components/ui/Segmented'
-import { getReview, listReviews, sendReview, type ReviewItem } from '../../data/mentor'
+import {
+  getCvDetail,
+  getReview,
+  listCvReviews,
+  listReviews,
+  sendCvReview,
+  sendReview,
+  type CvEntryText,
+  type CvText,
+  type ReviewInput,
+} from '../../data/mentor'
 import { ApiError } from '../../lib/api'
 import { useIsMentor } from './useIsMentor'
 
-/** The shortest and longest comment the server takes (InterviewReview). */
+/** The shortest and longest comment the server takes (InterviewReview, CvReview). */
 const MIN_COMMENT = 20
 const MAX_COMMENT = 2000
 const SCORES = ['1', '2', '3', '4', '5'] as const
 
+type Kind = 'interview' | 'cv'
+
+/** What the two queues share: who, which profession, when. */
+type QueueItem = {
+  id: string
+  career: { name: string | null }
+  area?: string
+  sentAt: string
+  firstName: string
+  minor: boolean
+  answered?: number
+}
+
 /**
- * "Revisões" (/mentor/revisoes), for the mentors the team linked (ADR 0030): the interview practices of their
- * professions waiting for a review. Of each person the mentor sees the first name and the answers, nothing else.
+ * "Revisões" (/mentor/revisoes), for the mentors the team linked (ADR 0030): the interview practices and the CVs of
+ * their professions waiting for a review. Of each person the mentor sees the first name and what they wrote, nothing
+ * else.
  */
 export default function MentorReviewPage() {
   const { t } = useTranslation()
   const { isMentor, isPending } = useIsMentor()
+  const [kind, setKind] = useState<Kind>('interview')
   const [openId, setOpenId] = useState<string | null>(null)
 
   return (
@@ -35,18 +60,41 @@ export default function MentorReviewPage() {
           <Icon name="lock" className="mt-0.5 size-5 shrink-0" />
           <p className="text-sm font-light text-copy">{t('mentorReview.notMentor')}</p>
         </Card>
-      ) : openId ? (
-        <Review id={openId} onBack={() => setOpenId(null)} />
       ) : (
-        <Queue onOpen={setOpenId} />
+        <>
+          {!openId && (
+            <Segmented
+              label={t('mentorReview.kind')}
+              className="mt-6"
+              value={kind}
+              onChange={(value) => value && setKind(value)}
+              options={[
+                { value: 'interview', label: t('mentorReview.kindInterview') },
+                { value: 'cv', label: t('mentorReview.kindCv') },
+              ]}
+            />
+          )}
+          {openId ? (
+            kind === 'cv' ? (
+              <CvReview id={openId} onBack={() => setOpenId(null)} />
+            ) : (
+              <InterviewReview id={openId} onBack={() => setOpenId(null)} />
+            )
+          ) : (
+            <Queue kind={kind} onOpen={setOpenId} />
+          )}
+        </>
       )}
     </>
   )
 }
 
-function Queue({ onOpen }: { onOpen: (id: string) => void }) {
+function Queue({ kind, onOpen }: { kind: Kind; onOpen: (id: string) => void }) {
   const { t, i18n } = useTranslation()
-  const queue = useQuery({ queryKey: ['mentor', 'reviews'], queryFn: listReviews })
+  const queue = useQuery<QueueItem[]>({
+    queryKey: ['mentor', 'queue', kind],
+    queryFn: kind === 'cv' ? listCvReviews : listReviews,
+  })
 
   if (queue.isPending) return null
   if (queue.isError)
@@ -55,13 +103,15 @@ function Queue({ onOpen }: { onOpen: (id: string) => void }) {
     return (
       <Card tone="gray" className="mt-6 flex items-start gap-3">
         <Icon name="check" className="mt-0.5 size-5 shrink-0" />
-        <p className="text-sm font-light text-copy">{t('mentorReview.empty')}</p>
+        <p className="text-sm font-light text-copy">
+          {t(kind === 'cv' ? 'mentorReview.emptyCv' : 'mentorReview.empty')}
+        </p>
       </Card>
     )
   }
   return (
     <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-      {queue.data.map((item: ReviewItem) => (
+      {queue.data.map((item) => (
         <li key={item.id}>
           <Card className="flex h-full flex-col gap-2">
             <div className="flex flex-wrap items-center gap-2">
@@ -69,7 +119,9 @@ function Queue({ onOpen }: { onOpen: (id: string) => void }) {
               {item.minor && <Chip tone="gold">{t('mentorReview.minor')}</Chip>}
             </div>
             <p className="text-sm font-light text-copy">
-              {t('mentorReview.from', { name: item.firstName, count: item.answered })}
+              {kind === 'cv'
+                ? t('mentorReview.fromCv', { name: item.firstName })
+                : t('mentorReview.from', { name: item.firstName, count: item.answered })}
             </p>
             <p className="text-xs font-light text-muted">
               {new Date(item.sentAt).toLocaleDateString(i18n.language)}
@@ -84,25 +136,19 @@ function Queue({ onOpen }: { onOpen: (id: string) => void }) {
   )
 }
 
-function Review({ id, onBack }: { id: string; onBack: () => void }) {
+/** The page of one waiting item: loading, gone (taken by someone else), or what to read and the form. */
+function Detail<T extends QueueItem>({
+  query,
+  onBack,
+  children,
+}: {
+  query: { isPending: boolean; isError: boolean; data: T | null | undefined }
+  onBack: () => void
+  children: (item: T) => ReactNode
+}) {
   const { t } = useTranslation()
-  const queryClient = useQueryClient()
-  const detail = useQuery({ queryKey: ['mentor', 'reviews', id], queryFn: () => getReview(id) })
-  const [score, setScore] = useState<(typeof SCORES)[number] | null>(null)
-  const [comment, setComment] = useState('')
-  const [tried, setTried] = useState(false)
-  const send = useMutation({
-    mutationFn: () => sendReview(id, { score: Number(score), comment: comment.trim() }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['mentor', 'reviews'] })
-      onBack()
-    },
-  })
-  const taken = send.error instanceof ApiError && (send.error.status === 409 || send.error.status === 404)
-  const valid = score !== null && comment.trim().length >= MIN_COMMENT
-
-  if (detail.isPending) return null
-  if (detail.data === null || detail.isError) {
+  if (query.isPending) return null
+  if (!query.data || query.isError) {
     return (
       <div className="mt-6 space-y-4">
         <p className="text-sm font-normal text-coral">{t('mentorReview.gone')}</p>
@@ -112,82 +158,194 @@ function Review({ id, onBack }: { id: string; onBack: () => void }) {
       </div>
     )
   }
-  const interview = detail.data
+  return <div className="mt-6 space-y-4">{children(query.data)}</div>
+}
+
+function InterviewReview({ id, onBack }: { id: string; onBack: () => void }) {
+  const { t } = useTranslation()
+  const detail = useQuery({ queryKey: ['mentor', 'detail', 'interview', id], queryFn: () => getReview(id) })
 
   return (
-    <div className="mt-6 space-y-4">
-      <Panel id="review-who" icon="user" title={interview.career.name ?? interview.area}>
-        <p className="text-sm font-light text-copy">
-          {t('mentorReview.from', { name: interview.firstName, count: interview.answered })}
-        </p>
-        {interview.minor && (
-          <p className="mt-2 text-sm font-light text-copy">{t('mentorReview.minorNote')}</p>
-        )}
-      </Panel>
-      <Panel id="review-answers" icon="message" title={t('mentorReview.answers')}>
-        <ol className="space-y-4">
-          {interview.answers.map((answer) => (
-            <li key={answer.question}>
-              <p className="text-sm font-semibold text-night">{answer.question}</p>
-              <p className="mt-1 text-sm font-light whitespace-pre-wrap text-copy">
-                {answer.answer || t('mentorReview.noAnswer')}
-              </p>
-              <p className="mt-1 text-xs font-light text-muted">
-                {t('mentorReview.seconds', { count: answer.seconds })}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </Panel>
-      <Panel id="review-write" icon="check" title={t('mentorReview.writeTitle')}>
-        <form
-          noValidate
-          className="space-y-4"
-          onSubmit={(event) => {
-            event.preventDefault()
-            setTried(true)
-            if (valid) send.mutate()
-          }}
-        >
-          <Segmented
-            label={t('mentorReview.score')}
-            options={SCORES.map((value) => ({ value, label: t('mentorReview.scoreOption', { value }) }))}
-            value={score}
-            onChange={setScore}
-            wrap
+    <Detail query={detail} onBack={onBack}>
+      {(interview) => (
+        <>
+          <Who
+            item={interview}
+            text={t('mentorReview.from', { name: interview.firstName, count: interview.answered })}
           />
-          {tried && score === null && (
-            <p className="text-sm font-normal text-coral">{t('mentorReview.scoreRequired')}</p>
-          )}
-          <TextAreaField
-            label={t('mentorReview.comment')}
-            hint={t('mentorReview.commentHint', { min: MIN_COMMENT })}
-            value={comment}
-            maxLength={MAX_COMMENT}
-            rows={6}
-            error={
-              tried && comment.trim().length < MIN_COMMENT
-                ? t('mentorReview.commentShort', { min: MIN_COMMENT })
-                : null
-            }
-            onChange={(event) => setComment(event.target.value)}
-          />
-          <p className="text-xs font-light text-muted">{t('mentorReview.rules')}</p>
-          {send.isError && (
-            <p className="text-sm font-normal text-coral">
-              {t(taken ? 'mentorReview.alreadyTaken' : 'mentorReview.sendFailed')}
-            </p>
-          )}
-          <div className="flex flex-wrap gap-3">
-            <Button type="submit" disabled={send.isPending}>
-              {t(send.isPending ? 'mentorReview.sending' : 'mentorReview.send')}
-            </Button>
-            <Button type="button" variant="ghost" onClick={onBack} disabled={send.isPending}>
-              {t('mentorReview.back')}
-            </Button>
-          </div>
-        </form>
-      </Panel>
+          <Panel id="review-answers" icon="message" title={t('mentorReview.answers')}>
+            <ol className="space-y-4">
+              {interview.answers.map((answer) => (
+                <li key={answer.question}>
+                  <p className="text-sm font-semibold text-night">{answer.question}</p>
+                  <p className="mt-1 text-sm font-light whitespace-pre-wrap text-copy">
+                    {answer.answer || t('mentorReview.noAnswer')}
+                  </p>
+                  <p className="mt-1 text-xs font-light text-muted">
+                    {t('mentorReview.seconds', { count: answer.seconds })}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </Panel>
+          <ReviewForm send={(input) => sendReview(id, input)} kind="interview" onBack={onBack} />
+        </>
+      )}
+    </Detail>
+  )
+}
+
+function CvReview({ id, onBack }: { id: string; onBack: () => void }) {
+  const { t } = useTranslation()
+  const detail = useQuery({ queryKey: ['mentor', 'detail', 'cv', id], queryFn: () => getCvDetail(id) })
+
+  return (
+    <Detail query={detail} onBack={onBack}>
+      {(item) => (
+        <>
+          <Who item={item} text={t('mentorReview.fromCv', { name: item.firstName })} />
+          <Panel id="review-cv" icon="document" title={t('mentorReview.theCv')}>
+            <CvView cv={item.cv} />
+          </Panel>
+          <ReviewForm send={(input) => sendCvReview(id, input)} kind="cv" onBack={onBack} />
+        </>
+      )}
+    </Detail>
+  )
+}
+
+function Who({ item, text }: { item: QueueItem; text: string }) {
+  const { t } = useTranslation()
+  return (
+    <Panel id="review-who" icon="user" title={item.career.name ?? item.area ?? ''}>
+      <p className="text-sm font-light text-copy">{text}</p>
+      {item.minor && <p className="mt-2 text-sm font-light text-copy">{t('mentorReview.minorNote')}</p>}
+    </Panel>
+  )
+}
+
+const CV_ENTRY_SECTIONS = ['experience', 'education', 'projects', 'certifications'] as const
+
+/** The CV as plain text, section by section: what the mentor reviews, in the order a recruiter reads it. */
+function CvView({ cv }: { cv: CvText }) {
+  const { t } = useTranslation()
+  return (
+    <div className="space-y-4 text-sm font-light text-copy">
+      {cv.headline && <p className="text-base font-semibold text-night">{cv.headline}</p>}
+      {cv.summary && (
+        <CvBlock title={t('mentorReview.cvSummary')}>
+          {<p className="whitespace-pre-wrap">{cv.summary}</p>}
+        </CvBlock>
+      )}
+      {CV_ENTRY_SECTIONS.map((section) =>
+        cv[section].length > 0 ? (
+          <CvBlock key={section} title={t(`mentorReview.cv_${section}`)}>
+            <ul className="space-y-3">
+              {cv[section].map((entry: CvEntryText) => (
+                <li key={`${entry.title}|${entry.place}|${entry.period}`}>
+                  <p className="font-normal text-night">
+                    {[entry.title, entry.place].filter(Boolean).join(' · ')}
+                  </p>
+                  {entry.period && <p className="text-xs text-muted">{entry.period}</p>}
+                  {entry.description && <p className="mt-1 whitespace-pre-wrap">{entry.description}</p>}
+                </li>
+              ))}
+            </ul>
+          </CvBlock>
+        ) : null,
+      )}
+      {cv.skills.length > 0 && <CvBlock title={t('mentorReview.cv_skills')}>{cv.skills.join(', ')}</CvBlock>}
+      {cv.languages.length > 0 && (
+        <CvBlock title={t('mentorReview.cv_languages')}>{cv.languages.join(', ')}</CvBlock>
+      )}
     </div>
+  )
+}
+
+function CvBlock({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section>
+      <h3 className="text-xs font-semibold tracking-wide text-muted uppercase">{title}</h3>
+      <div className="mt-1">{children}</div>
+    </section>
+  )
+}
+
+/** The score and the comment, the same for an interview and a CV. */
+function ReviewForm({
+  send,
+  kind,
+  onBack,
+}: {
+  send: (input: ReviewInput) => Promise<unknown>
+  kind: Kind
+  onBack: () => void
+}) {
+  const { t } = useTranslation()
+  const queryClient = useQueryClient()
+  const [score, setScore] = useState<(typeof SCORES)[number] | null>(null)
+  const [comment, setComment] = useState('')
+  const [tried, setTried] = useState(false)
+  const mutation = useMutation({
+    mutationFn: () => send({ score: Number(score), comment: comment.trim() }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['mentor', 'queue', kind] })
+      onBack()
+    },
+  })
+  const taken =
+    mutation.error instanceof ApiError && (mutation.error.status === 409 || mutation.error.status === 404)
+  const valid = score !== null && comment.trim().length >= MIN_COMMENT
+
+  return (
+    <Panel id="review-write" icon="check" title={t('mentorReview.writeTitle')}>
+      <form
+        noValidate
+        className="space-y-4"
+        onSubmit={(event) => {
+          event.preventDefault()
+          setTried(true)
+          if (valid) mutation.mutate()
+        }}
+      >
+        <Segmented
+          label={t('mentorReview.score')}
+          options={SCORES.map((value) => ({ value, label: t('mentorReview.scoreOption', { value }) }))}
+          value={score}
+          onChange={setScore}
+          wrap
+        />
+        {tried && score === null && (
+          <p className="text-sm font-normal text-coral">{t('mentorReview.scoreRequired')}</p>
+        )}
+        <TextAreaField
+          label={t('mentorReview.comment')}
+          hint={t('mentorReview.commentHint', { min: MIN_COMMENT })}
+          value={comment}
+          maxLength={MAX_COMMENT}
+          rows={6}
+          error={
+            tried && comment.trim().length < MIN_COMMENT
+              ? t('mentorReview.commentShort', { min: MIN_COMMENT })
+              : null
+          }
+          onChange={(event) => setComment(event.target.value)}
+        />
+        <p className="text-xs font-light text-muted">{t('mentorReview.rules')}</p>
+        {mutation.isError && (
+          <p className="text-sm font-normal text-coral">
+            {t(taken ? 'mentorReview.alreadyTaken' : 'mentorReview.sendFailed')}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-3">
+          <Button type="submit" disabled={mutation.isPending}>
+            {t(mutation.isPending ? 'mentorReview.sending' : 'mentorReview.send')}
+          </Button>
+          <Button type="button" variant="ghost" onClick={onBack} disabled={mutation.isPending}>
+            {t('mentorReview.back')}
+          </Button>
+        </div>
+      </form>
+    </Panel>
   )
 }

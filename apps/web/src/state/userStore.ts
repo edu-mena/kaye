@@ -67,6 +67,9 @@ export type InterviewResult = {
   id?: string
 }
 
+/** A CV sent to the mentors of a profession: the `id` the server gave reads the review (docs/mentores.md). */
+export type CvReviewResult = { at: string; id: string; career: string }
+
 /** One try at a course's final exam: the grade and the grade per unit, never the answers. */
 export type KursoExamAttempt = { at: string; score: number; units: Record<string, number> }
 
@@ -141,6 +144,8 @@ export type UserData = {
   accessExams: AccessExamResult[]
   /** Interview practice, newest first, at most MAX_INTERVIEWS. */
   interviews: InterviewResult[]
+  /** CVs sent to mentors, newest first, at most MAX_CV_REVIEWS. Optional: older copies lack it. */
+  cvReviews?: CvReviewResult[]
   /** The work-day simulations lived, newest first, one per simulation: liked or not (feeds the interest profile). */
   simulations: SimulationResult[]
   /** The topics followed on Novidades; filled at the end of onboarding, null before. */
@@ -217,6 +222,7 @@ export const MAX_HISTORY = 100
 export const MAX_SEARCHES = 6
 const MAX_PSYCHOTECH = 30
 const MAX_INTERVIEWS = 30
+const MAX_CV_REVIEWS = 10
 const MAX_ACCESS_EXAMS = 60
 const MAX_DAYS = 60
 const MAX_DISMISSED = 200
@@ -325,6 +331,7 @@ export function replaceUser(data: Partial<UserData>) {
       psychotech: next.psychotech.slice(0, MAX_PSYCHOTECH),
       accessExams: next.accessExams.slice(0, MAX_ACCESS_EXAMS),
       interviews: next.interviews.slice(0, MAX_INTERVIEWS),
+      cvReviews: next.cvReviews?.slice(0, MAX_CV_REVIEWS),
       simulations: next.simulations.slice(0, MAX_SIMULATIONS),
       activity: capDays(next.activity),
       daily: capDaily(next.daily),
@@ -626,6 +633,9 @@ export const userActions = {
   /** "Gostei / não gostei" after a simulation; answering again replaces the earlier answer. */
   rateSimulation: (result: SimulationResult) =>
     update((user) => ({ ...user, simulations: withResult(user.simulations, result) })),
+
+  addCvReview: (result: CvReviewResult) =>
+    update((user) => ({ ...user, cvReviews: [result, ...(user.cvReviews ?? [])].slice(0, MAX_CV_REVIEWS) })),
 
   addInterview: (result: InterviewResult) =>
     update((user) => ({ ...user, interviews: [result, ...user.interviews].slice(0, MAX_INTERVIEWS) })),
