@@ -3,26 +3,20 @@
 namespace App\Filament\Resources\SimulationProposals;
 
 use App\Enums\ContentStatus;
+use App\Filament\Resources\MentorWork\MentorWorkResource;
 use App\Filament\Resources\SimulationProposals\Pages\ListSimulationProposals;
 use App\Models\Agent;
 use App\Models\Mentor;
 use App\Models\Simulation;
 use App\Models\SimulationProposal;
-use App\Models\User;
 use App\Support\AuditLog;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Notifications\Notification;
-use Filament\Resources\Resource;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\SelectFilter;
-use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -34,9 +28,9 @@ use UnitEnum;
  * the mentor as its author (a reviewer publishes it, and the agent with it), or refuse it with a note the mentor
  * reads. The text never changes here: what needs changing, the editor does in the simulation.
  *
- * @extends resource<SimulationProposal>
+ * @extends MentorWorkResource<SimulationProposal>
  */
-class SimulationProposalResource extends Resource
+class SimulationProposalResource extends MentorWorkResource
 {
     protected static ?string $model = SimulationProposal::class;
 
@@ -60,78 +54,35 @@ class SimulationProposalResource extends Resource
         'logistics' => 'Logística', 'sciences' => 'Ciências',
     ];
 
-    private const STATES = [SimulationProposal::RECEIVED => 'À espera', SimulationProposal::ACCEPTED => 'Aceite', SimulationProposal::REFUSED => 'Recusada'];
-
-    public static function getNavigationBadge(): ?string
+    protected static function states(): array
     {
-        if (! static::canViewAny()) {
-            return null;
-        }
-        $waiting = SimulationProposal::query()->where('status', SimulationProposal::RECEIVED)->count();
-
-        return $waiting > 0 ? (string) $waiting : null;
+        return [SimulationProposal::RECEIVED => 'À espera', SimulationProposal::ACCEPTED => 'Aceite', SimulationProposal::REFUSED => 'Recusada'];
     }
 
-    public static function table(Table $table): Table
+    protected static function actions(): array
     {
-        return $table
-            ->defaultSort('created_at', 'desc')
-            ->modifyQueryUsing(fn (Builder $query): Builder => $query->with(['mentor:id,name,role', 'career:id,slug']))
-            ->columns([
-                TextColumn::make('created_at')->label('Recebida')->dateTime('d/m/Y H:i')->sortable(),
-                TextColumn::make('mentor.name')->label('Mentor')->searchable(),
-                TextColumn::make('career.slug')->label('Carreira'),
-                TextColumn::make('title')->label('Título')->wrap()->searchable(),
-                TextColumn::make('status')->label('Estado')->badge()->formatStateUsing(fn (string $state): string => self::STATES[$state] ?? $state),
-            ])
-            ->filters([
-                SelectFilter::make('status')->label('Estado')->options(self::STATES)->default(SimulationProposal::RECEIVED),
-            ])
-            ->recordActions([
-                Action::make('open')->label('Ler')->icon(Heroicon::Eye)
-                    ->modalHeading(fn (SimulationProposal $record): string => $record->title)
-                    ->modalWidth(Width::FourExtraLarge)
-                    ->modalSubmitAction(false)->modalCancelActionLabel('Fechar')
-                    ->authorize(fn (SimulationProposal $record): bool => Auth::user()?->can('view', $record) ?? false)
-                    ->modalContent(fn (SimulationProposal $record): View => view('filament.simulations.proposal', ['proposal' => $record])),
-                Action::make('accept')->label('Aceitar')->icon(Heroicon::Check)
-                    ->visible(fn (SimulationProposal $record): bool => $record->status === SimulationProposal::RECEIVED)
-                    ->modalDescription('Cria uma simulação em rascunho, com o mentor como autor (um agente em rascunho). Um revisor publica as duas. O texto é só em português: as outras línguas vêm depois.')
-                    ->schema([Select::make('area')->label('Área do mentor (para o agente)')->options(self::AREAS)->required()])
-                    ->authorize(fn (SimulationProposal $record): bool => Auth::user()?->can('update', $record) ?? false)
-                    ->action(function (SimulationProposal $record, array $data): void {
-                        $area = is_string($data['area'] ?? null) ? $data['area'] : '';
-                        if (! array_key_exists($area, self::AREAS)) {
-                            return;
-                        }
-                        $simulation = self::accept($record, $area);
-                        Notification::make()->title("Simulação criada em rascunho: {$simulation->slug}")->success()->send();
-                    }),
-                Action::make('refuse')->label('Recusar')->icon(Heroicon::XMark)->color('danger')
-                    ->visible(fn (SimulationProposal $record): bool => $record->status === SimulationProposal::RECEIVED)
-                    ->modalDescription('O mentor lê a nota. Diz o que falta ou muda, sem dados pessoais.')
-                    ->schema([Textarea::make('note')->label('Nota para o mentor')->required()->minLength(10)->maxLength(300)])
-                    ->authorize(fn (SimulationProposal $record): bool => Auth::user()?->can('update', $record) ?? false)
-                    ->action(function (SimulationProposal $record, array $data): void {
-                        $record->forceFill([
-                            'status' => SimulationProposal::REFUSED,
-                            'note' => is_string($data['note'] ?? null) ? trim($data['note']) : null,
-                            'reviewed_by' => self::staffId(),
-                            'reviewed_at' => now(),
-                        ])->save();
-                        AuditLog::admin('simulation_proposal_refused', $record);
-                    }),
-            ]);
-    }
-
-    public static function canCreate(): bool
-    {
-        return false;
-    }
-
-    public static function canEdit(Model $record): bool
-    {
-        return false;
+        return [
+            Action::make('open')->label('Ler')->icon(Heroicon::Eye)
+                ->modalHeading(fn (SimulationProposal $record): string => $record->title)
+                ->modalWidth(Width::FourExtraLarge)
+                ->modalSubmitAction(false)->modalCancelActionLabel('Fechar')
+                ->authorize(fn (SimulationProposal $record): bool => Auth::user()?->can('view', $record) ?? false)
+                ->modalContent(fn (SimulationProposal $record): View => view('filament.simulations.proposal', ['proposal' => $record])),
+            Action::make('accept')->label('Aceitar')->icon(Heroicon::Check)
+                ->visible(fn (SimulationProposal $record): bool => $record->status === SimulationProposal::RECEIVED)
+                ->modalDescription('Cria uma simulação em rascunho, com o mentor como autor (um agente em rascunho). Um revisor publica as duas. O texto é só em português: as outras línguas vêm depois.')
+                ->schema([Select::make('area')->label('Área do mentor (para o agente)')->options(self::AREAS)->required()])
+                ->authorize(fn (SimulationProposal $record): bool => self::canDecide($record))
+                ->action(function (SimulationProposal $record, array $data): void {
+                    $area = is_string($data['area'] ?? null) ? $data['area'] : '';
+                    if (! array_key_exists($area, self::AREAS)) {
+                        return;
+                    }
+                    $simulation = self::accept($record, $area);
+                    Notification::make()->title("Simulação criada em rascunho: {$simulation->slug}")->success()->send();
+                }),
+            self::refusalAction('refuse', 'Recusar', SimulationProposal::RECEIVED, SimulationProposal::REFUSED, 'simulation_proposal_refused'),
+        ];
     }
 
     public static function getPages(): array
@@ -179,9 +130,7 @@ class SimulationProposalResource extends Resource
                 'status' => SimulationProposal::ACCEPTED,
                 'simulation_id' => $simulation->getKey(),
                 'note' => null,
-                'reviewed_by' => self::staffId(),
-                'reviewed_at' => now(),
-            ])->save();
+            ] + self::decided())->save();
             AuditLog::admin('simulation_proposal_accepted', $proposal, ['simulation_id' => $simulation->id]);
 
             return $simulation;
@@ -200,12 +149,5 @@ class SimulationProposalResource extends Resource
         }
 
         return $slug;
-    }
-
-    private static function staffId(): ?int
-    {
-        $user = Auth::user();
-
-        return $user instanceof User ? $user->id : null;
     }
 }

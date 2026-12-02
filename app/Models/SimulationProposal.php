@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCareer;
 use Database\Factories\SimulationProposalFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,7 +29,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class SimulationProposal extends Model
 {
     /** @use HasFactory<SimulationProposalFactory> */
-    use HasFactory;
+    use BelongsToCareer, HasFactory;
 
     public const RECEIVED = 'received';
 
@@ -55,13 +56,5 @@ class SimulationProposal extends Model
     public function mentor(): BelongsTo
     {
         return $this->belongsTo(Mentor::class);
-    }
-
-    /**
-     * @return BelongsTo<Career, $this>
-     */
-    public function career(): BelongsTo
-    {
-        return $this->belongsTo(Career::class);
     }
 }

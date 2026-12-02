@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Api\Concerns\ActsAsMentor;
 use App\Http\Controllers\Controller;
 use App\Models\CvReview;
 use App\Models\CvSubmission;
-use App\Models\InterviewReview;
 use App\Models\Mentor;
 use App\Support\AuditLog;
-use App\Support\CommentFilter;
 use App\Support\Submission;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -22,6 +21,8 @@ use Illuminate\Support\Facades\DB;
  */
 class MentorCvReviewController extends Controller
 {
+    use ActsAsMentor;
+
     private const QUEUE_LIMIT = 100;
 
     public function index(Request $request): JsonResponse
@@ -43,17 +44,12 @@ class MentorCvReviewController extends Controller
     {
         $mentor = self::mentor($request);
         $submission = self::find($request, $id);
-        $request->validate([
-            'score' => ['required', 'integer', 'between:'.InterviewReview::MIN_SCORE.','.InterviewReview::MAX_SCORE],
-            'comment' => ['required', 'string', 'min:'.InterviewReview::MIN_COMMENT, 'max:'.InterviewReview::MAX_COMMENT],
-        ]);
-        $user = MeController::user($request);
-        $score = $request->integer('score');
-        $comment = $request->string('comment')->trim()->toString();
-        $reason = CommentFilter::refusal($comment, InterviewReview::MAX_COMMENT);
-        if ($reason !== null) {
-            return Submission::json(['error' => 'comment_refused', 'reason' => $reason], 422);
+        $input = self::reviewInput($request);
+        if ($input instanceof JsonResponse) {
+            return $input;
         }
+        ['score' => $score, 'comment' => $comment] = $input;
+        $user = MeController::user($request);
 
         $review = DB::transaction(function () use ($submission, $mentor, $score, $comment, $user): ?CvReview {
             // The status check and the change are one statement: two mentors cannot both take it.
@@ -78,14 +74,6 @@ class MentorCvReviewController extends Controller
         return Submission::json(['id' => $submission->public_id], 201);
     }
 
-    private static function mentor(Request $request): Mentor
-    {
-        $mentor = MeController::user($request)->mentorProfile();
-        abort_unless($mentor instanceof Mentor, 403);
-
-        return $mentor;
-    }
-
     /**
      * @return Builder<CvSubmission>
      */
@@ -105,7 +93,7 @@ class MentorCvReviewController extends Controller
 
     private static function mayBeReviewed(CvSubmission $submission): bool
     {
-        return ! $submission->candidateIsMinor() || ($submission->candidate['guardianInformed'] ?? false) === true;
+        return self::guardianAllows($submission->candidateIsMinor(), $submission->candidate);
     }
 
     /**
