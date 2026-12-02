@@ -33,6 +33,8 @@ Schedule::command('queue:work --stop-when-empty --max-time=50')->everyMinute()->
 // Messages go out in batches within each channel's hourly limit; the saved deadlines get their reminder.
 Schedule::command('kaye:send-messages')->everyMinute()->withoutOverlapping(2);
 Schedule::command('kaye:deadline-reminders')->dailyAt('08:00');
+// The group sessions: the day before and in the last two hours before they start (ADR 0030).
+Schedule::command('kaye:session-reminders')->hourly()->withoutOverlapping(10);
 
 // Angola's news about training, work and careers, every 2 hours (docs/fontes-de-noticias.md). One bounded request
 // per source; a source that fails is skipped.

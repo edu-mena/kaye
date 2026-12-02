@@ -22,6 +22,7 @@ import {
 } from '../../data/mentor'
 import { ApiError } from '../../lib/api'
 import { MentorPosts } from './MentorPosts'
+import { MentorSessions } from './MentorSessions'
 import { MentorSimulations } from './MentorSimulations'
 import { useIsMentor } from './useIsMentor'
 
@@ -30,7 +31,7 @@ const MIN_COMMENT = 20
 const MAX_COMMENT = 2000
 const SCORES = ['1', '2', '3', '4', '5'] as const
 
-type Kind = 'interview' | 'cv' | 'simulation' | 'post'
+type Kind = 'interview' | 'cv' | 'simulation' | 'post' | 'session'
 
 /** What the two queues share: who, which profession, when. */
 type QueueItem = {
@@ -75,6 +76,7 @@ export default function MentorReviewPage() {
                 { value: 'cv', label: t('mentorReview.kindCv') },
                 { value: 'simulation', label: t('mentorReview.kindSimulation') },
                 { value: 'post', label: t('mentorReview.kindPost') },
+                { value: 'session', label: t('mentorReview.kindSession') },
               ]}
             />
           )}
@@ -82,6 +84,8 @@ export default function MentorReviewPage() {
             <MentorSimulations careers={profile?.careers ?? []} />
           ) : kind === 'post' ? (
             <MentorPosts careers={profile?.careers ?? []} />
+          ) : kind === 'session' ? (
+            <MentorSessions careers={profile?.careers ?? []} />
           ) : openId ? (
             kind === 'cv' ? (
               <CvReview id={openId} onBack={() => setOpenId(null)} />
