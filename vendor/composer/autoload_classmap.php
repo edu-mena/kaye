@@ -332,6 +332,7 @@ return array(
     'App\\Http\\Controllers\\Api\\PublicController' => $baseDir . '/app/Http/Controllers/Api/PublicController.php',
     'App\\Http\\Controllers\\Api\\PublicMentorPostController' => $baseDir . '/app/Http/Controllers/Api/PublicMentorPostController.php',
     'App\\Http\\Controllers\\Api\\PushSubscriptionController' => $baseDir . '/app/Http/Controllers/Api/PushSubscriptionController.php',
+    'App\\Http\\Controllers\\Api\\ReviewReportController' => $baseDir . '/app/Http/Controllers/Api/ReviewReportController.php',
     'App\\Http\\Controllers\\Api\\ScholarshipController' => $baseDir . '/app/Http/Controllers/Api/ScholarshipController.php',
     'App\\Http\\Controllers\\Api\\SimulationController' => $baseDir . '/app/Http/Controllers/Api/SimulationController.php',
     'App\\Http\\Controllers\\Api\\SkillController' => $baseDir . '/app/Http/Controllers/Api/SkillController.php',

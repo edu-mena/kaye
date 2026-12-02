@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * What a mentor wrote about a CV: a score from 1 to 5 and a comment, with the same limits as the interviews'
@@ -20,6 +21,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $comment
  * @property string $moderation
  * @property ?int $moderated_by
+ * @property ?string $report_reason
+ * @property ?string $report_text
+ * @property ?Carbon $reported_at
  */
 #[Guarded(['id'])]
 class CvReview extends Model
@@ -45,6 +49,6 @@ class CvReview extends Model
      */
     protected function casts(): array
     {
-        return ['score' => 'integer', 'moderated_at' => 'datetime'];
+        return ['score' => 'integer', 'moderated_at' => 'datetime', 'reported_at' => 'datetime'];
     }
 }

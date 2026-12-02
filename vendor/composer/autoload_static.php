@@ -1226,6 +1226,7 @@ class ComposerStaticInitbd9f22aecd8ecd97de84d3b9837765de
         'App\\Http\\Controllers\\Api\\PublicController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/PublicController.php',
         'App\\Http\\Controllers\\Api\\PublicMentorPostController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/PublicMentorPostController.php',
         'App\\Http\\Controllers\\Api\\PushSubscriptionController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/PushSubscriptionController.php',
+        'App\\Http\\Controllers\\Api\\ReviewReportController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ReviewReportController.php',
         'App\\Http\\Controllers\\Api\\ScholarshipController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/ScholarshipController.php',
         'App\\Http\\Controllers\\Api\\SimulationController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/SimulationController.php',
         'App\\Http\\Controllers\\Api\\SkillController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/SkillController.php',
