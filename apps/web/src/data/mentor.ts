@@ -1,3 +1,4 @@
+import type { SimulationProposalBody } from '../domain/simulationDraft'
 import { api, ApiError } from '../lib/api'
 
 // The mentor's side of the interview reviews (ADR 0030) and what a person gets back. Only the build with accounts
@@ -41,10 +42,11 @@ const orNull = async <T>(request: Promise<T>, ...statuses: number[]): Promise<T 
   }
 }
 
-/** GET /me/mentor: true for an account the team linked to a published mentor; false for everyone else. */
-export async function isMentor(): Promise<boolean> {
-  return (await orNull(api<unknown>('/me/mentor'), 401, 403)) !== null
-}
+/** What the app needs of the mentor's own profile: the professions they can review and write for. */
+export type MentorProfile = { name: string; careers: string[] }
+
+/** GET /me/mentor: the profile of an account the team linked to a published mentor; null for everyone else. */
+export const getMentorProfile = () => orNull(api<MentorProfile>('/me/mentor'), 401, 403)
 
 /** GET /me/mentor/reviews: the practices waiting for this mentor, oldest first. */
 export const listReviews = () => api<ReviewItem[]>('/me/mentor/reviews')
@@ -117,3 +119,20 @@ export const sendCvReview = (id: string, input: ReviewInput) =>
     method: 'POST',
     body: JSON.stringify(input),
   })
+
+/** A working day the mentor proposed, and what the team answered. */
+export type SimulationProposalItem = {
+  id: number
+  career: string
+  title: string
+  status: 'received' | 'accepted' | 'refused'
+  note: string | null
+  sentAt: string
+}
+
+/** GET /me/mentor/simulations: the mentor's proposals, newest first. */
+export const listSimulationProposals = () => api<SimulationProposalItem[]>('/me/mentor/simulations')
+
+/** POST /me/mentor/simulations: 422 when the filter refuses it, 409 with three already waiting. */
+export const sendSimulationProposal = (body: SimulationProposalBody) =>
+  api<{ id: number }>('/me/mentor/simulations', { method: 'POST', body: JSON.stringify(body) })
