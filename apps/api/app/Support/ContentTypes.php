@@ -53,7 +53,7 @@ final class ContentTypes
             ],
             'create' => null,
             'defaults' => [],
-            'important' => ['duration_months', 'monthly_fee'],
+            'important' => ['duration_months'],
         ],
         'company' => [
             'model' => Company::class,
