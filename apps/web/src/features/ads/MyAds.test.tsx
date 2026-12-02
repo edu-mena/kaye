@@ -31,6 +31,20 @@ const sent: MyAd[] = [
     sentAt: '2026-12-02T10:00:00Z',
   },
 ]
+const page = {
+  id: 'isp',
+  name: 'ISP Saúde',
+  values: {
+    summary: null,
+    website: 'https://ispsaude.ao',
+    phone: null,
+    email: null,
+    address: null,
+    maps_url: null,
+    min_age: null,
+  },
+  proposals: [],
+}
 /** `days` from today, as the date field gives it. */
 const day = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10)
 
@@ -52,6 +66,7 @@ function server(options: { institution?: boolean; post?: number } = {}) {
         return Response.json(post === 201 ? { id: 2 } : { error: 'x' }, { status: post })
       }
       if (url === '/me/institution/ads') return Response.json(sent)
+      if (url === '/me/institution/page') return Response.json(page)
       return Response.json([])
     }),
   )
