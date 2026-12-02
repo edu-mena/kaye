@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { getCvReview, getInterviewReview } from '../data/mentor'
+import { ReportReview } from './ReportReview'
 import { Chip } from './ui/Chip'
 
 type ReviewStateProps = {
@@ -30,6 +31,7 @@ export function ReviewState({ kind, id }: ReviewStateProps) {
         </p>
         <p className="mt-1 whitespace-pre-wrap">{review.comment}</p>
         <p className="mt-2 text-xs text-muted">{t('interviews.reviewNote')}</p>
+        <ReportReview kind={kind} id={id} />
       </div>
     </details>
   )

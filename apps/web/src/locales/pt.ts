@@ -3490,6 +3490,19 @@ export const pt = {
     notInstitution:
       'Esta área é só para contas de instituições ligadas pela equipa do Kayé. Se trabalhas numa instituição, fala connosco.',
   },
+  reviewReport: {
+    open: 'Denunciar esta revisão',
+    reason: 'Porquê?',
+    pickReason: 'Escolhe uma razão',
+    reason_contact: 'Pede contactos ou vende alguma coisa',
+    reason_offensive: 'É ofensiva ou desrespeitosa',
+    reason_wrong: 'Está errada ou não ajuda',
+    reason_other: 'Outra razão',
+    text: 'Queres dizer mais alguma coisa à equipa? (opcional)',
+    send: 'Enviar denúncia',
+    thanks: 'Obrigado. A revisão fica escondida até a equipa do Kayé a ler.',
+    failed: 'Não foi possível enviar. Tenta outra vez.',
+  },
   mentorSim: {
     intro:
       'Escreve um dia de trabalho da tua profissão, como ele é em Angola: os momentos, as decisões difíceis e o que a profissão pede. A equipa do Kayé lê, e se aceitar publica-o com o teu nome.',

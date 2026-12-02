@@ -3490,6 +3490,19 @@ export const en: Messages = {
     notInstitution:
       'This area is only for institution accounts linked by the Kayé team. If you work at an institution, talk to us.',
   },
+  reviewReport: {
+    open: 'Report this review',
+    reason: 'Why?',
+    pickReason: 'Choose a reason',
+    reason_contact: 'It asks for contacts or sells something',
+    reason_offensive: 'It is offensive or disrespectful',
+    reason_wrong: 'It is wrong or does not help',
+    reason_other: 'Another reason',
+    text: 'Anything else to tell the team? (optional)',
+    send: 'Send the report',
+    thanks: 'Thank you. The review stays hidden until the Kayé team reads it.',
+    failed: 'It could not be sent. Try again.',
+  },
   mentorSim: {
     intro:
       'Write a working day of your profession, as it is in Angola: the moments, the hard decisions and what the profession asks. The Kayé team reads it and, if it accepts, publishes it with your name.',

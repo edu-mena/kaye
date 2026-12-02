@@ -3557,6 +3557,19 @@ export const fr: Messages = {
     notInstitution:
       'Cet espace est réservé aux comptes d’établissements liés par l’équipe de Kayé. Si tu travailles dans un établissement, parle-nous.',
   },
+  reviewReport: {
+    open: 'Signaler cette évaluation',
+    reason: 'Pourquoi ?',
+    pickReason: 'Choisis une raison',
+    reason_contact: 'Elle demande des contacts ou vend quelque chose',
+    reason_offensive: 'Elle est offensante ou irrespectueuse',
+    reason_wrong: 'Elle est fausse ou n’aide pas',
+    reason_other: 'Une autre raison',
+    text: 'Autre chose à dire à l’équipe ? (facultatif)',
+    send: 'Envoyer le signalement',
+    thanks: 'Merci. L’évaluation reste cachée jusqu’à ce que l’équipe de Kayé la lise.',
+    failed: 'Impossible d’envoyer. Réessaie.',
+  },
   mentorSim: {
     intro:
       'Écris une journée de travail de ton métier, comme elle est en Angola : les moments, les décisions difficiles et ce que le métier demande. L’équipe de Kayé la lit et, si elle l’accepte, la publie avec ton nom.',

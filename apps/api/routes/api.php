@@ -46,6 +46,7 @@ use App\Http\Controllers\Api\ProgramController;
 use App\Http\Controllers\Api\PublicCardController;
 use App\Http\Controllers\Api\PublicMentorPostController;
 use App\Http\Controllers\Api\PushSubscriptionController;
+use App\Http\Controllers\Api\ReviewReportController;
 use App\Http\Controllers\Api\ScholarshipController;
 use App\Http\Controllers\Api\SimulationController;
 use App\Http\Controllers\Api\SkillController;
@@ -128,8 +129,10 @@ Route::post('/feedback', [FeedbackController::class, 'store'])->middleware('thro
 Route::post('/client-errors', [ClientErrorController::class, 'store'])->middleware('throttle:client-errors');
 Route::post('/interviews', [InterviewController::class, 'store'])->middleware('throttle:interviews');
 Route::get('/interviews/{id}/review', [InterviewReviewController::class, 'show'])->middleware('throttle:secret');
+Route::post('/interviews/{id}/review/report', [ReviewReportController::class, 'interview'])->middleware('throttle:review-reports');
 Route::post('/cv-reviews', [CvSubmissionController::class, 'store'])->middleware('throttle:cv-reviews');
 Route::get('/cv-reviews/{id}', [CvSubmissionController::class, 'show'])->middleware('throttle:secret');
+Route::post('/cv-reviews/{id}/report', [ReviewReportController::class, 'cv'])->middleware('throttle:review-reports');
 Route::post('/public-cards', [PublicCardController::class, 'store'])->middleware('throttle:public-cards');
 Route::get('/public-cards/{slug}', [PublicCardController::class, 'show']);
 
