@@ -2903,6 +2903,10 @@ export const fr: Messages = {
     start: 'Commencer',
     historyTitle: 'Entretiens envoyés',
     pending: 'En analyse',
+    reviewed: 'Évaluée · {{score}}/5',
+    reviewBy: 'Évaluation de {{name}}, {{role}}',
+    reviewNote:
+      'C’est l’avis d’un professionnel bénévole, pas une garantie de résultat. Si quelque chose t’a mis mal à l’aise, dis-le-nous dans Support.',
     expertTitle: 'Entretien avec un expert',
     expertBody: "T'entraîner avec quelqu'un qui recrute dans ton domaine et recevoir son avis.",
     soon: 'Bientôt',
@@ -3377,6 +3381,40 @@ export const fr: Messages = {
     messageSubject: 'Demande de conversation avec {{name}}',
     messageBody:
       'Bonjour, Kayé ! Je voudrais demander une {{kind}} avec {{name}}.\n\nMétier : {{career}}\nCe que je cherche : {{goal}}\nDisponibilité : {{when}}',
+    reviewsLink: 'Mes évaluations',
+  },
+  mentorReview: {
+    title: 'Évaluations',
+    subtitle: 'Entretiens d’entraînement qui attendent ton avis, dans les métiers auxquels tu es lié.',
+    notMentor:
+      'Cet espace est réservé aux mentors de Kayé. Si tu es mentor et que tu ne le vois pas, parle à l’équipe.',
+    loadFailed: 'Impossible de charger les évaluations. Réessaie dans un instant.',
+    empty: 'Aucun entretien n’attend d’évaluation. Merci pour ton aide !',
+    minor: 'Mineur',
+    from: '{{name}} a répondu à {{count}} questions.',
+    open: 'Lire et évaluer',
+    back: 'Retour',
+    gone: 'Cet entretien a déjà été évalué par un autre mentor ou n’est plus disponible.',
+    minorNote:
+      'Cette personne a moins de 18 ans et son tuteur est au courant. Sois respectueux et parle seulement de ses réponses.',
+    answers: 'Les réponses',
+    noAnswer: 'Pas de réponse.',
+    seconds_one: '{{count}} seconde',
+    seconds_other: '{{count}} secondes',
+    writeTitle: 'Ton évaluation',
+    score: 'Note générale',
+    scoreOption: '{{value}}',
+    scoreRequired: 'Choisis une note de 1 à 5.',
+    comment: 'Ton commentaire',
+    commentHint:
+      'Ce qui était bien et ce qu’il faut améliorer, avec des exemples. Au moins {{min}} caractères.',
+    commentShort: 'Écris au moins {{min}} caractères.',
+    rules:
+      'Parle seulement des réponses. Ne demande ni contacts ni données personnelles, ne promets ni emploi ni poste, et ne propose pas de services payants. La personne lit ton nom et ta fonction.',
+    send: 'Envoyer l’évaluation',
+    sending: 'Envoi…',
+    alreadyTaken: 'Un autre mentor a été plus rapide : cet entretien a déjà une évaluation.',
+    sendFailed: 'Impossible d’envoyer. Réessaie.',
   },
   simulations: {
     title: 'Simulations',
