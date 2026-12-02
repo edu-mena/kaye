@@ -3332,7 +3332,7 @@ export const pt = {
     back: 'Voltar',
     gone: 'Esta entrevista já foi revista por outro mentor ou já não está disponível.',
     minorNote:
-      'Esta pessoa tem menos de 18 anos e o encarregado de educação sabe. Fala com respeito e só do que ela respondeu.',
+      'Esta pessoa tem menos de 18 anos e o encarregado de educação sabe. Fala com respeito e só do que ela respondeu. A equipa do Kayé lê a tua revisão antes de a pessoa a ver.',
     answers: 'As respostas',
     noAnswer: 'Sem resposta.',
     seconds_one: '{{count}} segundo',
@@ -3349,6 +3349,8 @@ export const pt = {
     send: 'Enviar revisão',
     sending: 'A enviar…',
     alreadyTaken: 'Outro mentor foi mais rápido: esta entrevista já tem revisão.',
+    refused:
+      'O Kayé não aceita este comentário: tira os contactos, as ligações, os números de telefone e as palavras ofensivas.',
     sendFailed: 'Não foi possível enviar. Tenta outra vez.',
     kind: 'O que rever',
     kindInterview: 'Entrevistas',

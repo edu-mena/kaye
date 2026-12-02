@@ -8,6 +8,7 @@ use App\Models\CvSubmission;
 use App\Models\InterviewReview;
 use App\Models\Mentor;
 use App\Support\AuditLog;
+use App\Support\CommentFilter;
 use App\Support\Submission;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
@@ -49,6 +50,10 @@ class MentorCvReviewController extends Controller
         $user = MeController::user($request);
         $score = $request->integer('score');
         $comment = $request->string('comment')->trim()->toString();
+        $reason = CommentFilter::refusal($comment, InterviewReview::MAX_COMMENT);
+        if ($reason !== null) {
+            return Submission::json(['error' => 'comment_refused', 'reason' => $reason], 422);
+        }
 
         $review = DB::transaction(function () use ($submission, $mentor, $score, $comment, $user): ?CvReview {
             // The status check and the change are one statement: two mentors cannot both take it.
@@ -62,6 +67,7 @@ class MentorCvReviewController extends Controller
                 'mentor_role' => $mentor->role,
                 'score' => $score,
                 'comment' => $comment,
+                'moderation' => $submission->candidateIsMinor() ? CvReview::HELD : CvReview::VISIBLE,
             ]);
         });
         if ($review === null) {

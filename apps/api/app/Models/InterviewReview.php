@@ -18,6 +18,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $mentor_role
  * @property int $score
  * @property string $comment
+ * @property string $moderation
+ * @property ?int $moderated_by
  */
 #[Guarded(['id'])]
 class InterviewReview extends Model
@@ -41,11 +43,16 @@ class InterviewReview extends Model
         return $this->belongsTo(Interview::class);
     }
 
+    /** Held until the team approves it (a review of a minor's work); the person only reads a visible one. */
+    public const HELD = 'held';
+
+    public const VISIBLE = 'visible';
+
     /**
      * @return array<string, string>
      */
     protected function casts(): array
     {
-        return ['score' => 'integer'];
+        return ['score' => 'integer', 'moderated_at' => 'datetime'];
     }
 }

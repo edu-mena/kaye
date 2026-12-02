@@ -293,8 +293,10 @@ function ReviewForm({
       onBack()
     },
   })
-  const taken =
-    mutation.error instanceof ApiError && (mutation.error.status === 409 || mutation.error.status === 404)
+  const status = mutation.error instanceof ApiError ? mutation.error.status : 0
+  // 409 and 404: another mentor was first. 422 after the checks above: the filter refused the text (a contact, a link, swearing).
+  const failure =
+    status === 409 || status === 404 ? 'alreadyTaken' : status === 422 ? 'refused' : 'sendFailed'
   const valid = score !== null && comment.trim().length >= MIN_COMMENT
 
   return (
@@ -332,11 +334,7 @@ function ReviewForm({
           onChange={(event) => setComment(event.target.value)}
         />
         <p className="text-xs font-light text-muted">{t('mentorReview.rules')}</p>
-        {mutation.isError && (
-          <p className="text-sm font-normal text-coral">
-            {t(taken ? 'mentorReview.alreadyTaken' : 'mentorReview.sendFailed')}
-          </p>
-        )}
+        {mutation.isError && <p className="text-sm font-normal text-coral">{t(`mentorReview.${failure}`)}</p>}
         <div className="flex flex-wrap gap-3">
           <Button type="submit" disabled={mutation.isPending}>
             {t(mutation.isPending ? 'mentorReview.sending' : 'mentorReview.send')}
