@@ -6,6 +6,7 @@ use App\Messaging\SessionReminders;
 use App\Models\Concerns\BelongsToCareer;
 use App\Models\Concerns\FlushesPublicContent;
 use App\Models\Concerns\SentByMentor;
+use App\Models\Concerns\WaitsForTheTeam;
 use Database\Factories\GroupSessionFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,22 +34,14 @@ use Illuminate\Support\Carbon;
 class GroupSession extends Model
 {
     /** @use HasFactory<GroupSessionFactory> */
-    use BelongsToCareer, FlushesPublicContent, HasFactory, SentByMentor;
-
-    public const RECEIVED = 'received';
+    use BelongsToCareer, FlushesPublicContent, HasFactory, SentByMentor, WaitsForTheTeam;
 
     public const SCHEDULED = 'scheduled';
-
-    public const REFUSED = 'refused';
 
     public const CANCELLED = 'cancelled';
 
     /** The rules for minors (docs/mentores.md): a group is at least three people, or someone of Kayé is there. */
     public const MIN_PEOPLE = 3;
-
-    public const MAX_WAITING = 3;
-
-    protected $attributes = ['status' => self::RECEIVED];
 
     protected static function booted(): void
     {

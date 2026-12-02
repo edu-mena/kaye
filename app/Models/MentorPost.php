@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\BelongsToCareer;
 use App\Models\Concerns\FlushesPublicContent;
 use App\Models\Concerns\SentByMentor;
+use App\Models\Concerns\WaitsForTheTeam;
 use Database\Factories\MentorPostFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,18 +29,11 @@ use Illuminate\Support\Carbon;
 class MentorPost extends Model
 {
     /** @use HasFactory<MentorPostFactory> */
-    use BelongsToCareer, FlushesPublicContent, HasFactory, SentByMentor;
-
-    public const RECEIVED = 'received';
+    use BelongsToCareer, FlushesPublicContent, HasFactory, SentByMentor, WaitsForTheTeam;
 
     public const PUBLISHED = 'published';
 
-    public const REFUSED = 'refused';
-
     /** How many a mentor can have waiting at the same time: the team reads each one. */
-    public const MAX_WAITING = 3;
-
-    protected $attributes = ['status' => self::RECEIVED];
 
     /**
      * @return array<string, string>

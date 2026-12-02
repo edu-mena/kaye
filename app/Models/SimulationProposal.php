@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToCareer;
 use App\Models\Concerns\SentByMentor;
+use App\Models\Concerns\WaitsForTheTeam;
 use Database\Factories\SimulationProposalFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -29,18 +30,11 @@ use Illuminate\Database\Eloquent\Model;
 class SimulationProposal extends Model
 {
     /** @use HasFactory<SimulationProposalFactory> */
-    use BelongsToCareer, HasFactory, SentByMentor;
-
-    public const RECEIVED = 'received';
+    use BelongsToCareer, HasFactory, SentByMentor, WaitsForTheTeam;
 
     public const ACCEPTED = 'accepted';
 
-    public const REFUSED = 'refused';
-
     /** How many a mentor can have waiting at the same time: the team reads each one. */
-    public const MAX_WAITING = 3;
-
-    protected $attributes = ['status' => self::RECEIVED];
 
     /**
      * @return array<string, string>

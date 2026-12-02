@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-use App\Models\CvReview;
+use App\Models\Bases\MentorReview;
 use App\Models\InterviewReview;
 
 /**
@@ -14,7 +14,7 @@ final class ReviewPayload
     /**
      * @return array{status: string, review: array<string, mixed>|null}
      */
-    public static function of(InterviewReview|CvReview|null $review): array
+    public static function of(?MentorReview $review): array
     {
         // A review the team still holds is not there yet for the person.
         if ($review === null || $review->moderation !== InterviewReview::VISIBLE) {
