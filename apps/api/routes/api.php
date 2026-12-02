@@ -32,6 +32,7 @@ use App\Http\Controllers\Api\MentorAccountController;
 use App\Http\Controllers\Api\MentorController;
 use App\Http\Controllers\Api\MentorCvReviewController;
 use App\Http\Controllers\Api\MentorReviewController;
+use App\Http\Controllers\Api\MentorSimulationController;
 use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\OccupationController;
 use App\Http\Controllers\Api\ProgramController;
@@ -139,6 +140,8 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
             Route::get('/me/mentor/reviews', [MentorReviewController::class, 'index']);
             Route::get('/me/mentor/reviews/{id}', [MentorReviewController::class, 'show']);
             Route::post('/me/mentor/reviews/{id}', [MentorReviewController::class, 'store'])->middleware('throttle:comments');
+            Route::get('/me/mentor/simulations', [MentorSimulationController::class, 'index']);
+            Route::post('/me/mentor/simulations', [MentorSimulationController::class, 'store'])->middleware('throttle:comments');
             Route::get('/me/mentor/cv-reviews', [MentorCvReviewController::class, 'index']);
             Route::get('/me/mentor/cv-reviews/{id}', [MentorCvReviewController::class, 'show']);
             Route::post('/me/mentor/cv-reviews/{id}', [MentorCvReviewController::class, 'store'])->middleware('throttle:comments');
