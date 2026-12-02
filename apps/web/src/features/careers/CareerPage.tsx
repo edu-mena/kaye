@@ -48,6 +48,7 @@ import { InternshipsForArea } from '../internships/InternshipLinks'
 import { ScholarshipLinks } from '../scholarships/ScholarshipLinks'
 import { ProgramSummary } from '../training/ProgramSummary'
 import { ShowFamily } from '../family/ShowFamily'
+import { CareerMentorPosts } from '../mentors/CareerMentorPosts'
 import { CareerMentorsLink } from '../mentors/CareerMentorsLink'
 import { CareerSimulations } from '../simulations/CareerSimulations'
 import { CareerVideos } from '../videos/VideoStories'
@@ -724,6 +725,7 @@ function Stories({ career }: { career: Career }) {
           )
         }
       </QueryState>
+      <CareerMentorPosts careerSlug={career.slug} />
       <CareerMentorsLink careerSlug={career.slug} />
     </Section>
   )

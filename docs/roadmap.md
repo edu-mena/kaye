@@ -276,7 +276,7 @@ O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md):
   - [ ] revisão de entrevistas feita a 2/12/2026 (API e ecrãs: `/mentor/revisoes` e o histórico de `/entrevistas`); revisão de CVs feita a 2/12/2026 (API e ecrãs: o painel no editor do CV e o separador "CVs" do mentor);
   - [x] moderação das revisões: filtro automático, revisões de menores retidas até a equipa aprovar, e a equipa pode tirar qualquer uma (2/12/2026);
   - [x] simulações de trabalho escritas por mentores: o mentor propõe na app, um editor aceita no painel (rascunho) e um revisor publica (2/12/2026);
-  - [ ] publicações curtas por carreira;
+  - [x] publicações curtas por carreira, moderadas antes de saírem; aparecem na página da carreira (2/12/2026);
   - [ ] sessões em grupo com agenda.
 - **Instituições** (e anúncios de terceiros por ligação externa, numa área "Formações e ofertas" fora das recomendações, ADR 0030):
   - reclamam a sua página e atualizam cursos e preços;

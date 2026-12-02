@@ -120,15 +120,18 @@ export const sendCvReview = (id: string, input: ReviewInput) =>
     body: JSON.stringify(input),
   })
 
-/** A working day the mentor proposed, and what the team answered. */
-export type SimulationProposalItem = {
+/** What a mentor sent to the team (a post or a proposal of a simulation), and what the team answered. */
+export type MentorWorkItem = {
   id: number
   career: string
   title: string
-  status: 'received' | 'accepted' | 'refused'
+  status: 'received' | 'accepted' | 'published' | 'refused'
   note: string | null
   sentAt: string
 }
+
+/** A working day the mentor proposed, and what the team answered. */
+export type SimulationProposalItem = MentorWorkItem & { status: 'received' | 'accepted' | 'refused' }
 
 /** GET /me/mentor/simulations: the mentor's proposals, newest first. */
 export const listSimulationProposals = () => api<SimulationProposalItem[]>('/me/mentor/simulations')
@@ -136,3 +139,23 @@ export const listSimulationProposals = () => api<SimulationProposalItem[]>('/me/
 /** POST /me/mentor/simulations: 422 when the filter refuses it, 409 with three already waiting. */
 export const sendSimulationProposal = (body: SimulationProposalBody) =>
   api<{ id: number }>('/me/mentor/simulations', { method: 'POST', body: JSON.stringify(body) })
+
+/** A post the mentor sent, and what the team answered. */
+export type MentorPostItem = MentorWorkItem & { status: 'received' | 'published' | 'refused' }
+
+/** GET /me/mentor/posts: the mentor's posts, newest first. */
+export const listMyPosts = () => api<MentorPostItem[]>('/me/mentor/posts')
+
+/** POST /me/mentor/posts: 422 when the filter refuses it, 409 with three already waiting. */
+export const sendMentorPost = (body: { career: string; title: string; body: string }) =>
+  api<{ id: number }>('/me/mentor/posts', { method: 'POST', body: JSON.stringify(body) })
+
+/** A post the team published, as the career page shows it. */
+export type PublishedPost = {
+  id: number
+  career: string
+  title: string
+  body: string
+  mentor: { id?: string; name?: string; role?: string; company?: string }
+  publishedAt: string
+}

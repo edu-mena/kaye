@@ -3365,6 +3365,7 @@ export const pt = {
     kindInterview: 'Entrevistas',
     kindCv: 'CVs',
     kindSimulation: 'Simulações',
+    kindPost: 'Publicações',
     emptyCv: 'Não há CVs à espera de revisão. Obrigado pela tua ajuda!',
     fromCv: '{{name}} enviou o CV.',
     theCv: 'O CV',
@@ -3376,6 +3377,23 @@ export const pt = {
     cv_skills: 'Competências',
     cv_languages: 'Línguas',
   },
+  mentorPost: {
+    intro:
+      'Escreve um texto curto sobre a tua profissão: o que gostavas de ter sabido aos 18, um conselho, como é o dia a dia. A equipa do Kayé lê-o antes de aparecer na página da carreira, com o teu nome.',
+    write: 'Escrever uma publicação',
+    none: 'Ainda não escreveste nenhuma publicação.',
+    status_received: 'À espera',
+    status_published: 'Publicada',
+    status_accepted: 'Aceite',
+    status_refused: 'Recusada',
+    note: 'Nota da equipa: {{note}}',
+    titleHint: 'Por exemplo: o que eu queria saber aos 18.',
+    body: 'O texto',
+    rules:
+      'Escreve da tua experiência, sem contactos, ligações nem nomes de pessoas reais. Não prometas empregos nem vendas cursos ou serviços.',
+    tooMany: 'Já tens 3 publicações à espera. Espera pela resposta da equipa antes de enviar outra.',
+    fromMentors: 'Dos mentores',
+  },
   mentorSim: {
     intro:
       'Escreve um dia de trabalho da tua profissão, como ele é em Angola: os momentos, as decisões difíceis e o que a profissão pede. A equipa do Kayé lê, e se aceitar publica-o com o teu nome.',
@@ -3383,6 +3401,7 @@ export const pt = {
     none: 'Ainda não propuseste nenhuma simulação.',
     status_received: 'À espera',
     status_accepted: 'Aceite',
+    status_published: 'Publicada',
     status_refused: 'Recusada',
     note: 'Nota da equipa: {{note}}',
     aboutTitle: 'A simulação',

@@ -28,6 +28,7 @@ import {
   listSupportPrograms,
   listPrograms,
   listTestimonials,
+  listMentorPosts,
 } from './source'
 
 // One hook per resource, so screens never call the data source directly.
@@ -192,4 +193,9 @@ export function useCatalog() {
       for (const source of sources) if (source.isError) void source.refetch()
     },
   }
+}
+
+/** The mentors' published posts of a career (none in the demo). */
+export function useMentorPosts(careerSlug: string) {
+  return useQuery({ queryKey: ['mentor-posts', careerSlug], queryFn: () => listMentorPosts(careerSlug) })
 }
