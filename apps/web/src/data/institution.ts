@@ -26,7 +26,7 @@ export const PAGE_FIELDS = ['summary', 'website', 'phone', 'email', 'address', '
 export type PageField = (typeof PAGE_FIELDS)[number]
 
 /** A proposal, as the reviewers answered it. */
-export type PageProposal = {
+type PageProposal = {
   id: number
   fields: string[]
   status: 'pending' | 'approved' | 'rejected' | 'edited'
