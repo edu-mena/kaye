@@ -1,1 +1,0 @@
-import{n as e}from"./useInterestFilter-B1_c2PTD.js";function t(){return e().areas}export{t};
