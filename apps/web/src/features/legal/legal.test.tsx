@@ -36,7 +36,7 @@ describe('TermsPage', () => {
     renderWithApp(<TermsPage />)
 
     expect(screen.getByRole('heading', { level: 1, name: 'Termos de uso' })).toBeInTheDocument()
-    expect(screen.getByText('Versão de 24 de novembro de 2026')).toBeInTheDocument()
+    expect(screen.getByText('Versão de 2 de dezembro de 2026')).toBeInTheDocument()
     expect(screen.queryByText(/Versão provisória/)).not.toBeInTheDocument()
     const summary = screen.getByRole('region', { name: 'Em poucas palavras' })
     expect(within(summary).getAllByRole('listitem')).toHaveLength(TERMS.pt.summary.length)
@@ -76,7 +76,7 @@ describe('TermsPage', () => {
     renderWithApp(<TermsPage />)
 
     expect(screen.getByRole('heading', { level: 1, name: 'Terms of use' })).toBeInTheDocument()
-    expect(screen.getByText('Version of November 24, 2026')).toBeInTheDocument()
+    expect(screen.getByText('Version of December 2, 2026')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: '2. What Kayé is' })).toBeInTheDocument()
   })
 })

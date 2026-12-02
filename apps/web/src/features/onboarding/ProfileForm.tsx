@@ -5,7 +5,7 @@ import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { PROVINCES } from '../../data/provinces'
 import { EDUCATION_LEVELS, type EducationLevel } from '../../data/types'
-import { isMinor } from '../../domain/education'
+import { isMinor, MAX_STUDY_YEAR, STUDYING_LEVELS, type Studying } from '../../domain/education'
 import { userActions, useUser } from '../../state/userStore'
 import { BIRTH_YEARS, CURRENT_YEAR } from './flow'
 
@@ -14,6 +14,11 @@ type Values = {
   birthYear: string
   province: string
   education: string
+  /** "Estou a estudar agora": the three fields below only count when it is ticked. */
+  studying: boolean
+  studyLevel: string
+  course: string
+  studyYear: string
   guardian: boolean
 }
 type Errors = Partial<Record<keyof Values, string>>
@@ -33,6 +38,10 @@ export function ProfileForm({ onSaved, onCancel }: ProfileFormProps) {
     birthYear: profile ? String(profile.birthYear) : '',
     province: profile?.province ?? '',
     education: profile?.education ?? '',
+    studying: Boolean(profile?.studying),
+    studyLevel: profile?.studying?.level ?? '',
+    course: profile?.studying?.course ?? '',
+    studyYear: profile?.studying ? String(profile.studying.year) : '',
     guardian: profile?.guardianInformed ?? false,
   })
   const [errors, setErrors] = useState<Errors>({})
@@ -49,6 +58,11 @@ export function ProfileForm({ onSaved, onCancel }: ProfileFormProps) {
     if (!values.birthYear) found.birthYear = required
     if (!values.province) found.province = required
     if (!values.education) found.education = required
+    if (values.studying) {
+      if (!values.studyLevel) found.studyLevel = required
+      if (!values.course.trim()) found.course = required
+      if (!values.studyYear) found.studyYear = required
+    }
     if (minor && !values.guardian) found.guardian = required
     setErrors(found)
     if (Object.keys(found).length > 0) return
@@ -58,6 +72,13 @@ export function ProfileForm({ onSaved, onCancel }: ProfileFormProps) {
       birthYear: Number(values.birthYear),
       province: values.province,
       education: values.education as EducationLevel,
+      ...(values.studying && {
+        studying: {
+          level: values.studyLevel as Studying['level'],
+          course: values.course.trim(),
+          year: Number(values.studyYear),
+        },
+      }),
       guardianInformed: minor && values.guardian,
     })
     onSaved()
@@ -100,6 +121,43 @@ export function ProfileForm({ onSaved, onCancel }: ProfileFormProps) {
         error={errors.education}
         onChange={(event) => set('education', event.target.value)}
       />
+      <CheckboxField
+        label={t('profile.studyingNow')}
+        checked={values.studying}
+        onChange={(event) => set('studying', event.target.checked)}
+      />
+      {values.studying && (
+        <div className="space-y-5 rounded-2xl border border-line p-4">
+          <p className="text-sm font-light text-copy">{t('profile.studyingHint')}</p>
+          <SelectField
+            label={t('profile.studyingLevel')}
+            placeholder={t('common.select')}
+            options={STUDYING_LEVELS.map((value) => ({ value, label: t(`education.${value}`) }))}
+            value={values.studyLevel}
+            error={errors.studyLevel}
+            onChange={(event) => set('studyLevel', event.target.value)}
+          />
+          <TextField
+            label={t('profile.studyingCourse')}
+            placeholder={t('profile.studyingCoursePlaceholder')}
+            maxLength={80}
+            value={values.course}
+            error={errors.course}
+            onChange={(event) => set('course', event.target.value)}
+          />
+          <SelectField
+            label={t('profile.studyingYear')}
+            placeholder={t('common.select')}
+            options={Array.from({ length: MAX_STUDY_YEAR }, (_, index) => ({
+              value: String(index + 1),
+              label: t('profile.studyingYearOption', { year: index + 1 }),
+            }))}
+            value={values.studyYear}
+            error={errors.studyYear}
+            onChange={(event) => set('studyYear', event.target.value)}
+          />
+        </div>
+      )}
 
       {minor && (
         <Card tone="notice" className="space-y-3">

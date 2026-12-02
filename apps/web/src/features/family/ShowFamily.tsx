@@ -33,7 +33,12 @@ function PdfFor({
   const user = useUser()
   const { profile } = useRiasecProfile()
   const fit = profile
-    ? careerFit(career, { profile, education: user.profile?.education ?? null, skills: user.skills })
+    ? careerFit(career, {
+        profile,
+        education: user.profile?.education ?? null,
+        studying: user.profile?.studying,
+        skills: user.skills,
+      })
     : null
   return (
     <FamilyPdfButton

@@ -229,7 +229,7 @@ function HeroFacts({ career }: { career: Career }) {
   const { t } = useTranslation()
   const duration = useDuration()
   const { profile } = useUser()
-  const quickest = quickestPathway(career, profile?.education ?? null)
+  const quickest = quickestPathway(career, profile?.education ?? null, profile?.studying)
   const { trendPct } = career.market
   const showsSalaries = useShowsSalaries()
   const facts: { icon: IconName; text: string; label?: string }[] = []

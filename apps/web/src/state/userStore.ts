@@ -26,6 +26,7 @@ import { newEntry, newId } from '../domain/cv'
 import { withCompletion, type TopicCompletion } from '../domain/dailyTopic'
 import { todayIso } from '../domain/scholarships'
 import type { Discovery } from '../domain/discovery'
+import type { Studying } from '../domain/education'
 import { MAX_SIMULATIONS, withResult, type SimulationResult } from '../domain/simulations'
 import { EMPTY_STRENGTHS, withAllStrengths, type Strengths, type StrengthStep } from '../domain/strengths'
 import type { PlusFeature } from '../lib/plan'
@@ -40,7 +41,10 @@ export type Profile = {
   name: string
   birthYear: number
   province: string
+  /** The last level finished; what the person studies now, if anything, is `studying`. */
   education: EducationLevel
+  /** Optional: older copies lack it. */
+  studying?: Studying
   guardianInformed: boolean
 }
 

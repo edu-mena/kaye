@@ -44,6 +44,7 @@ export function usePlan(): { view: PlanView | null; loading: boolean } {
       pathway,
       {
         education: user.profile?.education ?? null,
+        studying: user.profile?.studying,
         province: user.profile?.province ?? null,
         skills: user.skills,
         since: plan.startedAt,

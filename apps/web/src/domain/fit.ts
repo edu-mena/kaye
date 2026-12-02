@@ -1,5 +1,5 @@
 import type { Career, EducationLevel, RiasecKey, RiasecProfile, Skill, SkillLevel } from '../data/types'
-import { quickestPathway, type Remaining } from './education'
+import { quickestPathway, type Remaining, type Studying } from './education'
 import { compatibility, sharedStrength } from './riasec'
 
 export type InterestLevel = 'alto' | 'medio' | 'baixo'
@@ -20,6 +20,8 @@ export type Fit = {
 type FitInput = {
   profile: RiasecProfile | null
   education: EducationLevel | null
+  /** What the person studies now, if anything: a degree under way is not a degree still to start. */
+  studying?: Studying | null
   skills: Record<string, SkillLevel>
 }
 
@@ -27,9 +29,9 @@ type FitInput = {
  * "O meu encaixe" in three parts, never one magic number
  * (docs/arquitetura.md, 5.4). Only essential skills count.
  */
-export function careerFit(career: Career, { profile, education, skills }: FitInput): Fit {
+export function careerFit(career: Career, { profile, education, studying = null, skills }: FitInput): Fit {
   const score = profile ? compatibility(profile, career.riasec) : null
-  const quickest = education ? quickestPathway(career, education) : null
+  const quickest = education ? quickestPathway(career, education, studying) : null
   const essential = career.skills.filter((skill) => skill.importance === 'essencial')
   const known = (skill: Skill) => skills[skill.id] === 'sei' || skills[skill.id] === 'domino'
 
