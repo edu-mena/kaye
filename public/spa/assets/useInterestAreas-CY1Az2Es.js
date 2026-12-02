@@ -1,1 +1,0 @@
-import{n as e}from"./useInterestFilter-Blikj1Up.js";function t(){return e().areas}export{t};
