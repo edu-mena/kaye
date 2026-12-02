@@ -447,6 +447,7 @@ return array(
     'App\\Models\\Concerns\\SentForReview' => $baseDir . '/app/Models/Concerns/SentForReview.php',
     'App\\Models\\Concerns\\WaitsForTheTeam' => $baseDir . '/app/Models/Concerns/WaitsForTheTeam.php',
     'App\\Models\\Consent' => $baseDir . '/app/Models/Consent.php',
+    'App\\Models\\Contracts\\AppliesOwnFields' => $baseDir . '/app/Models/Contracts/AppliesOwnFields.php',
     'App\\Models\\Contracts\\ReceivesNotices' => $baseDir . '/app/Models/Contracts/ReceivesNotices.php',
     'App\\Models\\Course' => $baseDir . '/app/Models/Course.php',
     'App\\Models\\CourseOffer' => $baseDir . '/app/Models/CourseOffer.php',

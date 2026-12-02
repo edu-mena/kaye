@@ -1341,6 +1341,7 @@ class ComposerStaticInitbd9f22aecd8ecd97de84d3b9837765de
         'App\\Models\\Concerns\\SentForReview' => __DIR__ . '/../..' . '/app/Models/Concerns/SentForReview.php',
         'App\\Models\\Concerns\\WaitsForTheTeam' => __DIR__ . '/../..' . '/app/Models/Concerns/WaitsForTheTeam.php',
         'App\\Models\\Consent' => __DIR__ . '/../..' . '/app/Models/Consent.php',
+        'App\\Models\\Contracts\\AppliesOwnFields' => __DIR__ . '/../..' . '/app/Models/Contracts/AppliesOwnFields.php',
         'App\\Models\\Contracts\\ReceivesNotices' => __DIR__ . '/../..' . '/app/Models/Contracts/ReceivesNotices.php',
         'App\\Models\\Course' => __DIR__ . '/../..' . '/app/Models/Course.php',
         'App\\Models\\CourseOffer' => __DIR__ . '/../..' . '/app/Models/CourseOffer.php',
