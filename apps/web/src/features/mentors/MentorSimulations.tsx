@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../../components/icons'
 import { Button } from '../../components/ui/Button'
@@ -9,13 +9,16 @@ import { MentorWorkList } from './MentorWorkList'
 import { listSimulationProposals, sendSimulationProposal } from '../../data/mentor'
 import { useCareers } from '../../data/queries'
 import {
+  clearDraft,
   draftProblems,
   emptyDecision,
   emptyDraft,
   emptyMoment,
   emptyOption,
   LIMITS,
+  loadDraft,
   newUid,
+  saveDraft,
   toProposal,
   type DraftMoment,
   type DraftProblem,
@@ -61,14 +64,18 @@ type Option = { value: string; label: string }
 function ProposalForm({ careers, onDone }: { careers: Option[]; onDone: () => void }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
-  const [draft, setDraft] = useState<SimulationDraft>(() =>
-    emptyDraft(careers.length === 1 ? (careers[0]?.value ?? '') : ''),
-  )
+  const fresh = () => emptyDraft(careers.length === 1 ? (careers[0]?.value ?? '') : '')
+  const [kept] = useState(loadDraft)
+  const [draft, setDraft] = useState<SimulationDraft>(() => kept ?? fresh())
+  const [resumed, setResumed] = useState(kept !== null)
+  // Every change waits on the device: leaving the page loses nothing.
+  useEffect(() => saveDraft(draft), [draft])
   const [tried, setTried] = useState(false)
   const problems = draftProblems(draft)
   const send = useMutation({
     mutationFn: () => sendSimulationProposal(toProposal(draft)),
     onSuccess: async () => {
+      clearDraft()
       await queryClient.invalidateQueries({ queryKey: ['mentor', 'simulations'] })
       onDone()
     },
@@ -91,6 +98,24 @@ function ProposalForm({ careers, onDone }: { careers: Option[]; onDone: () => vo
         if (problems.length === 0) send.mutate()
       }}
     >
+      {resumed && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-ash-100 p-3">
+          <p className="text-sm font-light text-copy">{t('mentorSim.resumed')}</p>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              clearDraft()
+              setDraft(fresh())
+              setResumed(false)
+              setTried(false)
+            }}
+          >
+            {t('mentorSim.startOver')}
+          </Button>
+        </div>
+      )}
       <Panel id="sim-about" icon="document" title={t('mentorSim.aboutTitle')}>
         <div className="space-y-4">
           <SelectField

@@ -1,5 +1,15 @@
-import { describe, expect, it } from 'vitest'
-import { draftProblems, emptyDecision, emptyDraft, toProposal, type SimulationDraft } from './simulationDraft'
+import { beforeEach, describe, expect, it } from 'vitest'
+import {
+  clearDraft,
+  draftProblems,
+  emptyDecision,
+  emptyDraft,
+  isBlank,
+  loadDraft,
+  saveDraft,
+  toProposal,
+  type SimulationDraft,
+} from './simulationDraft'
 
 const TEXT = 'Chegas à enfermaria e recebes a passagem de turno.'
 
@@ -87,5 +97,37 @@ describe('simulationDraft', () => {
     expect(draftProblems({ ...draft, minutes: '60' })).toEqual([{ key: 'minutes' }])
     expect(draftProblems({ ...draft, minutes: '2.5' })).toEqual([{ key: 'minutes' }])
     expect(draftProblems({ ...draft, asks: [{ uid: 'a', text: 'Só uma.' }] })).toEqual([{ key: 'asks' }])
+  })
+})
+
+describe('the draft kept on the device', () => {
+  beforeEach(() => localStorage.clear())
+
+  it('keeps what was typed and brings it back whole', () => {
+    const draft = complete()
+    saveDraft(draft)
+    expect(loadDraft()).toEqual(draft)
+    clearDraft()
+    expect(loadDraft()).toBeNull()
+  })
+
+  it('forgets a blank form instead of keeping it', () => {
+    saveDraft(complete())
+    const blank = emptyDraft('enfermeiro')
+    expect(isBlank(blank)).toBe(true)
+    saveDraft(blank)
+    expect(loadDraft()).toBeNull()
+  })
+
+  it('ignores a broken or old copy', () => {
+    localStorage.setItem('kaye.simulationDraft.v1', '{not json')
+    expect(loadDraft()).toBeNull()
+    localStorage.setItem('kaye.simulationDraft.v1', JSON.stringify({ title: 'x', moments: 'nope' }))
+    expect(loadDraft()).toBeNull()
+  })
+
+  it('gives every new line a key no other draft has, even after a reload', () => {
+    const keys = [...emptyDraft().moments, ...emptyDraft().moments].map((moment) => moment.uid)
+    expect(new Set(keys).size).toBe(keys.length)
   })
 })

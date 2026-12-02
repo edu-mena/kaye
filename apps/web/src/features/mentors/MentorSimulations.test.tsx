@@ -91,6 +91,7 @@ async function openTab() {
 }
 
 beforeEach(() => {
+  localStorage.clear()
   mocks.account = { status: 'signedIn', me: { id: 7 } } as unknown as AccountState
 })
 afterEach(() => vi.unstubAllGlobals())
@@ -169,12 +170,50 @@ describe('MentorReviewPage, simulations', () => {
     expect(await screen.findByRole('button', { name: 'Propor uma simulação' })).toBeInTheDocument()
   })
 
+  it('keeps the draft when the mentor leaves, brings it back, and starts over on request', async () => {
+    localStorage.clear()
+    server()
+    const first = renderWithApp(<MentorReviewPage />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Simulações' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Propor uma simulação' }))
+    fill('Título', 'Um dia num centro de operações')
+    fill('Hora do momento 1', '08:00')
+    first.unmount()
+
+    const second = renderWithApp(<MentorReviewPage />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Simulações' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Propor uma simulação' }))
+    expect(screen.getByText(/Continuas de onde ficaste/)).toBeInTheDocument()
+    expect(screen.getByLabelText('Título')).toHaveValue('Um dia num centro de operações')
+    expect(screen.getByLabelText('Hora do momento 1')).toHaveValue('08:00')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Começar de novo' }))
+    expect(screen.getByLabelText('Título')).toHaveValue('')
+    expect(screen.queryByText(/Continuas de onde ficaste/)).not.toBeInTheDocument()
+    expect(localStorage.getItem('kaye.simulationDraft.v1')).toBeNull()
+    second.unmount()
+  })
+
+  it('forgets the draft once it is sent', async () => {
+    localStorage.clear()
+    server()
+    await openTab()
+    await userEvent.click(await screen.findByRole('button', { name: 'Propor uma simulação' }))
+    await fillAll()
+    expect(localStorage.getItem('kaye.simulationDraft.v1')).not.toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Enviar para a equipa' }))
+    expect(await screen.findByRole('button', { name: 'Propor uma simulação' })).toBeInTheDocument()
+    expect(localStorage.getItem('kaye.simulationDraft.v1')).toBeNull()
+  })
+
   it('says why the server refused it: the filter, three waiting, or the network', async () => {
     for (const [status, message] of [
       [422, /não aceita este texto/],
       [409, /Já tens 3 propostas à espera/],
       [500, /Não foi possível enviar/],
     ] as const) {
+      // A failed send keeps the draft: each round starts from a clean device.
+      localStorage.clear()
       server({ post: status })
       const view = renderWithApp(<MentorReviewPage />)
       await userEvent.click(await screen.findByRole('button', { name: 'Simulações' }))

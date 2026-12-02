@@ -40,8 +40,8 @@ export const LIMITS = {
 } as const
 
 let last = 0
-/** A key for a new line of a list. */
-export const newUid = () => `d${++last}`
+/** A key for a new line of a list, new across reloads too (a draft kept on the device brings its own). */
+export const newUid = () => `d${Date.now().toString(36)}${++last}`
 
 const emptyOption = (): DraftOption => ({ uid: newUid(), text: '', result: '', why: '' })
 
@@ -154,3 +154,62 @@ export function toProposal(draft: SimulationDraft) {
 }
 
 export type SimulationProposalBody = ReturnType<typeof toProposal>
+
+/** Where the draft waits on this device, so a long form is never lost (`localStorage`). */
+const DRAFT_KEY = 'kaye.simulationDraft.v1'
+
+const isText = (value: unknown): value is string => typeof value === 'string'
+const isList = (value: unknown): value is unknown[] => Array.isArray(value)
+
+/** Nothing typed yet: a fresh form is not worth keeping. */
+export function isBlank(draft: SimulationDraft): boolean {
+  const texts = [
+    draft.title,
+    draft.intro,
+    ...draft.moments.flatMap((moment) => [
+      moment.time,
+      moment.title,
+      moment.text,
+      moment.decision?.question ?? '',
+      ...(moment.decision?.options.flatMap((option) => [option.text, option.result, option.why]) ?? []),
+    ]),
+    ...draft.asks.map((ask) => ask.text),
+    ...draft.next.map((step) => step.text),
+  ]
+  return texts.every((text) => !text.trim())
+}
+
+/** Keeps the draft on the device; a blank one is forgotten instead. Storage can be off: then it is not kept. */
+export function saveDraft(draft: SimulationDraft): void {
+  try {
+    if (isBlank(draft)) localStorage.removeItem(DRAFT_KEY)
+    else localStorage.setItem(DRAFT_KEY, JSON.stringify(draft))
+  } catch {
+    // Private mode or full storage: the form still works, it just is not kept.
+  }
+}
+
+/** The draft kept on this device, or null when there is none or it is not one (an old or broken copy). */
+export function loadDraft(): SimulationDraft | null {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null')
+    if (typeof value !== 'object' || value === null) return null
+    const draft = value as Record<string, unknown>
+    const fine =
+      [draft.career, draft.title, draft.intro, draft.minutes].every(isText) &&
+      isList(draft.moments) &&
+      isList(draft.asks) &&
+      isList(draft.next)
+    return fine ? (value as SimulationDraft) : null
+  } catch {
+    return null
+  }
+}
+
+export function clearDraft(): void {
+  try {
+    localStorage.removeItem(DRAFT_KEY)
+  } catch {
+    // Nothing kept, nothing to clear.
+  }
+}

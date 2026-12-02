@@ -3563,6 +3563,8 @@ export const en: Messages = {
     send: 'Send to the team',
     sending: 'Sending…',
     cancel: 'Cancel',
+    startOver: 'Start over',
+    resumed: 'You are back where you left off: the draft was kept on this device.',
   },
   cvReview: {
     title: 'Ask a mentor to review it',
