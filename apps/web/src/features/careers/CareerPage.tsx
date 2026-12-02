@@ -50,6 +50,7 @@ import { ProgramSummary } from '../training/ProgramSummary'
 import { ShowFamily } from '../family/ShowFamily'
 import { CareerMentorPosts } from '../mentors/CareerMentorPosts'
 import { CareerSessions } from '../sessions/CareerSessions'
+import { CareerAds } from '../ads/CareerAds'
 import { CareerMentorsLink } from '../mentors/CareerMentorsLink'
 import { CareerSimulations } from '../simulations/CareerSimulations'
 import { CareerVideos } from '../videos/VideoStories'
@@ -728,6 +729,7 @@ function Stories({ career }: { career: Career }) {
       </QueryState>
       <CareerMentorPosts careerSlug={career.slug} />
       <CareerSessions careerSlug={career.slug} />
+      <CareerAds careerSlug={career.slug} />
       <CareerMentorsLink careerSlug={career.slug} />
     </Section>
   )
