@@ -46,6 +46,7 @@ class MessageMail extends NoticeMail
         return match ($this->message->template) {
             MessageTemplate::Digest => $this->markdownView('mail.digest', [...$with, 'news' => $this->latestNews($locale)]),
             MessageTemplate::Deadline => $this->markdownView('mail.deadline', $with),
+            MessageTemplate::Session => $this->markdownView('mail.session', $with),
             MessageTemplate::Notice => $this->markdownView('mail.notice', $with),
         };
     }
