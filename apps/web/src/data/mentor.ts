@@ -214,3 +214,20 @@ export const signUp = (id: number) => api<unknown>(`/group-sessions/${id}/regist
 
 /** DELETE /group-sessions/{id}/registration. */
 export const signOut = (id: number) => api<void>(`/group-sessions/${id}/registration`, { method: 'DELETE' })
+
+/** Why a person reports a mentor's review (ReviewReportController::REASONS). */
+export const REPORT_REASONS = ['contact', 'offensive', 'wrong', 'other'] as const
+export type ReportReason = (typeof REPORT_REASONS)[number]
+
+/** POST /interviews/{id}/review/report or /cv-reviews/{id}/report: once; the review leaves until the team reads it. */
+export const reportReview = (
+  kind: 'interview' | 'cv',
+  id: string,
+  body: { reason: ReportReason; text?: string },
+) =>
+  api<unknown>(
+    kind === 'cv'
+      ? `/cv-reviews/${encodeURIComponent(id)}/report`
+      : `/interviews/${encodeURIComponent(id)}/review/report`,
+    { method: 'POST', body: JSON.stringify(body) },
+  )

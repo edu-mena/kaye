@@ -14,6 +14,7 @@ use Filament\Resources\Resource;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Contracts\View\View;
@@ -32,6 +33,9 @@ use UnitEnum;
  */
 abstract class ReviewModerationResource extends Resource
 {
+    /** Why the person reported it (ReviewReportController::REASONS), as the team reads it. */
+    private const REPORT_REASONS = ['contact' => 'Contacto ou venda', 'offensive' => 'Ofensiva', 'wrong' => 'Errada ou inútil', 'other' => 'Outra razão'];
+
     protected static string|UnitEnum|null $navigationGroup = 'Moderação';
 
     /** The relation of a review to what the person sent: the practice or the CV. */
@@ -71,10 +75,13 @@ abstract class ReviewModerationResource extends Resource
                 TextColumn::make('minor')->label('Idade')
                     ->state(fn (Model $record): string => static::itemOf($record)->candidateIsMinor() ? 'Menor' : 'Maior'),
                 TextColumn::make('comment')->label('Revisão')->wrap()->limit(160),
+                TextColumn::make('report_reason')->label('Denúncia')->placeholder('—')->badge()->color('danger')
+                    ->formatStateUsing(fn (string $state): string => self::REPORT_REASONS[$state] ?? $state),
                 TextColumn::make('moderation')->label('Estado')->badge()
                     ->formatStateUsing(fn (string $state): string => $state === InterviewReview::HELD ? 'À espera' : 'Visível'),
             ])
             ->filters([
+                Filter::make('reported')->label('Denunciadas')->toggle()->query(fn (Builder $query): Builder => $query->whereNotNull('reported_at')),
                 SelectFilter::make('moderation')->label('Estado')->options([InterviewReview::HELD => 'À espera', InterviewReview::VISIBLE => 'Visível'])
                     ->default(InterviewReview::HELD),
             ])
