@@ -1,1 +1,0 @@
-import{n as e}from"./useInterestFilter-Dx54SUbn.js";function t(){return e().areas}export{t};
