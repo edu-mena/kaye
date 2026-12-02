@@ -60,6 +60,7 @@ final class ModelKinds
         Models\Consent::class,
         Models\Feedback::class,
         Models\Interview::class,
+        Models\InterviewReview::class,
         Models\KursoCompletion::class,
         Models\MessageDelivery::class,
         Models\PublicCard::class,

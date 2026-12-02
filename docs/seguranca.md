@@ -118,6 +118,8 @@ Cada modelo tem uma *policy*, escolhida pelo tipo de dados em `App\Support\Model
 
 **Mentor** ([ADR 0030](decisoes/0030-mentores-contribuem.md)) não é um papel da equipa: não está em `StaffRole`, não abre o painel (`isStaff()` é falso e o `canAccessPanel` recusa) e não tem permissões `spatie`. É uma conta que a equipa liga, com `staff.manage`, a um mentor publicado (`mentor_accounts`). O acesso (`User::mentorProfile()`, middleware `mentor`) exige as três condições ao mesmo tempo: ligação, mentor publicado e conta de maior de 18 anos (sem ano de nascimento, falha). Tirar o mentor da lista ou desligar a conta corta o acesso no pedido seguinte. Ligar e desligar ficam na auditoria, só com o id da conta.
 
+**O que o mentor vê das entrevistas** (`MentorReviewController`): só as das profissões a que está ligado e ainda por rever; de cada pessoa o primeiro nome, se é menor e as respostas, nunca o contacto, o ano de nascimento, a província nem o nome completo. Um menor só chega à fila com o encarregado informado (sem ano de nascimento conta como menor). A primeira revisão ganha e fica no registo `mentor` da auditoria, só com os ids; o texto da revisão não vai para o registo. A pessoa lê a revisão com o `id` que recebeu ao enviar.
+
 ## Auditoria
 
 Tudo em `activity_log` (`spatie/laravel-activitylog`), guardado um ano (`activitylog:clean`, diário).

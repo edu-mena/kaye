@@ -71,7 +71,7 @@ Guarda a folha digitalizada numa pasta privada, nunca no repositório.
 
 ## O que vem a seguir (ADR 0030)
 
-Hoje o mentor só tem cartão e recebe pedidos pelo Kayé. O [ADR 0030](decisoes/0030-mentores-contribuem.md) decide que passa a contribuir dentro da app, sempre **grátis e sem preços**: conta com papel `mentor`; revisão de entrevistas e de CVs (sem ver contactos); simulações e publicações propostas por ele e aprovadas pelo Kayé; sessões em grupo. Quem quiser vender algo faz anúncio com ligação externa, marcado e fora das recomendações. Os Kursos continuam do Kayé. **Feito:** a conta do mentor (passo 2): a equipa liga, no painel, a conta de um adulto a um mentor publicado, e `GET /me/mentor` devolve o perfil. **Por construir:** a revisão de entrevistas e de CVs, as simulações, as publicações e as sessões.
+Hoje o mentor só tem cartão e recebe pedidos pelo Kayé. O [ADR 0030](decisoes/0030-mentores-contribuem.md) decide que passa a contribuir dentro da app, sempre **grátis e sem preços**: conta com papel `mentor`; revisão de entrevistas e de CVs (sem ver contactos); simulações e publicações propostas por ele e aprovadas pelo Kayé; sessões em grupo. Quem quiser vender algo faz anúncio com ligação externa, marcado e fora das recomendações. Os Kursos continuam do Kayé. **Feito:** a conta do mentor (passo 2): a equipa liga, no painel, a conta de um adulto a um mentor publicado, e `GET /me/mentor` devolve o perfil. **Feito também (passo 3, entrevistas):** a fila de revisão, o envio da revisão e a leitura pela pessoa, só na API. **Por construir:** o ecrã do mentor e o da pessoa na app, a revisão de CVs, as simulações, as publicações e as sessões.
 
 ## Agentes Kayé
 

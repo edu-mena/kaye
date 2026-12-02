@@ -851,6 +851,8 @@ As entrevistas enviadas para revisão (`InterviewSubmission`).
 | `reviewed_by`, `reviewed_at` | fk → `users`, timestamp, podem ser vazios | |
 | `created_at`, `updated_at` | timestamp | |
 
+`interview_reviews` ([ADR 0030](decisoes/0030-mentores-contribuem.md)): o que um mentor escreveu sobre uma entrevista. `interview_id` (único, apaga com a entrevista), `mentor_id` (vazio se o mentor sair), `mentor_name` e `mentor_role` (copiados, para a pessoa ver quem reviu), `score` (1 a 5), `comment` (20 a 2000 caracteres) e as datas. Quando a revisão entra, a entrevista passa a `reviewed` com `reviewed_by` (a conta do mentor) e `reviewed_at`, numa só instrução: a primeira revisão ganha.
+
 **Retenção:** 12 meses. Uma tarefa diária (02:00, `model:prune` com `App\Models\Interview`) apaga as entrevistas com mais de 12 meses, com as respostas e os contactos.
 
 #### `public_cards`

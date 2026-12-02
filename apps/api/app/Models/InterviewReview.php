@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\InterviewReviewFactory;
+use Illuminate\Database\Eloquent\Attributes\Guarded;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+/**
+ * What a mentor wrote about an interview practice: a score from 1 to 5 and a comment (ADR 0030). The mentor's name
+ * and role are copied, so the person sees who reviewed even after the mentor leaves the list.
+ *
+ * @property int $interview_id
+ * @property ?int $mentor_id
+ * @property string $mentor_name
+ * @property string $mentor_role
+ * @property int $score
+ * @property string $comment
+ */
+#[Guarded(['id'])]
+class InterviewReview extends Model
+{
+    /** @use HasFactory<InterviewReviewFactory> */
+    use HasFactory;
+
+    public const MIN_SCORE = 1;
+
+    public const MAX_SCORE = 5;
+
+    public const MIN_COMMENT = 20;
+
+    public const MAX_COMMENT = 2000;
+
+    /**
+     * @return BelongsTo<Interview, $this>
+     */
+    public function interview(): BelongsTo
+    {
+        return $this->belongsTo(Interview::class);
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return ['score' => 'integer'];
+    }
+}

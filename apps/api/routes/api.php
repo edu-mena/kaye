@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\InstitutionController;
 use App\Http\Controllers\Api\InternshipController;
 use App\Http\Controllers\Api\InterviewController;
 use App\Http\Controllers\Api\InterviewQuestionController;
+use App\Http\Controllers\Api\InterviewReviewController;
 use App\Http\Controllers\Api\KursoAccountController;
 use App\Http\Controllers\Api\KursoController;
 use App\Http\Controllers\Api\MarketWeekController;
@@ -28,6 +29,7 @@ use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\MeDataController;
 use App\Http\Controllers\Api\MentorAccountController;
 use App\Http\Controllers\Api\MentorController;
+use App\Http\Controllers\Api\MentorReviewController;
 use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\OccupationController;
 use App\Http\Controllers\Api\ProgramController;
@@ -111,6 +113,7 @@ Route::post('/feedback', [FeedbackController::class, 'store'])->middleware('thro
 // The web app's errors, on to Sentry without personal data (docs/observabilidade.md).
 Route::post('/client-errors', [ClientErrorController::class, 'store'])->middleware('throttle:client-errors');
 Route::post('/interviews', [InterviewController::class, 'store'])->middleware('throttle:interviews');
+Route::get('/interviews/{id}/review', [InterviewReviewController::class, 'show'])->middleware('throttle:secret');
 Route::post('/public-cards', [PublicCardController::class, 'store'])->middleware('throttle:public-cards');
 Route::get('/public-cards/{slug}', [PublicCardController::class, 'show']);
 
@@ -127,7 +130,12 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('/auth/logout', LogoutController::class);
         Route::get('/me', [MeController::class, 'show']);
-        Route::get('/me/mentor', [MentorAccountController::class, 'show'])->middleware('mentor');
+        Route::middleware('mentor')->group(function (): void {
+            Route::get('/me/mentor', [MentorAccountController::class, 'show']);
+            Route::get('/me/mentor/reviews', [MentorReviewController::class, 'index']);
+            Route::get('/me/mentor/reviews/{id}', [MentorReviewController::class, 'show']);
+            Route::post('/me/mentor/reviews/{id}', [MentorReviewController::class, 'store'])->middleware('throttle:comments');
+        });
         Route::post('/comments', [CommentController::class, 'store'])->middleware('throttle:comments');
         Route::post('/comments/{comment}/report', [CommentController::class, 'report'])->middleware('throttle:comments');
         Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);

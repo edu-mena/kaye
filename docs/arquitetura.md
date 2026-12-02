@@ -490,6 +490,9 @@ A lista final do fecho do backend (ADR 0019). Cada rota pública corresponde a u
 | POST | `/public-cards` | `createPublicCard` | Devolve `{slug, secret}` uma só vez |
 | PUT, DELETE | `/public-cards/{slug}` | `updatePublicCard`, `deletePublicCard` | `Authorization: Bearer <secret>` |
 | POST | `/interviews` | `sendInterview` | Devolve `{id}` |
+| GET | `/interviews/{id}/review` | | A revisão de um mentor: `{status: 'pending' \| 'reviewed', review: {score, comment, mentor: {name, role}, at} \| null}`. O `id` é o que o POST devolveu; ninguém sem ele vê nada, e nada do candidato sai. 404 `not_found` se não existir |
+| GET | `/me/mentor/reviews` | | Só mentores ([ADR 0030](decisoes/0030-mentores-contribuem.md)). A fila: entrevistas por rever das profissões do mentor, até 100, as mais antigas primeiro. De cada pessoa só o primeiro nome, `minor` e a profissão; nunca contacto, ano de nascimento nem província. Menores só com o encarregado informado |
+| GET, POST | `/me/mentor/reviews/{id}` | | Abrir uma (com as respostas) e enviar `{score 1–5, comment 20–2000}`. 201; 404 se não for da fila dele; 409 `already_reviewed` se outro foi primeiro; 422 se inválido |
 | POST | `/waitlist` | `data/waitlist.ts` | Campo-isco `website`; consentimento obrigatório |
 | GET | `/waitlist/confirm/{token}` | | Confirmação dupla do email (URL assinada, 7 dias). Fora de `/api/v1`, como o seguinte: são links dos emails |
 | GET, POST | `/unsubscribe/{token}?kind=…` | | "Deixar de receber" de cada email (URL assinada), sem conta; o `POST` é o botão de um clique do Gmail (`List-Unsubscribe-Post`) |
