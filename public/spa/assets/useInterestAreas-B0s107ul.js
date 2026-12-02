@@ -1,0 +1,1 @@
+import{n as e}from"./useInterestFilter-BNq6m1MP.js";function t(){return e().areas}export{t};
