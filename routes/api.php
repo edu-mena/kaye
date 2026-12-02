@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\CompanyController;
 use App\Http\Controllers\Api\ConsentController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\CvExampleController;
+use App\Http\Controllers\Api\CvSubmissionController;
 use App\Http\Controllers\Api\DatasetController;
 use App\Http\Controllers\Api\FeedbackController;
 use App\Http\Controllers\Api\FigureController;
@@ -29,6 +30,7 @@ use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\MeDataController;
 use App\Http\Controllers\Api\MentorAccountController;
 use App\Http\Controllers\Api\MentorController;
+use App\Http\Controllers\Api\MentorCvReviewController;
 use App\Http\Controllers\Api\MentorReviewController;
 use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\OccupationController;
@@ -114,6 +116,8 @@ Route::post('/feedback', [FeedbackController::class, 'store'])->middleware('thro
 Route::post('/client-errors', [ClientErrorController::class, 'store'])->middleware('throttle:client-errors');
 Route::post('/interviews', [InterviewController::class, 'store'])->middleware('throttle:interviews');
 Route::get('/interviews/{id}/review', [InterviewReviewController::class, 'show'])->middleware('throttle:secret');
+Route::post('/cv-reviews', [CvSubmissionController::class, 'store'])->middleware('throttle:cv-reviews');
+Route::get('/cv-reviews/{id}', [CvSubmissionController::class, 'show'])->middleware('throttle:secret');
 Route::post('/public-cards', [PublicCardController::class, 'store'])->middleware('throttle:public-cards');
 Route::get('/public-cards/{slug}', [PublicCardController::class, 'show']);
 
@@ -135,6 +139,9 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
             Route::get('/me/mentor/reviews', [MentorReviewController::class, 'index']);
             Route::get('/me/mentor/reviews/{id}', [MentorReviewController::class, 'show']);
             Route::post('/me/mentor/reviews/{id}', [MentorReviewController::class, 'store'])->middleware('throttle:comments');
+            Route::get('/me/mentor/cv-reviews', [MentorCvReviewController::class, 'index']);
+            Route::get('/me/mentor/cv-reviews/{id}', [MentorCvReviewController::class, 'show']);
+            Route::post('/me/mentor/cv-reviews/{id}', [MentorCvReviewController::class, 'store'])->middleware('throttle:comments');
         });
         Route::post('/comments', [CommentController::class, 'store'])->middleware('throttle:comments');
         Route::post('/comments/{comment}/report', [CommentController::class, 'report'])->middleware('throttle:comments');
