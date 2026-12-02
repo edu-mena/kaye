@@ -1,13 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '../../components/ui/Button'
 import { SelectField, TextAreaField, TextField } from '../../components/ui/Field'
 import { Panel } from '../../components/ui/Panel'
 import { listMyPosts, sendMentorPost } from '../../data/mentor'
-import { useCareers } from '../../data/queries'
-import { ApiError } from '../../lib/api'
 import { MentorWorkList } from './MentorWorkList'
+import { useCareerName } from './useCareerName'
+import { WorkFormFooter } from './WorkFormFooter'
 
 /** What the server takes (MentorPostController). */
 const TITLE = { min: 5, max: 100 }
@@ -20,8 +19,7 @@ const BODY = { min: 50, max: 1500 }
 export function MentorPosts({ careers }: { careers: string[] }) {
   const [writing, setWriting] = useState(false)
   const posts = useQuery({ queryKey: ['mentor', 'posts'], queryFn: listMyPosts })
-  const { data: catalogue = [] } = useCareers()
-  const nameOf = (slug: string) => catalogue.find((career) => career.slug === slug)?.name ?? slug
+  const nameOf = useCareerName()
 
   return writing ? (
     <PostForm
@@ -55,7 +53,6 @@ function PostForm({ careers, onDone }: { careers: { value: string; label: string
       onDone()
     },
   })
-  const status = send.error instanceof ApiError ? send.error.status : 0
 
   return (
     <Panel id="post-write" icon="message" title={t('mentorPost.write')} className="mt-6">
@@ -92,26 +89,13 @@ function PostForm({ careers, onDone }: { careers: { value: string; label: string
           error={tried && !bodyOk ? t('mentorSim.tooShort', { min: BODY.min }) : null}
           onChange={(event) => setBody(event.target.value)}
         />
-        <p className="text-xs font-light text-muted">{t('mentorPost.rules')}</p>
-        {send.isError && (
-          <p className="text-sm font-normal text-coral">
-            {t(
-              status === 422
-                ? 'mentorSim.refused'
-                : status === 409
-                  ? 'mentorPost.tooMany'
-                  : 'mentorSim.sendFailed',
-            )}
-          </p>
-        )}
-        <div className="flex flex-wrap gap-3">
-          <Button type="submit" disabled={send.isPending}>
-            {t(send.isPending ? 'mentorSim.sending' : 'mentorSim.send')}
-          </Button>
-          <Button type="button" variant="ghost" onClick={onDone} disabled={send.isPending}>
-            {t('mentorSim.cancel')}
-          </Button>
-        </div>
+        <WorkFormFooter
+          rules={t('mentorPost.rules')}
+          error={send.error}
+          tooMany={t('mentorPost.tooMany')}
+          pending={send.isPending}
+          onCancel={onDone}
+        />
       </form>
     </Panel>
   )

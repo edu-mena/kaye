@@ -8,7 +8,7 @@ import { EntityCard } from '../../components/EntityCard'
 import type { IconName } from '../../components/icons'
 import { ListSkeleton } from '../../components/PageStates'
 import { QueryState } from '../../components/QueryState'
-import { InterestNotice } from '../../components/InterestNotice'
+import { ListHeading } from '../../components/ListHeading'
 import { FilterBar } from '../../components/ui/Filters'
 import { SectionHeading } from '../../components/ui/PageHeader'
 import { Pagination } from '../../components/ui/Pagination'
@@ -124,15 +124,15 @@ export default function CompaniesPage() {
 
               <section aria-labelledby="list" ref={list} className="scroll-mt-6">
                 <div className="mb-6">
-                  <h2 id="list" className="text-xl font-extrabold text-night sm:text-2xl">
-                    {career ? t('companies.forCareer', { career: careerName(career) }) : t('companies.all')}
-                  </h2>
-                  <output className="mt-1 block text-xs font-light text-muted">
-                    {t('companies.count', { count: visible.length })}
-                  </output>
-                  <div className="mt-1">
-                    <InterestNotice filter={interest} hidden={hidden} />
-                  </div>
+                  <ListHeading
+                    id="list"
+                    title={
+                      career ? t('companies.forCareer', { career: careerName(career) }) : t('companies.all')
+                    }
+                    count={t('companies.count', { count: visible.length })}
+                    interest={interest}
+                    hidden={hidden}
+                  />
                 </div>
                 <div className="mb-6">
                   <FilterBar

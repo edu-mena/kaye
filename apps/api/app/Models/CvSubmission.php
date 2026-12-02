@@ -2,11 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\SentForReview;
 use Database\Factories\CvSubmissionFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
@@ -18,7 +17,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property string $career_slug
  * @property string $career_name
  * @property string $locale
- * @property array<string, mixed> $candidate
  * @property array<string, mixed> $cv
  * @property string $status
  */
@@ -26,9 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class CvSubmission extends Model
 {
     /** @use HasFactory<CvSubmissionFactory> */
-    use HasFactory, MassPrunable;
-
-    public const KEPT_MONTHS = 12;
+    use HasFactory, SentForReview;
 
     protected $attributes = ['status' => 'received'];
 
@@ -46,21 +42,5 @@ class CvSubmission extends Model
     public function review(): HasOne
     {
         return $this->hasOne(CvReview::class);
-    }
-
-    /** Under 18 when sent. Without a birth year it counts as a minor: the rules fail closed. */
-    public function candidateIsMinor(): bool
-    {
-        $year = $this->candidate['birthYear'] ?? null;
-
-        return ! is_int($year) || now()->year - $year < User::ADULT_AGE;
-    }
-
-    /**
-     * @return Builder<self>
-     */
-    public function prunable(): Builder
-    {
-        return self::query()->where('created_at', '<', now()->subMonths(self::KEPT_MONTHS));
     }
 }

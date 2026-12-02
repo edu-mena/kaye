@@ -1,14 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '../../components/ui/Button'
 import { SelectField, TextAreaField, TextField } from '../../components/ui/Field'
 import { Panel } from '../../components/ui/Panel'
 import { listMySessions, proposeSession } from '../../data/mentor'
-import { useCareers } from '../../data/queries'
-import { ApiError } from '../../lib/api'
 import { inSessionWindow, luandaIso, sessionTime } from '../sessions/sessionTime'
 import { MentorWorkList } from './MentorWorkList'
+import { useCareerName } from './useCareerName'
+import { WorkFormFooter } from './WorkFormFooter'
 
 /** What the server takes (MentorSessionController). */
 const TITLE = { min: 5, max: 120 }
@@ -24,8 +23,7 @@ export function MentorSessions({ careers }: { careers: string[] }) {
   const { t, i18n } = useTranslation()
   const [writing, setWriting] = useState(false)
   const sessions = useQuery({ queryKey: ['mentor', 'sessions'], queryFn: listMySessions })
-  const { data: catalogue = [] } = useCareers()
-  const nameOf = (slug: string) => catalogue.find((career) => career.slug === slug)?.name ?? slug
+  const nameOf = useCareerName()
   const items = sessions.data?.map((session) => ({
     ...session,
     detail: t('mentorSession.detail', {
@@ -91,7 +89,6 @@ function SessionForm({
       onDone()
     },
   })
-  const status = send.error instanceof ApiError ? send.error.status : 0
 
   return (
     <Panel id="session-write" icon="calendar" title={t('mentorSession.write')} className="mt-6">
@@ -158,26 +155,13 @@ function SessionForm({
             onChange={(event) => setCapacity(event.target.value)}
           />
         </div>
-        <p className="text-xs font-light text-muted">{t('mentorSession.rules')}</p>
-        {send.isError && (
-          <p className="text-sm font-normal text-coral">
-            {t(
-              status === 422
-                ? 'mentorSim.refused'
-                : status === 409
-                  ? 'mentorSession.tooMany'
-                  : 'mentorSim.sendFailed',
-            )}
-          </p>
-        )}
-        <div className="flex flex-wrap gap-3">
-          <Button type="submit" disabled={send.isPending}>
-            {t(send.isPending ? 'mentorSim.sending' : 'mentorSim.send')}
-          </Button>
-          <Button type="button" variant="ghost" onClick={onDone} disabled={send.isPending}>
-            {t('mentorSim.cancel')}
-          </Button>
-        </div>
+        <WorkFormFooter
+          rules={t('mentorSession.rules')}
+          error={send.error}
+          tooMany={t('mentorSession.tooMany')}
+          pending={send.isPending}
+          onCancel={onDone}
+        />
       </form>
     </Panel>
   )

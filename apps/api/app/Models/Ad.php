@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\BelongsToCareer;
 use App\Models\Concerns\FlushesPublicContent;
 use App\Models\Concerns\SentByMentor;
+use App\Models\Concerns\WaitsForTheTeam;
 use Database\Factories\AdFactory;
 use Illuminate\Database\Eloquent\Attributes\Guarded;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -31,20 +32,12 @@ use Illuminate\Support\Carbon;
 class Ad extends Model
 {
     /** @use HasFactory<AdFactory> */
-    use BelongsToCareer, FlushesPublicContent, HasFactory, SentByMentor;
-
-    public const RECEIVED = 'received';
+    use BelongsToCareer, FlushesPublicContent, HasFactory, SentByMentor, WaitsForTheTeam;
 
     public const PUBLISHED = 'published';
 
-    public const REFUSED = 'refused';
-
-    public const MAX_WAITING = 3;
-
     /** The longest an ad stays up, in days. */
     public const MAX_DAYS = 90;
-
-    protected $attributes = ['status' => self::RECEIVED];
 
     /**
      * @return array<string, string>
