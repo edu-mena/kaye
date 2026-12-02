@@ -224,7 +224,7 @@ O frontend está fechado; o que falta precisa do Laravel na Hostinger:
 - [ ] Painel B2B só com dados agregados, para escolas, INEFOP e programas de responsabilidade social
 - [ ] Páginas geridas pelas próprias instituições (preços e dados), sempre marcadas e fora das recomendações
 - [ ] Premium (Fase 3)
-- [ ] Mentores com marcação de sessões (Fase 4)
+- [ ] Mentores com conta, revisões e sessões em grupo (Fase 4, ADR 0030)
 
 ## Fecho do backend (15 de novembro de 2026)
 
@@ -271,8 +271,13 @@ O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md):
 
 ## Fase 4 — Marketplace e parcerias
 
-- **Mentores:** perfil, verificação, taxa para aparecer, preço livre, marcação de sessões. As sessões 1:1 ao vivo podem ser pagas fora da loja da Apple (regra 3.1.3(d)).
-- **Instituições:**
+- **Mentores** ([ADR 0030](decisoes/0030-mentores-contribuem.md)): mentoria sempre grátis dentro do Kayé, sem preços nem taxas. Por ordem:
+  - [x] conta de mentor: a equipa liga uma conta de adulto a um mentor publicado no painel; `GET /me/mentor` (1/12/2026);
+  - [ ] revisão de entrevistas e de CVs;
+  - [ ] simulações de trabalho escritas por mentores;
+  - [ ] publicações curtas por carreira;
+  - [ ] sessões em grupo com agenda.
+- **Instituições** (e anúncios de terceiros por ligação externa, numa área "Formações e ofertas" fora das recomendações, ADR 0030):
   - reclamam a sua página e atualizam cursos e preços;
   - o aluno apresenta um código de referência Kayé na matrícula;
   - o conteúdo pago aparece sempre marcado "Patrocinado" e fica fora da fórmula de recomendação.

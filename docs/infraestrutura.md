@@ -189,7 +189,7 @@ Além do que corre no CI, em `https://` confirma que o http vai para o https, o 
 | `MAIL_HOST`, `MAIL_PORT` | `127.0.0.1`, `2525` | `smtp.hostinger.com`, `465` | |
 | `MAIL_USERNAME`, `MAIL_PASSWORD` | `null` | `ola@kayeangola.com` e a senha dessa caixa, **secreta** (entre aspas simples) | |
 | `MAIL_FROM_ADDRESS`, `MAIL_FROM_NAME` | `ola@kayeangola.com`, `Kayé` | `ola@kayeangola.com` (caixa criada no hPanel a 27/11/2026), `Kayé` | O domínio já tem MX, SPF, DKIM e DMARC da Hostinger; sem eles os emails vão para o spam |
-| `MAIL_HOURLY_LIMIT` | `80` | abaixo do limite por hora do plano | Quantos emails as campanhas e os lembretes enviam por hora (`kaye:send-messages`) |
+| `MAIL_HOURLY_LIMIT` | `80` | abaixo do limite por hora do plano | Quantos emails o Kayé envia por hora: as confirmações, boas-vindas e respostas na fila (`ThrottleEmail`, que adia o resto para a hora seguinte e volta a tentar quando o SMTP responde 4xx, até um dia) e, com o que sobra, as campanhas e os lembretes (`kaye:send-messages`) |
 | `PUSH_HOURLY_LIMIT` | `1000` | `1000` | O mesmo para o Web Push |
 | `VAPID_SUBJECT` | `mailto:ola@kayeangola.com` | igual | O contacto que os serviços de push veem |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | vazio (push desligado) | geradas uma vez, a privada **secreta** | `php artisan webpush:vapid --show` gera o par. A pública chega à app por `GET /api/v1/push/key`; vazia, a app não mostra o push. Mudá-las invalida todas as subscrições |
