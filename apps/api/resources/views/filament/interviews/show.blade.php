@@ -26,4 +26,11 @@
             @endforeach
         </ol>
     </x-filament::section>
+
+    @if ($interview->review)
+        <x-filament::section heading="Revisão do mentor">
+            <p class="font-semibold">{{ $interview->review->mentor_name }} · {{ $interview->review->mentor_role }} · {{ $interview->review->score }}/5</p>
+            <p class="mt-1 whitespace-pre-wrap">{{ $interview->review->comment }}</p>
+        </x-filament::section>
+    @endif
 </div>

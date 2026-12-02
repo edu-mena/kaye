@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
@@ -49,6 +50,24 @@ class Interview extends Model
             'answers' => 'array',
             'reviewed_at' => 'datetime',
         ];
+    }
+
+    /**
+     * What a mentor wrote about it (ADR 0030), if anyone has.
+     *
+     * @return HasOne<InterviewReview, $this>
+     */
+    public function review(): HasOne
+    {
+        return $this->hasOne(InterviewReview::class);
+    }
+
+    /** Under 18 when sent. Without a birth year it counts as a minor: the rules fail closed. */
+    public function candidateIsMinor(): bool
+    {
+        $year = $this->candidate['birthYear'] ?? null;
+
+        return ! is_int($year) || now()->year - $year < User::ADULT_AGE;
     }
 
     /**
