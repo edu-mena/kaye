@@ -330,6 +330,8 @@ Voluntários aprovados (`Mentor`, [mentores.md](mentores.md)).
 
 `career_mentor`: `career_id`, `mentor_id`.
 
+`mentor_accounts` ([ADR 0030](decisoes/0030-mentores-contribuem.md)): qual conta é qual mentor. `mentor_id` (único), `user_id` (único), `linked_by` (quem da equipa ligou; fica vazio se essa conta sair) e as datas. Uma conta por mentor e um mentor por conta; apagar a conta ou o mentor desfaz a ligação. É a equipa que liga, no painel, pelo email exato de uma conta de maior de 18 anos.
+
 #### `agents`
 
 Os agentes Kayé: técnicos de recursos humanos e profissionais aprovados pelo Kayé, que escrevem as simulações ([mentores.md](mentores.md#agentes-kayé)). Só se guarda o que o agente autoriza.

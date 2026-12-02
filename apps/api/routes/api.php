@@ -26,6 +26,7 @@ use App\Http\Controllers\Api\KursoController;
 use App\Http\Controllers\Api\MarketWeekController;
 use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\MeDataController;
+use App\Http\Controllers\Api\MentorAccountController;
 use App\Http\Controllers\Api\MentorController;
 use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\OccupationController;
@@ -126,6 +127,7 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
     Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('/auth/logout', LogoutController::class);
         Route::get('/me', [MeController::class, 'show']);
+        Route::get('/me/mentor', [MentorAccountController::class, 'show'])->middleware('mentor');
         Route::post('/comments', [CommentController::class, 'store'])->middleware('throttle:comments');
         Route::post('/comments/{comment}/report', [CommentController::class, 'report'])->middleware('throttle:comments');
         Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
