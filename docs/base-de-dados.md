@@ -379,6 +379,8 @@ As contas que falam por uma instituição e os anúncios de "Formações e ofert
 | `ends_on` | date | Até 90 dias; depois deixa de aparecer |
 | `status`, `note`, `reviewed_by`, `reviewed_at`, `published_at` | | `received`, `published`, `refused`; a nota é lida por quem anunciou |
 
+`institution_claims` ([ADR 0031](decisoes/0031-instituicoes-reclamam-a-pagina.md)): uma pessoa pede para falar por uma instituição. `institution_id`, `user_id` (apagam com a instituição ou a conta), `role` (cargo, até 120), `message` (porquê, até 500), `status` (`received`, `accepted`, `refused`), `note` (a nota da equipa ao recusar), `reviewed_by`, `reviewed_at`. Aceitar liga a conta em `institution_accounts`. Vem no "Descarregar os meus dados".
+
 #### `group_sessions` e `group_session_registrations`
 
 Conversas em grupo com um mentor, que ele propõe e a equipa marca ([ADR 0030](decisoes/0030-mentores-contribuem.md)).

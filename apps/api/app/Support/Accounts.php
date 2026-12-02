@@ -7,6 +7,7 @@ use App\Models\AreaMembership;
 use App\Models\Comment;
 use App\Models\Consent;
 use App\Models\GroupSessionRegistration;
+use App\Models\InstitutionClaim;
 use App\Models\KursoCompletion;
 use App\Models\MessageDelivery;
 use App\Models\User;
@@ -132,6 +133,12 @@ class Accounts
                 'title' => $registration->groupSession->title ?? '',
                 'startsAt' => $registration->groupSession?->starts_at->toIso8601String(),
                 'signedUpAt' => $registration->created_at?->toIso8601String(),
+            ])->all(),
+            'institutionClaims' => InstitutionClaim::query()->where('user_id', $user->getKey())->with('institution:id,name')->oldest('id')->get()->map(fn (InstitutionClaim $claim): array => [
+                'institution' => $claim->institution->name ?? '',
+                'role' => $claim->role,
+                'message' => $claim->message,
+                'status' => $claim->status,
             ])->all(),
             'communities' => AreaMembership::query()->where('user_id', $user->getKey())->oldest('id')->get()->map(fn (AreaMembership $membership): array => [
                 'area' => $membership->area,
