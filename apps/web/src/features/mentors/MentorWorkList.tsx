@@ -20,7 +20,7 @@ type MentorWorkListProps = {
   failed: boolean
   careerName: (slug: string) => string
   /** The texts of this kind of work: `${prefix}.intro`, `.write`, `.none`, `.status_*` and `.note`. */
-  prefix: 'mentorSim' | 'mentorPost' | 'mentorSession'
+  prefix: 'mentorSim' | 'mentorPost' | 'mentorSession' | 'ads'
   onWrite: () => void
 }
 
