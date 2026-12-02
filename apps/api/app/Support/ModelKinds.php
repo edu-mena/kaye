@@ -58,6 +58,8 @@ final class ModelKinds
     public const PERSONAL = [
         Models\AreaMembership::class,
         Models\Consent::class,
+        Models\CvReview::class,
+        Models\CvSubmission::class,
         Models\Feedback::class,
         Models\Interview::class,
         Models\InterviewReview::class,

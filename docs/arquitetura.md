@@ -491,6 +491,10 @@ A lista final do fecho do backend (ADR 0019). Cada rota pública corresponde a u
 | PUT, DELETE | `/public-cards/{slug}` | `updatePublicCard`, `deletePublicCard` | `Authorization: Bearer <secret>` |
 | POST | `/interviews` | `sendInterview` | Devolve `{id}` |
 | GET | `/interviews/{id}/review` | | A revisão de um mentor: `{status: 'pending' \| 'reviewed', review: {score, comment, mentor: {name, role}, at} \| null}`. O `id` é o que o POST devolveu; ninguém sem ele vê nada, e nada do candidato sai. 404 `not_found` se não existir |
+| POST | `/cv-reviews` | | Um CV para os mentores de uma profissão: `{career: {slug, name}, locale, candidate: {birthYear, guardianInformed}, cv}`. O servidor guarda o CV sem o contacto, sem as ligações e só com o primeiro nome, cifrado. 4 por hora e por IP. Devolve `{id}` (201); 422 `invalid` se faltar algo ou o CV estiver vazio |
+| GET | `/cv-reviews/{id}` | | A revisão, no mesmo formato de `/interviews/{id}/review` |
+| GET | `/me/mentor/cv-reviews` | | Só mentores. A fila de CVs por rever das profissões dele, com as mesmas regras das entrevistas (primeiro nome, `minor`; menores só com o encarregado informado) |
+| GET, POST | `/me/mentor/cv-reviews/{id}` | | Abrir um (com o texto do CV) e enviar `{score, comment}`; 201, 404, 409 e 422 como nas entrevistas |
 | GET | `/me/mentor/reviews` | | Só mentores ([ADR 0030](decisoes/0030-mentores-contribuem.md)). A fila: entrevistas por rever das profissões do mentor, até 100, as mais antigas primeiro. De cada pessoa só o primeiro nome, `minor` e a profissão; nunca contacto, ano de nascimento nem província. Menores só com o encarregado informado |
 | GET, POST | `/me/mentor/reviews/{id}` | | Abrir uma (com as respostas) e enviar `{score 1–5, comment 20–2000}`. 201; 404 se não for da fila dele; 409 `already_reviewed` se outro foi primeiro; 422 se inválido |
 | POST | `/waitlist` | `data/waitlist.ts` | Campo-isco `website`; consentimento obrigatório |

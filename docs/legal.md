@@ -29,6 +29,7 @@ Cada promessa abaixo está nos textos e tem de continuar verdadeira. Se mudares 
 | Apagar a conta apaga tudo de vez                                        | `DELETE /api/v1/me`                                                                                        |
 | Descarregar uma cópia dos dados                                         | `GET /api/v1/me/export`                                                                                    |
 | Entrevistas enviadas cifradas e apagadas ao fim de 12 meses             | `Interview::KEPT_MONTHS`, `model:prune`                                                                    |
+| CVs enviados a mentores cifrados, sem contacto nem ligações, apagados ao fim de 12 meses | `CvSubmission::KEPT_MONTHS`, `model:prune`                                                  |
 | Registos técnicos apagados ao fim de 14 dias                            | Configuração dos logs                                                                                      |
 | O Sentry nunca recebe dados pessoais                                    | `send_default_pii = false`                                                                                 |
 | Responder a pedidos de dados em 30 dias                                 | Compromisso do texto: tem de haver quem leia `ola@kayeangola.com`                                                 |

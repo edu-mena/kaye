@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\CvSubmission;
 use App\Models\Interview;
 use App\Support\CronHeartbeat;
 use App\Support\PublicContent;
@@ -22,7 +23,7 @@ Schedule::call(fn () => DB::table('cache')->where('expiration', '<', now()->getT
     ->name('cache-expired-rows')->dailyAt('04:50');
 
 // Interviews sent for review are kept 12 months, with the answers and the contact (docs/base-de-dados.md).
-Schedule::command('model:prune', ['--model' => [Interview::class]])->dailyAt('02:00');
+Schedule::command('model:prune', ['--model' => [Interview::class, CvSubmission::class]])->dailyAt('02:00');
 
 // The queue (emails, push) on shared hosting: no worker stays on, so each minute one runs until the queue is
 // empty or 50 seconds pass, before the next minute's (docs/infraestrutura.md). The overlap lock lasts 2 minutes,
