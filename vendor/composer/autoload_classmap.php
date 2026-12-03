@@ -44,7 +44,6 @@ return array(
     'App\\Console\\Commands\\FetchNews' => $baseDir . '/app/Console/Commands/FetchNews.php',
     'App\\Console\\Commands\\Health' => $baseDir . '/app/Console/Commands/Health.php',
     'App\\Console\\Commands\\ImportContent' => $baseDir . '/app/Console/Commands/ImportContent.php',
-    'App\\Console\\Commands\\MigrateRedis' => $baseDir . '/app/Console/Commands/MigrateRedis.php',
     'App\\Console\\Commands\\RequeueFailedMail' => $baseDir . '/app/Console/Commands/RequeueFailedMail.php',
     'App\\Console\\Commands\\SendMessages' => $baseDir . '/app/Console/Commands/SendMessages.php',
     'App\\Console\\Commands\\SessionReminders' => $baseDir . '/app/Console/Commands/SessionReminders.php',
