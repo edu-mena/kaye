@@ -1,0 +1,1 @@
+import{t as e}from"./mentors-Bsu_0J3u.js";import{r as t}from"./education-DOJEW8LX.js";import{c as n}from"./userStore-CyRvk_-c.js";function r(){let{profile:e}=n();return!e||t(e.birthYear)}function i(){let t=r();return e.filter(e=>!t||e.availability===`grupo`)}export{i as n,r as t};
