@@ -162,12 +162,13 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     }
 
     /**
-     * The scheduled reminders (saved deadlines, "O meu plano") are Kayé Plus (ADR 0025). Whoever is not known to be an
-     * adult keeps them free: no Plus for minors until there is a flow with a guardian.
+     * The scheduled reminders (saved deadlines, "O meu plano") are Kayé Plus (ADR 0025), once the Plus is charged
+     * (`kaye.plus.charging`); until then they go to everyone. Whoever is not known to be an adult keeps them free:
+     * no Plus for minors until there is a flow with a guardian.
      */
     public function receivesReminders(): bool
     {
-        return $this->hasPlus() || ! $this->isAdult();
+        return ! Config::boolean('kaye.plus.charging') || $this->hasPlus() || ! $this->isAdult();
     }
 
     public function canReceiveMarketing(): bool

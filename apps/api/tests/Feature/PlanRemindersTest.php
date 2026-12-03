@@ -136,8 +136,18 @@ class PlanRemindersTest extends TestCase
         Mail::assertSentCount(4);
     }
 
+    public function test_while_the_plus_is_not_charged_an_adult_without_it_gets_it_too(): void
+    {
+        $adult = $this->planning([], User::factory()->create());
+
+        $this->remind();
+
+        Mail::assertSent(MessageMail::class, fn (MessageMail $mail): bool => $mail->hasTo($adult->email));
+    }
+
     public function test_it_is_kaye_plus_for_adults_and_free_for_whoever_is_not_known_to_be_one(): void
     {
+        config(['kaye.plus.charging' => true]);
         $this->planning([], User::factory()->create());
         $this->planning([], User::factory()->create(['plus_until' => now()->subDay()]));
         $unknownAge = $this->planning([], User::factory()->create(['birth_year' => null]));
@@ -152,6 +162,7 @@ class PlanRemindersTest extends TestCase
 
     public function test_a_career_whose_people_have_no_plus_gets_no_message(): void
     {
+        config(['kaye.plus.charging' => true]);
         $this->planning([], User::factory()->create());
 
         $this->remind();
