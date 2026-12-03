@@ -96,7 +96,6 @@ Com o login Google já existem `user_data` (o `UserData` da app, com versão) e 
 | Leitura do pedido | `App\Support\Submission` | Corpo JSON com tamanho máximo, campo-isco `website`, respostas `no-store` e `noindex` |
 | Contactos | `App\Support\Contact` | Os mesmos padrões de email e telefone da app; `normalisePhone` põe +244 num número angolano |
 | CSV | `App\Support\ListExport` | A lista de espera e as críticas em CSV (rota com token e painel) |
-| Migração | `App\Console\Commands\MigrateRedis` | Lê o Upstash, grava sem duplicar, conta antes e depois |
 
 ### Catálogo (ADR 0019)
 

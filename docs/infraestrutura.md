@@ -10,7 +10,6 @@ Como o Kayé é construído, testado e publicado. A arquitetura das peças está
 | CI | GitHub Actions (Ubuntu) | MariaDB 11.4 em serviço ou em container | Verificar cada push e cada PR |
 | Produção | `https://kayeangola.com` (o `www` redireciona para aqui), Hostinger Cloud Startup | Produção | Utilizadores e apresentações |
 | Staging | `https://staging.kayeangola.com`, um site à parte na mesma Hostinger (pasta `domains/staging.kayeangola.com/public_html`) | Própria (`…_kaye_staging`) | Cada release passa aqui primeiro; `APP_ENV=staging` e `noindex` |
-| Vercel (antigo site de teste) | `kaye-indol.vercel.app` | Nenhuma | Só redireciona (301) para `https://kayeangola.com`, com o mesmo caminho, até 26/12/2026; depois apagam-se o projeto do Vercel e a base Upstash |
 
 O Cloudflare à frente da Hostinger fica para depois do lançamento: o CDN da Hostinger já está à frente do site.
 
@@ -209,7 +208,6 @@ Além do que corre no CI, em `https://` confirma que o http vai para o https, o 
 | `AI_DAILY_BUDGET_USD` | `2` | o que quiseres gastar por dia | O máximo, em dólares, de todas as pesquisas de um dia (hora de Angola). Gasto: as tarefas ficam `skipped` sem chamar a API |
 | `AI_TASK_MAX_TOKENS` | `300000` | `300000` | Os tokens (entrada + saída) de uma tarefa, somando todas as voltas |
 | `MCP_TOKEN_DAYS` | `90` | `90` | Quanto dura um token MCP criado no painel |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | vazio | só no dia da migração, depois apagam-se | O Upstash Redis das antigas funções do Vercel, lido uma vez por `php artisan kaye:migrate-redis`. Também aceita os nomes do Vercel, `KV_REST_API_URL` e `KV_REST_API_TOKEN` |
 | `SENTRY_LARAVEL_DSN` | vazio | o DSN do projeto | Obrigatório em produção |
 | `SENTRY_TRACES_SAMPLE_RATE` | `0.1` | `0.1` | |
 | `HEALTH_TOKEN` | vazio | **secreta**, 16 caracteres ou mais; a mesma no monitor externo | Abre todas as verificações de `GET /api/v1/health` (fila, cron, disco). Vazia ou curta: a resposta só diz se o Kayé funciona |
@@ -232,9 +230,7 @@ Só nos testes E2E (o `compose.yaml` e o servidor local do `playwright.config.ts
 
 > O `DocumentationTest` também falha se uma variável `VITE_*` de `apps/web/src/env.d.ts` não estiver descrita aqui.
 
-Só na app: `VITE_DATA_SOURCE`, de onde vem o conteúdo: `api` lê `/api/v1` (o Laravel); sem ela, ou com `demo`, a app usa os dados de demonstração que traz dentro ([ADR 0005](decisoes/0005-frontend-primeiro-com-dados-de-demonstracao.md)). O `apps/web/.env.production` põe `api` no build que o Laravel serve (Docker, CI, Hostinger); o site de teste no Vercel (`--mode static`) e a app Android (`--mode native`) continuam com `demo` até à mudança. Em modo `api`, se a API falhar a app mostra o erro, nunca os dados de demonstração. `VITE_API_URL`, o endereço completo da API para as apps nativas (`https://<domínio>/api/v1`). A app web usa `/api/v1` no mesmo domínio. `VITE_KAYE_EMAIL`: o email do Kayé para correções ("Ajuda-nos a completar") e para os pedidos de conversa com mentores; o `apps/web/.env.production` põe `ola@kayeangola.com` (27/11/2026). `VITE_KAYE_WHATSAPP`: o número de WhatsApp do Kayé, só dígitos com o indicativo (`244…`), para os pedidos de conversa com mentores ([mentores.md](mentores.md)). Sem nenhuma das duas, o botão "Pedir conversa" não aparece; as duas são públicas (vão no código da app), por isso nunca um número ou email pessoal. `VITE_PLUS_ENABLED`: `true` mostra o Kayé Plus (cadeados nas funcionalidades pagas, o cartão na home, o item do menu e a página `/plus`); por defeito é `false` e a app fica exatamente como sem o Plus. Nada é cobrado em nenhum dos casos ([ADR 0024](decisoes/0024-plano-kaye-plus.md)). Está em `apps/web/.env.example`; é pública (vai no código da app).
-
-Só no antigo site de teste (Vercel), até ser apagado a 26/12/2026: `KV_REST_API_URL` e `KV_REST_API_TOKEN`, da base Upstash Redis das antigas funções ([ADR 0014](decisoes/0014-pagina-publica-do-cartao.md)), e `WAITLIST_EXPORT_TOKEN`. Desde 26/11/2026 o Vercel só redireciona e já não as usa.
+Só na app: `VITE_DATA_SOURCE`, de onde vem o conteúdo: `api` lê `/api/v1` (o Laravel); sem ela, ou com `demo`, a app usa os dados de demonstração que traz dentro ([ADR 0005](decisoes/0005-frontend-primeiro-com-dados-de-demonstracao.md)). O `apps/web/.env.production` põe `api` no build que o Laravel serve (Docker, CI, Hostinger); a app Android (`--mode native`) continua com `demo` até à mudança. Em modo `api`, se a API falhar a app mostra o erro, nunca os dados de demonstração. `VITE_API_URL`, o endereço completo da API para as apps nativas (`https://<domínio>/api/v1`). A app web usa `/api/v1` no mesmo domínio. `VITE_KAYE_EMAIL`: o email do Kayé para correções ("Ajuda-nos a completar") e para os pedidos de conversa com mentores; o `apps/web/.env.production` põe `ola@kayeangola.com` (27/11/2026). `VITE_KAYE_WHATSAPP`: o número de WhatsApp do Kayé, só dígitos com o indicativo (`244…`), para os pedidos de conversa com mentores ([mentores.md](mentores.md)). Sem nenhuma das duas, o botão "Pedir conversa" não aparece; as duas são públicas (vão no código da app), por isso nunca um número ou email pessoal. `VITE_PLUS_ENABLED`: `true` mostra o Kayé Plus (cadeados nas funcionalidades pagas, o cartão na home, o item do menu e a página `/plus`); por defeito é `false` e a app fica exatamente como sem o Plus. Nada é cobrado em nenhum dos casos ([ADR 0024](decisoes/0024-plano-kaye-plus.md)). Está em `apps/web/.env.example`; é pública (vai no código da app).
 
 ## Segredos no GitHub (para o deploy)
 
@@ -291,7 +287,7 @@ O Vercel foi o site de teste antes do servidor. A mudança fez-se a 26/11/2026, 
 1. `apps/web/vercel.json` passou a só redirecionar (301) tudo para `https://kayeangola.com`, com o mesmo caminho e a mesma query (`kaye-indol.vercel.app/carreiras?x=1` → `kayeangola.com/carreiras?x=1`). Inscrições feitas no site antigo chegam assim ao Laravel.
 2. Só depois, em produção: `php artisan kaye:migrate-redis --dry-run` e a seguir sem `--dry-run`. As contagens no MySQL têm de ser iguais às do Redis.
 3. As credenciais do Upstash saíram do `.env` de produção logo a seguir.
-4. **A 26/12/2026** (30 dias): apagar o projeto `kaye` do Vercel e a base Upstash, e com eles as funções `apps/web/api`, o `apps/web/vercel.json` e o `.vercelignore`.
+4. A 3/12/2026 (antecipado dos 30 dias previstos): o projeto `kaye` do Vercel e a base Upstash foram apagados, e com eles saíram do repositório as funções `apps/web/api`, o `apps/web/vercel.json`, o `.vercelignore`, o modo de build `static`, o comando `kaye:migrate-redis` e o ponto do site de demonstração na política de privacidade.
 
 ## Custos
 

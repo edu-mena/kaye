@@ -10,7 +10,7 @@ use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
 /**
- * POST /waitlist and /feedback: the same rules and answers as the Vercel functions (apps/web/api/_waitlist.ts).
+ * POST /waitlist and /feedback: the same rules and answers the old Vercel functions gave.
  */
 class WaitlistTest extends TestCase
 {
