@@ -23,9 +23,16 @@ export function FeeLine({ fee }: { fee: FeeEstimate | null }) {
       {fee?.estimated && <p className="text-xs font-light text-muted">{t('course.feeEstimated')}</p>}
       {published && (
         <p className="relative z-10 text-xs font-light text-muted">
-          {t(published.basis === 'course' ? 'course.feePublished' : 'course.feeAverage', {
-            year: published.year,
-          })}{' '}
+          {t(
+            published.statedByInstitution
+              ? 'course.feeStated'
+              : published.basis === 'course'
+                ? 'course.feePublished'
+                : 'course.feeAverage',
+            {
+              year: published.year,
+            },
+          )}{' '}
           <a href={published.source.url} target="_blank" rel="noreferrer" className="underline">
             {published.source.label}
           </a>

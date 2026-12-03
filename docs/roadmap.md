@@ -54,8 +54,8 @@ Este roadmap não tem datas: cada fase termina quando cumpre o seu **critério d
 - [x] Containers: imagem de produção + `compose.yaml`, testados com o teste de fumo e o E2E
 - [x] CI no GitHub Actions: qualidade, testes, container, segurança e pacote de release (corre quando o repositório estiver no GitHub)
 - [x] Repositório privado no GitHub ([edu-mena/kaye](https://github.com/edu-mena/kaye)), com o CI a correr nos PRs
-- [ ] Proteção do `main` (exige GitHub Pro nos repositórios privados: Student Developer Pack)
-- [ ] Login Google de ponta a ponta (web com cookie, Android com token): o servidor e a app web estão feitos e testados (16/11/2026); faltam os IDs de cliente OAuth e, no Android, o plugin nativo do Google
+- [ ] Proteção do `main` (exige GitHub Pro nos repositórios privados: Student Developer Pack). Verificado a 3/12/2026: o GitHub ainda responde "Branch not protected" e não há rulesets
+- [ ] Login Google de ponta a ponta (web com cookie, Android com token): o servidor e a app web estão feitos e testados (16/11/2026); os IDs de cliente OAuth foram criados a 3/12/2026; falta confirmar que estão no `.env` de produção, testar o login de ponta a ponta e, no Android, o plugin nativo do Google
 - [x] Hostinger no endereço temporário (20/11/2026): Git do hPanel ligado ao ramo `deploy`, `.env`, base de dados, cron a bater todos os minutos, segredos do GitHub e workflow `deploy.yml` a correr de ponta a ponta (build, publicação, `post-deploy.sh` por SSH e teste de fumo de fora, tudo verde). O guia [guia-hostinger.md](guia-hostinger.md) reflete o que o primeiro deploy real ensinou
 - [x] Hostinger: domínio próprio (`kayeangola.com`, 24/11/2026) e staging (`staging.kayeangola.com`, 26/11/2026, [#59](https://github.com/edu-mena/kaye/pull/59)): cada release passa primeiro pelo staging e só segue para produção com o teste de fumo verde
 - [ ] Cloudflare à frente da Hostinger: adiado para depois do lançamento (o CDN da Hostinger já está à frente)
@@ -105,13 +105,13 @@ Este roadmap não tem datas: cada fase termina quando cumpre o seu **critério d
 - [x] 2FA no GitHub, Google, Hostinger e Cloudflare
 - [x] Contas do Sentry e do UptimeRobot
 - [x] Projeto no Google Cloud
-- [ ] Pôr a chave SSH do Kayé no hPanel (a senha nunca vai para a conversa)
-- [ ] Criar os IDs de cliente OAuth (web e Android) no Google Cloud
+- [x] Pôr a chave SSH do Kayé no hPanel (a senha nunca vai para a conversa)
+- [x] Criar os IDs de cliente OAuth (web e Android) no Google Cloud (3/12/2026)
 - [x] Enviar o DSN do Sentry (está no `.env` de produção)
-- [ ] Ler os termos do angovagas no browser; enviar os pedidos de autorização ([modelo](fontes-de-vagas.md#pedido-de-autorização-modelo))
+- [x] angovagas: decidido a 3/12/2026 não pedir autorização. O Kayé lê as vagas e os requisitos como qualquer visitante e mostra-os com a ligação para a vaga no angovagas; quem se quer candidatar segue essa ligação ([fontes-de-vagas.md](fontes-de-vagas.md))
 - [ ] Mandar o resto da lista de sites de emprego e os canais de WhatsApp
 - [ ] Registar o domínio
-- [ ] Recolher preços, requisitos e reconhecimento oficial das instituições (telefonemas e visitas)
+- [ ] Recolher preços, requisitos e reconhecimento oficial das instituições (telefonemas e visitas), com estudantes de confiança; as instituições com conta também podem propor a propina ([ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md))
 
 ## Fase 1 — MVP "Kayé Tech: descobre o teu lugar na tecnologia"
 
@@ -216,13 +216,13 @@ Decisão: o Kayé deixa de ser "tudo grátis". Explorar continua grátis; nos Ku
 
 O frontend está fechado; o que falta precisa do Laravel na Hostinger:
 
-- [ ] Login Google de ponta a ponta (web com cookie, Android com token): o servidor e a app web estão feitos e testados (16/11/2026); faltam os IDs de cliente OAuth e, no Android, o plugin nativo do Google
+- [ ] Login Google de ponta a ponta (web com cookie, Android com token): o servidor e a app web estão feitos e testados (16/11/2026); os IDs de cliente OAuth foram criados a 3/12/2026; falta confirmar que estão no `.env` de produção, testar o login de ponta a ponta e, no Android, o plugin nativo do Google
 - [x] Hostinger: staging e produção, cron, HTTPS e a PWA no `.htaccess` (Fase 0), feito a 26/11/2026
 - [ ] Notificações push dos prazos e do plano, mesmo com a app fechada: os prazos guardados com "Lembrar-me" já têm lembrete por email e Web Push (18/11/2026, 3 dias antes; em produção desde 27/11/2026, com o SMTP da caixa `ola@kayeangola.com` e as chaves VAPID); faltam os lembretes semanais do plano e o push nativo no Android (FCM)
 - [x] Pré-visualizações por página no WhatsApp (título, texto e imagem da carreira, bolsa ou curso), com HTML gerado no servidor: feito com o SEO a 27/11/2026 ([seo.md](seo.md)): cada página sai do servidor com título, descrição, Open Graph, dados estruturados (schema.org) e o conteúdo em HTML, `sitemap.xml` com ~1200 páginas
-- [ ] SEO, da parte do Eduardo: Google Search Console e Bing com o sitemap, o link do site nas bios do YouTube, TikTok e Facebook, e ligações das instituições e empresas ([seo.md](seo.md#o-que-só-o-eduardo-pode-fazer-uma-vez))
+- [ ] SEO, da parte do Eduardo: feitos o Google Search Console e o Bing com o sitemap e o link do site nas bios das redes; faltam as ligações das instituições e empresas ([seo.md](seo.md#o-que-só-o-eduardo-pode-fazer-uma-vez))
 - [ ] Painel B2B só com dados agregados, para escolas, INEFOP e programas de responsabilidade social
-- [ ] Páginas geridas pelas próprias instituições (preços e dados), sempre marcadas e fora das recomendações
+- [x] Páginas geridas pelas próprias instituições (preços e dados), sempre marcadas e fora das recomendações (ADR 0031 e 0032, 3/12/2026)
 - [ ] Premium (Fase 3)
 - [ ] Mentores com conta, revisões e sessões em grupo (Fase 4, ADR 0030)
 
@@ -234,7 +234,7 @@ O Laravel passa a servir tudo, sem perder nenhum dado do frontend ([ADR 0019](de
 - [x] 1. Exportar os dados do frontend para JSON de paridade, com `manifest.json`
 - [x] 2. Migrações, modelos e `kaye:import` idempotente: base de dados cheia
 - [x] 3. API pública v1 com teste de paridade e o frontend a ler do Laravel (`VITE_DATA_SOURCE`)
-- [x] 4. Contas: login Google de ponta a ponta, perfil e dados do aparelho fundidos no servidor (16/11/2026; para entrar a sério faltam os IDs de cliente OAuth e, no Android, o plugin nativo do Google)
+- [x] 4. Contas: login Google de ponta a ponta, perfil e dados do aparelho fundidos no servidor (16/11/2026; para entrar a sério os IDs de cliente OAuth foram criados a 3/12/2026; falta confirmar que estão no `.env` de produção, testar o login de ponta a ponta e, no Android, o plugin nativo do Google)
 - [x] 5. Lista de espera, críticas, entrevistas e cartões: das funções do Vercel para o Laravel, Redis migrado (18/11/2026; `kaye:migrate-redis` correu em produção a 26/11/2026: 5 inscrições e 1 cartão)
 - [x] 6. Comunicação: email e Web Push, só com consentimento (menores sem marketing), feito a 18/11/2026: confirmação dupla e "deixar de receber" assinados, campanhas em lotes no painel, lembretes dos prazos guardados, preferências nas Definições. Sem WhatsApp (o Eduardo manda à mão a partir do CSV) nem push nativo no Android (FCM), que ficam para depois
 - [x] 7. Segurança e observabilidade: revisão completa, cópias de segurança, monitor, feito a 25/11/2026 ([#49](https://github.com/edu-mena/kaye/pull/49), [ADR 0026](decisoes/0026-papeis-2fa-copias-e-saude.md)): papéis e 2FA no painel, auditoria, lista de espera cifrada, `/api/v1/health`, Pulse, Sentry sem dados pessoais, cópias diárias cifradas para S3 com teste de reposição semanal, OWASP ZAP no CI
@@ -242,7 +242,7 @@ O Laravel passa a servir tudo, sem perder nenhum dado do frontend ([ADR 0019](de
 - [x] 9. Painel de administração completo, com o design do site, feito a 25/11/2026 ([ADR 0028](decisoes/0028-painel-completo.md)): tema do site (cores, letra, barra lateral preta, modo escuro), uma lista por tabela do catálogo com filtros, ações em massa, "Ver na app", relações e imagens com origem; Caixa da IA lado a lado, Moderação (com "Colar vaga"), Comunicação, Pessoas, Equipa e papéis, Auditoria, Definições cifradas e Tokens MCP. As edições do painel deixam de ser desfeitas pelo `kaye:import`
 - [x] 10. Ensaio geral em local (Docker igual à Hostinger) e passagem para a Hostinger, feito a 26/11/2026 ([#59](https://github.com/edu-mena/kaye/pull/59)): ensaio no Docker (contagens, gates, cron, cópia reposta, carga), staging antes de produção no deploy, Sentry na API, cópias diárias cifradas no Cloudflare R2 com o teste de reposição a passar em produção, Redis migrado para o MySQL e o Vercel só a redirecionar ([infraestrutura.md](infraestrutura.md#fim-do-vercel))
 - [x] Carga nas listas da API, feito a 27/11/2026 ([ADR 0029](decisoes/0029-cache-em-ficheiros.md)): as leituras públicas deixaram de usar a base de dados; no staging, a 50 pedidos de cada vez, passou de 74–80 % de erros 500 para 0
-- [ ] **26/12/2026:** fim do redirecionamento do Vercel: apagar o projeto `kaye` do Vercel e a base Upstash, e com eles `apps/web/api`, `apps/web/vercel.json` e o `.vercelignore`; tirar da política de privacidade (`apps/web/src/features/legal/privacy.ts`, pt/en/fr) o ponto do site de demonstração
+- [ ] Fim do redirecionamento do Vercel (antecipado de 26/12/2026: o Eduardo apaga o projeto a 3/12/2026): apagar o projeto `kaye` do Vercel e a base Upstash, e com eles `apps/web/api`, `apps/web/vercel.json` e o `.vercelignore`; tirar da política de privacidade (`apps/web/src/features/legal/privacy.ts`, pt/en/fr) o ponto do site de demonstração
 
 ## UX da home, áreas e Kayé Plus (24 de novembro de 2026)
 
@@ -253,7 +253,7 @@ Sem commit até ao fim: tudo na branch `feat/web-home-for-you`, num só PR depoi
 - [x] Home «Para ti»: sequência, desafio do dia, novidades da área, feed e jornada
 - [x] Kayé Plus atrás de uma flag desligada (ADR 0024): `PlusGate`, cartão, `/plus`, lista de espera própria
 - [x] Testes de tudo o que ficou por testar (domínio puro, `RelatedRail`, `PlusGate`, acessibilidade da home, e2e do menu e da home) e corrigir os que partiram (24/11/2026)
-- [ ] Escolher o meio de pagamento do Plus em Angola (Multicaixa Express, Unitel Money…) e ligar `isPlus` à conta
+- [ ] Escolher o meio de pagamento do Plus em Angola (Multicaixa Express, Unitel Money…) e ligar `isPlus` à conta (decisão adiada pelo Eduardo a 3/12/2026)
 - [ ] Fluxo com o encarregado de educação para menores usarem o Plus (hoje ficam fora, com tudo aberto)
 - [ ] Rever os Termos e a política de privacidade, e a landing (`home.freeBadge`: passa a dizer que *explorar* é grátis), antes de ligar `VITE_PLUS_ENABLED`
 
@@ -273,13 +273,13 @@ O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md):
 
 - **Mentores** ([ADR 0030](decisoes/0030-mentores-contribuem.md)): mentoria sempre grátis dentro do Kayé, sem preços nem taxas. Por ordem:
   - [x] conta de mentor: a equipa liga uma conta de adulto a um mentor publicado no painel; `GET /me/mentor` (1/12/2026);
-  - [ ] revisão de entrevistas feita a 2/12/2026 (API e ecrãs: `/mentor/revisoes` e o histórico de `/entrevistas`); revisão de CVs feita a 2/12/2026 (API e ecrãs: o painel no editor do CV e o separador "CVs" do mentor);
+  - [x] revisão de entrevistas feita a 2/12/2026 (API e ecrãs: `/mentor/revisoes` e o histórico de `/entrevistas`); revisão de CVs feita a 2/12/2026 (API e ecrãs: o painel no editor do CV e o separador "CVs" do mentor);
   - [x] moderação das revisões: filtro automático, revisões de menores retidas até a equipa aprovar, e a equipa pode tirar qualquer uma (2/12/2026);
   - [x] simulações de trabalho escritas por mentores: o mentor propõe na app, um editor aceita no painel (rascunho) e um revisor publica (2/12/2026);
   - [x] publicações curtas por carreira, moderadas antes de saírem; aparecem na página da carreira (2/12/2026);
   - [x] sessões em grupo com agenda: o mentor propõe, a equipa marca com a chamada do Kayé, as pessoas inscrevem-se em `/sessoes` e recebem lembretes (2/12/2026).
 - **Instituições** (e anúncios de terceiros por ligação externa, numa área "Formações e ofertas" fora das recomendações, ADR 0030):
-  - [x] reclamam a sua página e propõem alterações aos seus dados, que um revisor aprova (API e ecrãs, 2/12/2026, [ADR 0031](decisoes/0031-instituicoes-reclamam-a-pagina.md): "Trabalho aqui" na página da instituição e "A nossa página" em `/instituicao`); e propõem a duração e a propina dos seus cursos, que um revisor aprova (API, 2/12/2026, [ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md)); faltam os ecrãs;
+  - [x] reclamam a sua página e propõem alterações aos seus dados, que um revisor aprova (API e ecrãs, 2/12/2026, [ADR 0031](decisoes/0031-instituicoes-reclamam-a-pagina.md): "Trabalho aqui" na página da instituição e "A nossa página" em `/instituicao`); e propõem a duração e a propina dos seus cursos, que um revisor aprova (API e ecrãs, 2/12/2026, [ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md): "Os nossos cursos" em `/instituicao`, e a propina aparece como "indicada pela instituição");
   - [x] contas de instituição ligadas pela equipa e anúncios moderados com ligação externa, de instituições e de mentores (API e ecrãs, 2/12/2026: `/oportunidades?tab=ofertas`, a página da carreira, `/instituicao` e o separador do mentor);
   - reclamam a sua página e atualizam cursos e preços;
   - o aluno apresenta um código de referência Kayé na matrícula;

@@ -18,15 +18,49 @@ const page: InstitutionPageData = {
   id: 'isp',
   name: 'ISP Saúde',
   values,
+  offers: [
+    {
+      id: 'isp--enfermagem--licenciatura',
+      name: 'Enfermagem',
+      level: 'licenciatura',
+      faculty: null,
+      durationMonths: 48,
+      fee: { monthly: 65000, year: '2026/27', statedByInstitution: true },
+    },
+    {
+      id: 'isp--analises--licenciatura',
+      name: 'Análises Clínicas',
+      level: 'licenciatura',
+      faculty: 'Ciências da Saúde',
+      durationMonths: null,
+      fee: null,
+    },
+  ],
   proposals: [
     {
       id: 1,
+      offer: null,
       fields: ['phone', 'summary'],
       status: 'rejected',
       reason: 'O telefone não está no site.',
       sentAt: '2026-12-01T10:00:00Z',
     },
-    { id: 2, fields: ['website'], status: 'pending', reason: null, sentAt: '2026-12-02T10:00:00Z' },
+    {
+      id: 2,
+      offer: null,
+      fields: ['website'],
+      status: 'pending',
+      reason: null,
+      sentAt: '2026-12-02T10:00:00Z',
+    },
+    {
+      id: 3,
+      offer: 'Enfermagem',
+      fields: ['monthly_fee', 'fee_year'],
+      status: 'approved',
+      reason: null,
+      sentAt: '2026-12-02T11:00:00Z',
+    },
   ],
 }
 

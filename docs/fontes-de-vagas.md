@@ -19,7 +19,7 @@ Verificadas a 23 de outubro de 2026.
 
 | Fonte | O que é | `robots.txt` | Feed | Termos de uso | Decisão |
 |---|---|---|---|---|---|
-| [angovagas.net](https://angovagas.net) | Blog de vagas (WordPress) | Permite tudo, exceto `/wp-admin/` | **RSS** em `/feed/` | [Página](https://angovagas.net/termos-de-utilizacao/) carregada por JavaScript; não foi possível ler | **Candidata n.º 1, pelo RSS**, depois de o Eduardo ler os termos no browser |
+| [angovagas.net](https://angovagas.net) | Blog de vagas (WordPress) | Permite tudo, exceto `/wp-admin/` | **RSS** em `/feed/` | [Página](https://angovagas.net/termos-de-utilizacao/) carregada por JavaScript; não foi possível ler | **Em uso.** Decisão de 3/12/2026: sem pedido de autorização; lemos as vagas e os requisitos como qualquer visitante e mostramo-los com a ligação para a vaga original |
 | [empregos.verangola.net](https://empregos.verangola.net) | Portal da Ydeal.net | Permite tudo, exceto `/BOempregos/` | **RSS** em `/feed` | [Termos](https://empregos.verangola.net/termos-p25): os conteúdos são da Ydeal.net e não podem ser usados para fins comerciais nem copiados | **Pedir autorização** antes de usar |
 | [jobartis.com](https://www.jobartis.com) | Portal comercial de emprego | Não tem | Não tem | Não aparecem na página inicial | **Não recolher** até lermos os termos; candidata a parceria (Fase 4) |
 | [bolsadeoportunidades.com](https://www.bolsadeoportunidades.com) | Portal do FAJE | Não tem | Não encontrado | Só tem [política de privacidade](https://www.bolsadeoportunidades.com/politica-privacidade) | **Pedir autorização**: é uma entidade ligada ao emprego jovem, interessada no mesmo objetivo |
@@ -47,7 +47,6 @@ AngoVagas, Ango Emprego e AngoRecruta (API do WordPress, todo o histórico), Job
 
 ## Pendente
 
-- O Eduardo lê os termos do angovagas no browser e confirma se permitem este uso.
 - Enviar o pedido de autorização ao verangola (Ydeal.net), ao FAJE e ao Jobartis.
 - Avaliar as outras fontes que o Eduardo conhece.
 - Validar com um advogado o uso estatístico de dados públicos ([arquitetura, secção 8](arquitetura.md#8-segurança-e-privacidade)).
