@@ -31,6 +31,15 @@ return [
         'action' => 'Ver os meus prazos',
     ],
 
+    'plan' => [
+        'heading' => 'O teu plano está à espera',
+        'subject' => 'O teu plano para :career: esta semana dá um passo',
+        'body' => 'O teu plano para :career está à espera. O próximo passo está na app, em O meu plano.',
+        'action' => 'Ver o meu plano',
+        'stop_hint' => 'Não queres este lembrete semanal?',
+        'stop' => 'Deixar de receber',
+    ],
+
     'session' => [
         'heading' => 'A tua sessão em grupo',
         'subject_day' => 'Amanhã: :title',

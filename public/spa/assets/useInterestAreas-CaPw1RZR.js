@@ -1,0 +1,1 @@
+import{n as e}from"./useInterestFilter-D468Sky7.js";function t(){return e().areas}export{t};

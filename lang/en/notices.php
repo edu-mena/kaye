@@ -28,6 +28,15 @@ return [
         'action' => 'See my deadlines',
     ],
 
+    'plan' => [
+        'heading' => 'Your plan is waiting',
+        'subject' => 'Your plan for :career: take a step this week',
+        'body' => 'Your plan for :career is waiting. The next step is in the app, under My plan.',
+        'action' => 'See my plan',
+        'stop_hint' => "Don't want this weekly reminder?",
+        'stop' => 'Stop receiving it',
+    ],
+
     'session' => [
         'heading' => 'Your group session',
         'subject_day' => 'Tomorrow: :title',
