@@ -47,7 +47,7 @@ class PlanRemindersTest extends TestCase
      */
     private function planning(?array $plan = [], ?User $user = null, bool $consent = true): User
     {
-        $user ??= User::factory()->create();
+        $user ??= User::factory()->plus()->create();
         if ($consent) {
             Consents::grant($user, ConsentKind::EmailService, '2026-11-12', 'app', null);
         }
@@ -71,7 +71,7 @@ class PlanRemindersTest extends TestCase
     {
         $this->useVapidKeys();
         Http::fake(['push.example.com/*' => Http::response('', 201)]);
-        $ana = $this->planning(['lastDoneAt' => '2026-11-20'], User::factory()->create(['locale' => 'en']));
+        $ana = $this->planning(['lastDoneAt' => '2026-11-20'], User::factory()->plus()->create(['locale' => 'en']));
         $pushOnly = $this->planning([], consent: false);
         $this->subscribed($pushOnly, 'https://push.example.com/plan');
 
@@ -136,6 +136,29 @@ class PlanRemindersTest extends TestCase
         Mail::assertSentCount(4);
     }
 
+    public function test_it_is_kaye_plus_for_adults_and_free_for_whoever_is_not_known_to_be_one(): void
+    {
+        $this->planning([], User::factory()->create());
+        $this->planning([], User::factory()->create(['plus_until' => now()->subDay()]));
+        $unknownAge = $this->planning([], User::factory()->create(['birth_year' => null]));
+        $plus = $this->planning();
+
+        $this->remind();
+
+        Mail::assertSentCount(2);
+        Mail::assertSent(MessageMail::class, fn (MessageMail $mail): bool => $mail->hasTo($unknownAge->email));
+        Mail::assertSent(MessageMail::class, fn (MessageMail $mail): bool => $mail->hasTo($plus->email));
+    }
+
+    public function test_a_career_whose_people_have_no_plus_gets_no_message(): void
+    {
+        $this->planning([], User::factory()->create());
+
+        $this->remind();
+
+        $this->assertSame(0, Message::query()->count());
+    }
+
     public function test_a_minor_with_the_service_consent_gets_it(): void
     {
         $minor = $this->planning([], User::factory()->minor()->create());
@@ -157,7 +180,7 @@ class PlanRemindersTest extends TestCase
 
     public function test_a_career_without_a_translation_uses_portuguese(): void
     {
-        $this->planning([], User::factory()->create(['locale' => 'fr']));
+        $this->planning([], User::factory()->plus()->create(['locale' => 'fr']));
 
         $this->remind();
 

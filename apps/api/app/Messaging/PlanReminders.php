@@ -17,7 +17,8 @@ use stdClass;
  * the steps (they come from the catalogue on the device), so the notice only says the plan is waiting.
  *
  * One message per career, ISO week and channel (`messages.key`); Sender sends each to whoever has the service
- * consent of that channel. A service notice: minors get it too. A career no longer published reminds nobody.
+ * consent of that channel. A service notice: minors get it too. Kayé Plus only
+ * (ADR 0025), except for whoever is not known to be an adult (ReminderMessage::receiving). A career no longer published reminds nobody.
  */
 final class PlanReminders
 {
@@ -37,9 +38,13 @@ final class PlanReminders
         $week = now()->isoFormat('GGGG-[W]WW');
         $reminded = 0;
         foreach (Career::query()->published()->whereIn('slug', array_keys($byCareer))->get() as $career) {
+            $users = ReminderMessage::receiving($byCareer[$career->slug]);
+            if ($users === []) {
+                continue;
+            }
             $name = ReminderMessage::translations($career, 'name');
             foreach (MessageChannel::cases() as $channel) {
-                $this->remind($career->slug, $name, $week, $channel, $byCareer[$career->slug]);
+                $this->remind($career->slug, $name, $week, $channel, $users);
             }
             $reminded++;
         }

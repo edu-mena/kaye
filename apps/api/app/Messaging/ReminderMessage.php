@@ -4,11 +4,12 @@ namespace App\Messaging;
 
 use App\Enums\MessageStatus;
 use App\Models\Message;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
 /**
  * What the scheduled reminders (DeadlineReminders, PlanReminders) share: one message per `messages.key`, whose
- * audience grows when the task runs again, and the texts of a translated field.
+ * audience grows when the task runs again, who they are for, and the texts of a translated field.
  */
 final class ReminderMessage
 {
@@ -33,6 +34,23 @@ final class ReminderMessage
         }
 
         return $message;
+    }
+
+    /**
+     * Only the people the reminders are for (User::receivesReminders): Kayé Plus, or not known to be adults.
+     *
+     * @param  list<int>  $users
+     * @return list<int>
+     */
+    public static function receiving(array $users): array
+    {
+        if ($users === []) {
+            return [];
+        }
+
+        return array_values(User::query()->whereKey($users)->orderBy('id')->get()
+            ->filter(fn (User $user): bool => $user->receivesReminders())
+            ->map(fn (User $user): int => $user->id)->all());
     }
 
     /**

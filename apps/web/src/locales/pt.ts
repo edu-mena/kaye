@@ -3072,6 +3072,8 @@ export const pt = {
     reminders: 'Lembrete semanal',
     remindersHint:
       'Se passar uma semana sem marcares um passo, lembramos-te por email ou notificação, conforme os teus avisos.',
+    remindersPlus:
+      'Faz parte do Kayé Plus: se passar uma semana sem marcares um passo, lembramos-te por email ou notificação.',
     whyStudy: 'Onde se ensina: {{list}}.',
     whyStudyNone: 'Ainda não sabemos onde se ensina; vê os cursos da carreira.',
     applyAcademy: 'Candidata-te: {{name}}',

@@ -3128,6 +3128,8 @@ export const fr: Messages = {
     reminders: 'Rappel hebdomadaire',
     remindersHint:
       'Si une semaine passe sans que tu coches une étape, on te le rappelle par email ou notification, selon tes avis.',
+    remindersPlus:
+      'Inclus dans Kayé Plus : si une semaine passe sans que tu coches une étape, on te le rappelle par email ou notification.',
     whyStudy: 'Où il est enseigné : {{list}}.',
     whyStudyNone: 'On ne sait pas encore où il est enseigné ; vois les formations du métier.',
     applyAcademy: 'Postule : {{name}}',

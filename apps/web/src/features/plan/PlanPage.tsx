@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router'
 import { CalendarButton, RemindStar } from '../../components/DeadlineActions'
 import { Icon, type IconName } from '../../components/icons'
 import { Loading, RowsSkeleton } from '../../components/PageStates'
+import { PlusBadge } from '../../components/PlusBadge'
 import { Button, ButtonLink } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Chip } from '../../components/ui/Chip'
@@ -15,6 +16,7 @@ import { useCareer, useCareers } from '../../data/queries'
 import { remainingSteps } from '../../domain/education'
 import { myCareers } from '../../domain/path'
 import { nextSteps, PHASE_OF, PHASES, type PlanStepKind } from '../../domain/plan'
+import { usePlus } from '../../lib/plan'
 import { useRecommendations } from '../../lib/useRecommendations'
 import { type PlanItem, usePlan, type PlanView } from '../../state/usePlan'
 import { userActions, useUser } from '../../state/userStore'
@@ -221,17 +223,7 @@ function PlanBody({ view, onChange }: { view: PlanView; onChange: () => void }) 
         </div>
       </Card>
 
-      <Card className="flex items-center justify-between gap-4 p-4">
-        <div>
-          <p className="text-sm font-semibold text-night">{t('plan.reminders')}</p>
-          <p className="mt-0.5 text-xs font-light text-copy">{t('plan.remindersHint')}</p>
-        </div>
-        <Switch
-          checked={view.plan.reminders !== false}
-          label={t('plan.reminders')}
-          onChange={(on) => userActions.setPlanReminders(on)}
-        />
-      </Card>
+      <ReminderSwitch on={view.plan.reminders !== false} />
 
       <section aria-labelledby="plan-week" className="space-y-3">
         <h2 id="plan-week" className="text-lg font-semibold text-night">
@@ -280,6 +272,35 @@ function PlanBody({ view, onChange }: { view: PlanView; onChange: () => void }) 
         })}
       </section>
     </div>
+  )
+}
+
+/**
+ * The weekly reminder (the server's kaye:plan-reminders). It is Kayé Plus for adults (ADR 0025): when the Plus may be
+ * shown, an adult without it is told so; a minor keeps it free and never sees the Plus.
+ */
+function ReminderSwitch({ on }: { on: boolean }) {
+  const { t } = useTranslation()
+  const { promotable, isPlus } = usePlus()
+  const plusOnly = promotable && !isPlus
+
+  return (
+    <Card className="flex items-center justify-between gap-4 p-4">
+      <div>
+        <p className="flex items-center gap-2 text-sm font-semibold text-night">
+          {t('plan.reminders')}
+          {plusOnly && <PlusBadge />}
+        </p>
+        <p className="mt-0.5 text-xs font-light text-copy">
+          {t(plusOnly ? 'plan.remindersPlus' : 'plan.remindersHint')}
+        </p>
+      </div>
+      <Switch
+        checked={on}
+        label={t('plan.reminders')}
+        onChange={(next) => userActions.setPlanReminders(next)}
+      />
+    </Card>
   )
 }
 

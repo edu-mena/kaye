@@ -38,7 +38,7 @@ class DeadlineRemindersTest extends TestCase
      */
     private function saving(array $reminded, ?User $user = null): User
     {
-        $user ??= User::factory()->create();
+        $user ??= User::factory()->plus()->create();
         Consents::grant($user, ConsentKind::EmailService, '2026-11-12', 'app', null);
         $data = new UserData;
         $data->user()->associate($user);
@@ -58,7 +58,7 @@ class DeadlineRemindersTest extends TestCase
     {
         Mail::fake();
         Scholarship::factory()->create(['slug' => 'bolsa-inagbe', 'status' => 'published', 'deadline' => '2026-11-21', 'name' => ['pt' => 'Bolsa INAGBE', 'en' => 'INAGBE grant']]);
-        $ana = $this->saving(['bolsa-inagbe'], User::factory()->create(['locale' => 'en']));
+        $ana = $this->saving(['bolsa-inagbe'], User::factory()->plus()->create(['locale' => 'en']));
         $this->saving(['another-one']);
 
         $this->remind();
@@ -70,6 +70,20 @@ class DeadlineRemindersTest extends TestCase
 
             return $mail->hasTo($ana->email) && $mail->message->template === MessageTemplate::Deadline;
         });
+    }
+
+    public function test_an_adult_without_kaye_plus_gets_no_reminder(): void
+    {
+        Mail::fake();
+        Scholarship::factory()->create(['slug' => 'bolsa-x', 'status' => 'published', 'deadline' => '2026-11-21']);
+        $this->saving(['bolsa-x'], User::factory()->create());
+        $this->saving(['bolsa-x'], User::factory()->create(['plus_until' => now()->subDay()]));
+        $plus = $this->saving(['bolsa-x']);
+
+        $this->remind();
+
+        Mail::assertSentCount(1);
+        Mail::assertSent(MessageMail::class, fn (MessageMail $mail): bool => $mail->hasTo($plus->email));
     }
 
     public function test_a_minor_gets_the_reminder_it_asked_for(): void
