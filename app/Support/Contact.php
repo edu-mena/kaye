@@ -8,7 +8,8 @@ namespace App\Support;
  */
 final class Contact
 {
-    public const EMAIL = '/^[^\s@]+@[^\s@]+\.[^\s@]+$/';
+    /** No accents before the @ (bytes 0x80-0xFF): the hosting's SMTP refuses to send to them. */
+    public const EMAIL = '/^[^\s@\x80-\xFF]+@[^\s@]+\.[^\s@]+$/';
 
     public const PHONE = '/^\+?\d{7,16}$/';
 
