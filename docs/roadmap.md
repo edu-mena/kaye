@@ -54,8 +54,8 @@ Este roadmap não tem datas: cada fase termina quando cumpre o seu **critério d
 - [x] Containers: imagem de produção + `compose.yaml`, testados com o teste de fumo e o E2E
 - [x] CI no GitHub Actions: qualidade, testes, container, segurança e pacote de release (corre quando o repositório estiver no GitHub)
 - [x] Repositório privado no GitHub ([edu-mena/kaye](https://github.com/edu-mena/kaye)), com o CI a correr nos PRs
-- [ ] Proteção do `main` (exige GitHub Pro nos repositórios privados: Student Developer Pack). Verificado a 3/12/2026: o GitHub ainda responde "Branch not protected" e não há rulesets
-- [ ] Login Google de ponta a ponta (web com cookie, Android com token): o servidor e a app web estão feitos e testados (16/11/2026); os IDs de cliente OAuth foram criados a 3/12/2026; falta confirmar que estão no `.env` de produção, testar o login de ponta a ponta e, no Android, o plugin nativo do Google
+- [ ] Proteção do `main` (exige GitHub Pro nos repositórios privados: Student Developer Pack). Verificado a 3/12/2026: o GitHub ainda responde "Branch not protected" e não há rulesets. Adiado pelo Eduardo a 3/12/2026: sem GitHub Pro por agora
+- [x] Login Google de ponta a ponta na web (cookie): a funcionar em produção, confirmado pelo Eduardo a 3/12/2026. No Android (token), o plugin nativo do Google fica para quando houver a conta de programador da Google Play
 - [x] Hostinger no endereço temporário (20/11/2026): Git do hPanel ligado ao ramo `deploy`, `.env`, base de dados, cron a bater todos os minutos, segredos do GitHub e workflow `deploy.yml` a correr de ponta a ponta (build, publicação, `post-deploy.sh` por SSH e teste de fumo de fora, tudo verde). O guia [guia-hostinger.md](guia-hostinger.md) reflete o que o primeiro deploy real ensinou
 - [x] Hostinger: domínio próprio (`kayeangola.com`, 24/11/2026) e staging (`staging.kayeangola.com`, 26/11/2026, [#59](https://github.com/edu-mena/kaye/pull/59)): cada release passa primeiro pelo staging e só segue para produção com o teste de fumo verde
 - [ ] Cloudflare à frente da Hostinger: adiado para depois do lançamento (o CDN da Hostinger já está à frente)
@@ -73,7 +73,7 @@ Este roadmap não tem datas: cada fase termina quando cumpre o seu **critério d
   - [x] Novidades de Angola a entrar sozinhas: `kaye:fetch-news` de 2 em 2 horas ([fontes-de-noticias.md](fontes-de-noticias.md))
   - [x] Comentários nas notícias, empresas e simulações (só com conta, filtro, denúncias)
 - [x] `/ingest/jobs` e remoção de duplicados por `external_id` (a normalização e a classificação já vêm dos scrapers)
-- [ ] "Colar vaga" no admin (para o WhatsApp)
+- [x] "Colar vaga" no admin (para o WhatsApp): na Moderação do painel, 25/11/2026
 
 ### 0.3 Modelo de dados e taxonomia
 - [ ] Migrações: taxonomia, formação, mercado, utilizadores
@@ -110,7 +110,7 @@ Este roadmap não tem datas: cada fase termina quando cumpre o seu **critério d
 - [x] Enviar o DSN do Sentry (está no `.env` de produção)
 - [x] angovagas: decidido a 3/12/2026 não pedir autorização. O Kayé lê as vagas e os requisitos como qualquer visitante e mostra-os com a ligação para a vaga no angovagas; quem se quer candidatar segue essa ligação ([fontes-de-vagas.md](fontes-de-vagas.md))
 - [ ] Mandar o resto da lista de sites de emprego e os canais de WhatsApp
-- [ ] Registar o domínio
+- [x] Registar o domínio: `kayeangola.com`, 24/11/2026
 - [ ] Recolher preços, requisitos e reconhecimento oficial das instituições (telefonemas e visitas), com estudantes de confiança; as instituições com conta também podem propor a propina ([ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md))
 
 ## Fase 1 — MVP "Kayé Tech: descobre o teu lugar na tecnologia"
@@ -148,15 +148,15 @@ Este roadmap não tem datas: cada fase termina quando cumpre o seu **critério d
 - [x] Kursos: Fundamentos da Análise de Dados em versão de teste (ADR 0016, nota de 13/11/2026); unidades 1 e 2 escritas, com exame e certificado. Faltam as unidades 3 a 6 (resumir, gráficos, folha de cálculo, contar uma história com dados) e a revisão do conteúdo. Segue-se, um de cada vez: Economia
 - [x] "Mostrar à família": na carreira, um PDF de uma página criado no telemóvel (o que faz, salários, procura, custo do curso, reconhecimento, como pagar, testemunho real e, se o jovem quiser, as razões do teste só com o primeiro nome), para enviar pelo WhatsApp ou imprimir. Falta a ficha do curso ("este curso, nesta instituição": propina, duração, exame de acesso), depois do 1A/1B
 - [x] Modo para pais e encarregados: "Mostrar à família" oferece "Enviar link" e "PDF". O link abre `/familia`, pública, com o que o teste diz e até 3 carreiras (o que faz, procura, onde estudar, reconhecimento, custo, bolsas, caminho mais curto, "como podem ajudar"); os dados vão no `#` e nada fica no servidor; salários só para maiores ([ADR 0018](decisoes/0018-link-da-familia-com-dados-no-fragmento.md))
-- Notificações push dos prazos (`/prazos`), mesmo com a app fechada: precisam de backend (guardar o token do telemóvel e um cron que envia)
+- [x] Notificações dos prazos (`/prazos`), mesmo com a app fechada: por email e Web Push desde 18/11/2026 (ver "Espera pelo servidor"); o push nativo no Android (FCM) espera pela conta de programador da Google Play
 - [x] Não perder um prazo e partilhar pelo WhatsApp, sem servidor (nota de 13/11/2026): "Adicionar ao calendário" (.ics com alarme 3 dias antes) nas bolsas, estágios, admissões (academia e curso), eventos das Novidades, passos do plano e `/prazos`; estrela "Lembrar-me" em cada prazo, que o junta a "Só para mim" e às Notificações a 14 dias ou menos (só no telemóvel, `remindedDeadlines`); botão "Partilhar" (folha de partilha do telemóvel ou `wa.me`) na carreira, no resultado do teste (só o código RIASEC e 3 carreiras, primeiro nome só se a pessoa quiser), na bolsa, estágio e admissão (com o prazo no texto), no curso, na academia, na empresa e na notícia; cada bolsa e estágio tem um link estável (`#opportunity-id`); quem abre um link sem conta vê a landing com "Entra para ver isto" e volta ao mesmo endereço depois de entrar; pré-visualização geral no WhatsApp (`og:*` e imagem 1200×630 com o texto atual). Falta, com o servidor: notificações push (acima) e pré-visualizações por página (título, texto e imagem da carreira, bolsa ou curso partilhado), que precisam de HTML gerado no servidor para os robôs do WhatsApp
 - [x] Caminhos sem ensino superior (`/sem-universidade`, nota de 13/11/2026): 14 ofícios novos com guia completo e foto com licença (canalizador, serralheiro, pedreiro, carpinteiro, técnico de frio, instalação solar, mecânico auto e de motos, motorista profissional, costureiro, cabeleireiro, esteticista, cozinheiro, pasteleiro, agricultor e criador; o novo grupo "Beleza e cuidados pessoais"), 3 centros do INEFOP com fonte, e uma página com 4 blocos (aprender um ofício, onde aprender, trabalhar por conta própria, do informal ao formal). Filtro e selo "Sem licenciatura" nas carreiras; entradas no menu, no início (para quem disse no teste que precisa de trabalhar já ou quer estudar pouco) e no resultado do teste. Procura, duração e custo dos ofícios estimados (`estimated: true`). Falta: confirmar os cursos e as datas de cada centro do INEFOP, mais centros fora de Luanda e do Uíge, e as regras da carta de condução profissional
-- [x] "O meu plano" (`/plano`, nota de 13/11/2026): escolher uma carreira e um caminho e seguir os passos (estudar, candidatar, aprender, preparar), com progresso, "Esta semana" e passos que se fecham sozinhos (CV a 100%, Kurso concluído, treino e entrevista feitos; prazo passado fica "perdido"). Só no telemóvel (`userStore`); os prazos a 7 dias ou menos entram nas Notificações e no sino ao abrir a app. Falta, com o servidor: lembretes push semanais, mesmo com a app fechada, e guardar o plano na conta
+- [x] "O meu plano" (`/plano`, nota de 13/11/2026): escolher uma carreira e um caminho e seguir os passos (estudar, candidatar, aprender, preparar), com progresso, "Esta semana" e passos que se fecham sozinhos (CV a 100%, Kurso concluído, treino e entrevista feitos; prazo passado fica "perdido"). Só no telemóvel (`userStore`); os prazos a 7 dias ou menos entram nas Notificações e no sino ao abrir a app. O plano vai para a conta com o resto dos dados (`user_data`, 16/11/2026) e tem lembretes semanais por email e Web Push desde 3/12/2026
 - Transição de carreira: para quem já trabalha noutra área, as competências e a experiência que já tem contra as que faltam (a ESCO já liga profissões e competências)
 - Ligação ao mercado na classificação dos cursos (quem fez o curso e trabalha na área)
 - Mais CVs modelo (nível experiente, todas as profissões)
 - Gráficos de tendência semana a semana
-- Páginas de carreira públicas que o Google consegue indexar (aquisição orgânica)
+- [x] Páginas de carreira públicas que o Google consegue indexar (aquisição orgânica): feito com o SEO a 27/11/2026 ([seo.md](seo.md))
 - Extração de vagas com IA a partir de texto livre; mais fontes
 - iOS + "Iniciar sessão com a Apple"
 - Segundo setor, escolhido com dados: o que os utilizadores mais pedem e a área forte mais comum fora da tech
@@ -208,6 +208,8 @@ Decisão: o Kayé deixa de ser "tudo grátis". Explorar continua grátis; nos Ku
 - [x] Mini Kurso «Contabilidade Angolana: PGC na Prática» com 12 tópicos (24/11/2026), a partir dos temas e da ordem do livro «PGC Angolano: Casos Práticos e Exercícios Resolvidos» (ATF, 2014), reescritos de raiz: imobilizado, três métodos de amortização, mais e menos-valias, FIFO/LIFO/médio, provisões, Imposto Industrial, câmbio e aplicação de resultados. As taxas vêm sempre no enunciado; falta confirmar no Diário da República o Código do Imposto Industrial e os nomes das contas
 - [x] Testes psicotécnicos: competência quantitativa (geometria, percentagens, proporções, probabilidades) e séries intercaladas no nível difícil; simulação de 24 perguntas em 18 minutos
 - [ ] Depois da Contabilidade: Finanças e Gestão de Empresas
+- [ ] Completar os Kursos que já existem e rever o conteúdo (pedido do Eduardo, 3/12/2026): Inglês A1 tem as unidades 1 e 2 de 8; Gestão de Projetos, Cibersegurança, Marketing Digital e Análise de Dados têm as unidades 1 e 2 de 6
+- [ ] Melhorar o aspeto do certificado dos Kursos (pedido do Eduardo, 3/12/2026)
 - [x] Vista de administração com as perguntas mais falhadas
 - [x] Identificação por área (Estudante, Aspirante, Licenciado, Profissional), números das comunidades (a partir de 50) e selos "Pioneiro #N"
 - [x] Motor de palavras-chave do CV (24/11/2026): PDF lido no aparelho com o pdf.js (o worker é um ficheiro do próprio domínio, CSP igual), ou texto colado; dicionário de competências pt/en; a pessoa confirma as etiquetas; menores saltam o passo. O texto nunca sai do aparelho (política de privacidade atualizada)
@@ -216,11 +218,11 @@ Decisão: o Kayé deixa de ser "tudo grátis". Explorar continua grátis; nos Ku
 
 O frontend está fechado; o que falta precisa do Laravel na Hostinger:
 
-- [ ] Login Google de ponta a ponta (web com cookie, Android com token): o servidor e a app web estão feitos e testados (16/11/2026); os IDs de cliente OAuth foram criados a 3/12/2026; falta confirmar que estão no `.env` de produção, testar o login de ponta a ponta e, no Android, o plugin nativo do Google
+- [x] Login Google de ponta a ponta na web (cookie): a funcionar em produção, confirmado pelo Eduardo a 3/12/2026. No Android (token), o plugin nativo do Google fica para quando houver a conta de programador da Google Play
 - [x] Hostinger: staging e produção, cron, HTTPS e a PWA no `.htaccess` (Fase 0), feito a 26/11/2026
-- [ ] Notificações push dos prazos e do plano, mesmo com a app fechada: os prazos guardados com "Lembrar-me" já têm lembrete por email e Web Push (18/11/2026, 3 dias antes; em produção desde 27/11/2026, com o SMTP da caixa `ola@kayeangola.com` e as chaves VAPID); os lembretes semanais do plano, por email e Web Push, a quem não marcou nenhum passo em 7 dias, feitos a 3/12/2026 (`kaye:plan-reminders`, à segunda às 08:00, com interruptor em "O meu plano"); desde 3/12/2026 estes lembretes e os dos prazos são do Kayé Plus para maiores (ADR 0025), e os menores continuam a recebê-los; falta o push nativo no Android (FCM)
+- [ ] Notificações push dos prazos e do plano, mesmo com a app fechada: os prazos guardados com "Lembrar-me" já têm lembrete por email e Web Push (18/11/2026, 3 dias antes; em produção desde 27/11/2026, com o SMTP da caixa `ola@kayeangola.com` e as chaves VAPID); os lembretes semanais do plano, por email e Web Push, a quem não marcou nenhum passo em 7 dias, feitos a 3/12/2026 (`kaye:plan-reminders`, à segunda às 08:00, com interruptor em "O meu plano"); desde 3/12/2026 estes lembretes e os dos prazos são do Kayé Plus para maiores (ADR 0025), e os menores continuam a recebê-los; o push nativo no Android (FCM) fica para quando houver a conta de programador da Google Play (decisão do Eduardo, 3/12/2026)
 - [x] Pré-visualizações por página no WhatsApp (título, texto e imagem da carreira, bolsa ou curso), com HTML gerado no servidor: feito com o SEO a 27/11/2026 ([seo.md](seo.md)): cada página sai do servidor com título, descrição, Open Graph, dados estruturados (schema.org) e o conteúdo em HTML, `sitemap.xml` com ~1200 páginas
-- [ ] SEO, da parte do Eduardo: feitos o Google Search Console e o Bing com o sitemap e o link do site nas bios das redes; faltam as ligações das instituições e empresas ([seo.md](seo.md#o-que-só-o-eduardo-pode-fazer-uma-vez))
+- [ ] SEO, da parte do Eduardo: feitos o Google Search Console e o Bing com o sitemap e o link do site nas bios das redes; faltam as ligações das instituições e empresas ([seo.md](seo.md#o-que-só-o-eduardo-pode-fazer-uma-vez)), que ficam para quando o Eduardo começar a falar com as empresas (depois de investimento, 3/12/2026)
 - [ ] Painel B2B só com dados agregados, para escolas, INEFOP e programas de responsabilidade social
 - [x] Páginas geridas pelas próprias instituições (preços e dados), sempre marcadas e fora das recomendações (ADR 0031 e 0032, 3/12/2026)
 - [ ] Premium (Fase 3)
@@ -234,7 +236,7 @@ O Laravel passa a servir tudo, sem perder nenhum dado do frontend ([ADR 0019](de
 - [x] 1. Exportar os dados do frontend para JSON de paridade, com `manifest.json`
 - [x] 2. Migrações, modelos e `kaye:import` idempotente: base de dados cheia
 - [x] 3. API pública v1 com teste de paridade e o frontend a ler do Laravel (`VITE_DATA_SOURCE`)
-- [x] 4. Contas: login Google de ponta a ponta, perfil e dados do aparelho fundidos no servidor (16/11/2026; para entrar a sério os IDs de cliente OAuth foram criados a 3/12/2026; falta confirmar que estão no `.env` de produção, testar o login de ponta a ponta e, no Android, o plugin nativo do Google)
+- [x] 4. Contas: login Google de ponta a ponta, perfil e dados do aparelho fundidos no servidor (16/11/2026; na web, a funcionar em produção desde 3/12/2026; no Android, o plugin nativo do Google espera pela conta de programador da Google Play)
 - [x] 5. Lista de espera, críticas, entrevistas e cartões: das funções do Vercel para o Laravel, Redis migrado (18/11/2026; `kaye:migrate-redis` correu em produção a 26/11/2026: 5 inscrições e 1 cartão)
 - [x] 6. Comunicação: email e Web Push, só com consentimento (menores sem marketing), feito a 18/11/2026: confirmação dupla e "deixar de receber" assinados, campanhas em lotes no painel, lembretes dos prazos guardados, preferências nas Definições. Sem WhatsApp (o Eduardo manda à mão a partir do CSV) nem push nativo no Android (FCM), que ficam para depois
 - [x] 7. Segurança e observabilidade: revisão completa, cópias de segurança, monitor, feito a 25/11/2026 ([#49](https://github.com/edu-mena/kaye/pull/49), [ADR 0026](decisoes/0026-papeis-2fa-copias-e-saude.md)): papéis e 2FA no painel, auditoria, lista de espera cifrada, `/api/v1/health`, Pulse, Sentry sem dados pessoais, cópias diárias cifradas para S3 com teste de reposição semanal, OWASP ZAP no CI
@@ -253,7 +255,7 @@ Sem commit até ao fim: tudo na branch `feat/web-home-for-you`, num só PR depoi
 - [x] Home «Para ti»: sequência, desafio do dia, novidades da área, feed e jornada
 - [x] Kayé Plus atrás de uma flag desligada (ADR 0024): `PlusGate`, cartão, `/plus`, lista de espera própria
 - [x] Testes de tudo o que ficou por testar (domínio puro, `RelatedRail`, `PlusGate`, acessibilidade da home, e2e do menu e da home) e corrigir os que partiram (24/11/2026)
-- [ ] Escolher o meio de pagamento do Plus em Angola (Multicaixa Express, Unitel Money…) e ligar `isPlus` à conta (decisão adiada pelo Eduardo a 3/12/2026)
+- [ ] Escolher o meio de pagamento do Plus em Angola (Multicaixa Express, Unitel Money…) e ligar `isPlus` à conta (adiado pelo Eduardo a 3/12/2026: por agora tudo é grátis, incluindo o Plus)
 - [ ] Fluxo com o encarregado de educação para menores usarem o Plus (hoje ficam fora, com tudo aberto)
 - [ ] Rever os Termos e a política de privacidade, e a landing (`home.freeBadge`: passa a dizer que *explorar* é grátis), antes de ligar `VITE_PLUS_ENABLED`
 
