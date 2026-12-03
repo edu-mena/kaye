@@ -513,7 +513,7 @@ A lista final do fecho do backend (ADR 0019). Cada rota pública corresponde a u
 | GET, POST | `/me/mentor/cv-reviews/{id}` | | Abrir um (com o texto do CV) e enviar `{score, comment}`; 201, 404, 409 e 422 como nas entrevistas |
 | GET | `/me/mentor/reviews` | | Só mentores ([ADR 0030](decisoes/0030-mentores-contribuem.md)). A fila: entrevistas por rever das profissões do mentor, até 100, as mais antigas primeiro. De cada pessoa só o primeiro nome, `minor` e a profissão; nunca contacto, ano de nascimento nem província. Menores só com o encarregado informado |
 | GET, POST | `/me/mentor/reviews/{id}` | | Abrir uma (com as respostas) e enviar `{score 1–5, comment 20–2000}`. 201; 404 se não for da fila dele; 409 `already_reviewed` se outro foi primeiro; 422 se inválido, ou 422 `comment_refused` com a `reason` (`email`, `link`, `phone`, `swearing`) se o filtro automático recusar o comentário. A revisão de um trabalho de menor fica retida: `GET /interviews/{id}/review` continua a dizer `pending` até a equipa a aprovar |
-| POST | `/waitlist` | `data/waitlist.ts` | Campo-isco `website`; consentimento obrigatório |
+| POST | `/waitlist` | `data/waitlist.ts` | Campo-isco `website`; consentimento obrigatório; email sem acentos antes do `@` (o SMTP recusa-os), o mesmo padrão em `Contact::EMAIL` |
 | GET | `/waitlist/confirm/{token}` | | Confirmação dupla do email (URL assinada, 7 dias). Fora de `/api/v1`, como o seguinte: são links dos emails |
 | GET, POST | `/unsubscribe/{token}?kind=…` | | "Deixar de receber" de cada email (URL assinada), sem conta; o `POST` é o botão de um clique do Gmail (`List-Unsubscribe-Post`) |
 | GET | `/push/key` | `data/account.ts` | A chave pública VAPID do Web Push (`null`: push desligado) |

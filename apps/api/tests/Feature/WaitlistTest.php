@@ -115,6 +115,8 @@ class WaitlistTest extends TestCase
             'no consent' => [['consent' => false]],
             'consent as text' => [['consent' => 'true']],
             'invalid email' => [['email' => 'ana@nowhere']],
+            // The hosting's SMTP refuses an accent before the @: 1 of the launch day's emails was lost to it.
+            'accent before the @' => [['email' => 'joão@example.com']],
             'invalid number' => [['whatsapp' => '12ab']],
             'no contact' => [['email' => '', 'whatsapp' => '']],
             'name too long' => [['name' => str_repeat('a', 81)]],
