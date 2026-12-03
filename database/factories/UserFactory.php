@@ -48,6 +48,14 @@ class UserFactory extends Factory
     }
 
     /**
+     * With Kayé Plus active for a month.
+     */
+    public function plus(): static
+    {
+        return $this->state(fn (array $attributes) => ['plus_until' => now()->addMonth()]);
+    }
+
+    /**
      * An admin who can sign in to the panel with a password (local only), with the second factor set up.
      */
     public function admin(): static

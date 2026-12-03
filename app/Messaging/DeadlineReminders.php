@@ -20,7 +20,8 @@ use Illuminate\Support\Facades\Config;
  * deadlines.ts): a scholarship's or internship's slug, `<admission>-acesso` and `<admission>-exame-<n>`.
  *
  * One message per deadline, day and channel (`messages.key`), for everyone who saved it; Sender sends them in
- * batches, each to whoever has the service consent of that channel. A service notice: minors get it too.
+ * batches, each to whoever has the service consent of that channel. A service notice: minors get it too. Kayé Plus
+ * only (ADR 0025), except for whoever is not known to be an adult (ReminderMessage::receiving).
  */
 final class DeadlineReminders
 {
@@ -33,7 +34,7 @@ final class DeadlineReminders
         $reminded = 0;
         foreach ($this->deadlinesOn($date) as $id => $title) {
             $users = UserData::query()->whereJsonContains('data->remindedDeadlines', $id)->pluck('user_id')->map(fn (mixed $user): int => is_numeric($user) ? (int) $user : 0)->values()->all();
-            $users = array_values($users);
+            $users = ReminderMessage::receiving(array_values($users));
             if ($users === []) {
                 continue;
             }
