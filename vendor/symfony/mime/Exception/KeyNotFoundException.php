@@ -9,8 +9,13 @@
  * file that was distributed with this source code.
  */
 
-#[Deprecated(message: 'use UUID_TYPE_RANDOM instead')]
-const UUID_TYPE_DCE = 4;
+namespace Symfony\Component\Mime\Exception;
 
-#[Deprecated(message: 'use UUID_TYPE_TIME instead')]
-const UUID_TYPE_NAME = 1;
+/**
+ * @author Florent Morselli <florent.morselli@spomky-labs.com>
+ *
+ * Original idea by PuLLi <the@pulli.dev>
+ */
+final class KeyNotFoundException extends RuntimeException
+{
+}
