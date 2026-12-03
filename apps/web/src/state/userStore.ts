@@ -97,8 +97,19 @@ export type KursoProgress = {
 
 export const EMPTY_KURSO: KursoProgress = { done: [], scores: {}, position: null, seconds: 0, exam: [] }
 
-/** "O meu plano": the career and path the person follows, and the steps they ticked (domain/plan.ts). */
-export type Plan = { career: string; pathway: string; done: string[]; startedAt: string }
+/**
+ * "O meu plano": the career and path the person follows, and the steps they ticked (domain/plan.ts).
+ * `reminders`: the weekly reminder when no step was ticked in 7 days (the server's kaye:plan-reminders); a plan
+ * from before it has none, and counts as on. `lastDoneAt`: the day a step was last ticked.
+ */
+export type Plan = {
+  career: string
+  pathway: string
+  done: string[]
+  startedAt: string
+  reminders?: boolean
+  lastDoneAt?: string
+}
 
 export type PublicPage = { slug: string; secret: string; card: PublicCard }
 
@@ -695,14 +706,28 @@ export const userActions = {
   startPlan: (career: string, pathway: string) =>
     update((user) => ({
       ...user,
-      plan: { career, pathway, done: [], startedAt: new Date().toISOString().slice(0, 10) },
+      plan: { career, pathway, done: [], startedAt: new Date().toISOString().slice(0, 10), reminders: true },
       targetCareer: career,
     })),
 
+  /** Ticking a step keeps its day (`lastDoneAt`), which holds the weekly reminder back; unticking keeps it. */
   togglePlanStep: (id: string) =>
-    update((user) =>
-      user.plan ? { ...user, plan: { ...user.plan, done: toggle(user.plan.done, id) } } : user,
-    ),
+    update((user) => {
+      if (!user.plan) return user
+      const done = toggle(user.plan.done, id)
+      const ticked = done.includes(id)
+      return {
+        ...user,
+        plan: {
+          ...user.plan,
+          done,
+          ...(ticked ? { lastDoneAt: new Date().toISOString().slice(0, 10) } : {}),
+        },
+      }
+    }),
+
+  setPlanReminders: (on: boolean) =>
+    update((user) => (user.plan ? { ...user, plan: { ...user.plan, reminders: on } } : user)),
 
   clearPlan: () => update((user) => ({ ...user, plan: null })),
 

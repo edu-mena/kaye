@@ -10,6 +10,7 @@ import { Chip } from '../../components/ui/Chip'
 import { SelectField } from '../../components/ui/Field'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { ProgressBar } from '../../components/ui/ProgressBar'
+import { Switch } from '../../components/ui/Switch'
 import { useCareer, useCareers } from '../../data/queries'
 import { remainingSteps } from '../../domain/education'
 import { myCareers } from '../../domain/path'
@@ -218,6 +219,18 @@ function PlanBody({ view, onChange }: { view: PlanView; onChange: () => void }) 
             {t('plan.clear')}
           </Button>
         </div>
+      </Card>
+
+      <Card className="flex items-center justify-between gap-4 p-4">
+        <div>
+          <p className="text-sm font-semibold text-night">{t('plan.reminders')}</p>
+          <p className="mt-0.5 text-xs font-light text-copy">{t('plan.remindersHint')}</p>
+        </div>
+        <Switch
+          checked={view.plan.reminders !== false}
+          label={t('plan.reminders')}
+          onChange={(on) => userActions.setPlanReminders(on)}
+        />
       </Card>
 
       <section aria-labelledby="plan-week" className="space-y-3">

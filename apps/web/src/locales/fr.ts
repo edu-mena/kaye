@@ -3125,6 +3125,9 @@ export const fr: Messages = {
     due: "Jusqu'au {{date}}",
     change: 'Changer de métier ou de parcours',
     clear: 'Supprimer le plan',
+    reminders: 'Rappel hebdomadaire',
+    remindersHint:
+      'Si une semaine passe sans que tu coches une étape, on te le rappelle par email ou notification, selon tes avis.',
     whyStudy: 'Où il est enseigné : {{list}}.',
     whyStudyNone: 'On ne sait pas encore où il est enseigné ; vois les formations du métier.',
     applyAcademy: 'Postule : {{name}}',

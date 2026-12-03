@@ -3069,6 +3069,9 @@ export const pt = {
     due: 'Até {{date}}',
     change: 'Mudar de carreira ou caminho',
     clear: 'Apagar o plano',
+    reminders: 'Lembrete semanal',
+    remindersHint:
+      'Se passar uma semana sem marcares um passo, lembramos-te por email ou notificação, conforme os teus avisos.',
     whyStudy: 'Onde se ensina: {{list}}.',
     whyStudyNone: 'Ainda não sabemos onde se ensina; vê os cursos da carreira.',
     applyAcademy: 'Candidata-te: {{name}}',
