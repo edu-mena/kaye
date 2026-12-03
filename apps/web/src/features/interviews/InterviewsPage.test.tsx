@@ -10,6 +10,8 @@ import InterviewsPage from './InterviewsPage'
 const SLOW = { timeout: 30000 }
 const CYBER = 'analista-de-ciberseguranca'
 const year = new Date().getFullYear()
+/** `days` days ago, as the app stores it. */
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString()
 
 /** The Kayé team's inbox: answers as the server does, or with the status given. */
 function inbox(status = 201) {
@@ -85,6 +87,8 @@ describe('InterviewsPage', () => {
     const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)) as Record<string, unknown>
     expect(body).toMatchObject({ area: 'health', candidate: { name: 'Joana', contact: '+244 923 000 000' } })
     expect(getUser().interviews).toHaveLength(1)
+    // The id the server gave is kept: with it the person reads the mentor's review later.
+    expect(getUser().interviews[0]).toMatchObject({ id: 'int-1' })
 
     await userEvent.click(screen.getByRole('button', { name: 'Voltar às entrevistas' }))
     expect(await screen.findByRole('heading', { name: 'Entrevistas enviadas' })).toBeInTheDocument()
@@ -169,6 +173,60 @@ describe('InterviewsPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Não enviar' }))
     expect(await screen.findByRole('heading', { name: 'Como funciona' })).toBeInTheDocument()
+  })
+
+  it('shows a mentor review in the history, and waiting when there is none yet', async () => {
+    seedUser({
+      interviews: [
+        { at: daysAgo(2), area: 'health', questions: 6, id: 'revisada0001', career: 'Enfermeiro' },
+        { at: daysAgo(3), area: 'legal', questions: 6, id: 'espera000002' },
+        { at: daysAgo(4), area: 'legal', questions: 6 },
+      ],
+    })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<typeof fetch>(async (input) =>
+        String(input).includes('revisada0001')
+          ? Response.json({
+              status: 'reviewed',
+              review: {
+                score: 4,
+                comment: 'Boa estrutura; dá um exemplo concreto.',
+                mentor: { name: 'Ana Costa', role: 'Enfermeira' },
+                at: '2026-12-02T10:00:00Z',
+              },
+            })
+          : Response.json({ status: 'pending', review: null }),
+      ),
+    )
+    renderWithApp(<InterviewsPage />, { route: '/entrevistas' })
+
+    expect(await screen.findByText('Revista · 4/5')).toBeInTheDocument()
+    await userEvent.click(screen.getByText('Revista · 4/5'))
+    expect(screen.getByText('Revisão de Ana Costa, Enfermeira')).toBeInTheDocument()
+    expect(screen.getByText('Boa estrutura; dá um exemplo concreto.')).toBeInTheDocument()
+    expect(screen.getAllByText('Em análise')).toHaveLength(2)
+    vi.unstubAllGlobals()
+  })
+
+  it('keeps the practice as waiting when the review cannot be read', async () => {
+    seedUser({
+      interviews: [
+        {
+          at: new Date(Date.now() - 86_400_000).toISOString(),
+          area: 'health',
+          questions: 6,
+          id: 'falha0000003',
+        },
+      ],
+    })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<typeof fetch>(async () => Response.json({}, { status: 500 })),
+    )
+    renderWithApp(<InterviewsPage />, { route: '/entrevistas' })
+    expect(await screen.findByText('Em análise')).toBeInTheDocument()
+    vi.unstubAllGlobals()
   })
 
   it('stops at two interviews a day', async () => {

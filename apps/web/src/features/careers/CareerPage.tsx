@@ -48,6 +48,9 @@ import { InternshipsForArea } from '../internships/InternshipLinks'
 import { ScholarshipLinks } from '../scholarships/ScholarshipLinks'
 import { ProgramSummary } from '../training/ProgramSummary'
 import { ShowFamily } from '../family/ShowFamily'
+import { CareerMentorPosts } from '../mentors/CareerMentorPosts'
+import { CareerSessions } from '../sessions/CareerSessions'
+import { CareerAds } from '../ads/CareerAds'
 import { CareerMentorsLink } from '../mentors/CareerMentorsLink'
 import { CareerSimulations } from '../simulations/CareerSimulations'
 import { CareerVideos } from '../videos/VideoStories'
@@ -229,7 +232,7 @@ function HeroFacts({ career }: { career: Career }) {
   const { t } = useTranslation()
   const duration = useDuration()
   const { profile } = useUser()
-  const quickest = quickestPathway(career, profile?.education ?? null)
+  const quickest = quickestPathway(career, profile?.education ?? null, profile?.studying)
   const { trendPct } = career.market
   const showsSalaries = useShowsSalaries()
   const facts: { icon: IconName; text: string; label?: string }[] = []
@@ -724,6 +727,9 @@ function Stories({ career }: { career: Career }) {
           )
         }
       </QueryState>
+      <CareerMentorPosts careerSlug={career.slug} />
+      <CareerSessions careerSlug={career.slug} />
+      <CareerAds careerSlug={career.slug} />
       <CareerMentorsLink careerSlug={career.slug} />
     </Section>
   )

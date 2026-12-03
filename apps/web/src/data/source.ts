@@ -1,4 +1,6 @@
 import type { InterviewSubmission } from '../domain/interviews'
+import type { PublicAd } from './ads'
+import type { GroupSessionItem, PublishedPost } from './mentor'
 import { api, ApiError } from '../lib/api'
 import { withBuiltAssets } from './assets'
 import type { Locale } from '../lib/i18n'
@@ -96,6 +98,28 @@ export function deletePublicCard(slug: string, secret: string): Promise<void> {
 /** POST /interviews: the answers go to the Kayé team, who review them and get in touch. */
 export function sendInterview(interview: InterviewSubmission): Promise<{ id: string }> {
   return api('/interviews', { method: 'POST', body: JSON.stringify(interview) })
+}
+
+/** GET /ads: the published ads of a career or all; only the institutions' for a minor. Only the server has them. */
+export async function listAds(careerSlug: string | undefined, minor: boolean): Promise<PublicAd[]> {
+  if (!FROM_API) return []
+  const query = new URLSearchParams({
+    ...(careerSlug ? { occupation: careerSlug } : {}),
+    ...(minor ? { minor: '1' } : {}),
+  })
+  return read(`/ads${query.size > 0 ? `?${query.toString()}` : ''}`)
+}
+
+/** GET /group-sessions: the scheduled group sessions to come, of a career or all. Only the server has them. */
+export async function listGroupSessions(careerSlug?: string): Promise<GroupSessionItem[]> {
+  if (!FROM_API) return []
+  return read(`/group-sessions${ofCareer(careerSlug)}`)
+}
+
+/** GET /mentor-posts?occupation=: the mentors' published posts of a career. Only the server has them: none in the demo. */
+export async function listMentorPosts(careerSlug: string): Promise<PublishedPost[]> {
+  if (!FROM_API) return []
+  return read(`/mentor-posts${ofCareer(careerSlug)}`)
 }
 
 /** GET /skills: each skill once, whichever careers ask for it (as the last of them names it). */

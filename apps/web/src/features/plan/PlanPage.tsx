@@ -79,6 +79,7 @@ function Picker({ initial, onDone, onCancel }: PickerProps) {
   const { data: career } = useCareer(slug ?? '')
   const [pathwayId, setPathwayId] = useState<string | null>(user.plan?.pathway ?? null)
   const education = user.profile?.education ?? null
+  const studying = user.profile?.studying
   const pathway = career?.pathways.find((item) => item.id === pathwayId) ?? career?.pathways[0]
 
   const choose = (next: string) => {
@@ -150,7 +151,9 @@ function Picker({ initial, onDone, onCancel }: PickerProps) {
                     </span>
                     <span className="mt-1 block text-sm font-light text-copy">{item.summary}</span>
                     <span className="mt-2 block text-xs font-normal text-muted">
-                      {t('plan.pathwaySteps', { count: remainingSteps(item, education).steps.length })}
+                      {t('plan.pathwaySteps', {
+                        count: remainingSteps(item, education, studying).steps.length,
+                      })}
                     </span>
                   </button>
                 </li>

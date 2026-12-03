@@ -28,6 +28,17 @@ return [
         'action' => 'See my deadlines',
     ],
 
+    'session' => [
+        'heading' => 'Your group session',
+        'subject_day' => 'Tomorrow: :title',
+        'body_day' => 'The session ":title", with :mentor, is tomorrow, :date, at :time (Angola time). The link of the call is in the app, in My sessions.',
+        'subject_soon' => 'Soon: :title',
+        'body_soon' => 'The session ":title", with :mentor, starts at :time (Angola time). Join from the app, in My sessions.',
+        'subject_cancelled' => 'Cancelled: :title',
+        'body_cancelled' => 'The session ":title", with :mentor, set for :date at :time, was cancelled by the Kayé team. See other sessions in the app.',
+        'action' => 'See my sessions',
+    ],
+
     'digest' => [
         'heading' => 'This week on Kayé',
         'empty' => 'There was no new news this week.',

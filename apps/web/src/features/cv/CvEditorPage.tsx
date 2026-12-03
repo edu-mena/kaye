@@ -12,6 +12,7 @@ import { activeCv, userActions, useUser } from '../../state/userStore'
 import { CvDesignPanel } from './CvDesignPanel'
 import { CvFillPanel } from './CvFillPanel'
 import { CvKeywordsPanel } from './CvKeywordsPanel'
+import { CvReviewPanel } from './CvReviewPanel'
 import { EntryList, ListField, type EntrySection } from './cvFields'
 import { CvDownloadButton } from './CvDownloadButton'
 import { downloadCvPdf } from './cvPdf'
@@ -152,6 +153,8 @@ function Editor({ document }: { document: CvDocument }) {
                 />
               </EditorSection>
             ))}
+
+            <CvReviewPanel document={document} />
           </form>
         )}
 

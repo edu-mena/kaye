@@ -273,11 +273,14 @@ O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md):
 
 - **Mentores** ([ADR 0030](decisoes/0030-mentores-contribuem.md)): mentoria sempre grátis dentro do Kayé, sem preços nem taxas. Por ordem:
   - [x] conta de mentor: a equipa liga uma conta de adulto a um mentor publicado no painel; `GET /me/mentor` (1/12/2026);
-  - [ ] revisão de entrevistas e de CVs;
-  - [ ] simulações de trabalho escritas por mentores;
-  - [ ] publicações curtas por carreira;
-  - [ ] sessões em grupo com agenda.
+  - [ ] revisão de entrevistas feita a 2/12/2026 (API e ecrãs: `/mentor/revisoes` e o histórico de `/entrevistas`); revisão de CVs feita a 2/12/2026 (API e ecrãs: o painel no editor do CV e o separador "CVs" do mentor);
+  - [x] moderação das revisões: filtro automático, revisões de menores retidas até a equipa aprovar, e a equipa pode tirar qualquer uma (2/12/2026);
+  - [x] simulações de trabalho escritas por mentores: o mentor propõe na app, um editor aceita no painel (rascunho) e um revisor publica (2/12/2026);
+  - [x] publicações curtas por carreira, moderadas antes de saírem; aparecem na página da carreira (2/12/2026);
+  - [x] sessões em grupo com agenda: o mentor propõe, a equipa marca com a chamada do Kayé, as pessoas inscrevem-se em `/sessoes` e recebem lembretes (2/12/2026).
 - **Instituições** (e anúncios de terceiros por ligação externa, numa área "Formações e ofertas" fora das recomendações, ADR 0030):
+  - [x] reclamam a sua página e propõem alterações aos seus dados, que um revisor aprova (API e ecrãs, 2/12/2026, [ADR 0031](decisoes/0031-instituicoes-reclamam-a-pagina.md): "Trabalho aqui" na página da instituição e "A nossa página" em `/instituicao`); e propõem a duração e a propina dos seus cursos, que um revisor aprova (API, 2/12/2026, [ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md)); faltam os ecrãs;
+  - [x] contas de instituição ligadas pela equipa e anúncios moderados com ligação externa, de instituições e de mentores (API e ecrãs, 2/12/2026: `/oportunidades?tab=ofertas`, a página da carreira, `/instituicao` e o separador do mentor);
   - reclamam a sua página e atualizam cursos e preços;
   - o aluno apresenta um código de referência Kayé na matrícula;
   - o conteúdo pago aparece sempre marcado "Patrocinado" e fica fora da fórmula de recomendação.

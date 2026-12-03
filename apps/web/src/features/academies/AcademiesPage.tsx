@@ -11,7 +11,7 @@ import { Pagination } from '../../components/ui/Pagination'
 import { useAcademies } from '../../data/queries'
 import { byInterest, groupAreas } from '../../domain/interests'
 import { academySubject } from '../../domain/relevance'
-import { InterestNotice } from '../../components/InterestNotice'
+import { ListHeading } from '../../components/ListHeading'
 import { useInterestAreas } from '../../lib/useInterestAreas'
 import { useInterestFilter } from '../../lib/useInterestFilter'
 import type { Academy, AcademyOffer, CareerGroup, Institution } from '../../data/types'
@@ -175,15 +175,13 @@ export default function AcademiesPage() {
 
               <section aria-labelledby="list" ref={list} className="scroll-mt-6">
                 <div className="mb-6">
-                  <h2 id="list" className="text-xl font-extrabold text-night sm:text-2xl">
-                    {courseName ? t('academies.forCourse', { course: courseName }) : t('academies.all')}
-                  </h2>
-                  <output className="mt-1 block text-xs font-light text-muted">
-                    {t('academies.count', { count: visible.length })}
-                  </output>
-                  <div className="mt-1">
-                    <InterestNotice filter={interest} hidden={hidden} />
-                  </div>
+                  <ListHeading
+                    id="list"
+                    title={courseName ? t('academies.forCourse', { course: courseName }) : t('academies.all')}
+                    count={t('academies.count', { count: visible.length })}
+                    interest={interest}
+                    hidden={hidden}
+                  />
                 </div>
                 <div className="mb-6">
                   <FilterBar

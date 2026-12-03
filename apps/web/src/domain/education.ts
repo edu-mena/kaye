@@ -21,24 +21,78 @@ export function isStepDone(step: PathwayStep, education: EducationLevel | null):
   return Boolean(education && step.kind === 'academico' && step.level && satisfies(education, step.level))
 }
 
+/** The levels someone can be studying now: what `education` (the last one finished) does not say. */
+export const STUDYING_LEVELS = [
+  'medio_tecnico',
+  'licenciatura',
+  'mestrado',
+] as const satisfies readonly EducationLevel[]
+export const MAX_STUDY_YEAR = 6
+
+/** What the person studies now: the level, the course (as they write it) and the year they are in. */
+export type Studying = { level: (typeof STUDYING_LEVELS)[number]; course: string; year: number }
+
+/** True while the person is in the middle of this academic step: they study it now and have not finished it. */
+export function isStepInProgress(
+  step: PathwayStep,
+  education: EducationLevel | null,
+  studying: Studying | null | undefined,
+): boolean {
+  return Boolean(
+    studying && step.kind === 'academico' && step.level === studying.level && !isStepDone(step, education),
+  )
+}
+
 export type Remaining = { steps: PathwayStep[]; months: MonthRange }
 
-/** What is left on a path: steps not done yet, except optional ones, which nobody requires. */
-export function remainingSteps(pathway: Pathway, education: EducationLevel | null): Remaining {
+/** The months a step still takes: a course already under way loses the years the person has done. */
+function monthsLeft(
+  step: PathwayStep,
+  education: EducationLevel | null,
+  studying: Studying | null | undefined,
+): MonthRange | null {
+  const { months } = step
+  if (!months || !studying || !isStepInProgress(step, education, studying)) return months
+  const gone = (studying.year - 1) * 12
+  return {
+    min: Math.max(0, months.min - gone),
+    max: months.max === null ? null : Math.max(0, months.max - gone),
+  }
+}
+
+/**
+ * What is left on a path: steps not done yet, except optional ones, which nobody requires. A step the person is
+ * studying now still counts as left (it is not finished), but only for the years they have yet to do.
+ */
+export function remainingSteps(
+  pathway: Pathway,
+  education: EducationLevel | null,
+  studying: Studying | null = null,
+): Remaining {
   const steps = pathway.steps.filter((step) => step.need !== 'opcional' && !isStepDone(step, education))
   const months = steps.reduce<MonthRange>(
-    (total, step) => ({
-      min: total.min + (step.months?.min ?? 0),
-      max: total.max === null || !step.months ? total.max : total.max + (step.months.max ?? step.months.min),
-    }),
+    (total, step) => {
+      const left = monthsLeft(step, education, studying)
+      return {
+        min: total.min + (left?.min ?? 0),
+        max: total.max === null || !left ? total.max : total.max + (left.max ?? left.min),
+      }
+    },
     { min: 0, max: 0 },
   )
   return { steps, months }
 }
 
 /** The pathway that gets this person there soonest. */
-export function quickestPathway(career: Career, education: EducationLevel | null) {
-  const options = career.pathways.map((pathway) => ({ pathway, ...remainingSteps(pathway, education) }))
+export function quickestPathway(
+  career: Career,
+  education: EducationLevel | null,
+  studying: Studying | null = null,
+) {
+  const options = career.pathways.map((pathway) => ({
+    pathway,
+    ...remainingSteps(pathway, education, studying),
+  }))
   return options.toSorted((a, b) => a.months.min - b.months.min)[0] ?? null
 }
 
