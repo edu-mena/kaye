@@ -214,6 +214,10 @@ final class Importer
         // A field approved or edited in the panel (docs/ia.md, ADR 0028) now belongs to the database: the export
         // still has the old value and would undo the approval on every deploy.
         $locked = $this->approvedColumns($model);
+        // A fee the institution stated and a reviewer approved (ADR 0032) belongs to the database, whole.
+        if ($model->getAttribute('stated_by_institution') === true) {
+            return false;
+        }
         $changed = array_filter(
             $values,
             fn (mixed $value, string $column): bool => ! in_array($column, $locked, true) && ! $this->same($model, $column, $value),
