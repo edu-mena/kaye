@@ -37,8 +37,8 @@ class MessageTemplates extends Page
         'welcome' => ['Boas-vindas', 'Depois de confirmar o email da lista de espera.', 'Email: avisos de serviço', ['welcome.subject', 'welcome.heading', 'welcome.intro']],
         'notice' => ['Aviso', 'Uma campanha "Aviso": o texto é o da campanha.', 'Email ou push: avisos de serviço, ou novidades (só maiores)', ['notice.action']],
         'digest' => ['Novidades da semana', 'Uma campanha "Novidades da semana": o texto da campanha e as notícias dos últimos 7 dias.', 'Email ou push: novidades (só maiores)', ['digest.heading', 'digest.empty', 'digest.action']],
-        'deadline' => ['Prazo a chegar', 'Sozinho, às 08:00, 3 dias antes de um prazo que a pessoa guardou. Só Kayé Plus (os menores recebem sempre).', 'Email ou push: avisos de serviço', ['deadline.subject', 'deadline.body', 'deadline.action']],
-        'plan' => ['Lembrete do plano', 'Sozinho, à segunda às 08:00, a quem tem "O meu plano" e não marcou nenhum passo em 7 dias. Só Kayé Plus (os menores recebem sempre).', 'Email ou push: avisos de serviço', ['plan.subject', 'plan.body', 'plan.action']],
+        'deadline' => ['Prazo a chegar', 'Sozinho, às 08:00, 3 dias antes de um prazo que a pessoa guardou. Com o Plus a ser cobrado, só Kayé Plus (os menores recebem sempre).', 'Email ou push: avisos de serviço', ['deadline.subject', 'deadline.body', 'deadline.action']],
+        'plan' => ['Lembrete do plano', 'Sozinho, à segunda às 08:00, a quem tem "O meu plano" e não marcou nenhum passo em 7 dias. Com o Plus a ser cobrado, só Kayé Plus (os menores recebem sempre).', 'Email ou push: avisos de serviço', ['plan.subject', 'plan.body', 'plan.action']],
         'feedback' => ['Resposta a uma crítica', 'Quando a equipa responde em "Críticas e ideias".', 'Email: avisos de serviço', ['feedback.subject', 'feedback.original']],
     ];
 

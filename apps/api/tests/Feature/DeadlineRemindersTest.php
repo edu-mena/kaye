@@ -72,8 +72,20 @@ class DeadlineRemindersTest extends TestCase
         });
     }
 
-    public function test_an_adult_without_kaye_plus_gets_no_reminder(): void
+    public function test_while_the_plus_is_not_charged_an_adult_without_it_gets_the_reminder(): void
     {
+        Mail::fake();
+        Scholarship::factory()->create(['slug' => 'bolsa-x', 'status' => 'published', 'deadline' => '2026-11-21']);
+        $adult = $this->saving(['bolsa-x'], User::factory()->create());
+
+        $this->remind();
+
+        Mail::assertSent(MessageMail::class, fn (MessageMail $mail): bool => $mail->hasTo($adult->email));
+    }
+
+    public function test_once_the_plus_is_charged_an_adult_without_it_gets_no_reminder(): void
+    {
+        config(['kaye.plus.charging' => true]);
         Mail::fake();
         Scholarship::factory()->create(['slug' => 'bolsa-x', 'status' => 'published', 'deadline' => '2026-11-21']);
         $this->saving(['bolsa-x'], User::factory()->create());

@@ -151,6 +151,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Kayé Plus
+    |--------------------------------------------------------------------------
+    |
+    | Whether the Plus is charged (ADR 0025). Off while everything is free: the reminders go to everyone. On, they
+    | are Plus for adults (User::receivesReminders).
+    |
+    */
+
+    'plus' => [
+        'charging' => (bool) env('PLUS_CHARGING', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Kayé on the social networks
     |--------------------------------------------------------------------------
     |

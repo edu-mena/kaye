@@ -29,7 +29,11 @@ trait PushKeys
         return $user->updatePushSubscription($endpoint, $this->browserKey(), $this->base64url(random_bytes(16)), 'aes128gcm');
     }
 
-    /** The browser's P-256 public key as `p256dh`: an uncompressed point, base64url. */
+    /**
+     * The browser's P-256 public key as `p256dh`: an uncompressed point, base64url. OpenSSL gives each coordinate
+     * without its leading zero bytes (about 1 key in 128), so each is padded back to 32 bytes, or the key is invalid
+     * and the push is never sent (an intermittent failure in CI, 3/12/2026).
+     */
     private function browserKey(): string
     {
         $key = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
@@ -38,7 +42,7 @@ trait PushKeys
             throw new RuntimeException('No EC key');
         }
 
-        return $this->base64url("\x04".$details['ec']['x'].$details['ec']['y']);
+        return $this->base64url("\x04".str_pad($details['ec']['x'], 32, "\0", STR_PAD_LEFT).str_pad($details['ec']['y'], 32, "\0", STR_PAD_LEFT));
     }
 
     private function base64url(string $bytes): string
