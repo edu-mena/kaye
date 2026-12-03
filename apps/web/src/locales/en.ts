@@ -3073,6 +3073,8 @@ export const en: Messages = {
     reminders: 'Weekly reminder',
     remindersHint:
       'If a week goes by without you ticking a step, we remind you by email or notification, as your notices allow.',
+    remindersPlus:
+      'Part of Kayé Plus: if a week goes by without you ticking a step, we remind you by email or notification.',
     whyStudy: 'Where it is taught: {{list}}.',
     whyStudyNone: 'We do not know yet where it is taught; see the courses for the career.',
     applyAcademy: 'Apply: {{name}}',

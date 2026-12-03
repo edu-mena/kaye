@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { getUser } from '../../state/userStore'
 import { renderWithApp } from '../../test/render'
 import { seedTested, seedUser } from '../../test/user'
@@ -70,6 +70,31 @@ describe('PlanPage', () => {
     expect(getUser().plan).toBeNull()
     expect(await screen.findByRole('heading', { name: 'Que carreira queres seguir?' })).toBeInTheDocument()
   })
+
+  it.each([
+    [1990, true],
+    [2010, false],
+  ])(
+    'when the Plus is on, the reminder is marked Plus only for an adult (born %i)',
+    async (birthYear, plus) => {
+      vi.stubEnv('VITE_PLUS_ENABLED', 'true')
+      seedUser({
+        profile: {
+          name: 'Ana',
+          birthYear,
+          province: 'Luanda',
+          education: 'licenciatura',
+          guardianInformed: false,
+        },
+        plan: { career: CYBER, pathway: '', done: [], startedAt: today },
+      })
+      renderWithApp(<PlanPage />, { route: '/plano' })
+      await screen.findByRole('switch', { name: 'Lembrete semanal' })
+
+      expect(screen.queryByText(/^Faz parte do Kayé Plus/) !== null).toBe(plus)
+      expect(screen.queryByText(/^Se passar uma semana sem marcares um passo/) !== null).toBe(!plus)
+    },
+  )
 
   it('turns the weekly reminder off and on; an old plan without the field counts as on', async () => {
     seedUser({ plan: { career: CYBER, pathway: '', done: [], startedAt: today } })
