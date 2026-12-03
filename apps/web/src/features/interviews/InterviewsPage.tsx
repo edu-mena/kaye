@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { Icon, type IconName } from '../../components/icons'
+import { ReviewState } from '../../components/ReviewState'
 import { Button } from '../../components/ui/Button'
 import { Chip } from '../../components/ui/Chip'
 import { CheckboxField, SelectField, TextField } from '../../components/ui/Field'
@@ -273,12 +274,18 @@ function Setup({ onStart, onStartCareer }: SetupProps) {
         <Panel id="interview-history" icon="clock" title={t('interviews.historyTitle')}>
           <ul className="divide-y divide-line text-sm font-light text-copy">
             {history.slice(0, 8).map((entry) => (
-              <li key={entry.at} className="flex items-center justify-between gap-3 py-2">
-                <span>
-                  {new Date(entry.at).toLocaleDateString(i18n.language)} ·{' '}
-                  {entry.career ?? t(`market.area_${entry.area}`)}
-                </span>
-                <Chip>{t('interviews.pending')}</Chip>
+              <li key={entry.at} className="py-2">
+                <div className="flex items-center justify-between gap-3">
+                  <span>
+                    {new Date(entry.at).toLocaleDateString(i18n.language)} ·{' '}
+                    {entry.career ?? t(`market.area_${entry.area}`)}
+                  </span>
+                  {entry.id ? (
+                    <ReviewState kind="interview" id={entry.id} />
+                  ) : (
+                    <Chip>{t('interviews.pending')}</Chip>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
@@ -321,7 +328,7 @@ function Send({ session, answers, onSent, onQuit }: SendProps) {
     setSending(true)
     setError(null)
     try {
-      await sendInterview({
+      const sent = await sendInterview({
         area: session.area,
         ...(session.career ? { career: session.career } : {}),
         locale: i18n.language.slice(0, 2),
@@ -342,6 +349,7 @@ function Send({ session, answers, onSent, onQuit }: SendProps) {
         area: session.area,
         questions: answers.length,
         ...(session.career ? { career: session.career.name } : {}),
+        id: sent.id,
       })
       onSent()
     } catch (failure) {

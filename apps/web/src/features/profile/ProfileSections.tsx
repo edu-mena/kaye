@@ -348,6 +348,18 @@ export function PersonalData() {
             { label: t('onboarding.birthYear'), value: profile.birthYear },
             { label: t('onboarding.province'), value: profile.province },
             { label: t('onboarding.education'), value: t(`education.${profile.education}`) },
+            ...(profile.studying
+              ? [
+                  {
+                    label: t('profile.studyingRow'),
+                    value: t('profile.studyingValue', {
+                      course: profile.studying.course,
+                      level: t(`education.${profile.studying.level}`),
+                      year: profile.studying.year,
+                    }),
+                  },
+                ]
+              : []),
             ...(minor
               ? [
                   {

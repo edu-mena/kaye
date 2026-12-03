@@ -43,6 +43,8 @@ class AppServiceProvider extends ServiceProvider
         'waitlist' => 10,
         'feedback' => 10,
         'interviews' => 6,
+        'cv-reviews' => 4,
+        'review-reports' => 10,
         'public-cards' => 30,
         // The web app sends at most 5 errors per page load; a loop of reloads must not fill the Sentry quota.
         'client-errors' => 30,

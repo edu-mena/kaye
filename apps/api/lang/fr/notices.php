@@ -28,6 +28,17 @@ return [
         'action' => 'Voir mes délais',
     ],
 
+    'session' => [
+        'heading' => 'Ta session en groupe',
+        'subject_day' => 'Demain : :title',
+        'body_day' => 'La session « :title », avec :mentor, a lieu demain, :date, à :time (heure de l’Angola). Le lien de l’appel est dans l’app, dans Mes sessions.',
+        'subject_soon' => 'Bientôt : :title',
+        'body_soon' => 'La session « :title », avec :mentor, commence à :time (heure de l’Angola). Entre depuis l’app, dans Mes sessions.',
+        'subject_cancelled' => 'Annulée : :title',
+        'body_cancelled' => 'La session « :title », avec :mentor, prévue le :date à :time, a été annulée par l’équipe de Kayé. Vois d’autres sessions dans l’app.',
+        'action' => 'Voir mes sessions',
+    ],
+
     'digest' => [
         'heading' => 'Cette semaine sur Kayé',
         'empty' => 'Pas de nouvelles cette semaine.',

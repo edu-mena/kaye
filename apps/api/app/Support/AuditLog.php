@@ -21,6 +21,9 @@ final class AuditLog
     /** Sign-ins and failures. Deleted with the account (`Accounts::delete`). */
     public const AUTH = 'auth';
 
+    /** What a mentor did with an account of their own (a review, for example): ids only. */
+    public const MENTOR = 'mentor';
+
     /** What the team did in the panel. */
     public const ADMIN = 'admin';
 
@@ -61,6 +64,16 @@ final class AuditLog
             $log->performedOn($subject);
         }
         $log->log($action);
+    }
+
+    /**
+     * An action of a mentor (ADR 0030): who and what, never the content of what was written.
+     *
+     * @param  array<string, scalar|list<scalar>|null>  $details  never personal data
+     */
+    public static function mentor(User $mentor, string $action, Model $subject, array $details = []): void
+    {
+        activity(self::MENTOR)->causedBy($mentor)->event($action)->performedOn($subject)->withProperties($details)->log($action);
     }
 
     /** Keyed with the APP_KEY, so the hash cannot be matched to an email by anyone without it. */

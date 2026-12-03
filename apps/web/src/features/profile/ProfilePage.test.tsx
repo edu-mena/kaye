@@ -180,6 +180,62 @@ describe('ProfilePage', () => {
     expect(screen.getAllByText('Joana Maria').length).toBeGreaterThan(0)
   })
 
+  it('saves the course the person studies now, and shows it', async () => {
+    mockFetchJson({ status: 'ok' })
+    seedUser()
+    renderWithApp(<ProfilePage />)
+    await openTab('Dados pessoais')
+    await userEvent.click(screen.getByRole('button', { name: 'Editar' }))
+    expect(screen.queryByLabelText('Curso')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByLabelText('Estou a estudar agora'))
+    await userEvent.selectOptions(screen.getByLabelText('O que estudas'), 'licenciatura')
+    await userEvent.type(screen.getByLabelText('Curso'), 'Engenharia de Petróleo e Gás')
+    await userEvent.selectOptions(screen.getByLabelText('Ano em que estás'), '4')
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar' }))
+    expect(getUser().profile?.studying).toEqual({
+      level: 'licenciatura',
+      course: 'Engenharia de Petróleo e Gás',
+      year: 4,
+    })
+    expect(screen.getByText('Engenharia de Petróleo e Gás (Licenciatura, 4.º ano)')).toBeInTheDocument()
+  })
+
+  it('asks for the level, the course and the year once "a estudar agora" is ticked', async () => {
+    mockFetchJson({ status: 'ok' })
+    seedUser()
+    renderWithApp(<ProfilePage />)
+    await openTab('Dados pessoais')
+    await userEvent.click(screen.getByRole('button', { name: 'Editar' }))
+    await userEvent.click(screen.getByLabelText('Estou a estudar agora'))
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar' }))
+    expect(screen.getAllByText('Falta responder a isto')).toHaveLength(3)
+    expect(getUser().profile?.studying).toBeUndefined()
+    expect(getUser().history).toHaveLength(0)
+  })
+
+  it('takes the course off when the person stops ticking it', async () => {
+    mockFetchJson({ status: 'ok' })
+    seedUser({
+      profile: {
+        name: 'Joana',
+        birthYear: 2003,
+        province: 'Luanda',
+        education: 'ii_ciclo',
+        studying: { level: 'licenciatura', course: 'Direito', year: 2 },
+        guardianInformed: false,
+      },
+    })
+    renderWithApp(<ProfilePage />)
+    await openTab('Dados pessoais')
+    expect(screen.getByText('Direito (Licenciatura, 2.º ano)')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Editar' }))
+    expect(screen.getByLabelText('Curso')).toHaveValue('Direito')
+    await userEvent.click(screen.getByLabelText('Estou a estudar agora'))
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar' }))
+    expect(getUser().profile?.studying).toBeUndefined()
+    expect(screen.queryByText('Direito (Licenciatura, 2.º ano)')).not.toBeInTheDocument()
+  })
+
   it('shows the courses being compared and their institutions', async () => {
     mockFetchJson({ status: 'ok' })
     seedUser({ compare: ['web-react'] })

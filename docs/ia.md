@@ -49,7 +49,7 @@ Quem pode: quem tem a permissão `content.edit` (os papéis `admin` e `editor`, 
 | `propose_change` | Propõe valores novos, ou um registo novo. Fonte obrigatória |
 | `attach_image` | Propõe um logótipo ou uma capa a partir de um URL. O servidor descarrega e verifica a imagem; ela só fica pública quando a proposta é aprovada |
 
-Tipos: `institution`, `company`, `career` (só alterações; uma carreira nova é decisão da equipa), `scholarship`, `internship`, `free_course` e `support_program`. Os campos e as regras de cada tipo estão num só sítio, `App\Support\ContentTypes`, usado pelo MCP, pela fila e pelos formulários do painel.
+Tipos: `institution`, `company`, `career` (só alterações; uma carreira nova é decisão da equipa), `scholarship`, `internship`, `free_course`, `support_program` e `course_offer` (só alterações: a faculdade, a duração e a propina, com `monthly_fee` e `fee_year`, que a aprovação escreve em `tuition_fees`; [ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md)). Os campos e as regras de cada tipo estão num só sítio, `App\Support\ContentTypes`, usado pelo MCP, pela fila e pelos formulários do painel.
 
 ## Exemplos de pedidos
 

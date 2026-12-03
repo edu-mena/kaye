@@ -58,11 +58,17 @@ class OfferResource extends ContentResource
      */
     private static function feeShape(?TuitionFee $fee): ?array
     {
-        return $fee === null ? null : [
+        if ($fee === null) {
+            return null;
+        }
+        $shape = [
             'monthly' => $fee->getAttribute('monthly_aoa'),
             'basis' => $fee->getAttribute('basis'),
             'year' => $fee->getAttribute('academic_year'),
             'source' => $fee->getAttribute('source'),
         ];
+
+        // Only when true: the export's fees (which never are) keep their shape.
+        return $fee->getAttribute('stated_by_institution') === true ? [...$shape, 'statedByInstitution' => true] : $shape;
     }
 }

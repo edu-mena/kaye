@@ -96,6 +96,30 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     }
 
     /**
+     * The institution this account speaks for (`institution_accounts`, ADR 0030): at most one.
+     *
+     * @return BelongsToMany<Institution, $this>
+     */
+    public function institutions(): BelongsToMany
+    {
+        return $this->belongsToMany(Institution::class, 'institution_accounts')->withTimestamps();
+    }
+
+    /**
+     * The institution this account may act for: linked, real (not an example), published, and the account an adult.
+     */
+    public function institutionProfile(): ?Institution
+    {
+        if (! $this->isAdult()) {
+            return null;
+        }
+        $institution = $this->institutions()->first();
+
+        return $institution instanceof Institution && $institution->status === ContentStatus::Published && ! $institution->getAttribute('example')
+            ? $institution : null;
+    }
+
+    /**
      * @return HasOne<UserData, $this>
      */
     public function userData(): HasOne

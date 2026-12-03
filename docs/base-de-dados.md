@@ -364,6 +364,68 @@ Um dia de trabalho de uma carreira, para viver antes de escolher ([mentores.md](
 
 Os comentários às simulações usam a tabela `comments` (`subject_type = simulation`, `subject_id` = `slug`).
 
+#### `institution_accounts` e `ads`
+
+As contas que falam por uma instituição e os anúncios de "Formações e ofertas" ([ADR 0030](decisoes/0030-mentores-contribuem.md)).
+
+`institution_accounts`: `institution_id`, `user_id` (único: uma conta fala por uma só instituição), `linked_by` e as datas. A equipa liga, no painel, até 3 contas de adultos a uma instituição real (`example = false`) e publicada.
+
+| Coluna (`ads`) | Tipo | Notas |
+|---|---|---|
+| `institution_id` ou `mentor_id` | FK, uma das duas | Quem anuncia; apaga com ele |
+| `career_id` | FK, pode ser vazio | A carreira a que o anúncio diz respeito |
+| `title`, `body` | varchar(100), varchar(500) | Sem contactos, ligações nem palavrões no texto |
+| `url` | varchar(300) | A ligação para o site de quem anuncia, só `https://` |
+| `ends_on` | date | Até 90 dias; depois deixa de aparecer |
+| `status`, `note`, `reviewed_by`, `reviewed_at`, `published_at` | | `received`, `published`, `refused`; a nota é lida por quem anunciou |
+
+`institution_claims` ([ADR 0031](decisoes/0031-instituicoes-reclamam-a-pagina.md)): uma pessoa pede para falar por uma instituição. `institution_id`, `user_id` (apagam com a instituição ou a conta), `role` (cargo, até 120), `message` (porquê, até 500), `status` (`received`, `accepted`, `refused`), `note` (a nota da equipa ao recusar), `reviewed_by`, `reviewed_at`. Aceitar liga a conta em `institution_accounts`. Vem no "Descarregar os meus dados".
+
+#### `group_sessions` e `group_session_registrations`
+
+Conversas em grupo com um mentor, que ele propõe e a equipa marca ([ADR 0030](decisoes/0030-mentores-contribuem.md)).
+
+| Coluna (`group_sessions`) | Tipo | Notas |
+|---|---|---|
+| `mentor_id`, `career_id` | FK | Uma das carreiras do mentor; apaga com o mentor |
+| `title`, `description` | varchar(120), text | Sem contactos, ligações nem palavrões |
+| `starts_at`, `minutes` | timestamp, tinyint | De 3 a 90 dias à frente quando é proposta; 30 a 120 minutos |
+| `capacity` | tinyint | 3 a 30 pessoas |
+| `status` | varchar(10) | `received`, `scheduled`, `refused`, `cancelled` |
+| `note` | varchar(300), pode ser vazio | O que a equipa diz ao mentor quando recusa ou cancela |
+| `meeting_url` | text, cifrado | A ligação da chamada que a equipa cria; só os inscritos a veem, e só enquanto a sessão está marcada e não acabou |
+| `reviewed_by`, `reviewed_at` | | |
+
+`group_session_registrations`: `group_session_id`, `user_id` (únicos juntos; apagam com a sessão ou a conta) e as datas. Vêm no "Descarregar os meus dados". O mentor vê quantos são, nunca quem.
+
+#### `mentor_posts`
+
+Textos curtos que um mentor escreve sobre uma das suas carreiras ("o que eu queria saber aos 18"), públicos só depois de um editor os ler ([ADR 0030](decisoes/0030-mentores-contribuem.md)).
+
+| Coluna | Tipo | Notas |
+|---|---|---|
+| `mentor_id` | FK `mentors` | Apaga com o mentor; enquanto o mentor não estiver publicado, as publicações dele não aparecem |
+| `career_id` | FK `careers` | Uma das carreiras do mentor |
+| `title`, `body` | varchar(100), text | 5 a 100 e 50 a 1500 caracteres, sem contactos, ligações nem palavrões |
+| `status` | varchar(10) | `received`, `published`, `refused` |
+| `note` | varchar(300), pode ser vazio | O que a equipa diz ao mentor quando recusa ou retira; o mentor lê-a |
+| `reviewed_by`, `reviewed_at`, `published_at` | | |
+
+#### `simulation_proposals`
+
+Um dia de trabalho que um mentor escreveu para uma das suas profissões, à espera da equipa ([ADR 0030](decisoes/0030-mentores-contribuem.md)). Não é conteúdo público: só passa a ser quando a equipa o aceita (cria uma `simulations` em rascunho) e um revisor publica.
+
+| Coluna | Tipo | Notas |
+|---|---|---|
+| `mentor_id` | FK `mentors` | Apaga com o mentor |
+| `career_id` | FK `careers` | Uma das carreiras do mentor |
+| `title`, `intro`, `minutes` | varchar(120), text, tinyint | Só em português |
+| `moments`, `asks`, `next_steps` | json | O formato de `simulations` (5 a 8 momentos; decisões com 2 a 4 opções); os `id` dos momentos e das opções são do servidor |
+| `status` | varchar(10) | `received`, `accepted`, `refused` |
+| `note` | varchar(300), pode ser vazio | O que a equipa diz ao mentor quando recusa; o mentor lê-a |
+| `simulation_id` | FK `simulations`, pode ser vazio | A simulação criada ao aceitar |
+| `reviewed_by`, `reviewed_at` | | Quem decidiu e quando |
+
 ### Formação
 
 #### `institutions`
@@ -431,9 +493,10 @@ As **propinas** publicadas (`PublishedFee`). Sem linha, a app estima (`domain/fe
 | `monthly_aoa` | int | |
 | `basis` | varchar(8) | `course`, `average` |
 | `academic_year` | varchar(9) | |
+| `stated_by_institution` | bool | A instituição indicou-a e um revisor aprovou ([ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md)); a app diz "Indicado pela instituição" e o `kaye:import` não lhe toca |
 | `source` | json | |
 
-Índice único (`institution_id`, `course_offer_id`, `academic_year`).
+Índice único (`institution_id`, `course_offer_id`, `academic_year`). Um curso pode ter uma propina por ano letivo; a API mostra a do ano mais recente.
 
 #### `admissions` e `admission_course`
 
@@ -851,7 +914,26 @@ As entrevistas enviadas para revisão (`InterviewSubmission`).
 | `reviewed_by`, `reviewed_at` | fk → `users`, timestamp, podem ser vazios | |
 | `created_at`, `updated_at` | timestamp | |
 
+`interview_reviews` ([ADR 0030](decisoes/0030-mentores-contribuem.md)): o que um mentor escreveu sobre uma entrevista. `interview_id` (único, apaga com a entrevista), `mentor_id` (vazio se o mentor sair), `mentor_name` e `mentor_role` (copiados, para a pessoa ver quem reviu), `score` (1 a 5), `comment` (20 a 2000 caracteres) e as datas. `moderation` (`visible` ou `held`), `moderated_by` e `moderated_at`: a revisão de um trabalho de menor entra `held` e a pessoa só a lê depois de a equipa a aprovar; as outras entram `visible` (mesmas colunas em `cv_reviews`). `report_reason` (`contact`, `offensive`, `wrong`, `other`), `report_text` (até 300 caracteres) e `reported_at`: a denúncia da pessoa, uma só; ao denunciar, a revisão passa a `held`. Quando a revisão entra, a entrevista passa a `reviewed` com `reviewed_by` (a conta do mentor) e `reviewed_at`, numa só instrução: a primeira revisão ganha.
+
 **Retenção:** 12 meses. Uma tarefa diária (02:00, `model:prune` com `App\Models\Interview`) apaga as entrevistas com mais de 12 meses, com as respostas e os contactos.
+
+#### `cv_submissions` e `cv_reviews`
+
+Um CV enviado aos mentores de uma profissão e o que o mentor escreveu ([ADR 0030](decisoes/0030-mentores-contribuem.md)).
+
+| Coluna (`cv_submissions`) | Tipo | Notas |
+|---|---|---|
+| `public_id` | varchar(16), único | O `id` devolvido à app: com ele a pessoa lê a revisão |
+| `career_slug`, `career_name` | varchar(120) | A profissão para que o CV é revisto; decide que mentores o veem |
+| `locale` | varchar(5) | |
+| `candidate` | text, cifrado | Só o primeiro nome, o ano de nascimento e se o encarregado sabe. **Nenhum contacto**: a pessoa volta à app com o `id` |
+| `cv` | longtext, cifrado | O texto do CV (resumo, experiência, formação, projetos, certificações, competências, línguas). O servidor **nunca guarda o contacto nem as ligações** (nem o nome completo): não os lê, por isso não os guarda |
+| `status`, `reviewed_by`, `reviewed_at` | | `received` ou `reviewed`; a conta do mentor e o momento |
+
+`cv_reviews`: `cv_submission_id` (único, apaga com o CV), `mentor_id` (vazio se o mentor sair), `mentor_name` e `mentor_role` (copiados), `score` (1 a 5) e `comment` (20 a 2000 caracteres), como em `interview_reviews`. A primeira revisão ganha, numa só instrução.
+
+**Retenção:** 12 meses (`model:prune` com `App\Models\CvSubmission`, às 02:00, com as entrevistas).
 
 #### `public_cards`
 

@@ -9,7 +9,7 @@ export const PRIVACY: LegalDoc = {
     intro:
       'Que dados pessoais o Kayé trata, para quê, durante quanto tempo, com quem os partilha e o que podes fazer com eles.',
     summary: [
-      'Pedimos o mínimo: o primeiro nome, o ano em que nasceste (nunca a data), a província e a escolaridade.',
+      'Pedimos o mínimo: o primeiro nome, o ano em que nasceste (nunca a data), a província e a escolaridade. Só se quiseres, também o curso que estás a fazer.',
       'Entras com a tua conta Google. Nunca vemos a tua palavra-passe do Google.',
       'Não vendemos dados, não há publicidade nem rastreadores de publicidade. Instituições e empresas nunca recebem dados teus, só números de grupos com 5 ou mais pessoas.',
       'Os dados ficam em servidores fora de Angola, protegidos e ligados por HTTPS. A foto e a capa do perfil nunca saem do teu aparelho.',
@@ -40,7 +40,7 @@ export const PRIVACY: LegalDoc = {
           'Só tratamos os dados de que precisamos, e só para o que explicamos aqui:',
           [
             'Conta Google: o nome, o email e um identificador da conta, que recebemos do Google quando entras. Servem para criar a tua conta, saber quem és quando voltas e falar contigo. Base: o teu consentimento e a execução do serviço que pediste.',
-            'Perfil: o primeiro nome, o ano de nascimento (não a data), a província e a escolaridade. Servem para te mostrar cursos perto de ti, o que te falta para cada profissão e saber se tens menos de 18 anos, para te protegermos mais. Base: o teu consentimento.',
+            'Perfil: o primeiro nome, o ano de nascimento (não a data), a província e a escolaridade (o último nível que concluíste) e, só se quiseres, o curso que estás a fazer agora (o nível, o nome do curso como o escreves e o ano em que estás). Servem para te mostrar cursos perto de ti, o que te falta (e quanto tempo) para cada profissão, contando o curso que já fazes, e saber se tens menos de 18 anos, para te protegermos mais. Base: o teu consentimento.',
             'Respostas e resultados: as respostas ao teste vocacional e às valências, as competências que marcas, os resultados dos treinos e das simulações (notas e resultados, nunca as respostas certas ou erradas pergunta a pergunta) e o desafio do dia. Servem para calcular as profissões que combinam contigo e o teu encaixe. Base: o teu consentimento.',
             'O teu percurso: carreiras, cursos, instituições e empresas que guardas, pesquisas recentes, prazos que lembras, o teu plano, o progresso nos Kursos, a tua sequência de dias e o que ocultaste. Servem para retomares onde ficaste. Base: o teu consentimento.',
             'CV e cartão de visita: o que escreves no teu CV, incluindo o contacto que decidires pôr. O CV é teu e é guardado na tua conta para o usares noutros aparelhos. Só é público o cartão de visita que tu decidires publicar. Base: o teu consentimento.',
@@ -207,7 +207,7 @@ export const PRIVACY: LegalDoc = {
     intro:
       'What personal data Kayé handles, why, for how long, who it is shared with and what you can do with it.',
     summary: [
-      'We ask for the minimum: your first name, your year of birth (never the full date), your province and your schooling.',
+      'We ask for the minimum: your first name, your year of birth (never the full date), your province and your schooling. Only if you wish, also the course you are doing.',
       'You sign in with your Google account. We never see your Google password.',
       'We do not sell data, and there is no advertising or ad trackers. Institutions and companies never receive your data, only numbers for groups of 5 or more people.',
       'The data sits on servers outside Angola, protected and sent over HTTPS. Your profile photo and cover never leave your device.',
@@ -238,7 +238,7 @@ export const PRIVACY: LegalDoc = {
           'We only handle the data we need, and only for what we explain here:',
           [
             'Google account: your name, your email and an account identifier, which we receive from Google when you sign in. They are used to create your account, know who you are when you return and talk to you. Basis: your consent and performing the service you asked for.',
-            'Profile: your first name, year of birth (not the date), province and schooling. They are used to show you courses near you, what you lack for each career and to know whether you are under 18, so we can protect you more. Basis: your consent.',
+            'Profile: your first name, year of birth (not the date), province and schooling (the last level you finished) and, only if you wish, the course you are doing now (the level, the name of the course as you write it and the year you are in). They are used to show you courses near you, what you lack (and how long it takes) for each career, counting the course you are already doing, and to know whether you are under 18, so we can protect you more. Basis: your consent.',
             'Answers and results: your answers to the vocational test and to the strengths, the skills you tick, the results of the practice sessions and simulations (marks and results, never the right or wrong answers question by question) and the challenge of the day. They are used to calculate the careers that fit you and your fit. Basis: your consent.',
             'Your path: careers, courses, institutions and companies you save, recent searches, deadlines you remind yourself of, your plan, your progress in the Kursos, your streak of days and what you hid. They are used so you can pick up where you left off. Basis: your consent.',
             'CV and business card: what you write in your CV, including the contact you decide to put. The CV is yours and is stored in your account so you can use it on other devices. Only the business card you decide to publish is public. Basis: your consent.',
@@ -405,7 +405,7 @@ export const PRIVACY: LegalDoc = {
     intro:
       'Quelles données personnelles Kayé traite, pourquoi, pendant combien de temps, avec qui elles sont partagées et ce que tu peux en faire.',
     summary: [
-      'Nous demandons le minimum : ton prénom, ton année de naissance (jamais la date), ta province et ton niveau d’études.',
+      'Nous demandons le minimum : ton prénom, ton année de naissance (jamais la date), ta province et ton niveau d’études. Seulement si tu le souhaites, aussi la filière que tu suis.',
       'Tu te connectes avec ton compte Google. Nous ne voyons jamais ton mot de passe Google.',
       'Nous ne vendons pas de données, il n’y a ni publicité ni traceurs publicitaires. Établissements et entreprises ne reçoivent jamais tes données, seulement des chiffres de groupes de 5 personnes ou plus.',
       'Les données sont sur des serveurs hors d’Angola, protégées et transmises en HTTPS. La photo et la couverture du profil ne quittent jamais ton appareil.',
@@ -436,7 +436,7 @@ export const PRIVACY: LegalDoc = {
           'Nous ne traitons que les données dont nous avons besoin, et seulement pour ce que nous expliquons ici :',
           [
             'Compte Google : ton nom, ton email et un identifiant de compte, que nous recevons de Google quand tu te connectes. Ils servent à créer ton compte, savoir qui tu es quand tu reviens et te parler. Base : ton consentement et l’exécution du service demandé.',
-            'Profil : ton prénom, ton année de naissance (pas la date), ta province et ton niveau d’études. Ils servent à te montrer des formations près de chez toi, ce qui te manque pour chaque métier et à savoir si tu as moins de 18 ans, pour mieux te protéger. Base : ton consentement.',
+            'Profil : ton prénom, ton année de naissance (pas la date), ta province et ton niveau d’études (le dernier niveau terminé) et, seulement si tu le souhaites, la filière que tu suis en ce moment (le niveau, le nom de la filière tel que tu l’écris et l’année où tu en es). Ils servent à te montrer des formations près de chez toi, ce qui te manque (et combien de temps) pour chaque métier, en comptant la filière que tu suis déjà, et à savoir si tu as moins de 18 ans, pour mieux te protéger. Base : ton consentement.',
             'Réponses et résultats : tes réponses au test d’orientation et aux atouts, les compétences que tu coches, les résultats des entraînements et des simulations (notes et résultats, jamais les bonnes ou mauvaises réponses question par question) et le défi du jour. Ils servent à calculer les métiers qui te correspondent et ton adéquation. Base : ton consentement.',
             'Ton parcours : métiers, formations, établissements et entreprises que tu enregistres, recherches récentes, échéances dont tu te fais rappeler, ton plan, ta progression dans les Kursos, ta série de jours et ce que tu as masqué. Ils servent à reprendre là où tu t’étais arrêté. Base : ton consentement.',
             'CV et carte de visite : ce que tu écris dans ton CV, y compris le contact que tu décides d’y mettre. Le CV est à toi et est conservé dans ton compte pour l’utiliser sur d’autres appareils. Seule la carte de visite que tu décides de publier est publique. Base : ton consentement.',

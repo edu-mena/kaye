@@ -28,6 +28,9 @@ import {
   listSupportPrograms,
   listPrograms,
   listTestimonials,
+  listMentorPosts,
+  listGroupSessions,
+  listAds,
 } from './source'
 
 // One hook per resource, so screens never call the data source directly.
@@ -192,4 +195,22 @@ export function useCatalog() {
       for (const source of sources) if (source.isError) void source.refetch()
     },
   }
+}
+
+/** The mentors' published posts of a career (none in the demo). */
+export function useMentorPosts(careerSlug: string) {
+  return useQuery({ queryKey: ['mentor-posts', careerSlug], queryFn: () => listMentorPosts(careerSlug) })
+}
+
+/** The group sessions to come, of a career or all (none in the demo). */
+export function useGroupSessions(careerSlug?: string) {
+  return useQuery({
+    queryKey: ['group-sessions', careerSlug ?? ''],
+    queryFn: () => listGroupSessions(careerSlug),
+  })
+}
+
+/** "Formações e ofertas": the published ads, of a career or all; only the institutions' for a minor (none in the demo). */
+export function useAds(careerSlug: string | undefined, minor: boolean) {
+  return useQuery({ queryKey: ['ads', careerSlug ?? '', minor], queryFn: () => listAds(careerSlug, minor) })
 }

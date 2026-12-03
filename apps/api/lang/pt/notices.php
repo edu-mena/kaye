@@ -31,6 +31,17 @@ return [
         'action' => 'Ver os meus prazos',
     ],
 
+    'session' => [
+        'heading' => 'A tua sessão em grupo',
+        'subject_day' => 'Amanhã: :title',
+        'body_day' => 'A sessão ":title", com :mentor, é amanhã, :date, às :time (hora de Angola). A ligação da chamada está na app, em As minhas sessões.',
+        'subject_soon' => 'Daqui a pouco: :title',
+        'body_soon' => 'A sessão ":title", com :mentor, começa às :time (hora de Angola). Entra pela app, em As minhas sessões.',
+        'subject_cancelled' => 'Cancelada: :title',
+        'body_cancelled' => 'A sessão ":title", com :mentor, marcada para :date às :time, foi cancelada pela equipa do Kayé. Vê outras sessões na app.',
+        'action' => 'Ver as minhas sessões',
+    ],
+
     'digest' => [
         'heading' => 'Esta semana no Kayé',
         'empty' => 'Esta semana não houve notícias novas.',

@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Enums\ContentStatus;
 use App\Enums\RevisionStatus;
+use App\Models\Contracts\AppliesOwnFields;
 use App\Models\Revision;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -43,7 +44,11 @@ final class Revisions
             }
             $this->ensureCurrent($revision, $record);
 
+            $own = $record instanceof AppliesOwnFields ? $record->ownFields() : [];
             foreach ($revision->changes as $field => $value) {
+                if (in_array($field, $own, true)) {
+                    continue;
+                }
                 $record->setAttribute($field, is_string($value) && str_starts_with($value, self::IMAGE_PREFIX)
                     ? $this->publishImage($revision, $field, substr($value, strlen(self::IMAGE_PREFIX)))
                     : $value);
@@ -51,6 +56,9 @@ final class Revisions
             $this->addSource($record, $revision->source_url);
             $record->setAttribute('status', ContentStatus::Published->value);
             $record->save();
+            if ($record instanceof AppliesOwnFields && array_intersect_key($revision->changes, array_flip($own)) !== []) {
+                $record->applyOwnFields(array_intersect_key($revision->changes, array_flip($own)), $revision);
+            }
 
             $revision->forceFill([
                 'status' => RevisionStatus::Approved,
