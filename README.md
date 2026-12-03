@@ -110,7 +110,6 @@ SMOKE_REQUIRE_CRON=1 scripts/smoke-test.sh https://kayeangola.com   # confirma o
 |---|---|
 | `npm run build` | Compila a app web para `apps/api/public/spa`; o Laravel serve-a em http://127.0.0.1:8000 |
 | `npm run build:native` | Compila para o Android e copia para `apps/web/android` |
-| `npm run build:static` | Compila um site estático em `apps/web/dist`, só com os dados de demonstração. Era o site de teste no Vercel; desde 26/11/2026 o Vercel (`kaye-indol.vercel.app`) só redireciona (301) para https://kayeangola.com, até 26/12/2026 ([infraestrutura.md](docs/infraestrutura.md#fim-do-vercel)) |
 | `npm run android` | Abre o projeto Android no Android Studio |
 
 ## Lista de espera e críticas (pré-lançamento)
@@ -124,18 +123,7 @@ O Laravel guarda a lista de espera, as críticas, as entrevistas e os cartões p
 
   O token vai no header `X-Export-Token` ou `Authorization: Bearer <token>` (não fica no histórico do navegador), ou em `&token=<token>`. Sem token válido a resposta é 401.
 
-Até 26/11/2026 estes dados viviam no Redis (Upstash) das funções do Vercel. Foram copiados para o MySQL de produção nesse dia, com o comando abaixo.
-
-**Passar os dados do Redis para o MySQL (feito em produção a 26/11/2026; fica para referência):** põe no `apps/api/.env` o `UPSTASH_REDIS_REST_URL` e o `UPSTASH_REDIS_REST_TOKEN` (no Vercel: Storage → a base Upstash → REST API) e corre em `apps/api`:
-
-```bash
-php artisan kaye:migrate-redis --dry-run   # só conta, não grava
-php artisan kaye:migrate-redis             # grava
-```
-
-No Windows, se aparecer `cURL error 60` (o PHP não tem a lista de certificados), descarrega https://curl.se/ca/cacert.pem para `C:\php\extras\ssl\cacert.pem` e põe no `php.ini` `curl.cainfo` e `openssl.cafile` com esse caminho (com barras `/`). Nunca desligues a verificação. Antes, `php artisan migrate` cria as tabelas na base local.
-
-A tabela mostra, para cada tabela, quantas linhas há no Redis, no MySQL antes e depois, as criadas e as que já lá estavam. Pode correr-se de novo sem duplicar. O Redis só é lido, nunca alterado. Se uma linha não se conseguir ler, o comando diz qual e termina com erro; as outras ficam gravadas.
+Até 26/11/2026 estes dados viviam no Redis (Upstash) das funções do Vercel; foram copiados para o MySQL de produção nesse dia, e o Vercel e o Upstash foram apagados a 3/12/2026 ([infraestrutura.md](docs/infraestrutura.md#fim-do-vercel)).
 
 ### Avisos: email e Web Push
 

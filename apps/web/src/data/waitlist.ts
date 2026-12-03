@@ -1,7 +1,7 @@
 import { api } from '../lib/api'
 import { i18n } from '../lib/i18n'
 
-// Pre-launch: the waiting list and the critiques sent from the site (api/_waitlist.ts).
+// Pre-launch: the waiting list and the critiques sent from the site (POST /waitlist and /feedback on the API).
 // The contact is asked on the landing page and, mandatory, at the start of the onboarding.
 // When the server cannot be reached, the visitor can send the same text by WhatsApp instead.
 

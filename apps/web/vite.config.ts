@@ -4,12 +4,11 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// The same app is built three ways:
+// The same app is built two ways:
 // - web (default): served by Laravel at /, assets under /spa, output in apps/api/public/spa
 // - native (`vite build --mode native`): bundled into the Capacitor apps, output in dist/
-// - static (`vite build --mode static`): a static site at / for test hosting (Vercel), output in dist/
 export default defineConfig(({ command, mode }) => {
-  const standalone = mode === 'native' || mode === 'static'
+  const standalone = mode === 'native'
   const base = command === 'build' && !standalone ? '/spa/' : '/'
 
   return {
