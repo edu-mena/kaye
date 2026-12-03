@@ -3,8 +3,10 @@
 namespace App\Mail;
 
 use App\Enums\ConsentKind;
+use App\Jobs\Middleware\ThrottleEmail;
 use App\Models\Contracts\ReceivesNotices;
 use App\Support\NoticeLinks;
+use DateTimeInterface;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -23,9 +25,28 @@ abstract class NoticeMail extends Mailable
     /** resources/views/mail/kaye.css: the site's colours. */
     public $theme = 'kaye';
 
+    /** On the queue: an error that is not the SMTP's "later" (ThrottleEmail) fails it after 3, not a day of tries. */
+    public int $maxExceptions = 3;
+
     public function __construct(public ReceivesNotices $recipient)
     {
         $this->locale($recipient->noticeLocale());
+    }
+
+    /**
+     * When queued: the hourly limit and the retries of the SMTP's "later" (ThrottleEmail).
+     *
+     * @return list<object>
+     */
+    public function middleware(): array
+    {
+        return [new ThrottleEmail];
+    }
+
+    /** A queued email waiting for room in the hourly limit gives up after a day. */
+    public function retryUntil(): DateTimeInterface
+    {
+        return now()->addDay();
     }
 
     /** The consent this email depends on: the link withdraws it. */

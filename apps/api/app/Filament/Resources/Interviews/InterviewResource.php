@@ -63,7 +63,7 @@ class InterviewResource extends Resource
                 TextColumn::make('area')->label('Área'),
                 TextColumn::make('career_name')->label('Profissão')->placeholder('—'),
                 TextColumn::make('answers')->label('Respostas')->state(fn (Interview $record): int => count($record->answers)),
-                TextColumn::make('minor')->label('Idade')->state(fn (Interview $record): string => self::isMinor($record) ? 'Menor' : 'Maior'),
+                TextColumn::make('minor')->label('Idade')->state(fn (Interview $record): string => $record->candidateIsMinor() ? 'Menor' : 'Maior'),
                 TextColumn::make('status')->label('Estado')->badge()->formatStateUsing(fn (string $state): string => self::STATES[$state] ?? $state),
             ])
             ->filters([
@@ -77,7 +77,7 @@ class InterviewResource extends Resource
                     ->modalContent(function (Interview $record): View {
                         AuditLog::admin('interview_opened', $record);
 
-                        return view('filament.interviews.show', ['interview' => $record, 'minor' => self::isMinor($record)]);
+                        return view('filament.interviews.show', ['interview' => $record, 'minor' => $record->candidateIsMinor()]);
                     }),
                 self::mark('reviewed', 'Marcar revista', Heroicon::Check),
                 self::mark('contacted', 'Marcar contactada', Heroicon::Phone),
@@ -119,12 +119,5 @@ class InterviewResource extends Resource
                 ])->save();
                 AuditLog::admin('interview_'.$status, $record);
             });
-    }
-
-    private static function isMinor(Interview $record): bool
-    {
-        $year = $record->candidate['birthYear'] ?? null;
-
-        return ! is_int($year) || (int) now()->year - $year < 18;
     }
 }

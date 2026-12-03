@@ -44,7 +44,12 @@ export function FitPanel({ careers, expanded = true, onToggle, subtitle }: FitPa
   const [slug, setSlug] = useState(careers[0]?.slug)
   const career = careers.find((item) => item.slug === slug) ?? careers[0]
   if (!career) return null
-  const fit = careerFit(career, { profile, education: user.profile?.education ?? null, skills: user.skills })
+  const fit = careerFit(career, {
+    profile,
+    education: user.profile?.education ?? null,
+    studying: user.profile?.studying,
+    skills: user.skills,
+  })
   const link = 'font-normal text-white underline underline-offset-4'
 
   return (

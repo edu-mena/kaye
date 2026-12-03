@@ -33,6 +33,7 @@ import { AdmissionBlock, ExamSubjects } from '../training/AdmissionBlock'
 import { CurriculumView } from '../training/CurriculumView'
 import { FeeLine } from '../training/FeeLine'
 import { academyMeta } from './labels'
+import { ClaimThisPage } from './ClaimThisPage'
 import { CompleteThis } from './CompleteThis'
 import { SaveAcademy } from './SaveAcademy'
 
@@ -128,6 +129,7 @@ function AcademyView({ academy }: { academy: Academy }) {
             social={academy.social}
           />
           <CompleteThis academy={academy} />
+          <ClaimThisPage id={academy.id} name={academy.name} />
           {academy.type === 'universidade' && (
             <section
               aria-labelledby="accreditation"

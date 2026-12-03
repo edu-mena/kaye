@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ContentStatus;
 use App\Enums\Locale;
 use App\Enums\StaffRole;
 use App\Models\Contracts\ReceivesNotices;
@@ -15,6 +16,7 @@ use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -67,6 +69,54 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
     public function isStaff(): bool
     {
         return $this->hasAnyRole(StaffRole::values());
+    }
+
+    /**
+     * The mentor this account was linked to by the team (`mentor_accounts`, ADR 0030): at most one.
+     *
+     * @return BelongsToMany<Mentor, $this>
+     */
+    public function mentors(): BelongsToMany
+    {
+        return $this->belongsToMany(Mentor::class, 'mentor_accounts')->withTimestamps();
+    }
+
+    /**
+     * The mentor profile this account may act as: linked, published (so it ends the day the mentor leaves the list)
+     * and an adult (fails closed without a birth year). Not a staff role: it never opens the panel.
+     */
+    public function mentorProfile(): ?Mentor
+    {
+        if (! $this->isAdult()) {
+            return null;
+        }
+        $mentor = $this->mentors()->first();
+
+        return $mentor instanceof Mentor && $mentor->status === ContentStatus::Published ? $mentor : null;
+    }
+
+    /**
+     * The institution this account speaks for (`institution_accounts`, ADR 0030): at most one.
+     *
+     * @return BelongsToMany<Institution, $this>
+     */
+    public function institutions(): BelongsToMany
+    {
+        return $this->belongsToMany(Institution::class, 'institution_accounts')->withTimestamps();
+    }
+
+    /**
+     * The institution this account may act for: linked, real (not an example), published, and the account an adult.
+     */
+    public function institutionProfile(): ?Institution
+    {
+        if (! $this->isAdult()) {
+            return null;
+        }
+        $institution = $this->institutions()->first();
+
+        return $institution instanceof Institution && $institution->status === ContentStatus::Published && ! $institution->getAttribute('example')
+            ? $institution : null;
     }
 
     /**

@@ -5,6 +5,8 @@ namespace App\Support;
 use App\Models;
 use App\Policies\AiTaskPolicy;
 use App\Policies\CommentPolicy;
+use App\Policies\InstitutionClaimPolicy;
+use App\Policies\MentorWorkPolicy;
 use App\Policies\MessagePolicy;
 use App\Policies\RevisionPolicy;
 use App\Policies\UserPolicy;
@@ -58,8 +60,12 @@ final class ModelKinds
     public const PERSONAL = [
         Models\AreaMembership::class,
         Models\Consent::class,
+        Models\CvReview::class,
+        Models\CvSubmission::class,
         Models\Feedback::class,
+        Models\GroupSessionRegistration::class,
         Models\Interview::class,
+        Models\InterviewReview::class,
         Models\KursoCompletion::class,
         Models\MessageDelivery::class,
         Models\PublicCard::class,
@@ -79,6 +85,13 @@ final class ModelKinds
         Models\User::class => UserPolicy::class,
         // The proposals are the history themselves; the tasks keep their own record (cost, status).
         Models\Revision::class => RevisionPolicy::class,
+        // What a mentor proposes: the editors read it and decide, nothing is copied into the audit log.
+        Models\SimulationProposal::class => MentorWorkPolicy::class,
+        Models\MentorPost::class => MentorWorkPolicy::class,
+        Models\GroupSession::class => MentorWorkPolicy::class,
+        Models\Ad::class => MentorWorkPolicy::class,
+        // Who asks to speak for an institution: personal, seen by who manages the team.
+        Models\InstitutionClaim::class => InstitutionClaimPolicy::class,
         Models\AiTask::class => AiTaskPolicy::class,
     ];
 }

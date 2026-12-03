@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\CvSubmission;
 use App\Models\Interview;
 use App\Support\CronHeartbeat;
 use App\Support\PublicContent;
@@ -22,15 +23,18 @@ Schedule::call(fn () => DB::table('cache')->where('expiration', '<', now()->getT
     ->name('cache-expired-rows')->dailyAt('04:50');
 
 // Interviews sent for review are kept 12 months, with the answers and the contact (docs/base-de-dados.md).
-Schedule::command('model:prune', ['--model' => [Interview::class]])->dailyAt('02:00');
+Schedule::command('model:prune', ['--model' => [Interview::class, CvSubmission::class]])->dailyAt('02:00');
 
 // The queue (emails, push) on shared hosting: no worker stays on, so each minute one runs until the queue is
-// empty or 50 seconds pass, before the next minute's (docs/infraestrutura.md).
-Schedule::command('queue:work --stop-when-empty --max-time=50')->everyMinute()->withoutOverlapping();
+// empty or 50 seconds pass, before the next minute's (docs/infraestrutura.md). The overlap lock lasts 2 minutes,
+// not the default 24 hours: a run the host kills never frees it, and on 1/12/2026 one such run stopped the queue.
+Schedule::command('queue:work --stop-when-empty --max-time=50')->everyMinute()->withoutOverlapping(2);
 
 // Messages go out in batches within each channel's hourly limit; the saved deadlines get their reminder.
-Schedule::command('kaye:send-messages')->everyMinute()->withoutOverlapping();
+Schedule::command('kaye:send-messages')->everyMinute()->withoutOverlapping(2);
 Schedule::command('kaye:deadline-reminders')->dailyAt('08:00');
+// The group sessions: the day before and in the last two hours before they start (ADR 0030).
+Schedule::command('kaye:session-reminders')->hourly()->withoutOverlapping(10);
 
 // Angola's news about training, work and careers, every 2 hours (docs/fontes-de-noticias.md). One bounded request
 // per source; a source that fails is skipped.

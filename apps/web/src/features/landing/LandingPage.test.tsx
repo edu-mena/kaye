@@ -4,6 +4,15 @@ import { renderWithApp } from '../../test/render'
 import { LandingPage } from './LandingPage'
 
 describe('LandingPage', () => {
+  it('no longer shows the pre-launch welcome nor its countdown, now that Kayé is live', async () => {
+    renderWithApp(<LandingPage />)
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+
+    expect(screen.queryByRole('region', { name: 'Boas-vindas' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Ainda estamos a construí-lo/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Lançamento oficial/)).not.toBeInTheDocument()
+  })
+
   it("links Kayé's official profiles in the footer, the same the server lists in the structured data", async () => {
     renderWithApp(<LandingPage />)
     const follow = await screen.findByRole('navigation', { name: 'Segue o Kayé' })

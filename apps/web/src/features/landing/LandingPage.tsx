@@ -16,7 +16,6 @@ import { FeedbackForm } from './FeedbackForm'
 import { PlansSection } from './PlansSection'
 import { ScreensSection } from './ScreensSection'
 import { WaitlistSection } from './WaitlistSection'
-import { WelcomeBanner } from './WelcomeBanner'
 import { CvScene, DiscoverScene, GuideSun, HeroScene, ManifestoScene, MarketScene, PathScene } from './scenes'
 import { SOCIALS } from '../../lib/socials'
 
@@ -108,7 +107,6 @@ export function LandingPage() {
             </div>
           </section>
         )}
-        <WelcomeBanner />
 
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 sm:pt-16 lg:grid-cols-2 lg:gap-8">
           <div>

@@ -12,7 +12,7 @@ import {
   type SkillLevel,
 } from '../data/types'
 import { bestCvCompleteness } from './cv'
-import { isStepDone } from './education'
+import { isStepDone, isStepInProgress, type Studying } from './education'
 import { careerFit } from './fit'
 import { internshipsFor } from './internships'
 import { isOpen, scholarshipsFor } from './scholarships'
@@ -71,6 +71,8 @@ export type PlanSources = {
 
 export type PlanPerson = {
   education: EducationLevel | null
+  /** What the person studies now: that step is under way, so the plan neither tells them to start it nor to apply. */
+  studying?: Studying | null
   province: string | null
   skills: Record<string, SkillLevel>
   /** When the plan started (ISO day): dates open then stay in the plan, missed if they pass. */
@@ -140,6 +142,7 @@ function academiesFor(courses: CatalogCourse[], province: string | null): string
 function studySteps(career: Career, pathway: Pathway, person: PlanPerson, sources: PlanSources) {
   return pathway.steps.flatMap((step, index): PlanStep[] => {
     if (step.kind !== 'academico' || isStepDone(step, person.education)) return []
+    if (isStepInProgress(step, person.education, person.studying)) return []
     const courses = coursesFor(career, step.level, sources.courses)
     const academies = academiesFor(courses, person.province)
     const only = courses.length === 1 ? courses[0] : undefined
@@ -179,7 +182,12 @@ function applySteps(
 ) {
   const from = person.since < today ? person.since : today
   const levels = pathway.steps
-    .filter((step) => step.kind === 'academico' && !isStepDone(step, person.education))
+    .filter(
+      (step) =>
+        step.kind === 'academico' &&
+        !isStepDone(step, person.education) &&
+        !isStepInProgress(step, person.education, person.studying),
+    )
     .flatMap((step) => (step.level === 'licenciatura' || step.level === 'medio_tecnico' ? [step.level] : []))
   if (levels.length === 0) return []
   const courses = levels.flatMap((level) => coursesFor(career, level, sources.courses))
@@ -254,7 +262,12 @@ function applySteps(
 }
 
 function skillSteps(career: Career, person: PlanPerson, sources: PlanSources): PlanStep[] {
-  const fit = careerFit(career, { profile: null, education: person.education, skills: person.skills })
+  const fit = careerFit(career, {
+    profile: null,
+    education: person.education,
+    studying: person.studying,
+    skills: person.skills,
+  })
   return fit.skills.missing.map((skill): PlanStep => {
     const kurso = kursoFor(skill.name)
     if (kurso) {

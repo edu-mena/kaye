@@ -26,6 +26,7 @@ import { newEntry, newId } from '../domain/cv'
 import { withCompletion, type TopicCompletion } from '../domain/dailyTopic'
 import { todayIso } from '../domain/scholarships'
 import type { Discovery } from '../domain/discovery'
+import type { Studying } from '../domain/education'
 import { MAX_SIMULATIONS, withResult, type SimulationResult } from '../domain/simulations'
 import { EMPTY_STRENGTHS, withAllStrengths, type Strengths, type StrengthStep } from '../domain/strengths'
 import type { PlusFeature } from '../lib/plan'
@@ -40,7 +41,10 @@ export type Profile = {
   name: string
   birthYear: number
   province: string
+  /** The last level finished; what the person studies now, if anything, is `studying`. */
   education: EducationLevel
+  /** Optional: older copies lack it. */
+  studying?: Studying
   guardianInformed: boolean
 }
 
@@ -58,7 +62,17 @@ export type PsychotechResult = { at: string; mode: Mode; level: Level; scores: S
 export type AccessExamResult = { at: string; subject: ExamSubject; mode: ExamMode; topics: TopicScores }
 
 /** One interview sent for review: only when and which area; the answers live with the Kayé team. */
-export type InterviewResult = { at: string; area: MarketArea; questions: number; career?: string }
+/** `id` is what the server gave back: with it the person reads the mentor's review (older entries have none). */
+export type InterviewResult = {
+  at: string
+  area: MarketArea
+  questions: number
+  career?: string
+  id?: string
+}
+
+/** A CV sent to the mentors of a profession: the `id` the server gave reads the review (docs/mentores.md). */
+export type CvReviewResult = { at: string; id: string; career: string }
 
 /** One try at a course's final exam: the grade and the grade per unit, never the answers. */
 export type KursoExamAttempt = { at: string; score: number; units: Record<string, number> }
@@ -134,6 +148,8 @@ export type UserData = {
   accessExams: AccessExamResult[]
   /** Interview practice, newest first, at most MAX_INTERVIEWS. */
   interviews: InterviewResult[]
+  /** CVs sent to mentors, newest first, at most MAX_CV_REVIEWS. Optional: older copies lack it. */
+  cvReviews?: CvReviewResult[]
   /** The work-day simulations lived, newest first, one per simulation: liked or not (feeds the interest profile). */
   simulations: SimulationResult[]
   /** The topics followed on Novidades; filled at the end of onboarding, null before. */
@@ -210,6 +226,7 @@ export const MAX_HISTORY = 100
 export const MAX_SEARCHES = 6
 const MAX_PSYCHOTECH = 30
 const MAX_INTERVIEWS = 30
+const MAX_CV_REVIEWS = 10
 const MAX_ACCESS_EXAMS = 60
 const MAX_DAYS = 60
 const MAX_DISMISSED = 200
@@ -318,6 +335,7 @@ export function replaceUser(data: Partial<UserData>) {
       psychotech: next.psychotech.slice(0, MAX_PSYCHOTECH),
       accessExams: next.accessExams.slice(0, MAX_ACCESS_EXAMS),
       interviews: next.interviews.slice(0, MAX_INTERVIEWS),
+      cvReviews: next.cvReviews?.slice(0, MAX_CV_REVIEWS),
       simulations: next.simulations.slice(0, MAX_SIMULATIONS),
       activity: capDays(next.activity),
       daily: capDaily(next.daily),
@@ -619,6 +637,9 @@ export const userActions = {
   /** "Gostei / não gostei" after a simulation; answering again replaces the earlier answer. */
   rateSimulation: (result: SimulationResult) =>
     update((user) => ({ ...user, simulations: withResult(user.simulations, result) })),
+
+  addCvReview: (result: CvReviewResult) =>
+    update((user) => ({ ...user, cvReviews: [result, ...(user.cvReviews ?? [])].slice(0, MAX_CV_REVIEWS) })),
 
   addInterview: (result: InterviewResult) =>
     update((user) => ({ ...user, interviews: [result, ...user.interviews].slice(0, MAX_INTERVIEWS) })),

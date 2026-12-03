@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { AreaPicker } from '../../components/AreaPicker'
 import { CareerCard } from '../../components/CareerCard'
-import { InterestNotice } from '../../components/InterestNotice'
+import { ListHeading } from '../../components/ListHeading'
 import { DemandMeter } from '../../components/DemandMeter'
 import { GROUP_ICONS } from '../../components/groupIcons'
 import { Icon, type IconName } from '../../components/icons'
@@ -166,17 +166,13 @@ export default function CareersPage() {
 
             <section ref={list} aria-labelledby="all-careers" className="scroll-mt-24">
               <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <h2 id="all-careers" className="text-xl font-extrabold text-night sm:text-2xl">
-                    {group ? t(`groups.${group}`) : t('careers.allTitle')}
-                  </h2>
-                  <output className="mt-1 block text-xs font-light text-muted">
-                    {t('careers.count', { count: results.length })}
-                  </output>
-                  <div className="mt-1">
-                    <InterestNotice filter={interest} hidden={hidden} />
-                  </div>
-                </div>
+                <ListHeading
+                  id="all-careers"
+                  title={group ? t(`groups.${group}`) : t('careers.allTitle')}
+                  count={t('careers.count', { count: results.length })}
+                  interest={interest}
+                  hidden={hidden}
+                />
                 <Segmented
                   label={t('careers.sortLabel')}
                   value={sort}
