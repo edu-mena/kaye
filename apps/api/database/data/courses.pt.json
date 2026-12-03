@@ -31053,6 +31053,406 @@
     "position": 228
   },
   {
+    "id": "ensino-de-construcao-civil",
+    "name": "Ensino de Construção Civil",
+    "levels": [
+      "licenciatura"
+    ],
+    "areas": [
+      "education"
+    ],
+    "careers": [
+      "professor-do-ensino-tecnico"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-superior-de-ciencias-de-educacao-de-luanda",
+          "name": "Instituto Superior de Ciências de Educação de Luanda",
+          "type": "instituto_superior",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "ensino-de-construcao-civil",
+            "name": "Ensino de Construção Civil"
+          },
+          "name": "Ensino de Construção Civil",
+          "level": "licenciatura",
+          "careers": [
+            "professor-do-ensino-tecnico"
+          ],
+          "areas": [
+            "ensino_secundario"
+          ],
+          "recognition": {
+            "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+            "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+          },
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ],
+          "estimated": true
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 290
+  },
+  {
+    "id": "ensino-de-electromecanica-e-manutencao",
+    "name": "Ensino de Electromecânica e Manutenção",
+    "levels": [
+      "licenciatura"
+    ],
+    "areas": [
+      "education"
+    ],
+    "careers": [
+      "professor-do-ensino-tecnico"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-superior-de-ciencias-de-educacao-de-luanda",
+          "name": "Instituto Superior de Ciências de Educação de Luanda",
+          "type": "instituto_superior",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "ensino-de-electromecanica-e-manutencao",
+            "name": "Ensino de Electromecânica e Manutenção"
+          },
+          "name": "Ensino de Electromecânica e Manutenção",
+          "level": "licenciatura",
+          "careers": [
+            "professor-do-ensino-tecnico"
+          ],
+          "areas": [
+            "ensino_secundario"
+          ],
+          "recognition": {
+            "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+            "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+          },
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ],
+          "estimated": true
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 291
+  },
+  {
+    "id": "ensino-de-electronica-e-automacao",
+    "name": "Ensino de Electrónica e Automação",
+    "levels": [
+      "licenciatura"
+    ],
+    "areas": [
+      "education"
+    ],
+    "careers": [
+      "professor-do-ensino-tecnico"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-superior-de-ciencias-de-educacao-de-luanda",
+          "name": "Instituto Superior de Ciências de Educação de Luanda",
+          "type": "instituto_superior",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "ensino-de-electronica-e-automacao",
+            "name": "Ensino de Electrónica e Automação"
+          },
+          "name": "Ensino de Electrónica e Automação",
+          "level": "licenciatura",
+          "careers": [
+            "professor-do-ensino-tecnico"
+          ],
+          "areas": [
+            "ensino_secundario"
+          ],
+          "recognition": {
+            "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+            "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+          },
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ],
+          "estimated": true
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 292
+  },
+  {
+    "id": "ensino-de-electronica-e-telecomunicacoes",
+    "name": "Ensino de Electrónica e Telecomunicações",
+    "levels": [
+      "licenciatura"
+    ],
+    "areas": [
+      "education"
+    ],
+    "careers": [
+      "professor-do-ensino-tecnico"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-superior-de-ciencias-de-educacao-de-luanda",
+          "name": "Instituto Superior de Ciências de Educação de Luanda",
+          "type": "instituto_superior",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "ensino-de-electronica-e-telecomunicacoes",
+            "name": "Ensino de Electrónica e Telecomunicações"
+          },
+          "name": "Ensino de Electrónica e Telecomunicações",
+          "level": "licenciatura",
+          "careers": [
+            "professor-do-ensino-tecnico"
+          ],
+          "areas": [
+            "ensino_secundario"
+          ],
+          "recognition": {
+            "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+            "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+          },
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ],
+          "estimated": true
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 293
+  },
+  {
+    "id": "ensino-de-electrotecnica-e-energia",
+    "name": "Ensino de Electrotécnica e Energia",
+    "levels": [
+      "licenciatura"
+    ],
+    "areas": [
+      "education"
+    ],
+    "careers": [
+      "professor-do-ensino-tecnico"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-superior-de-ciencias-de-educacao-de-luanda",
+          "name": "Instituto Superior de Ciências de Educação de Luanda",
+          "type": "instituto_superior",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "ensino-de-electrotecnica-e-energia",
+            "name": "Ensino de Electrotécnica e Energia"
+          },
+          "name": "Ensino de Electrotécnica e Energia",
+          "level": "licenciatura",
+          "careers": [
+            "professor-do-ensino-tecnico"
+          ],
+          "areas": [
+            "ensino_secundario"
+          ],
+          "recognition": {
+            "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+            "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+          },
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ],
+          "estimated": true
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 294
+  },
+  {
+    "id": "ensino-de-maquinas-e-motores",
+    "name": "Ensino de Máquinas e Motores",
+    "levels": [
+      "licenciatura"
+    ],
+    "areas": [
+      "education"
+    ],
+    "careers": [
+      "professor-do-ensino-tecnico"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-superior-de-ciencias-de-educacao-de-luanda",
+          "name": "Instituto Superior de Ciências de Educação de Luanda",
+          "type": "instituto_superior",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "ensino-de-maquinas-e-motores",
+            "name": "Ensino de Máquinas e Motores"
+          },
+          "name": "Ensino de Máquinas e Motores",
+          "level": "licenciatura",
+          "careers": [
+            "professor-do-ensino-tecnico"
+          ],
+          "areas": [
+            "ensino_secundario"
+          ],
+          "recognition": {
+            "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+            "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+          },
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ],
+          "estimated": true
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 295
+  },
+  {
+    "id": "ensino-de-mecanica-frio-e-climatizacao",
+    "name": "Ensino de Mecânica Frio e Climatização",
+    "levels": [
+      "licenciatura"
+    ],
+    "areas": [
+      "education"
+    ],
+    "careers": [
+      "professor-do-ensino-tecnico"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-superior-de-ciencias-de-educacao-de-luanda",
+          "name": "Instituto Superior de Ciências de Educação de Luanda",
+          "type": "instituto_superior",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "ensino-de-mecanica-frio-e-climatizacao",
+            "name": "Ensino de Mecânica Frio e Climatização"
+          },
+          "name": "Ensino de Mecânica Frio e Climatização",
+          "level": "licenciatura",
+          "careers": [
+            "professor-do-ensino-tecnico"
+          ],
+          "areas": [
+            "ensino_secundario"
+          ],
+          "recognition": {
+            "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+            "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+          },
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ],
+          "estimated": true
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 296
+  },
+  {
+    "id": "ensino-de-metalomecanica",
+    "name": "Ensino de Metalomecânica",
+    "levels": [
+      "licenciatura"
+    ],
+    "areas": [
+      "education"
+    ],
+    "careers": [
+      "professor-do-ensino-tecnico"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-superior-de-ciencias-de-educacao-de-luanda",
+          "name": "Instituto Superior de Ciências de Educação de Luanda",
+          "type": "instituto_superior",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "ensino-de-metalomecanica",
+            "name": "Ensino de Metalomecânica"
+          },
+          "name": "Ensino de Metalomecânica",
+          "level": "licenciatura",
+          "careers": [
+            "professor-do-ensino-tecnico"
+          ],
+          "areas": [
+            "ensino_secundario"
+          ],
+          "recognition": {
+            "label": "Decreto Executivo n.º 55/24, de 29 de Janeiro (lex.ao)",
+            "url": "https://lex.ao/docs/ministerio-do-ensino-superior-ciencia-tecnologia-e-inovacao/2024/decreto-executivo-n-o-55-24-de-29-de-janeiro/"
+          },
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ],
+          "estimated": true
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 297
+  },
+  {
     "id": "ensino-do-frances",
     "name": "Ensino do Francês",
     "levels": [
@@ -31103,7 +31503,7 @@
     ],
     "students": 0,
     "graduates": 50,
-    "position": 290
+    "position": 298
   },
   {
     "id": "ensino-do-ingles",
@@ -31156,7 +31556,7 @@
     ],
     "students": 0,
     "graduates": 17,
-    "position": 291
+    "position": 299
   },
   {
     "id": "ensino-do-portugues",
@@ -31209,7 +31609,7 @@
     ],
     "students": 0,
     "graduates": 32,
-    "position": 292
+    "position": 300
   },
   {
     "id": "ensino-do-portugues-e-linguas-nacionais",
@@ -32473,7 +32873,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 293
+    "position": 301
   },
   {
     "id": "especialidade-medica-em-anestesiologia-e-reanimacao",
@@ -32523,7 +32923,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 294
+    "position": 302
   },
   {
     "id": "especialidade-medica-em-cardiologia",
@@ -32573,7 +32973,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 295
+    "position": 303
   },
   {
     "id": "especialidade-medica-em-cirurgia-buco-maxilo-facial",
@@ -32619,7 +33019,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 296
+    "position": 304
   },
   {
     "id": "especialidade-medica-em-cirurgia-geral",
@@ -32669,7 +33069,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 297
+    "position": 305
   },
   {
     "id": "especialidade-medica-em-cirurgia-pediatrica",
@@ -32715,7 +33115,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 298
+    "position": 306
   },
   {
     "id": "especialidade-medica-em-cirurgia-plastica-e-reconstrutiva",
@@ -32761,7 +33161,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 299
+    "position": 307
   },
   {
     "id": "especialidade-medica-em-cirurgia-vascular",
@@ -32807,7 +33207,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 300
+    "position": 308
   },
   {
     "id": "especialidade-medica-em-dermatologia",
@@ -32857,7 +33257,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 301
+    "position": 309
   },
   {
     "id": "especialidade-medica-em-endocrinologia-diabetes-e-metabolismo",
@@ -32903,7 +33303,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 302
+    "position": 310
   },
   {
     "id": "especialidade-medica-em-gastroenterologia",
@@ -32949,7 +33349,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 303
+    "position": 311
   },
   {
     "id": "especialidade-medica-em-geriatria",
@@ -32995,7 +33395,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 304
+    "position": 312
   },
   {
     "id": "especialidade-medica-em-ginecologia-e-obstetricia",
@@ -33045,7 +33445,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 305
+    "position": 313
   },
   {
     "id": "especialidade-medica-em-hematologia-imuno-hemoterapia",
@@ -33091,7 +33491,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 306
+    "position": 314
   },
   {
     "id": "especialidade-medica-em-imagiologia-radiologia",
@@ -33141,7 +33541,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 307
+    "position": 315
   },
   {
     "id": "especialidade-medica-em-infecciologia",
@@ -33187,7 +33587,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 308
+    "position": 316
   },
   {
     "id": "especialidade-medica-em-medicina-de-urgencia",
@@ -33233,7 +33633,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 309
+    "position": 317
   },
   {
     "id": "especialidade-medica-em-medicina-do-trabalho",
@@ -33279,7 +33679,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 310
+    "position": 318
   },
   {
     "id": "especialidade-medica-em-medicina-fisica-e-reabilitacao-desportiva",
@@ -33325,7 +33725,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 311
+    "position": 319
   },
   {
     "id": "especialidade-medica-em-medicina-geral-e-familiar",
@@ -33375,7 +33775,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 312
+    "position": 320
   },
   {
     "id": "especialidade-medica-em-medicina-intensiva",
@@ -33425,7 +33825,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 313
+    "position": 321
   },
   {
     "id": "especialidade-medica-em-medicina-interna",
@@ -33475,7 +33875,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 314
+    "position": 322
   },
   {
     "id": "especialidade-medica-em-medicina-nuclear",
@@ -33521,7 +33921,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 315
+    "position": 323
   },
   {
     "id": "especialidade-medica-em-nefrologia",
@@ -33567,7 +33967,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 316
+    "position": 324
   },
   {
     "id": "especialidade-medica-em-neurocirurgia",
@@ -33613,7 +34013,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 317
+    "position": 325
   },
   {
     "id": "especialidade-medica-em-neurologia",
@@ -33663,7 +34063,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 318
+    "position": 326
   },
   {
     "id": "especialidade-medica-em-oftalmologia",
@@ -33713,7 +34113,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 319
+    "position": 327
   },
   {
     "id": "especialidade-medica-em-oncologia-cirurgica",
@@ -33759,7 +34159,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 320
+    "position": 328
   },
   {
     "id": "especialidade-medica-em-oncologia-clinica",
@@ -33805,7 +34205,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 321
+    "position": 329
   },
   {
     "id": "especialidade-medica-em-ortopedia-e-traumatologia",
@@ -33855,7 +34255,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 322
+    "position": 330
   },
   {
     "id": "especialidade-medica-em-otorrinolaringologia",
@@ -33905,7 +34305,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 323
+    "position": 331
   },
   {
     "id": "especialidade-medica-em-patologia-clinica-medicina-laboratorial",
@@ -33951,7 +34351,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 324
+    "position": 332
   },
   {
     "id": "especialidade-medica-em-pediatria",
@@ -34001,7 +34401,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 325
+    "position": 333
   },
   {
     "id": "especialidade-medica-em-pneumologia",
@@ -34047,7 +34447,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 326
+    "position": 334
   },
   {
     "id": "especialidade-medica-em-psiquiatria",
@@ -34097,7 +34497,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 327
+    "position": 335
   },
   {
     "id": "especialidade-medica-em-radio-oncologia",
@@ -34143,7 +34543,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 328
+    "position": 336
   },
   {
     "id": "especialidade-medica-em-reumatologia",
@@ -34189,7 +34589,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 329
+    "position": 337
   },
   {
     "id": "especialidade-medica-em-saude-publica",
@@ -34239,7 +34639,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 330
+    "position": 338
   },
   {
     "id": "especialidade-medica-em-urologia",
@@ -34289,7 +34689,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 331
+    "position": 339
   },
   {
     "id": "especializacao-em-bioquimica-clinica-e-hematologia",
@@ -34387,7 +34787,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 332
+    "position": 340
   },
   {
     "id": "especializacao-em-educacao-para-a-saude",
@@ -34467,7 +34867,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 333
+    "position": 341
   },
   {
     "id": "especializacao-em-enfermagem-em-urgencia-e-emergencias",
@@ -34565,7 +34965,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 334
+    "position": 342
   },
   {
     "id": "especializacao-em-enfermagem-gineco-obstetrica",
@@ -34662,7 +35062,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 335
+    "position": 343
   },
   {
     "id": "especializacao-em-enfermagem-pediatrica",
@@ -34758,7 +35158,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 336
+    "position": 344
   },
   {
     "id": "especializacao-em-informatica-medica",
@@ -34840,7 +35240,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 337
+    "position": 345
   },
   {
     "id": "especializacao-em-novas-tecnologias-aplicadas-a-saude",
@@ -34930,7 +35330,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 338
+    "position": 346
   },
   {
     "id": "estatistica",
@@ -36402,7 +36802,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 340
+    "position": 348
   },
   {
     "id": "formacao-de-mediadores-e-conciliadores",
@@ -36449,7 +36849,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 341
+    "position": 349
   },
   {
     "id": "formacao-de-professores",
@@ -36557,7 +36957,7 @@
     ],
     "students": 0,
     "graduates": 483,
-    "position": 342
+    "position": 350
   },
   {
     "id": "formacao-em-artes-visuais",
@@ -36603,7 +37003,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 343
+    "position": 351
   },
   {
     "id": "formacao-em-cinema",
@@ -36652,7 +37052,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 344
+    "position": 352
   },
   {
     "id": "formacao-em-diplomacia-e-relacoes-internacionais",
@@ -36701,7 +37101,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 345
+    "position": 353
   },
   {
     "id": "formacao-em-hotelaria-e-restauracao",
@@ -36752,7 +37152,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 346
+    "position": 354
   },
   {
     "id": "formacao-em-moda",
@@ -36799,7 +37199,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 347
+    "position": 355
   },
   {
     "id": "formacao-em-musica",
@@ -36845,7 +37245,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 348
+    "position": 356
   },
   {
     "id": "formacao-em-teatro",
@@ -36891,7 +37291,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 349
+    "position": 357
   },
   {
     "id": "formacao-inicial-de-magistrados",
@@ -36940,7 +37340,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 350
+    "position": 358
   },
   {
     "id": "formacao-inicial-obrigatoria-e-prova-final-de-acesso-a-advocacia",
@@ -36987,7 +37387,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 351
+    "position": 359
   },
   {
     "id": "formacao-maritima-e-certificacao-stcw",
@@ -37038,7 +37438,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 352
+    "position": 360
   },
   {
     "id": "formacao-sap",
@@ -37095,7 +37495,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 353
+    "position": 361
   },
   {
     "id": "frances-e-exames-delf-e-dalf",
@@ -37148,7 +37548,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 354
+    "position": 362
   },
   {
     "id": "fundamentos-da-industria-petrolifera-angolana",
@@ -37196,7 +37596,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 355
+    "position": 363
   },
   {
     "id": "geodemografia",
@@ -37798,7 +38198,7 @@
     ],
     "students": 0,
     "graduates": 114,
-    "position": 356
+    "position": 364
   },
   {
     "id": "gestao-aeronautica",
@@ -38304,7 +38704,7 @@
     ],
     "students": 0,
     "graduates": 1,
-    "position": 358
+    "position": 366
   },
   {
     "id": "gestao-de-banca-e-seguros",
@@ -41047,7 +41447,7 @@
     ],
     "students": 0,
     "graduates": 143,
-    "position": 359
+    "position": 367
   },
   {
     "id": "gestao-e-marketing",
@@ -41197,7 +41597,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 360
+    "position": 368
   },
   {
     "id": "gestao-empresarial",
@@ -41666,7 +42066,7 @@
     ],
     "students": 0,
     "graduates": 31,
-    "position": 362
+    "position": 370
   },
   {
     "id": "gestao-hoteleira-e-turismo",
@@ -41767,7 +42167,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 364
+    "position": 372
   },
   {
     "id": "gestao-logistica-e-transporte",
@@ -41883,7 +42283,7 @@
     ],
     "students": 0,
     "graduates": 27,
-    "position": 363
+    "position": 371
   },
   {
     "id": "gestao-publica",
@@ -42832,7 +43232,7 @@
     ],
     "students": 0,
     "graduates": 12,
-    "position": 367
+    "position": 375
   },
   {
     "id": "informatica-de-gestao-financeira",
@@ -42944,7 +43344,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 368
+    "position": 376
   },
   {
     "id": "informatica-e-gestao-de-empresas",
@@ -43114,7 +43514,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 370
+    "position": 378
   },
   {
     "id": "informatica-para-gestao",
@@ -43378,7 +43778,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 371
+    "position": 379
   },
   {
     "id": "introducao-a-industria-petrolifera",
@@ -43428,7 +43828,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 372
+    "position": 380
   },
   {
     "id": "itil-gestao-de-servicos-de-tecnologia",
@@ -43482,7 +43882,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 373
+    "position": 381
   },
   {
     "id": "jornalismo",
@@ -44059,7 +44459,7 @@
     ],
     "students": 0,
     "graduates": 13,
-    "position": 374
+    "position": 382
   },
   {
     "id": "linguas-e-literaturas-africanas",
@@ -44110,7 +44510,7 @@
     ],
     "students": 0,
     "graduates": 56,
-    "position": 375
+    "position": 383
   },
   {
     "id": "logistica-e-gestao-comercial",
@@ -44255,7 +44655,7 @@
     ],
     "students": 0,
     "graduates": 30,
-    "position": 376
+    "position": 384
   },
   {
     "id": "matematica",
@@ -44357,7 +44757,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 379
+    "position": 387
   },
   {
     "id": "medicina",
@@ -45542,7 +45942,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 382
+    "position": 391
   },
   {
     "id": "navegacao",
@@ -45955,7 +46355,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 383
+    "position": 392
   },
   {
     "id": "oficio-cabeleireiro-e-barbeiro",
@@ -46487,7 +46887,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 377
+    "position": 385
   },
   {
     "id": "oficio-mecanica-auto",
@@ -46563,7 +46963,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 378
+    "position": 386
   },
   {
     "id": "oficio-serralharia-de-construcao-civil",
@@ -46610,7 +47010,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 405
+    "position": 414
   },
   {
     "id": "oil-gas",
@@ -46662,7 +47062,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 384
+    "position": 393
   },
   {
     "id": "operador-de-producao",
@@ -46709,7 +47109,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 385
+    "position": 394
   },
   {
     "id": "operador-de-refinaria",
@@ -46756,7 +47156,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 386
+    "position": 395
   },
   {
     "id": "organizacao-e-gestao-de-empresas",
@@ -47370,7 +47770,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 387
+    "position": 396
   },
   {
     "id": "pmi-professional-in-business-analysis-pmi-pba",
@@ -47421,7 +47821,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 388
+    "position": 397
   },
   {
     "id": "pmi-risk-management-professional-pmi-rmp",
@@ -47474,7 +47874,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 389
+    "position": 398
   },
   {
     "id": "pmi-scheduling-professional-pmi-sp",
@@ -47525,7 +47925,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 390
+    "position": 399
   },
   {
     "id": "portfolio-management-professional-pfmp",
@@ -47576,7 +47976,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 391
+    "position": 400
   },
   {
     "id": "pos-graduacao-em-contratacao-publica",
@@ -47622,7 +48022,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 392
+    "position": 401
   },
   {
     "id": "program-management-professional-pgmp",
@@ -47673,7 +48073,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 393
+    "position": 402
   },
   {
     "id": "programacao",
@@ -47726,7 +48126,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 394
+    "position": 403
   },
   {
     "id": "project-management-professional-pmp",
@@ -47781,7 +48181,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 395
+    "position": 404
   },
   {
     "id": "psicologa-da-educacao",
@@ -47838,7 +48238,7 @@
     ],
     "students": 0,
     "graduates": 5,
-    "position": 396
+    "position": 405
   },
   {
     "id": "psicologia",
@@ -50472,7 +50872,7 @@
     ],
     "students": 0,
     "graduates": 4,
-    "position": 397
+    "position": 406
   },
   {
     "id": "quimica",
@@ -50672,7 +51072,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 398
+    "position": 407
   },
   {
     "id": "recursos-marinhos",
@@ -50777,7 +51177,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 399
+    "position": 408
   },
   {
     "id": "redes-e-administracao-de-sistemas",
@@ -50896,7 +51296,7 @@
     ],
     "students": 0,
     "graduates": 1,
-    "position": 400
+    "position": 409
   },
   {
     "id": "relacoes-internacionais",
@@ -51592,7 +51992,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 401
+    "position": 410
   },
   {
     "id": "secretariado-administrativo",
@@ -51641,7 +52041,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 402
+    "position": 411
   },
   {
     "id": "secretariado-executivo-e-comunicacao-empresarial",
@@ -51752,7 +52152,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 403
+    "position": 412
   },
   {
     "id": "seguranca-maritima-e-offshore",
@@ -51809,7 +52209,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 404
+    "position": 413
   },
   {
     "id": "serralheiro-mecanico",
@@ -51858,7 +52258,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 406
+    "position": 415
   },
   {
     "id": "servico-social",
@@ -51948,7 +52348,7 @@
     ],
     "students": 0,
     "graduates": 49,
-    "position": 407
+    "position": 416
   },
   {
     "id": "servicos-social",
@@ -52639,7 +53039,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 408
+    "position": 417
   },
   {
     "id": "stcw-seguranca-basica-no-mar",
@@ -52703,7 +53103,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 409
+    "position": 418
   },
   {
     "id": "teatro",
@@ -52829,7 +53229,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 423
+    "position": 432
   },
   {
     "id": "tecnico-analises",
@@ -52936,7 +53336,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 410
+    "position": 419
   },
   {
     "id": "tecnico-anatomia",
@@ -52982,7 +53382,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 411
+    "position": 420
   },
   {
     "id": "tecnico-cardiopneumologia",
@@ -53094,7 +53494,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 412
+    "position": 421
   },
   {
     "id": "tecnico-comercio",
@@ -53781,7 +54181,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 380
+    "position": 388
   },
   {
     "id": "tecnico-de-mecatronica",
@@ -53830,7 +54230,121 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 417
+    "position": 426
+  },
+  {
+    "id": "tecnico-de-metalomecanica",
+    "name": "Metalomecânica",
+    "levels": [
+      "medio_tecnico"
+    ],
+    "areas": [
+      "engineering",
+      "oil_mining"
+    ],
+    "careers": [
+      "serralheiro",
+      "soldador-industrial",
+      "tecnico-de-manutencao-mecanica"
+    ],
+    "offers": [
+      {
+        "academy": {
+          "id": "instituto-medio-industrial-de-luanda",
+          "name": "Instituto Médio Industrial de Luanda (IMIL)",
+          "type": "instituto_medio",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "tecnico-de-metalomecanica",
+            "name": "Metalomecânica"
+          },
+          "name": "Metalomecânica",
+          "level": "medio_tecnico",
+          "careers": [
+            "serralheiro",
+            "soldador-industrial",
+            "tecnico-de-manutencao-mecanica"
+          ],
+          "areas": [
+            "mecanica_offshore",
+            "construcao_civil"
+          ],
+          "estimated": true,
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ]
+        }
+      },
+      {
+        "academy": {
+          "id": "instituto-medio-politecnico-industrial-de-luanda",
+          "name": "Instituto Médio Politécnico Industrial de Luanda (IMPIL)",
+          "type": "instituto_medio",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "tecnico-de-metalomecanica",
+            "name": "Metalomecânica"
+          },
+          "name": "Metalomecânica",
+          "level": "medio_tecnico",
+          "careers": [
+            "serralheiro",
+            "soldador-industrial",
+            "tecnico-de-manutencao-mecanica"
+          ],
+          "areas": [
+            "mecanica_offshore",
+            "construcao_civil"
+          ],
+          "estimated": true,
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ]
+        }
+      },
+      {
+        "academy": {
+          "id": "instituto-medio-politecnico-do-kilamba-kiaxi",
+          "name": "Instituto Médio Politécnico do Kilamba Kiaxi",
+          "type": "instituto_medio",
+          "ownership": "publica",
+          "province": "Luanda"
+        },
+        "offer": {
+          "course": {
+            "id": "tecnico-de-metalomecanica",
+            "name": "Metalomecânica"
+          },
+          "name": "Metalomecânica",
+          "level": "medio_tecnico",
+          "careers": [
+            "serralheiro",
+            "soldador-industrial",
+            "tecnico-de-manutencao-mecanica"
+          ],
+          "areas": [
+            "mecanica_offshore",
+            "construcao_civil"
+          ],
+          "estimated": true,
+          "durationMonths": 48,
+          "schedule": [
+            "diurno"
+          ]
+        }
+      }
+    ],
+    "students": 0,
+    "graduates": 0,
+    "position": 390
   },
   {
     "id": "tecnico-de-operacoes-de-refinaria",
@@ -53877,7 +54391,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 419
+    "position": 428
   },
   {
     "id": "tecnico-de-seguranca-e-higiene-no-trabalho",
@@ -53924,7 +54438,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 424
+    "position": 433
   },
   {
     "id": "tecnico-enfermagem",
@@ -54031,7 +54545,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 413
+    "position": 422
   },
   {
     "id": "tecnico-estomatologia",
@@ -54204,7 +54718,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 414
+    "position": 423
   },
   {
     "id": "tecnico-farmacia",
@@ -54594,7 +55108,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 415
+    "position": 424
   },
   {
     "id": "tecnico-financas",
@@ -54686,7 +55200,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 339
+    "position": 347
   },
   {
     "id": "tecnico-fisioterapia",
@@ -54925,7 +55439,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 416
+    "position": 425
   },
   {
     "id": "tecnico-gestao-comercial-e-marketing",
@@ -54980,7 +55494,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 357
+    "position": 365
   },
   {
     "id": "tecnico-gestao-empresarial",
@@ -55133,7 +55647,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 361
+    "position": 369
   },
   {
     "id": "tecnico-informatica",
@@ -55338,7 +55852,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 365
+    "position": 373
   },
   {
     "id": "tecnico-informatica-de-gestao",
@@ -55517,7 +56031,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 366
+    "position": 374
   },
   {
     "id": "tecnico-informatica-e-gestao",
@@ -55604,7 +56118,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 369
+    "position": 377
   },
   {
     "id": "tecnico-mediacao-de-seguros",
@@ -55657,7 +56171,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 381
+    "position": 389
   },
   {
     "id": "tecnico-nutricao",
@@ -55769,7 +56283,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 418
+    "position": 427
   },
   {
     "id": "tecnico-ortoprotesia",
@@ -55815,7 +56329,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 420
+    "position": 429
   },
   {
     "id": "tecnico-ortoptica",
@@ -55861,7 +56375,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 421
+    "position": 430
   },
   {
     "id": "tecnico-radiologia",
@@ -56157,7 +56671,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 422
+    "position": 431
   },
   {
     "id": "turismo-e-gestao-hoteleira",
@@ -56211,7 +56725,7 @@
     ],
     "students": 0,
     "graduates": 13,
-    "position": 425
+    "position": 434
   },
   {
     "id": "turismo-gestao-hoteleira-e-animacao",
@@ -56274,7 +56788,7 @@
     ],
     "students": 0,
     "graduates": 51,
-    "position": 426
+    "position": 435
   },
   {
     "id": "well-control",
@@ -56324,7 +56838,7 @@
     ],
     "students": 0,
     "graduates": 0,
-    "position": 427
+    "position": 436
   },
   {
     "id": "zootecnia",

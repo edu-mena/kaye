@@ -10292,7 +10292,8 @@
       "pathway": "Via universitária"
     },
     "provinces": [
-      "Huambo"
+      "Huambo",
+      "Luanda"
     ],
     "online": false,
     "position": 174
@@ -10928,6 +10929,7 @@
       "pathway": "Curso curto de formação profissional"
     },
     "provinces": [
+      "Luanda",
       "Uíge"
     ],
     "online": false,
