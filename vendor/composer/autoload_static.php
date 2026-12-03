@@ -932,7 +932,6 @@ class ComposerStaticInitbd9f22aecd8ecd97de84d3b9837765de
         'App\\Console\\Commands\\FetchNews' => __DIR__ . '/../..' . '/app/Console/Commands/FetchNews.php',
         'App\\Console\\Commands\\Health' => __DIR__ . '/../..' . '/app/Console/Commands/Health.php',
         'App\\Console\\Commands\\ImportContent' => __DIR__ . '/../..' . '/app/Console/Commands/ImportContent.php',
-        'App\\Console\\Commands\\MigrateRedis' => __DIR__ . '/../..' . '/app/Console/Commands/MigrateRedis.php',
         'App\\Console\\Commands\\RequeueFailedMail' => __DIR__ . '/../..' . '/app/Console/Commands/RequeueFailedMail.php',
         'App\\Console\\Commands\\SendMessages' => __DIR__ . '/../..' . '/app/Console/Commands/SendMessages.php',
         'App\\Console\\Commands\\SessionReminders' => __DIR__ . '/../..' . '/app/Console/Commands/SessionReminders.php',
