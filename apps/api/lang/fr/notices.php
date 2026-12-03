@@ -28,6 +28,15 @@ return [
         'action' => 'Voir mes délais',
     ],
 
+    'plan' => [
+        'heading' => 'Ton plan t’attend',
+        'subject' => 'Ton plan pour :career : cette semaine, fais un pas',
+        'body' => 'Ton plan pour :career t’attend. La prochaine étape est dans l’app, dans Mon plan.',
+        'action' => 'Voir mon plan',
+        'stop_hint' => 'Tu ne veux plus ce rappel hebdomadaire ?',
+        'stop' => 'Ne plus le recevoir',
+    ],
+
     'session' => [
         'heading' => 'Ta session en groupe',
         'subject_day' => 'Demain : :title',

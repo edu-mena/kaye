@@ -38,10 +38,12 @@ describe('PlanPage', () => {
     const first = within(all).getAllByRole('button', { name: 'Marcar como feito' })[0] as HTMLElement
     await userEvent.click(first)
     expect(getUser().plan?.done).toHaveLength(1)
+    expect(getUser().plan?.lastDoneAt).toBe(today)
     expect(screen.getByText(/^1 de \d+ passos feitos$/)).toBeInTheDocument()
 
     await userEvent.click(within(all).getAllByRole('button', { name: 'Desmarcar' })[0] as HTMLElement)
     expect(getUser().plan?.done).toEqual([])
+    expect(getUser().plan?.lastDoneAt).toBe(today)
   })
 
   it('closes the practice steps on its own when the app saw them done', async () => {
@@ -67,6 +69,20 @@ describe('PlanPage', () => {
     await userEvent.click(screen.getByRole('button', { name: /Apagar o plano/ }))
     expect(getUser().plan).toBeNull()
     expect(await screen.findByRole('heading', { name: 'Que carreira queres seguir?' })).toBeInTheDocument()
+  })
+
+  it('turns the weekly reminder off and on; an old plan without the field counts as on', async () => {
+    seedUser({ plan: { career: CYBER, pathway: '', done: [], startedAt: today } })
+    renderWithApp(<PlanPage />, { route: '/plano' })
+    const reminder = await screen.findByRole('switch', { name: 'Lembrete semanal' })
+    expect(reminder).toHaveAttribute('aria-checked', 'true')
+
+    await userEvent.click(reminder)
+    expect(getUser().plan?.reminders).toBe(false)
+    expect(reminder).toHaveAttribute('aria-checked', 'false')
+
+    await userEvent.click(reminder)
+    expect(getUser().plan?.reminders).toBe(true)
   })
 
   it('opens the picker on the career of the link, and marks the saved careers', async () => {

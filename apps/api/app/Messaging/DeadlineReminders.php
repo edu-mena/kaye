@@ -5,15 +5,12 @@ namespace App\Messaging;
 use App\Enums\Locale;
 use App\Enums\MessageChannel;
 use App\Enums\MessagePurpose;
-use App\Enums\MessageStatus;
 use App\Enums\MessageTemplate;
 use App\Models\Admission;
 use App\Models\Internship;
-use App\Models\Message;
 use App\Models\Scholarship;
 use App\Models\UserData;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Config;
 
@@ -67,26 +64,14 @@ final class DeadlineReminders
             $body[$locale->value] = __('notices.deadline.body', ['title' => $name, 'date' => $day], $locale->value);
         }
 
-        $message = Message::query()->firstOrCreate(
-            ['key' => "deadline:{$id}:{$date->toDateString()}:{$channel->value}"],
-            [
-                'channel' => $channel,
-                'purpose' => MessagePurpose::Service,
-                'template' => MessageTemplate::Deadline,
-                'subject' => $subject,
-                'body' => $body,
-                'url' => '/prazos',
-                'audience' => ['users' => $users],
-                'status' => MessageStatus::Sending,
-            ],
-        );
-        if (! $message->wasRecentlyCreated) {
-            // Run again the same day: whoever saved it since joins; whoever got it already is not sent it again.
-            $message->update([
-                'audience' => ['users' => array_values(array_unique([...$message->audience['users'] ?? [], ...$users]))],
-                'status' => MessageStatus::Sending,
-            ]);
-        }
+        ReminderMessage::write("deadline:{$id}:{$date->toDateString()}:{$channel->value}", [
+            'channel' => $channel,
+            'purpose' => MessagePurpose::Service,
+            'template' => MessageTemplate::Deadline,
+            'subject' => $subject,
+            'body' => $body,
+            'url' => '/prazos',
+        ], $users);
     }
 
     /**
@@ -102,7 +87,7 @@ final class DeadlineReminders
             /** @var Builder<Scholarship|Internship> $query */
             $query = $model::query();
             foreach ($query->published()->whereDate('deadline', $day)->get() as $item) {
-                $found[$item->slug] = self::translations($item, 'name');
+                $found[$item->slug] = ReminderMessage::translations($item, 'name');
             }
         }
 
@@ -120,22 +105,5 @@ final class DeadlineReminders
         }
 
         return $found;
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    private static function translations(Model $item, string $field): array
-    {
-        $values = method_exists($item, 'getTranslations') ? $item->getTranslations($field) : [];
-
-        $texts = [];
-        foreach (is_array($values) ? $values : [] as $locale => $value) {
-            if (is_string($locale) && is_string($value)) {
-                $texts[$locale] = $value;
-            }
-        }
-
-        return $texts;
     }
 }

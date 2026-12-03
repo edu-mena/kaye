@@ -75,10 +75,10 @@ Com o login Google já existem `user_data` (o `UserData` da app, com versão) e 
 |---|---|---|
 | Consentimentos | `App\Support\Consents` | Dar, retirar e verificar; o IP truncado; os da lista de espera (`forWaitlist`) |
 | Links assinados | `App\Support\NoticeLinks`, `App\Http\Controllers\NoticeLinkController` | Confirmação dupla e "deixar de receber" |
-| Emails | `App\Mail\*` (base `NoticeMail`), `resources/views/mail`, tema `mail/kaye.css`, textos em `lang/<língua>/notices.php` | Confirmação, boas-vindas, prazo a chegar, novidades, aviso, resposta a crítica |
+| Emails | `App\Mail\*` (base `NoticeMail`), `resources/views/mail`, tema `mail/kaye.css`, textos em `lang/<língua>/notices.php` | Confirmação, boas-vindas, prazo a chegar, lembrete do plano, novidades, aviso, resposta a crítica |
 | Push | `App\Notifications\PushNotice`, `PushSubscriptionController` | Web Push com VAPID (`laravel-notification-channels/webpush`) |
 | Público e envio | `App\Messaging\Audience`, `Sender`, `App\Jobs\SendDelivery` | Quem recebe; lotes dentro do limite por hora (`kaye:send-messages`, cada minuto); um envio por entrega |
-| Lembretes | `App\Messaging\DeadlineReminders` | Os prazos guardados (`remindedDeadlines`) 3 dias antes (`kaye:deadline-reminders`, 08:00) |
+| Lembretes | `App\Messaging\DeadlineReminders`, `PlanReminders`, `ReminderMessage` | Os prazos guardados (`remindedDeadlines`) 3 dias antes (`kaye:deadline-reminders`, 08:00); "O meu plano" sem nenhum passo marcado em 7 dias, à segunda (`kaye:plan-reminders`, 08:00), uma mensagem por carreira, semana ISO e canal (`plan:{carreira}:{AAAA-Wss}:{canal}`), só de carreiras publicadas. `ReminderMessage` junta quem chega depois sem repetir o envio |
 | Painel | `MessageResource`, ação "Responder" nas críticas | Escrever, enviar e ver o relatório das entregas |
 
 | Peça | Onde | O que faz |
@@ -806,7 +806,7 @@ A tabela já existe ([acima](#users)). Acrescenta-se `last_login_at` (timestamp)
 
 #### `user_data`
 
-O estado da pessoa na app (`UserData` de `state/userStore.ts`): plano, guardados, respostas e resultados dos testes, CVs, Kursos, valências, subscrições das Novidades e, da home «Para ti», os campos opcionais `activity` (dias com uma ação útil, no máximo 60), `daily` (a resposta ao desafio de cada dia, no máximo 60), `dismissed` (cartões do feed ocultados, no máximo 200), `newsSeenAt` (a última vez que viu as novidades da home) e `plusTrials` (as experiências grátis do Kayé Plus já usadas). Como são opcionais, não sobe a `version` do `UserData`; na fusão, as listas juntam-se e `newsSeenAt` fica com a data maior (`UserDataMerger`).
+O estado da pessoa na app (`UserData` de `state/userStore.ts`): plano, guardados, respostas e resultados dos testes, CVs, Kursos, valências, subscrições das Novidades e, da home «Para ti», os campos opcionais `activity` (dias com uma ação útil, no máximo 60), `daily` (a resposta ao desafio de cada dia, no máximo 60), `dismissed` (cartões do feed ocultados, no máximo 200), `newsSeenAt` (a última vez que viu as novidades da home) e `plusTrials` (as experiências grátis do Kayé Plus já usadas). No `plan`, também opcionais: `reminders` (o lembrete semanal; sem o campo conta como ligado) e `lastDoneAt` (o dia em que marcou um passo pela última vez; desmarcar não o apaga), lidos por `kaye:plan-reminders`. Como são opcionais, não sobe a `version` do `UserData`; na fusão, as listas juntam-se e `newsSeenAt` fica com a data maior (`UserDataMerger`).
 
 | Coluna | Tipo | Notas |
 |---|---|---|

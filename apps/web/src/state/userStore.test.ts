@@ -174,6 +174,30 @@ describe('userStore', () => {
     expect(sent.savedCareers).toEqual(['a'])
   })
 
+  it('starts a plan with the weekly reminder on, and keeps the day a step was last ticked', () => {
+    vi.useFakeTimers({ now: new Date('2026-11-30T09:00:00Z'), toFake: ['Date'] })
+    userActions.startPlan('engenheiro-informatico', 'licenciatura')
+    expect(getUser().plan).toMatchObject({ reminders: true })
+    expect(getUser().plan?.lastDoneAt).toBeUndefined()
+
+    userActions.togglePlanStep('cv')
+    expect(getUser().plan).toMatchObject({ done: ['cv'], lastDoneAt: '2026-11-30' })
+
+    vi.setSystemTime(new Date('2026-12-02T09:00:00Z'))
+    userActions.togglePlanStep('cv')
+    expect(getUser().plan).toMatchObject({ done: [], lastDoneAt: '2026-11-30' })
+
+    userActions.setPlanReminders(false)
+    expect(getUser().plan?.reminders).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('changes nothing for the plan steps or reminder when there is no plan', () => {
+    userActions.togglePlanStep('cv')
+    userActions.setPlanReminders(false)
+    expect(getUser().plan).toBeNull()
+  })
+
   it('erases everything it keeps', () => {
     seedUser({ savedCareers: ['a'] })
     userActions.eraseAll()

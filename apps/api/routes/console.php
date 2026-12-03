@@ -34,6 +34,8 @@ Schedule::command('queue:work --stop-when-empty --max-time=50')->everyMinute()->
 Schedule::command('kaye:send-messages')->everyMinute()->withoutOverlapping(2);
 Schedule::command('kaye:deadline-reminders')->dailyAt('08:00');
 // The group sessions: the day before and in the last two hours before they start (ADR 0030).
+// "O meu plano" with no step ticked in a week: a reminder on Monday morning.
+Schedule::command('kaye:plan-reminders')->weeklyOn(1, '08:00')->withoutOverlapping();
 Schedule::command('kaye:session-reminders')->hourly()->withoutOverlapping(10);
 
 // Angola's news about training, work and careers, every 2 hours (docs/fontes-de-noticias.md). One bounded request
