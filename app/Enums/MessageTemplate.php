@@ -13,4 +13,6 @@ enum MessageTemplate: string
     case Deadline = 'deadline';
     /** A group session the person signed up for: coming up, or cancelled (sent by the scheduler or the panel). */
     case Session = 'session';
+    /** The weekly reminder of "O meu plano", when no step was ticked in a week (sent by the scheduler). */
+    case Plan = 'plan';
 }
