@@ -279,7 +279,7 @@ O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md):
   - [x] publicações curtas por carreira, moderadas antes de saírem; aparecem na página da carreira (2/12/2026);
   - [x] sessões em grupo com agenda: o mentor propõe, a equipa marca com a chamada do Kayé, as pessoas inscrevem-se em `/sessoes` e recebem lembretes (2/12/2026).
 - **Instituições** (e anúncios de terceiros por ligação externa, numa área "Formações e ofertas" fora das recomendações, ADR 0030):
-  - [x] reclamam a sua página e propõem alterações aos seus dados, que um revisor aprova (API e ecrãs, 2/12/2026, [ADR 0031](decisoes/0031-instituicoes-reclamam-a-pagina.md): "Trabalho aqui" na página da instituição e "A nossa página" em `/instituicao`); e propõem a duração e a propina dos seus cursos, que um revisor aprova (API, 2/12/2026, [ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md)); faltam os ecrãs;
+  - [x] reclamam a sua página e propõem alterações aos seus dados, que um revisor aprova (API e ecrãs, 2/12/2026, [ADR 0031](decisoes/0031-instituicoes-reclamam-a-pagina.md): "Trabalho aqui" na página da instituição e "A nossa página" em `/instituicao`); e propõem a duração e a propina dos seus cursos, que um revisor aprova (API e ecrãs, 2/12/2026, [ADR 0032](decisoes/0032-instituicoes-cursos-e-precos.md): "Os nossos cursos" em `/instituicao`, e a propina aparece como "indicada pela instituição");
   - [x] contas de instituição ligadas pela equipa e anúncios moderados com ligação externa, de instituições e de mentores (API e ecrãs, 2/12/2026: `/oportunidades?tab=ofertas`, a página da carreira, `/instituicao` e o separador do mentor);
   - reclamam a sua página e atualizam cursos e preços;
   - o aluno apresenta um código de referência Kayé na matrícula;

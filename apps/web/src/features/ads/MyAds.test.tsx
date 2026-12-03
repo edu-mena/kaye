@@ -43,6 +43,7 @@ const page = {
     maps_url: null,
     min_age: null,
   },
+  offers: [],
   proposals: [],
 }
 /** `days` from today, as the date field gives it. */

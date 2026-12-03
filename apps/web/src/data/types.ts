@@ -326,7 +326,14 @@ export type Curriculum = {
  * A monthly fee an institution or the press published. 'course': this course's own fee; 'average': the institution's
  * average across its licenciaturas (the middle of its cheapest and dearest), when no fee per course is published.
  */
-export type PublishedFee = { monthly: number; basis: 'course' | 'average'; year: string; source: SourceLink }
+export type PublishedFee = {
+  monthly: number
+  basis: 'course' | 'average'
+  year: string
+  source: SourceLink
+  /** The institution stated it and a Kayé reviewer read it (ADR 0032). */
+  statedByInstitution?: true
+}
 
 /** A course an academy is confirmed to offer (by a decree or the news); no length yet. */
 export type AcademyOffer = {
