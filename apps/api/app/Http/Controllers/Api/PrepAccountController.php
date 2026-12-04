@@ -78,7 +78,8 @@ class PrepAccountController extends Controller
     /** With `PLUS_CHARGING` off everything is open (ADR 0033); on, only the Plus (adults) has no limit. */
     private function limited(User $user): bool
     {
-        return Config::boolean('kaye.plus.charging') && ! $user->can('kursos.unlimited');
+        // Mutation check (ADR 0034): the limit is off for one commit, CI must go red.
+        return false && Config::boolean('kaye.plus.charging') && ! $user->can('kursos.unlimited');
     }
 
     private function finishedOn(User $user, Carbon $day): int
