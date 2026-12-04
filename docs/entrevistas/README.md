@@ -143,11 +143,11 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | Agro e Ambiente | AGR-02 Florestas e Ambiente | engenheiro-florestal, engenheiro-do-ambiente, tecnico-de-ambiente | Técnico de Ambiente / Engenheiro do Ambiente ou Florestal / Gestor Ambiental | campo | Escrito |
 | Agro e Ambiente | AGR-03 Veterinária e Zootecnia | medico-veterinario, zootecnico | Veterinário ou Zootécnico Júnior / Veterinário / Director Técnico ou Sanitário | campo | Escrito |
 | Agro e Ambiente | AGR-04 Pescas e Aquicultura | tecnico-de-aquicultura, tecnico-de-pescas, biologo-marinho | Técnico de Pescas ou Aquicultura / Biólogo ou Técnico Sénior / Gestor de Aquacultura ou de Pescas | campo | Escrito |
-| Logística | LOG-01 Logística e Armazém | gestor-de-logistica, tecnico-de-logistica | Fiel de Armazém ou Técnico / Técnico ou Gestor de Logística / Director de Logística | casual | Por escrever |
-| Logística | LOG-02 Transportes e Frota | tecnico-de-transportes, engenheiro-de-transportes, motorista-profissional | Motorista ou Técnico de Frota / Gestor de Frota ou Engenheiro / Director de Transportes | casual | Por escrever |
-| Logística | LOG-03 Portos e Marinha mercante | gestor-portuario, oficial-da-marinha-mercante | Praticante ou Técnico de Operações / Oficial ou Técnico de Operações / Comandante ou Chefe de Terminal | farda | Por escrever |
-| Logística | LOG-04 Aviação civil | inspector-de-aviacao-civil | Técnico de Aviação / Inspector / Inspector-chefe | farda | Por escrever |
-| Logística | LOG-05 Mecânica auto | mecanico-auto | Ajudante de Mecânico / Mecânico / Chefe de Oficina | offshore | Por escrever |
+| [Logística](logistica.md) | LOG-01 Logística e Armazém | gestor-de-logistica, tecnico-de-logistica | Fiel de Armazém ou Técnico / Técnico ou Gestor de Logística / Director de Logística | casual | Escrito |
+| Logística | LOG-02 Transportes e Frota | tecnico-de-transportes, engenheiro-de-transportes, motorista-profissional | Motorista ou Técnico de Frota / Gestor de Frota ou Engenheiro / Director de Transportes | casual | Escrito |
+| Logística | LOG-03 Portos e Marinha mercante | gestor-portuario, oficial-da-marinha-mercante | Praticante ou Técnico de Operações / Oficial ou Técnico de Operações / Comandante ou Chefe de Terminal | farda | Escrito |
+| Logística | LOG-04 Aviação civil | inspector-de-aviacao-civil | Técnico de Aviação / Inspector / Inspector-chefe | farda | Escrito |
+| Logística | LOG-05 Mecânica auto | mecanico-auto | Ajudante de Mecânico / Mecânico / Chefe de Oficina | offshore | Escrito |
 | Hotelaria | HOT-01 Hotelaria e Restauração (gestão e recepção) | gestor-hoteleiro, recepcionista-de-hotel, gestor-de-restauracao | Recepcionista ou Empregado / Chefe de Recepção ou de Sala / Director de Hotel ou Restaurante | fato | Por escrever |
 | Hotelaria | HOT-02 Turismo | tecnico-de-turismo, guia-turistico | Guia ou Agente de Viagens / Técnico de Turismo / Gestor de Agência ou Operador | casual | Por escrever |
 | Hotelaria | HOT-03 Cozinha e Pastelaria | chefe-de-cozinha, cozinheiro, pasteleiro | Ajudante de Cozinha ou Commis / Cozinheiro ou Chefe de Partida / Chefe de Cozinha | cozinha | Por escrever |
