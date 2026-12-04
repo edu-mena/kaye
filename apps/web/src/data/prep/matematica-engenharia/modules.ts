@@ -154,7 +154,32 @@ export const MODULES: PrepModule[] = [
       { prompt: 'Resolve 3ˣ = 81.', options: ['x = 3', 'x = 4', 'x = 27'], answer: 1 },
     ],
   },
-  { id: 'm06', title: 'Trigonometria', topics: [] },
+  {
+    id: 'm06',
+    title: 'Trigonometria',
+    topics: [
+      { id: 't41', title: 'O triângulo retângulo', summary: 'Seno, cosseno e tangente de um ângulo agudo.' },
+      { id: 't42', title: 'Ângulos notáveis', summary: 'Os valores exatos de 30°, 45° e 60°.' },
+      { id: 't43', title: 'Radianos', summary: 'Converter ângulos, comprimento de arco e setor.' },
+      {
+        id: 't44',
+        title: 'O círculo trigonométrico',
+        summary: 'Seno e cosseno de qualquer ângulo, sinais e reduções.',
+      },
+      {
+        id: 't45',
+        title: 'Identidades fundamentais',
+        summary: 'sen² x + cos² x = 1 e tg x = sen x / cos x.',
+      },
+      { id: 't46', title: 'Equações trigonométricas', summary: 'Todas as soluções num intervalo.' },
+      { id: 't47', title: 'Lei dos senos e dos cossenos', summary: 'Resolver qualquer triângulo.' },
+      { id: 't48', title: 'Funções trigonométricas', summary: 'Amplitude, período e contradomínio.' },
+    ],
+    diagnostic: [
+      { prompt: 'Quanto é sen 30°?', options: ['1/2', '√3/2', '1'], answer: 0 },
+      { prompt: 'Quantos radianos tem 180°?', options: ['2π', 'π', 'π/2'], answer: 1 },
+    ],
+  },
   { id: 'm07', title: 'Geometria plana e analítica', topics: [] },
   { id: 'm08', title: 'Sucessões e progressões', topics: [] },
   { id: 'm09', title: 'Limites e continuidade', topics: [] },
