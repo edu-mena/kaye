@@ -291,7 +291,7 @@ Ranking por ligas semanais com pontos corrigidos no servidor, a figurinha do Kay
 - [x] Prompt 4: ecrã do ranking, pseudónimo nas definições e desafio do dia por modalidade
 - [x] Prompt 5: figurinha do Kayé (`KayeGuide`) e dicas em 3 níveis
 - [x] Prompt 6: rondas curtas e os erros que voltam (1, 3 e 7 dias)
-- [ ] Prompt 7: banco maior nos exames de acesso (Matemática, Língua Portuguesa, Física, Química; uma disciplina por sessão)
+- [ ] Prompt 7: banco maior nos exames de acesso (Matemática, Língua Portuguesa, Física, Química; uma disciplina por sessão). Feito: Matemática (+100, 04/12/2026)
 - [ ] Prompt 8: estrutura da Preparação (`/preparacao`, trilhas, cadeiras, limite grátis)
 - [ ] Prompt 9: diagnóstico e plano até ao exame
 - [ ] Prompt 10: hora de estudo e lembretes (`kaye:study-reminders`)

@@ -408,4 +408,384 @@ export const MATEMATICA_HINTS: ExamHints = {
     'Conta os múltiplos de 3 entre 1 e 20.',
     '3, 6, 9…: quantos são? Divide por 20 e simplifica.',
   ],
+  // ---------- Banco maior (04/12/2026) ----------
+
+  // ---------- Álgebra ----------
+  'mat-algebra-22': [
+    'Lembra-te do que dá qualquer número elevado a 0.',
+    'Calcula cada potência à parte e soma.',
+  ],
+  'mat-algebra-23': [
+    'Começa por tirar os parênteses.',
+    'Multiplica o 4 pelos dois termos e depois junta os termos em x.',
+  ],
+  'mat-algebra-24': [
+    'O sinal conta: a base é negativa.',
+    'Multiplica (−2) por si próprio três vezes, com cuidado aos sinais.',
+  ],
+  'mat-algebra-25': [
+    'Em notação científica, o número antes de × 10 fica entre 1 e 10.',
+    'Conta quantas casas a vírgula anda até ficar 4,5; para a direita, o expoente é negativo.',
+  ],
+  'mat-algebra-26': [
+    'Na multiplicação de frações não é preciso denominador comum.',
+    'Multiplica em cima com em cima, em baixo com em baixo, e simplifica.',
+  ],
+  'mat-algebra-27': [
+    'Os dois termos são quadrados perfeitos e estão a subtrair.',
+    'Escreve-os como (2x)² e 3² e usa a² − b² = (a − b)(a + b).',
+  ],
+  'mat-algebra-28': [
+    'Procura o que os dois termos têm em comum: um número e uma letra.',
+    'Encontra o maior divisor comum de 6 e 9, junta o x e divide cada termo por ele.',
+  ],
+  'mat-algebra-29': [
+    'Um expoente fracionário é uma raiz.',
+    'O expoente 1/3 é a raiz cúbica e 1/2 a raiz quadrada; calcula cada uma e soma.',
+  ],
+  'mat-algebra-30': [
+    'log₃ 9 pergunta: a que expoente se eleva 3 para dar 9?',
+    'Escreve 9 e 8 como potências de 3 e de 2 e soma os expoentes.',
+  ],
+  'mat-algebra-31': [
+    'O numerador tem um fator em comum com o denominador.',
+    'Põe x em evidência em cima e corta com o x de baixo.',
+  ],
+  'mat-algebra-32': ['Descer 10% e subir 10% não se anulam.', 'Multiplica por 0,9 e o resultado por 1,1.'],
+  'mat-algebra-33': [
+    'Só se somam raízes com o mesmo radicando.',
+    'Escreve 12 e 27 como um quadrado perfeito vezes 3 e tira esse quadrado da raiz.',
+  ],
+  'mat-algebra-34': [
+    'x³ − 8 é uma diferença de cubos, porque 8 = 2³.',
+    'Usa a³ − b³ = (a − b)(a² + ab + b²) e corta o fator (x − 2).',
+  ],
+  'mat-algebra-35': ['Não precisas de descobrir a e b.', 'Desenvolve (a + b)² e isola a² + b².'],
+  'mat-algebra-36': [
+    'Para tirar a raiz do denominador usa o conjugado.',
+    'Multiplica em cima e em baixo por √5 + 1; em baixo aparece uma diferença de quadrados.',
+  ],
+  'mat-algebra-37': [
+    'Transforma o logaritmo do quociente numa soma e diferença.',
+    'Usa log(x/y) = log x − log y e log(a²) = 2 log a.',
+  ],
+  'mat-algebra-38': [
+    'Nos juros compostos, o juro do 1.º ano também rende no 2.º.',
+    'Multiplica o capital por 1,1 uma vez por cada ano.',
+  ],
+
+  // ---------- Funções ----------
+  'mat-funcoes-22': ['Substitui x por 3.', 'Calcula primeiro o quadrado e depois subtrai 1.'],
+  'mat-funcoes-23': [
+    'Um ponto pertence ao gráfico se as coordenadas satisfazem a equação.',
+    'Põe x = 2 em cada função e vê qual dá 7.',
+  ],
+  'mat-funcoes-24': [
+    'Numa função afim, olha para o número que multiplica x.',
+    'Crescente quer dizer declive positivo; procura o único que é positivo.',
+  ],
+  'mat-funcoes-25': ['Na expressão não aparece x.', 'Uma função constante dá sempre o mesmo valor.'],
+  'mat-funcoes-26': [
+    'Há uma parte que se paga sempre e outra que depende dos quilómetros.',
+    'Escreve preço por quilómetro × d mais o valor fixo.',
+  ],
+  'mat-funcoes-27': ['O eixo de simetria passa pelo vértice.', 'Usa x = −b/(2a) com a = 2 e b = −8.'],
+  'mat-funcoes-28': [
+    'Começa pelos zeros da função.',
+    'Encontra os zeros e vê onde a parábola (concavidade para cima) fica abaixo do eixo dos x.',
+  ],
+  'mat-funcoes-29': [
+    'Na composição, a função da direita aplica-se primeiro.',
+    'Calcula f(3) e aplica g ao resultado.',
+  ],
+  'mat-funcoes-30': [
+    'Não há logaritmo de zero nem de números negativos.',
+    'Exige que o argumento x − 1 seja maior do que zero.',
+  ],
+  'mat-funcoes-31': [
+    'A inversa desfaz o que a função faz.',
+    'Escreve y = (x − 1)/3, resolve em ordem a x e troca as letras.',
+  ],
+  'mat-funcoes-32': [
+    'O declive mede quanto y sobe por cada unidade de x.',
+    'Divide a diferença dos y pela diferença dos x.',
+  ],
+  'mat-funcoes-33': [
+    'Pensa nos valores que 3ˣ pode dar: pode ser zero ou negativo?',
+    'Vê o que acontece a 3ˣ quando x é muito negativo e quando é muito grande.',
+  ],
+  'mat-funcoes-34': [
+    'Tocar o eixo dos x num só ponto quer dizer uma só solução.',
+    'Iguala o discriminante a zero e resolve em ordem a m.',
+  ],
+  'mat-funcoes-35': [
+    'Calcula primeiro a expressão de f(f(x)).',
+    'Substitui x por 2x − 3 em f, simplifica e iguala a 5.',
+  ],
+  'mat-funcoes-36': [
+    'A parábola tem a concavidade para cima: o mínimo está no vértice.',
+    'Completa o quadrado, (x + 1)² + …, ou calcula f no x do vértice.',
+  ],
+  'mat-funcoes-37': [
+    'Duplicar todas as horas é multiplicar por 2 todas as horas.',
+    'Multiplica 500 por 2 elevado ao número de horas.',
+  ],
+  'mat-funcoes-38': [
+    'Dentro da raiz quadrada não pode haver negativos.',
+    'Resolve 4 − x² ≥ 0; os extremos contam se a raiz der 0.',
+  ],
+
+  // ---------- Equações e inequações ----------
+  'mat-equacoes-22': [
+    'Isola o termo com x.',
+    'Passa o 7 para o outro lado e depois troca o sinal dos dois membros.',
+  ],
+  'mat-equacoes-23': [
+    'Junta os x de um lado e os números do outro.',
+    'Ao mudar de membro, um termo troca de sinal; no fim divide pelo coeficiente de x.',
+  ],
+  'mat-equacoes-24': [
+    'Começa por isolar x².',
+    'Divide por 3 e lembra-te de que um quadrado tem duas raízes, uma positiva e uma negativa.',
+  ],
+  'mat-equacoes-25': [
+    'Resolve como uma equação.',
+    'Passa o 5 para o outro lado; somar ou subtrair não troca o sinal da desigualdade.',
+  ],
+  'mat-equacoes-26': ['Traduz a frase para uma equação.', 'Escreve 3x − 4 = 20 e resolve.'],
+  'mat-equacoes-27': [
+    'Não há termo independente: x aparece nos dois termos.',
+    'Põe x em evidência e usa a lei do anulamento do produto.',
+  ],
+  'mat-equacoes-28': [
+    'É uma equação do 2.º grau completa.',
+    'Calcula o discriminante e aplica a fórmula resolvente com a = 2, b = −3 e c = −2.',
+  ],
+  'mat-equacoes-29': [
+    'Isola uma das letras numa das equações.',
+    'Tira y da segunda equação e substitui na primeira.',
+  ],
+  'mat-equacoes-30': [
+    'Escreve 125 como potência de 5.',
+    'Com a mesma base dos dois lados, iguala os expoentes.',
+  ],
+  'mat-equacoes-31': ['Usa a definição de logaritmo.', 'log₂ x = 5 é o mesmo que x = 2 elevado a 5.'],
+  'mat-equacoes-32': [
+    'Começa por tirar os parênteses.',
+    'Junta os x de um lado e os números do outro; divides por um positivo, o sinal mantém-se.',
+  ],
+  'mat-equacoes-33': [
+    'Usa uma só incógnita: o preço da criança.',
+    'Se a criança paga c, o adulto paga 2c; escreve a equação do total e resolve.',
+  ],
+  'mat-equacoes-34': [
+    '|a| < 5 quer dizer que a está entre −5 e 5.',
+    'Escreve −5 < 2x − 3 < 5 e resolve as duas desigualdades ao mesmo tempo.',
+  ],
+  'mat-equacoes-35': [
+    'Só aparecem x⁴ e x²: é uma equação biquadrada.',
+    'Substitui y = x², resolve em y e volta a x tirando as raízes.',
+  ],
+  'mat-equacoes-36': [
+    '4ˣ é o quadrado de 2ˣ.',
+    'Faz y = 2ˣ, resolve a equação do 2.º grau e rejeita o y impossível.',
+  ],
+  'mat-equacoes-37': [
+    'O número de soluções depende do discriminante.',
+    'Exige Δ > 0 e resolve em ordem a k.',
+  ],
+  'mat-equacoes-38': [
+    'Junta os dois logaritmos num só.',
+    'Usa log a + log b = log(ab), passa a 10¹ e no fim confirma que os argumentos ficam positivos.',
+  ],
+
+  // ---------- Geometria ----------
+  'mat-geometria-22': [
+    'O perímetro é a volta toda à figura.',
+    'Soma os quatro lados: dois comprimentos e duas larguras.',
+  ],
+  'mat-geometria-23': [
+    'Um triângulo é metade de um retângulo com a mesma base e altura.',
+    'Multiplica a base pela altura e divide por 2.',
+  ],
+  'mat-geometria-24': [
+    'Num triângulo equilátero os três ângulos são iguais.',
+    'Divide a soma dos ângulos de um triângulo por 3.',
+  ],
+  'mat-geometria-25': [
+    'Os ângulos verticalmente opostos ficam frente a frente no cruzamento.',
+    'Ângulos verticalmente opostos são iguais.',
+  ],
+  'mat-geometria-26': ['O volume mede o espaço dentro da caixa.', 'Multiplica as três arestas.'],
+  'mat-geometria-27': [
+    'Começa pela soma dos ângulos internos.',
+    'Usa (n − 2) × 180° com n = 5 e divide pelo número de ângulos.',
+  ],
+  'mat-geometria-28': [
+    'Retas perpendiculares têm declives ligados por uma regra.',
+    'O produto dos dois declives é −1.',
+  ],
+  'mat-geometria-29': [
+    'Conheces um ponto e o declive.',
+    'Usa y − y₀ = m(x − x₀) com (1, 3) e m = 2 e simplifica.',
+  ],
+  'mat-geometria-30': [
+    'O cone tem um terço do volume do cilindro com a mesma base e altura.',
+    'Calcula π r² × h e divide por 3.',
+  ],
+  'mat-geometria-31': [
+    'A área total é a soma das áreas de todas as faces.',
+    'Calcula a área de uma face e multiplica pelo número de faces do cubo.',
+  ],
+  'mat-geometria-32': [
+    'A vara e a árvore, com as sombras, formam triângulos semelhantes.',
+    'Escreve a proporção altura / sombra igual para os dois e resolve.',
+  ],
+  'mat-geometria-33': [
+    'Compara com a equação (x − a)² + (y − b)² = r².',
+    'O centro é (a, b); o número do lado direito é o raio ao quadrado.',
+  ],
+  'mat-geometria-34': [
+    'A diagonal divide o quadrado em dois triângulos retângulos.',
+    'Pelo teorema de Pitágoras, d² = 2l²; a área é l².',
+  ],
+  'mat-geometria-35': [
+    'Um setor é uma fatia do círculo.',
+    'Calcula a área do círculo e multiplica pela fração 60/360.',
+  ],
+  'mat-geometria-36': ['O volume da esfera depende do raio ao cubo.', 'Compara r³ das duas esferas.'],
+  'mat-geometria-37': [
+    'Um arco é uma parte do perímetro da circunferência.',
+    'Calcula 2πr e multiplica pela fração 90/360.',
+  ],
+  'mat-geometria-38': [
+    'Retas perpendiculares: o produto dos declives é −1.',
+    'Escreve 3 × k = −1 e resolve.',
+  ],
+
+  // ---------- Trigonometria ----------
+  'mat-trigonometria-22': [
+    'Pensa no círculo trigonométrico: onde fica o ângulo de 90°?',
+    'O seno é a ordenada (o y) desse ponto.',
+  ],
+  'mat-trigonometria-23': [
+    '180° correspondem a π radianos.',
+    'Faz a regra de três: multiplica 45 por π e divide por 180.',
+  ],
+  'mat-trigonometria-24': [
+    'O seno compara o cateto oposto com a hipotenusa.',
+    'Divide o cateto oposto pela hipotenusa e simplifica.',
+  ],
+  'mat-trigonometria-25': [
+    'Pensa no círculo trigonométrico: onde fica o ângulo de 90°?',
+    'O cosseno é a abcissa (o x) desse ponto.',
+  ],
+  'mat-trigonometria-26': [
+    'Usa os valores dos ângulos notáveis.',
+    'Escreve cos 30° e tg 60° com raízes e multiplica.',
+  ],
+  'mat-trigonometria-27': [
+    'Vê em que quadrante fica 210° e qual é o sinal do seno aí.',
+    'Escreve 210° = 180° + 30° e usa o seno de 30°, com o sinal do 3.º quadrante.',
+  ],
+  'mat-trigonometria-28': [
+    '135° fica no 2.º quadrante.',
+    'Escreve 135° = 180° − 45°; no 2.º quadrante a tangente é negativa.',
+  ],
+  'mat-trigonometria-29': [
+    'O número que multiplica x muda o período.',
+    'O período de cos(kx) é 2π/k; aqui k = 1/2.',
+  ],
+  'mat-trigonometria-30': [
+    'Começa pelos valores que sen x pode tomar.',
+    'Multiplica por 3 o mínimo e o máximo de sen x.',
+  ],
+  'mat-trigonometria-31': [
+    'Desenha o triângulo: o caminho do avião é a hipotenusa.',
+    'A altura é o cateto oposto ao ângulo: hipotenusa × sen 30°.',
+  ],
+  'mat-trigonometria-32': [
+    'Usa a fórmula fundamental da trigonometria.',
+    'sen²α = 1 − cos²α; como α é agudo, o seno é positivo.',
+  ],
+  'mat-trigonometria-33': [
+    'O seno é positivo em dois quadrantes.',
+    'Encontra o ângulo agudo com seno 1/2 e o seu simétrico no 2.º quadrante, 180° − α.',
+  ],
+  'mat-trigonometria-34': [
+    'É uma das fórmulas do ângulo duplo.',
+    'Desenvolve sen(x + x) com a fórmula do seno da soma.',
+  ],
+  'mat-trigonometria-35': [
+    'Conheces dois lados e o ângulo entre eles.',
+    'Usa a lei dos cossenos: c² = a² + b² − 2ab cos C.',
+  ],
+  'mat-trigonometria-36': [
+    'Escreve 75° como soma de dois ângulos notáveis.',
+    '75° = 45° + 30°; usa sen(a + b) = sen a cos b + cos a sen b.',
+  ],
+  'mat-trigonometria-37': [
+    'Não tens a altura, mas tens dois lados e o ângulo entre eles.',
+    'Área = (1/2) × a × b × sen do ângulo entre eles.',
+  ],
+
+  // ---------- Estatística e probabilidades ----------
+  'mat-estatistica-22': [
+    'A média é a soma a dividir pelo número de dados.',
+    'Soma as cinco idades e divide por 5.',
+  ],
+  'mat-estatistica-23': [
+    'Probabilidade = casos favoráveis / casos possíveis.',
+    'Divide o número de ases pelo número de cartas e simplifica.',
+  ],
+  'mat-estatistica-24': [
+    'Os setores são iguais, por isso são igualmente prováveis.',
+    'Divide os setores verdes pelo total de setores.',
+  ],
+  'mat-estatistica-25': ['O fatorial multiplica todos os inteiros até 1.', 'Calcula 5 × 4 × 3 × 2 × 1.'],
+  'mat-estatistica-26': [
+    'Começa por ordenar os dados.',
+    'Com um número par de dados, a mediana é a média dos dois do meio.',
+  ],
+  'mat-estatistica-27': [
+    'Aqui a ordem conta: ser presidente é diferente de ser secretário.',
+    'Multiplica as hipóteses para o primeiro cargo pelas que sobram para o segundo.',
+  ],
+  'mat-estatistica-28': [
+    'Os algarismos não se podem repetir.',
+    'Conta as hipóteses para cada posição, uma a menos de cada vez, e multiplica.',
+  ],
+  'mat-estatistica-29': [
+    'As três moedas são independentes.',
+    'Multiplica a probabilidade de cara em cada moeda.',
+  ],
+  'mat-estatistica-30': [
+    'Primeiro descobre quantos rapazes há.',
+    'Divide o número de rapazes pelo total de alunos e simplifica.',
+  ],
+  'mat-estatistica-31': [
+    'Cada nota pesa conforme o número de alunos que a teve.',
+    'Multiplica cada nota pelo número de alunos, soma e divide pelo total de alunos.',
+  ],
+  'mat-estatistica-32': ['Conta as faces maiores do que 4.', 'Divide esse número por 6 e simplifica.'],
+  'mat-estatistica-33': [
+    'Há uma letra repetida em LUANDA.',
+    'Calcula 6! e divide pelo fatorial do número de vezes que a letra se repete.',
+  ],
+  'mat-estatistica-34': [
+    'Sem reposição, a segunda tiragem tem menos bolas.',
+    'Multiplica a probabilidade da 1.ª vermelha pela da 2.ª, com uma bola a menos.',
+  ],
+  'mat-estatistica-35': [
+    'Um aperto de mão junta duas pessoas e a ordem não conta.',
+    'Calcula combinações de 8 dois a dois: 8 × 7 / 2.',
+  ],
+  'mat-estatistica-36': [
+    'Quem gosta dos dois foi contado duas vezes.',
+    'Soma as duas percentagens, tira a dos dois e subtrai o resultado de 100%.',
+  ],
+  'mat-estatistica-37': [
+    'Independentes quer dizer que um não muda a probabilidade do outro.',
+    'Para independentes, P(A e B) = P(A) × P(B).',
+  ],
 }

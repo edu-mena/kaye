@@ -26,7 +26,7 @@ O que a app tem no fecho do frontend, contado a partir de `apps/web/src/data/sou
 | Bolsas | 14 | |
 | Estágios e programas de trainee | 13 | |
 | Admissões (exames e candidaturas) | 14 | |
-| Perguntas dos exames de acesso | 260 | Matemática 126, Língua Portuguesa 134; originais |
+| Perguntas dos exames de acesso | 360 | Matemática 226, Língua Portuguesa 134; originais |
 | Novidades | 66 | |
 | Cursos online grátis | 45 | |
 | Apoios para trabalhar por conta própria | 11 | |
@@ -448,7 +448,7 @@ Em `apps/web/src/data/demo/accessExams/`, um ficheiro por disciplina, usado em `
 
 | Disciplina | Perguntas | Temas |
 |---|---|---|
-| Matemática | 126 | Álgebra, funções, equações e inequações, geometria, trigonometria, estatística e probabilidades (21 cada) |
+| Matemática | 226 | Álgebra, funções, equações e inequações, geometria (38 cada), trigonometria, estatística e probabilidades (37 cada); 61 fáceis, 99 médias, 66 difíceis |
 | Língua Portuguesa | 134 | Interpretação de texto (8 textos curtos originais e figuras de estilo), gramática, ortografia, vocabulário |
 | Física, Química, Biologia, História, Geografia | 0 | Aparecem como "em breve" |
 
