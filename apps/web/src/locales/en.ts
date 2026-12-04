@@ -3127,6 +3127,12 @@ export const en: Messages = {
     topic_gramatica: 'Grammar',
     topic_ortografia: 'Spelling',
     topic_vocabulario: 'Vocabulary',
+    topic_cinematica: 'Kinematics',
+    topic_dinamica: 'Dynamics',
+    topic_energia: 'Work and energy',
+    topic_termodinamica: 'Heat and thermodynamics',
+    topic_eletricidade: 'Electricity and magnetism',
+    topic_ondas: 'Waves and optics',
   },
   tests: {
     accessTitle: 'Access exams',

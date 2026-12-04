@@ -1,3 +1,5 @@
+import { FISICA } from './fisica'
+import { FISICA_HINTS } from './fisicaHints'
 import { MATEMATICA } from './matematica'
 import { MATEMATICA_HINTS } from './matematicaHints'
 import { PORTUGUES } from './portugues'
@@ -14,7 +16,7 @@ const withHints = (questions: ExamQuestion[], hints: ExamHints) =>
 export const ACCESS_EXAM_BANK: Record<ExamSubject, ExamQuestion[]> = {
   matematica: withHints(MATEMATICA, MATEMATICA_HINTS),
   portugues: withHints(PORTUGUES, PORTUGUES_HINTS),
-  fisica: [],
+  fisica: withHints(FISICA, FISICA_HINTS),
   quimica: [],
   biologia: [],
   historia: [],

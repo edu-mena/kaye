@@ -16,7 +16,7 @@ export type ExamSubject = (typeof EXAM_SUBJECTS)[number]
 export const EXAM_TOPICS = {
   matematica: ['algebra', 'funcoes', 'equacoes', 'geometria', 'trigonometria', 'estatistica'],
   portugues: ['interpretacao', 'gramatica', 'ortografia', 'vocabulario'],
-  fisica: [],
+  fisica: ['cinematica', 'dinamica', 'energia', 'termodinamica', 'eletricidade', 'ondas'],
   quimica: [],
   biologia: [],
   historia: [],
