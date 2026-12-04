@@ -30,16 +30,22 @@ describe('TestsPage', () => {
     ).toBeInTheDocument()
 
     expect(cards().map((card) => card.dataset.layout)).toEqual(LAYOUT)
-    for (const card of cards()) {
+    // A photo, or a drawn picture where a photo would be vague.
+    expect(
+      cards().map((card) => card.querySelector('[data-scene]')?.getAttribute('data-scene') ?? 'photo'),
+    ).toEqual(['photo', 'puzzle', 'photo', 'formulas', 'photo', 'interview', 'photo', 'photo'])
+    for (const card of cards().filter((each) => !each.querySelector('[data-scene]'))) {
       const photo = card.querySelector('img')
-      expect(photo).not.toBeNull()
       // Decorative: the title next to it says what it is.
       expect(photo).toHaveAttribute('alt', '')
       expect(photo?.getAttribute('srcset')).toMatch(/400w, .+ 800w, .+ 1600w$/)
     }
+    for (const scene of document.querySelectorAll('[data-scene]')) {
+      expect(scene).toHaveAttribute('aria-hidden', 'true')
+    }
     // Only the big card's photo loads first; the others wait until they are near the screen.
     expect(hero?.querySelector('img')).toHaveAttribute('loading', 'eager')
-    expect(cards()[1]?.querySelector('img')).toHaveAttribute('loading', 'lazy')
+    expect(cards()[2]?.querySelector('img')).toHaveAttribute('loading', 'lazy')
   })
 
   it('moves the career test out of the big card once it is done, with no "Começa por aqui"', async () => {
@@ -53,16 +59,21 @@ describe('TestsPage', () => {
     expect(title(first ?? document.body)).toBe('Psicotécnicos')
     expect(second).toHaveAttribute('data-layout', 'card')
     expect(title(second ?? document.body)).toBe('Teste vocacional')
+    // The big card has no photo now: the drawn picture sits beside the text.
+    expect(first?.querySelector('[data-scene="puzzle"]')).toBeInTheDocument()
+    expect(first?.querySelector('img')).toBeNull()
   })
 
-  it('in data saver mode, keeps the big photo and lets the others load on a tap', async () => {
+  it('in data saver mode, keeps the big photo and the drawings, and lets the other photos load on a tap', async () => {
     setDataSaver('on')
     seedUser()
     renderWithApp(<TestsPage />)
 
     await screen.findByText('Começa por aqui')
     expect(cards()[0]?.querySelector('img')).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: /foto/i })).toHaveLength(LAYOUT.length - 1)
+    // Four photos wait (the drawn pictures cost no data and stay).
+    expect(screen.getAllByRole('button', { name: /foto/i })).toHaveLength(4)
+    expect(document.querySelectorAll('[data-scene]')).toHaveLength(3)
   })
 })
 

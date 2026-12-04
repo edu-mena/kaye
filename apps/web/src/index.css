@@ -70,6 +70,7 @@
   --animate-step-in: step-in 420ms var(--ease-out) both;
   --animate-pop: pop 320ms var(--ease-out) both;
   --animate-float: float 4s ease-in-out infinite;
+  --animate-slide: slide 5s ease-in-out infinite;
   --animate-blink: blink 4.6s ease-in-out infinite;
   --animate-talk: talk 240ms ease-in-out infinite alternate;
   --animate-hop: hop 560ms var(--ease-out) both;
@@ -119,6 +120,17 @@
     }
     50% {
       transform: translateY(-6px);
+    }
+  }
+
+  /* The block of the physics picture (StudyScenes) going down its slope and back. */
+  @keyframes slide {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    50% {
+      transform: translate(48px, 22px);
     }
   }
 

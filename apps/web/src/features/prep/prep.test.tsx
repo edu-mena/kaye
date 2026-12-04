@@ -38,6 +38,19 @@ describe('Preparação', () => {
     expect(screen.getByText('Melhora 1% por dia')).toBeInTheDocument()
   })
 
+  it('shows each subject with its drawing and the slogan with its floating formulas', () => {
+    renderWithApp(<PrepPage />)
+    const scenes = [...document.querySelectorAll('[data-scene]')].map((scene) =>
+      scene.getAttribute('data-scene'),
+    )
+    expect(scenes).toEqual(['slogan', 'formulas', 'physics'])
+    for (const scene of document.querySelectorAll('[data-scene]')) {
+      expect(scene).toHaveAttribute('aria-hidden', 'true')
+    }
+    const physics = screen.getByRole('link', { name: 'Física para Engenharia' }).closest('article')
+    expect(physics?.querySelector('[data-scene="physics"]')).toBeInTheDocument()
+  })
+
   it('closes a second topic on the same day for a free adult, with the Plus mentioned', () => {
     vi.stubEnv('VITE_PLUS_ENABLED', 'true')
     seedUser({

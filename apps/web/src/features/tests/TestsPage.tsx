@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon, type IconName } from '../../components/icons'
 import { PhotoImg } from '../../components/PhotoImg'
+import { FormulaScene, InterviewScene, PuzzleScene } from '../../components/StudyScenes'
 import { ButtonLink } from '../../components/ui/Button'
 import { Chip } from '../../components/ui/Chip'
 import { PageHeader } from '../../components/ui/PageHeader'
@@ -23,10 +24,12 @@ import { TEST_PHOTOS } from './testPhotos'
 /** The bento grid of the page: where each card sits, by its place in the list (see LAYOUT). */
 type Layout = 'hero' | 'card' | 'wide' | 'banner'
 
-type TestCardProps = {
+/** What the card shows on top: a photo, or a drawn picture where a photo would be vague (StudyScenes). */
+type Visual = { photo: Photo; scene?: never } | { scene: ReactNode; photo?: never }
+
+type TestCardProps = Visual & {
   icon: IconName
   tone: CourseTone
-  photo: Photo
   title: string
   body: string
   facts: string[]
@@ -40,8 +43,8 @@ type TestCardProps = {
 }
 
 /**
- * Eight cards on three columns (two on a tablet, one on a phone): the first is the big photo card,
- * then five cards with the photo on top, one wide card with the photo at the side and, last, a band
+ * Eight cards on three columns (two on a tablet, one on a phone): the first is the big card, then
+ * five cards with the picture on top, one wide card with the picture at the side and, last, a band
  * across the page. Each row fills up, so the grid has no holes.
  */
 const LAYOUT: Layout[] = ['hero', 'card', 'card', 'card', 'card', 'card', 'wide', 'banner']
@@ -58,6 +61,9 @@ const PHOTO_BOX: Record<Exclude<Layout, 'hero'>, string> = {
   wide: 'aspect-video lg:aspect-auto lg:w-1/2',
   banner: 'aspect-video sm:aspect-auto sm:w-2/5',
 }
+
+/** A drawn picture in the big card: on top on a phone, beside the text from a tablet up. */
+const SIDE_BOX = 'aspect-video sm:aspect-auto sm:w-1/2'
 
 /** Below the photo, the icon sits on its edge; next to the photo (wide and band, on larger screens), above the title. */
 const BADGE: Record<Exclude<Layout, 'hero'>, string> = {
@@ -89,6 +95,7 @@ function TestCard({
   icon,
   tone,
   photo,
+  scene,
   title,
   body,
   facts,
@@ -109,28 +116,38 @@ function TestCard({
       <Icon name={icon} className="size-6" />
     </span>
   )
-  const image = (
+  const image = photo ? (
     <PhotoImg
       photo={photo}
       sizes={SIZES[layout]}
       priority={hero}
       className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
     />
+  ) : (
+    scene
   )
+  // The big card covers itself with a photo; a drawn picture sits beside the text instead.
+  const cover = hero && photo !== undefined
 
   return (
     <article
       data-tour={tour}
       data-layout={layout}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-card ${ARTICLE[layout]}`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-card ${ARTICLE[layout]} ${
+        hero && !cover ? 'sm:flex-row-reverse' : ''
+      }`}
     >
-      {hero ? (
+      {cover ? (
         <div className="absolute inset-0" aria-hidden="true">
           {image}
           <div className="absolute inset-0 bg-linear-to-t from-coal via-coal/75 to-coal/10 sm:bg-linear-to-r sm:from-coal/95 sm:via-coal/70 sm:to-coal/5" />
         </div>
       ) : (
-        <div className={`relative shrink-0 overflow-hidden bg-ash-100 ${PHOTO_BOX[layout]}`}>{image}</div>
+        <div
+          className={`relative shrink-0 overflow-hidden bg-ash-100 ${hero ? SIDE_BOX : PHOTO_BOX[layout]}`}
+        >
+          {image}
+        </div>
       )}
       <div className={`relative flex flex-1 flex-col items-start p-5 sm:p-6 ${CONTENT[layout]}`}>
         {hero ? (
@@ -243,7 +260,7 @@ export default function TestsPage() {
     {
       icon: 'brain',
       tone: 'gold',
-      photo: TEST_PHOTOS.psychotech,
+      scene: <PuzzleScene />,
       title: t('tests.psychotechTitle'),
       body: t('tests.psychotechBody'),
       facts: [
@@ -286,7 +303,7 @@ export default function TestsPage() {
     {
       icon: 'target',
       tone: 'night',
-      photo: TEST_PHOTOS.prep,
+      scene: <FormulaScene />,
       title: t('prep.title'),
       body: t('prep.testsBody'),
       facts: [
@@ -311,7 +328,7 @@ export default function TestsPage() {
     {
       icon: 'message',
       tone: 'coral',
-      photo: TEST_PHOTOS.interviews,
+      scene: <InterviewScene />,
       title: t('tests.interviewsTitle'),
       body: t('tests.interviewsBody'),
       facts: [
