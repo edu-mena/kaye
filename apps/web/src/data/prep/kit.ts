@@ -8,7 +8,7 @@ import type { Block, ChoiceItem, UnitContent } from '../kursos/types'
 // Tools to write a mathematics topic of the Preparação (ADR 0033): every right answer is computed here from the
 // numbers of the day's variant, never written by hand. Angolan notation: decimal comma ("0,75").
 
-type MathCtx = {
+export type MathCtx = {
   int: (min: number, max: number) => number
   pick: <T>(list: readonly T[]) => T
   /** A choice question; the right option lands in a random place. Repeated wrong options are dropped. */
@@ -136,6 +136,10 @@ export function radians(degrees: number): string {
   const shown = `${top === 1 ? '' : top}π${bottom === 1 ? '' : `/${bottom}`}`
   return degrees < 0 ? `−${shown}` : shown
 }
+
+/** A point with the decimal comma: (1,5; −2). Coordinates are separated by "; " when one has a comma. */
+export const point = (x: number, y: number) =>
+  Number.isInteger(x) && Number.isInteger(y) ? `(${dec(x)}, ${dec(y)})` : `(${dec(x)}; ${dec(y)})`
 
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
