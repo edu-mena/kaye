@@ -1,0 +1,1 @@
+import{r as e}from"./education-DOJEW8LX.js";import{l as t}from"./userStore-C78sMJSz.js";function n(){let{profile:n}=t();return n?!e(n.birthYear):!1}export{n as t};

@@ -1,1 +1,0 @@
-import{n as e}from"./useInterestFilter-DVr4MjTJ.js";function t(){return e().areas}export{t};
