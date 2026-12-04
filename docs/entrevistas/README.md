@@ -79,22 +79,22 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | Saúde | SAU-16 Nutrição | nutricionista | Nutricionista júnior / Nutricionista / Coordenador de Nutrição | bata | Escrito |
 | Saúde | SAU-17 Saúde oral | medico-dentista, tecnico-estomatologia | Técnico ou Dentista júnior / Médico Dentista / Director Clínico | bata | Escrito |
 | Ciências sociais | SOC-01 Psicologia | psicologo-clinico, psicologo-escolar, psicologo-forense | Psicólogo júnior / Psicólogo / Psicólogo coordenador | casual | Por escrever |
-| Gestão | GES-01 Contabilidade e Fiscalidade | contabilista, tecnico-de-contabilidade, tecnico-de-impostos | Técnico de Contabilidade / Contabilista / Contabilista-chefe ou Director Fiscal | fato | Por escrever |
-| Gestão | GES-02 Auditoria e Compliance | auditor, auditor-interno, tecnico-de-compliance | Auditor Assistente / Auditor Sénior (na prática, Pleno) / Gerente de Auditoria ou Compliance Officer | fato | Por escrever |
-| Gestão | GES-03 Finanças empresariais | analista-financeiro, controller-de-gestao, tesoureiro | Analista Financeiro Júnior / Analista ou Controller / Director Financeiro | fato | Por escrever |
-| Gestão | GES-04 Risco, Investimento e Actuariado | analista-de-risco, analista-de-investimentos, actuario | Analista Júnior / Analista / Gestor de Risco ou Actuário Responsável | fato | Por escrever |
-| Gestão | GES-05 Crédito e Cobranças | analista-de-credito, tecnico-de-cobrancas | Técnico de Cobranças ou Analista Júnior / Analista de Crédito / Chefe de Crédito | fato | Por escrever |
-| Gestão | GES-06 Banca de retalho | gestor-de-clientes-bancario, operador-de-caixa-bancario | Caixa / Gestor de Clientes / Gerente de Balcão | fato | Por escrever |
-| Gestão | GES-07 Seguros | tecnico-de-seguros, mediador-de-seguros | Técnico de Seguros Júnior / Técnico ou Mediador / Gestor de Sinistros ou de Carteira | fato | Por escrever |
-| Gestão | GES-08 Gestão e Consultoria | gestor-de-empresas, consultor-de-gestao | Consultor Júnior ou Trainee / Consultor ou Gestor / Director ou Manager | fato | Por escrever |
-| Gestão | GES-09 Apoio administrativo | assistente-administrativo, secretario-executivo | Assistente Administrativo / Secretário Executivo / Assistente de Direcção | fato | Por escrever |
-| Gestão | GES-10 Compras e Procurement | tecnico-de-compras, tecnico-de-procurement | Comprador Júnior / Técnico de Procurement / Responsável de Compras e Contratos | fato | Por escrever |
-| Gestão | GES-11 Recursos Humanos | tecnico-de-recursos-humanos, gestor-de-recursos-humanos, tecnico-de-recrutamento, tecnico-de-salarios, psicologo-do-trabalho | Técnico de RH Júnior / Técnico de RH / Director de RH | fato | Por escrever |
-| Gestão | GES-12 Vendas | tecnico-comercial, gestor-comercial, comercial-de-ti, gestor-de-loja | Vendedor ou Técnico Comercial / Gestor de Conta ou de Loja / Director Comercial | fato | Por escrever |
-| Gestão | GES-13 Marketing | gestor-de-marketing, gestor-de-marketing-digital, gestor-de-redes-sociais | Assistente de Marketing / Gestor de Marketing / Director de Marketing | casual | Por escrever |
-| Gestão | GES-14 Comércio internacional e Alfândega | tecnico-de-comercio-internacional, despachante-aduaneiro | Técnico de Importação / Despachante ou Técnico / Responsável de Comércio Externo | fato | Por escrever |
-| Gestão | GES-15 Economia | economista, analista-de-estudos-economicos | Economista Júnior / Economista / Economista-chefe | fato | Por escrever |
-| Gestão | GES-16 Gestão de projetos | gestor-de-projectos, coordenador-de-projectos, planeador-de-projectos, gestor-de-programas-e-portfolio | Assistente ou Planeador Júnior / Gestor de Projeto / Gestor de Programa ou PMO | fato | Por escrever |
+| [Gestão](gestao.md) | GES-01 Contabilidade e Fiscalidade | contabilista, tecnico-de-contabilidade, tecnico-de-impostos | Técnico de Contabilidade / Contabilista / Contabilista-chefe ou Director Fiscal | fato | Escrito |
+| Gestão | GES-02 Auditoria e Compliance | auditor, auditor-interno, tecnico-de-compliance | Auditor Assistente / Auditor Sénior (na prática, Pleno) / Gerente de Auditoria ou Compliance Officer | fato | Escrito |
+| Gestão | GES-03 Finanças empresariais | analista-financeiro, controller-de-gestao, tesoureiro | Analista Financeiro Júnior / Analista ou Controller / Director Financeiro | fato | Escrito |
+| Gestão | GES-04 Risco, Investimento e Actuariado | analista-de-risco, analista-de-investimentos, actuario | Analista Júnior / Analista / Gestor de Risco ou Actuário Responsável | fato | Escrito |
+| Gestão | GES-05 Crédito e Cobranças | analista-de-credito, tecnico-de-cobrancas | Técnico de Cobranças ou Analista Júnior / Analista de Crédito / Chefe de Crédito | fato | Escrito |
+| Gestão | GES-06 Banca de retalho | gestor-de-clientes-bancario, operador-de-caixa-bancario | Caixa / Gestor de Clientes / Gerente de Balcão | fato | Escrito |
+| Gestão | GES-07 Seguros | tecnico-de-seguros, mediador-de-seguros | Técnico de Seguros Júnior / Técnico ou Mediador / Gestor de Sinistros ou de Carteira | fato | Escrito |
+| Gestão | GES-08 Gestão e Consultoria | gestor-de-empresas, consultor-de-gestao | Consultor Júnior ou Trainee / Consultor ou Gestor / Director ou Manager | fato | Escrito |
+| Gestão | GES-09 Apoio administrativo | assistente-administrativo, secretario-executivo | Assistente Administrativo / Secretário Executivo / Assistente de Direcção | fato | Escrito |
+| Gestão | GES-10 Compras e Procurement | tecnico-de-compras, tecnico-de-procurement | Comprador Júnior / Técnico de Procurement / Responsável de Compras e Contratos | fato | Escrito |
+| Gestão | GES-11 Recursos Humanos | tecnico-de-recursos-humanos, gestor-de-recursos-humanos, tecnico-de-recrutamento, tecnico-de-salarios, psicologo-do-trabalho | Técnico de RH Júnior / Técnico de RH / Director de RH | fato | Escrito |
+| Gestão | GES-12 Vendas | tecnico-comercial, gestor-comercial, comercial-de-ti, gestor-de-loja | Vendedor ou Técnico Comercial / Gestor de Conta ou de Loja / Director Comercial | fato | Escrito |
+| Gestão | GES-13 Marketing | gestor-de-marketing, gestor-de-marketing-digital, gestor-de-redes-sociais | Assistente de Marketing / Gestor de Marketing / Director de Marketing | casual | Escrito |
+| Gestão | GES-14 Comércio internacional e Alfândega | tecnico-de-comercio-internacional, despachante-aduaneiro | Técnico de Importação / Despachante ou Técnico / Responsável de Comércio Externo | fato | Escrito |
+| Gestão | GES-15 Economia | economista, analista-de-estudos-economicos | Economista Júnior / Economista / Economista-chefe | fato | Escrito |
+| Gestão | GES-16 Gestão de projetos | gestor-de-projectos, coordenador-de-projectos, planeador-de-projectos, gestor-de-programas-e-portfolio | Assistente ou Planeador Júnior / Gestor de Projeto / Gestor de Programa ou PMO | fato | Escrito |
 | Direito | DIR-01 Advocacia e Consultoria jurídica | advogado, jurista | Advogado estagiário ou Jurista Júnior / Advogado ou Jurista / Sócio ou Director Jurídico | fato | Por escrever |
 | Direito | DIR-02 Magistratura | juiz, procurador | Auditor de justiça (INEJ) / Juiz ou Procurador / Juiz ou Procurador de instância superior | fato | Por escrever |
 | Direito | DIR-03 Registos e Notariado | conservador-dos-registos, notario | Adjunto / Conservador ou Notário / Conservador ou Notário de 1.ª classe | fato | Por escrever |
