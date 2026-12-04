@@ -28,5 +28,12 @@ export const MATH_ENGINEERING: Subject = {
       url: 'https://openstax.org/details/books/college-algebra-2e',
       use: 'Ordem dos temas de álgebra e funções; explicações e exercícios escritos de raiz.',
     },
+    {
+      title: 'Algebra and Trigonometry 2e',
+      author: 'OpenStax (Abramson)',
+      license: 'CC BY 4.0',
+      url: 'https://openstax.org/details/books/algebra-and-trigonometry-2e',
+      use: 'Ordem dos temas de trigonometria; explicações e exercícios escritos de raiz.',
+    },
   ],
 }

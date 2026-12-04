@@ -106,6 +106,37 @@ const SUBSCRIPT = '₀₁₂₃₄₅₆₇₈₉'
 export const logOf = (base: number) =>
   base === 10 ? 'log' : `log${[...String(base)].map((digit) => SUBSCRIPT[Number(digit)]).join('')}`
 
+export type Trig = 'sen' | 'cos' | 'tg'
+
+const EXACT: [number, string][] = [
+  [0, '0'],
+  [0.5, '1/2'],
+  [Math.SQRT2 / 2, '√2/2'],
+  [Math.sqrt(3) / 2, '√3/2'],
+  [1, '1'],
+  [Math.sqrt(3) / 3, '√3/3'],
+  [Math.sqrt(3), '√3'],
+]
+
+/** The exact value of sen, cos or tg of an angle in degrees: trig('sen', 150) → "1/2"; tg 90° → "Não existe". */
+export function trig(fn: Trig, degrees: number): string {
+  const angle = (degrees * Math.PI) / 180
+  if (fn === 'tg' && Math.abs(Math.cos(angle)) < 1e-9) return 'Não existe'
+  const value = fn === 'sen' ? Math.sin(angle) : fn === 'cos' ? Math.cos(angle) : Math.tan(angle)
+  const match = EXACT.find(([exact]) => Math.abs(Math.abs(value) - exact) < 1e-9)
+  const size = match?.[1] ?? dec(Math.round(Math.abs(value) * 1e4) / 1e4)
+  return value < -1e-9 ? `−${size}` : size
+}
+
+/** An angle in degrees written in radians: 60 → "π/3", 270 → "3π/2", 180 → "π". */
+export function radians(degrees: number): string {
+  if (degrees === 0) return '0'
+  const divisor = gcd(Math.abs(degrees), 180)
+  const [top, bottom] = [Math.abs(degrees) / divisor, 180 / divisor]
+  const shown = `${top === 1 ? '' : top}π${bottom === 1 ? '' : `/${bottom}`}`
+  return degrees < 0 ? `−${shown}` : shown
+}
+
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
 /** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
