@@ -290,7 +290,24 @@ export const MODULES: PrepModule[] = [
       },
     ],
   },
-  { id: 'm12', title: 'Vetores e matrizes', topics: [] },
+  {
+    id: 'm12',
+    title: 'Vetores e matrizes',
+    topics: [
+      { id: 't89', title: 'Vetores no plano', summary: 'Componentes, soma, norma e colinearidade.' },
+      { id: 't90', title: 'Produto escalar', summary: 'Ângulos, perpendicularidade e trabalho.' },
+      { id: 't91', title: 'Vetores no espaço', summary: 'Três componentes e o produto vetorial.' },
+      { id: 't92', title: 'Sistemas de equações', summary: 'Substituição, eliminação e classificação.' },
+      { id: 't93', title: 'Matrizes', summary: 'Dimensão, soma, escalar e transposta.' },
+      { id: 't94', title: 'Produto de matrizes', summary: 'Linha vezes coluna.' },
+      { id: 't95', title: 'Determinantes', summary: '2 × 2, 3 × 3 e propriedades.' },
+      { id: 't96', title: 'Inversa e regra de Cramer', summary: 'Resolver sistemas com matrizes.' },
+    ],
+    diagnostic: [
+      { prompt: 'Qual é a norma do vetor (3, 4)?', options: ['5', '7', '25'], answer: 0 },
+      { prompt: 'Qual é o determinante de [2 1; 3 4]?', options: ['11', '5', '8'], answer: 1 },
+    ],
+  },
 ]
 
 export const TOPICS = MODULES.flatMap((module) => module.topics)
