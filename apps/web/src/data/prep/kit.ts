@@ -90,6 +90,10 @@ export const STRICT: Record<Op, Op> = { '<': '≤', '≤': '<', '>': '≥', '≥
 /** p(x) by Horner's rule, coefficients highest power first. */
 export const evaluate = (coefs: number[], x: number) => coefs.reduce((total, coef) => total * x + coef, 0)
 
+/** The derivative of a polynomial (highest power first): [1, −3, 2] (x² − 3x + 2) → [2, −3]. */
+export const derive = (coefs: number[]) =>
+  coefs.slice(0, -1).map((coef, at) => coef * (coefs.length - 1 - at))
+
 const RAISED: Record<string, string> = {
   x: 'ˣ',
   t: 'ᵗ',

@@ -1,4 +1,4 @@
-import { dec, factor, lim, poly } from '../kit'
+import { dec, evaluate, factor, lim, poly } from '../kit'
 import { topic } from './topic'
 
 // Topic 65: the idea of a limit and one-sided limits. Theme from OpenStax Precalculus 2e (CC BY 4.0), section 12.1;
@@ -72,7 +72,7 @@ export default topic({
     },
     (c) => {
       const [coefs, a] = [[c.int(1, 3), c.int(-5, 5), c.int(-9, 9), c.int(-9, 9)], c.int(-3, 3)]
-      const value = coefs.reduce((total, coef) => total * a + coef, 0)
+      const value = evaluate(coefs, a)
       return c.num(
         `Quanto é ${lim(dec(a), `(${poly(coefs)})`)}?`,
         value,
