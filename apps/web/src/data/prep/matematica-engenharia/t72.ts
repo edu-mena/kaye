@@ -1,4 +1,4 @@
-import { dec, poly, sup } from '../kit'
+import { dec, evaluate, poly, sup } from '../kit'
 import { topic } from './topic'
 
 // Topic 72: the intermediate value theorem (Bolzano) and the bisection method. Written from scratch by Kayé; standard
@@ -6,9 +6,6 @@ import { topic } from './topic'
 
 /** "]2, 3[". */
 const open = (a: number, b: number) => `]${dec(a)}, ${dec(b)}[`
-
-/** Value of a polynomial (highest power first). */
-const at = (coefs: number[], x: number) => coefs.reduce((total, coef) => total * x + coef, 0)
 
 export default topic({
   id: 't72',
@@ -63,7 +60,7 @@ export default topic({
   exercises: [
     (c) => {
       const [coefs, a] = [[1, 0, c.int(-3, 3), c.int(-9, 9)], c.int(-3, 2)]
-      const [fa, fb] = [at(coefs, a), at(coefs, a + 1)]
+      const [fa, fb] = [evaluate(coefs, a), evaluate(coefs, a + 1)]
       const sure = fa * fb < 0
       return c.ask(
         `f(x) = ${poly(coefs)}. O teorema de Bolzano garante um zero em ${open(a, a + 1)}?`,
@@ -85,9 +82,9 @@ export default topic({
     (c) => {
       const coefs = [1, 0, 1, -c.int(2, 40)]
       let low = 0
-      while (at(coefs, low + 1) < 0) low += 1
+      while (evaluate(coefs, low + 1) < 0) low += 1
       const mid = low + 0.5
-      const fm = at(coefs, mid)
+      const fm = evaluate(coefs, mid)
       const right = fm > 0 ? `]${dec(low)}; ${dec(mid)}[` : `]${dec(mid)}; ${dec(low + 1)}[`
       return c.ask(
         `f(x) = ${poly(coefs)} tem um zero em ${open(low, low + 1)}. Um passo de bisseção: f(${dec(mid)}) = ${dec(fm)}. Em que intervalo fica o zero?`,
@@ -148,7 +145,7 @@ export default topic({
     },
     (c) => {
       const [coefs, a] = [[1, 0, -c.int(3, 9), c.int(-5, 5)], c.int(-4, 3)]
-      const values = [a, a + 1, a + 2].map((x) => at(coefs, x))
+      const values = [a, a + 1, a + 2].map((x) => evaluate(coefs, x))
       const changes = values.slice(1).filter((value, i) => value * values[i] < 0).length
       return c.num(
         `f(x) = ${poly(coefs)}: f(${dec(a)}) = ${dec(values[0])}, f(${dec(a + 1)}) = ${dec(values[1])}, f(${dec(a + 2)}) = ${dec(values[2])}. Em quantos dos intervalos ${open(a, a + 1)} e ${open(a + 1, a + 2)} garante Bolzano um zero?`,

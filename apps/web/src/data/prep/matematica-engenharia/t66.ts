@@ -1,4 +1,4 @@
-import { dec, factor, lim, poly, raise, sup } from '../kit'
+import { dec, evaluate, factor, lim, poly, raise, sup } from '../kit'
 import { topic } from './topic'
 
 // Topic 66: the limit laws. Theme from OpenStax Precalculus 2e (CC BY 4.0), section 12.2; written from scratch.
@@ -90,7 +90,7 @@ export default topic({
         [c.int(1, 2) * c.pick([1, -1] as const), c.int(-4, 4), c.int(-6, 6), c.int(-9, 9)],
         c.int(-3, 3),
       ]
-      const value = coefs.reduce((total, coef) => total * a + coef, 0)
+      const value = evaluate(coefs, a)
       return c.num(
         `Quanto é ${lim(dec(a), `(${poly(coefs)})`)}?`,
         value,

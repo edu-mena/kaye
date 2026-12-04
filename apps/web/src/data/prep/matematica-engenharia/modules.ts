@@ -242,7 +242,28 @@ export const MODULES: PrepModule[] = [
       { prompt: 'Quanto é lim (x → +∞) (3x + 1)/(x − 2)?', options: ['+∞', '3', '0'], answer: 1 },
     ],
   },
-  { id: 'm10', title: 'Derivadas', topics: [] },
+  {
+    id: 'm10',
+    title: 'Derivadas',
+    topics: [
+      { id: 't73', title: 'Taxa de variação', summary: 'Média, instantânea e o declive da tangente.' },
+      {
+        id: 't74',
+        title: 'A derivada pela definição',
+        summary: 'O limite que define f′ e quando não existe.',
+      },
+      { id: 't75', title: 'Regras de derivação', summary: 'Potências, somas e as derivadas a saber de cor.' },
+      { id: 't76', title: 'Produto e quociente', summary: 'Derivar um fator de cada vez.' },
+      { id: 't77', title: 'Regra da cadeia', summary: 'Funções compostas: de fora vezes de dentro.' },
+      { id: 't78', title: 'Reta tangente', summary: 'Equação da tangente e aproximação linear.' },
+      { id: 't79', title: 'Monotonia e extremos', summary: 'Crescimento, máximos, mínimos e inflexão.' },
+      { id: 't80', title: 'Aplicações das derivadas', summary: 'Velocidade, aceleração e otimização.' },
+    ],
+    diagnostic: [
+      { prompt: 'Qual é a derivada de x³?', options: ['3x²', 'x²', '3x³'], answer: 0 },
+      { prompt: 'Se f(x) = x², quanto é f′(3)?', options: ['9', '6', '3'], answer: 1 },
+    ],
+  },
   { id: 'm11', title: 'Combinatória e probabilidades', topics: [] },
   { id: 'm12', title: 'Vetores e matrizes', topics: [] },
 ]
