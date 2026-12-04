@@ -60,7 +60,7 @@ class NewsSummaryTest extends TestCase
         $this->assertIsArray($body);
         $this->assertCount(3, $body);
         $this->assertSame(
-            ['A Unitel exerce o direito de preferência no BFA. Isto obriga a empresa a lançar uma oferta pública de aquisição.', 'A operação vale 12 mil milhões de kwanzas.', 'O prazo termina a 15 de Dezembro.'],
+            ['Isto obriga a empresa a lançar uma oferta pública de aquisição.', 'A operação vale 12 mil milhões de kwanzas.', 'O prazo termina a 15 de Dezembro.'],
             $body,
         );
     }
@@ -86,7 +86,30 @@ class NewsSummaryTest extends TestCase
         );
 
         $this->assertNotNull($excerpt);
-        $this->assertSame(['Abertas 200 vagas para jovens em Luanda.', 'Há 10 vagas em Benguela.', 'Há 20 vagas no Huambo.'], $excerpt['body']);
+        $this->assertSame(['Há 10 vagas em Benguela.', 'Há 20 vagas no Huambo.'], $excerpt['body']);
+    }
+
+    public function test_the_body_goes_on_from_the_summary_and_the_agency_line_is_dropped(): void
+    {
+        $excerpt = NewsSummariser::excerpt('Luanda, 20 Nov (Lusa) – O INEFOP abre 300 vagas de formação. As aulas começam em Janeiro.');
+
+        $this->assertNotNull($excerpt);
+        $this->assertSame('O INEFOP abre 300 vagas de formação.', $excerpt['summary']);
+        $this->assertSame(['As aulas começam em Janeiro.'], $excerpt['body']);
+    }
+
+    public function test_a_summary_cut_short_is_given_whole_in_the_body_and_a_lone_sentence_is_not_lost(): void
+    {
+        $opening = str_repeat('O Ministério anuncia um programa de formação muito longo ', 5).'para jovens.';
+
+        $cut = NewsSummariser::excerpt($opening);
+        $alone = NewsSummariser::excerpt('A Sonangol abre um concurso para estagiários.');
+
+        $this->assertNotNull($cut);
+        $this->assertStringEndsWith('…', $cut['summary']);
+        $this->assertSame([$opening], $cut['body']);
+        $this->assertNotNull($alone);
+        $this->assertSame(['A Sonangol abre um concurso para estagiários.'], $alone['body']);
     }
 
     public function test_a_bad_answer_a_refusal_or_a_dead_page_keep_the_old_summary_and_count_the_attempt(): void

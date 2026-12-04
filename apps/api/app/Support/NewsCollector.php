@@ -16,6 +16,7 @@ use Throwable;
  * NewsClassifier finds relevant, no duplicates (by link and by title), a source that fails does not stop the others.
  *
  * @phpstan-import-type Entry from NewsFeed
+ * @phpstan-import-type Links from NewsClassifier
  */
 final class NewsCollector
 {
@@ -132,9 +133,10 @@ final class NewsCollector
     private function store(array $entry, string $sourceName): bool
     {
         $day = Carbon::parse($entry['date']);
-        if ($day->isAfter(now()->addDay()) || $day->isBefore(now()->subDays(self::MAX_AGE_DAYS))) {
+        if ($day->isAfter(now()->addDay()) || $day->isBefore(now()->subDays(self::MAX_AGE_DAYS)) || self::isExcluded($entry['url'])) {
             return false;
         }
+        $entry['url'] = self::cleanUrl($entry['url']);
         $urlHash = hash('sha256', self::normaliseUrl($entry['url']));
         $titleHash = hash('sha256', trim((string) preg_replace('/[^a-z0-9]+/', ' ', NewsClassifier::normalise($entry['title']))));
         if (News::withTrashed()->where('url_hash', $urlHash)->orWhere('title_hash', $titleHash)->exists()) {
@@ -149,7 +151,7 @@ final class NewsCollector
             'slug' => Str::limit(Str::slug($entry['title']), 150, '').'-'.substr($urlHash, 0, 8),
             'status' => ContentStatus::Published,
             'date' => $day->toDateString(),
-            'kind' => $links['companies'] !== [] ? 'empresas' : ($links['topic'] ? 'cursos' : 'analise'),
+            'kind' => self::kind($links),
             'title' => ['pt' => $entry['title']],
             'summary' => ['pt' => self::summary($entry['lead'], $sourceName)],
             'image' => $entry['image'] === null ? null : [
@@ -162,13 +164,105 @@ final class NewsCollector
             'url_hash' => $urlHash,
             'title_hash' => $titleHash,
         ]);
+        self::link($news, $links);
+        PublicContent::flush();
+
+        return true;
+    }
+
+    /**
+     * Applies today's rules to the pieces already collected: the ones that would not enter now (a source that left
+     * config/news.php, paid content or opinion, nothing about Kayé's subjects) are deleted, and so never come back;
+     * the others get their links, kind and link recomputed. Only reports unless `$apply`. Pieces written by hand
+     * (without `url_hash`) are never touched.
+     *
+     * @return array{removed: list<string>, updated: int}
+     */
+    public function tidy(bool $apply): array
+    {
+        $sources = [];
+        foreach (Config::array('news.sources') as $source) {
+            if (is_array($source) && is_string($source['name'] ?? null)) {
+                $sources[] = $source['name'];
+            }
+        }
+        $removed = [];
+        $updated = 0;
+        foreach (News::query()->whereNotNull('url_hash')->orderBy('id')->get() as $news) {
+            $title = $news->getTranslation('title', 'pt', false);
+            $title = is_string($title) ? $title : '';
+            $url = is_string($news->source_url) ? $news->source_url : '';
+            $label = is_array($news->source) && is_string($news->source['label'] ?? null) ? $news->source['label'] : '';
+            // A sitemap gives only the title; an RSS lead was kept as the summary until the page was read.
+            $summary = $news->getTranslation('summary', 'pt', false);
+            $lead = $news->body === null && is_string($summary) ? $summary : '';
+            $links = in_array($label, $sources, true) && ! self::isExcluded($url) ? $this->classifier->classify($title, $lead) : null;
+            if ($links === null) {
+                $removed[] = $title;
+                if ($apply) {
+                    $news->delete();
+                }
+
+                continue;
+            }
+            $clean = self::cleanUrl($url);
+            $news->fill(['kind' => self::kind($links), 'source_url' => $clean, 'source' => ['label' => $label, 'url' => $clean]]);
+            $changed = $news->isDirty() || self::linksDiffer($news, $links);
+            if ($changed) {
+                $updated++;
+            }
+            if ($apply && $changed) {
+                $news->save();
+                self::link($news, $links);
+            }
+        }
+        if ($apply && ($removed !== [] || $updated > 0)) {
+            PublicContent::flush();
+        }
+
+        return ['removed' => $removed, 'updated' => $updated];
+    }
+
+    /**
+     * @param  Links  $links
+     */
+    private static function kind(array $links): string
+    {
+        return $links['companies'] !== [] ? 'empresas' : ($links['topic'] ? 'cursos' : 'analise');
+    }
+
+    /**
+     * @param  Links  $links
+     */
+    private static function link(News $news, array $links): void
+    {
         $news->areas()->sync($links['areas']);
         $news->companies()->sync($links['companies']);
         $news->institutions()->sync($links['institutions']);
         $news->careers()->sync($links['careers']);
-        PublicContent::flush();
+    }
 
-        return true;
+    /**
+     * @param  Links  $links
+     */
+    private static function linksDiffer(News $news, array $links): bool
+    {
+        $now = [
+            'areas' => $news->areas()->pluck('areas.id')->all(),
+            'companies' => $news->companies()->pluck('companies.id')->all(),
+            'institutions' => $news->institutions()->pluck('institutions.id')->all(),
+            'careers' => $news->careers()->pluck('careers.id')->all(),
+        ];
+        foreach ($now as $relation => $ids) {
+            $wanted = $links[$relation];
+            sort($ids);
+            sort($wanted);
+            if ($ids !== $wanted) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -184,6 +278,24 @@ final class NewsCollector
         $sentence = is_array($first) ? $first[0] : $lead;
 
         return Str::limit($sentence, 200, '…', preserveWords: true);
+    }
+
+    /**
+     * Paid content and opinion are not news (`news.excluded_paths`).
+     */
+    public static function isExcluded(string $url): bool
+    {
+        $path = (string) preg_replace('#/+#', '/', parse_url($url, PHP_URL_PATH) ?: '/');
+
+        return Str::contains($path, array_values(array_filter(Config::array('news.excluded_paths'), is_string(...))));
+    }
+
+    /**
+     * The link without the doubled slashes some feeds give (`expansao.co.ao//angola/...`).
+     */
+    public static function cleanUrl(string $url): string
+    {
+        return (string) preg_replace('#(?<!:)/{2,}#', '/', $url);
     }
 
     /**
