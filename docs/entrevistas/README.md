@@ -95,14 +95,14 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | Gestão | GES-14 Comércio internacional e Alfândega | tecnico-de-comercio-internacional, despachante-aduaneiro | Técnico de Importação / Despachante ou Técnico / Responsável de Comércio Externo | fato | Escrito |
 | Gestão | GES-15 Economia | economista, analista-de-estudos-economicos | Economista Júnior / Economista / Economista-chefe | fato | Escrito |
 | Gestão | GES-16 Gestão de projetos | gestor-de-projectos, coordenador-de-projectos, planeador-de-projectos, gestor-de-programas-e-portfolio | Assistente ou Planeador Júnior / Gestor de Projeto / Gestor de Programa ou PMO | fato | Escrito |
-| Direito | DIR-01 Advocacia e Consultoria jurídica | advogado, jurista | Advogado estagiário ou Jurista Júnior / Advogado ou Jurista / Sócio ou Director Jurídico | fato | Por escrever |
-| Direito | DIR-02 Magistratura | juiz, procurador | Auditor de justiça (INEJ) / Juiz ou Procurador / Juiz ou Procurador de instância superior | fato | Por escrever |
-| Direito | DIR-03 Registos e Notariado | conservador-dos-registos, notario | Adjunto / Conservador ou Notário / Conservador ou Notário de 1.ª classe | fato | Por escrever |
-| Direito | DIR-04 Oficial de justiça | oficial-de-justica | Oficial de diligências / Escrivão / Escrivão de direito ou Secretário judicial | fato | Por escrever |
-| Direito | DIR-05 Mediação de conflitos | mediador-de-conflitos | Mediador estagiário / Mediador / Coordenador de Centro de Mediação | fato | Por escrever |
-| Público | PUB-01 Administração pública | tecnico-superior-de-administracao-publica, tecnico-de-contratacao-publica | Técnico Superior de 3.ª / Técnico Superior de 1.ª / Chefe de Departamento | fato | Por escrever |
-| Público | PUB-02 Relações internacionais | diplomata, tecnico-de-cooperacao-internacional, analista-politico | Adido ou Técnico Júnior / Secretário de Embaixada ou Técnico / Conselheiro ou Coordenador | fato | Por escrever |
-| Público | PUB-03 Polícia e Investigação criminal | investigador-criminal, oficial-de-policia, perito-criminalista | Subinspector ou Agente / Inspector ou Oficial / Superintendente ou Chefe de Brigada | farda | Por escrever |
+| [Direito](direito-e-publico.md) | DIR-01 Advocacia e Consultoria jurídica | advogado, jurista | Advogado estagiário ou Jurista Júnior / Advogado ou Jurista / Sócio ou Director Jurídico | fato | Escrito |
+| Direito | DIR-02 Magistratura | juiz, procurador | Auditor de justiça (INEJ) / Juiz ou Procurador / Juiz ou Procurador de instância superior | fato | Escrito |
+| Direito | DIR-03 Registos e Notariado | conservador-dos-registos, notario | Adjunto / Conservador ou Notário / Conservador ou Notário de 1.ª classe | fato | Escrito |
+| Direito | DIR-04 Oficial de justiça | oficial-de-justica | Oficial de diligências / Escrivão / Escrivão de direito ou Secretário judicial | fato | Escrito |
+| Direito | DIR-05 Mediação de conflitos | mediador-de-conflitos | Mediador estagiário / Mediador / Coordenador de Centro de Mediação | fato | Escrito |
+| [Público](direito-e-publico.md) | PUB-01 Administração pública | tecnico-superior-de-administracao-publica, tecnico-de-contratacao-publica | Técnico Superior de 3.ª / Técnico Superior de 1.ª / Chefe de Departamento | fato | Escrito |
+| Público | PUB-02 Relações internacionais | diplomata, tecnico-de-cooperacao-internacional, analista-politico | Adido ou Técnico Júnior / Secretário de Embaixada ou Técnico / Conselheiro ou Coordenador | fato | Escrito |
+| Público | PUB-03 Polícia e Investigação criminal | investigador-criminal, oficial-de-policia, perito-criminalista | Subinspector ou Agente / Inspector ou Oficial / Superintendente ou Chefe de Brigada | farda | Escrito |
 | Ciências sociais | SOC-02 Intervenção social | assistente-social, tecnico-de-salvaguardas-sociais | Técnico Social Júnior / Assistente Social ou Técnico de Salvaguardas / Coordenador Social | casual | Por escrever |
 | Ciências sociais | SOC-03 Investigação social | sociologo, antropologo, demografo, investigador-em-ciencias-sociais | Assistente de Investigação / Investigador / Investigador Principal | casual | Por escrever |
 | Humanidades | HUM-01 Património e Arquivos | historiador, arquivista, tecnico-de-patrimonio-cultural | Técnico de Arquivo ou Património / Técnico Superior / Director de Arquivo ou Museu | casual | Por escrever |
