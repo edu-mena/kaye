@@ -1,0 +1,1 @@
+import{o as e}from"./kit-MB6yNRgi.js";import{n as t}from"./modules-CUWvXKgM.js";var n=`OpenStax, College Physics 2e (CC BY 4.0) só como tema; pergunta escrita de raiz pelo Kayé, números gerados`,r=r=>e(r,t,n);export{r as t};

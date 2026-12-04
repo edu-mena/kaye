@@ -1,0 +1,1 @@
+var e=e=>Math.sin(e*Math.PI/180),t=e=>Math.cos(e*Math.PI/180),n=e=>Math.round(e*10)/10,r=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]];export{n as i,t as n,e as r,r as t};
