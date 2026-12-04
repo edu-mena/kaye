@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { GuideHints } from '../../components/GuideHints'
 import { Icon } from '../../components/icons'
 import { BarList } from '../../components/ui/BarList'
 import { Button } from '../../components/ui/Button'
@@ -16,6 +17,7 @@ import {
   addScores,
   bankOf,
   buildExamSession,
+  examHints,
   type ExamItem,
   type ExamMode,
   examOverall,
@@ -32,6 +34,7 @@ import {
   topicsToReview,
 } from '../../domain/accessExams'
 import { admissionsFor } from '../../domain/admissions'
+import { questionPoints } from '../../domain/hints'
 import { useFocus } from '../../lib/focusMode'
 import { usePlus } from '../../lib/plan'
 import { useUrlFilters } from '../../lib/useUrlFilters'
@@ -46,7 +49,7 @@ type Session = {
   items: ExamItem[]
   startedAt: number
 }
-type Finished = Session & { picks: (number | null)[]; topics: TopicScores; timedOut: boolean }
+type Finished = Session & { picks: (number | null)[]; topics: TopicScores; points: number; timedOut: boolean }
 type Start = (subject: ExamSubject, mode: ExamMode, topic?: ExamTopic) => void
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const
@@ -127,7 +130,7 @@ export default function AccessExamsPage() {
     window.scrollTo({ top: 0 })
   }
 
-  const finish = (picks: (number | null)[], timedOut: boolean) => {
+  const finish = (picks: (number | null)[], timedOut: boolean, points: number) => {
     if (!session) return
     const topics = scoreByTopic(
       session.items.map((item, index) => ({ topic: item.topic, correct: picks[index] === item.answer })),
@@ -138,9 +141,10 @@ export default function AccessExamsPage() {
       subject: session.subject,
       mode: session.mode,
       topics,
+      points,
     })
     plus.spendTrial('training')
-    setFinished({ ...session, picks, topics, timedOut })
+    setFinished({ ...session, picks, topics, points, timedOut })
     setSession(null)
     window.scrollTo({ top: 0 })
   }
@@ -350,7 +354,8 @@ function SubjectCard({
 
 type RunnerProps = {
   session: Session
-  onFinish: (picks: (number | null)[], timedOut: boolean) => void
+  /** `points`: the training's personal points, fewer with each hint (ADR 0033). */
+  onFinish: (picks: (number | null)[], timedOut: boolean, points: number) => void
   onQuit: () => void
 }
 
@@ -359,16 +364,24 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
   const [picks, setPicks] = useState<(number | null)[]>([])
   /** Practice only: the option chosen for the question on screen, while its correction shows. */
   const [chosen, setChosen] = useState<number | null>(null)
+  const [hintsUsed, setHintsUsed] = useState(0)
+  /** Practice: the points of the questions already answered. */
+  const [earned, setEarned] = useState(0)
   const [now, setNow] = useState(session.startedAt)
   const { items, mode, subject } = session
   const item = items[picks.length]
   const timed = mode === 'simulation'
   const leftAt = (at: number) => SIMULATION_SECONDS - (at - session.startedAt) / 1000
+  /** The simulation has no hints: each right answer is worth the full points. */
+  const simulationPoints = (list: (number | null)[]) =>
+    list.reduce<number>((sum, pick, index) => sum + questionPoints(pick === items[index].answer, 0), 0)
 
   // Each tick checks the time, so running out of time is handled where time passes.
   const onTick = useEffectEvent((at: number) => {
     // Out of time: what was not answered counts as wrong.
-    if (leftAt(at) <= 0) onFinish([...picks, ...Array<null>(items.length - picks.length).fill(null)], true)
+    if (leftAt(at) > 0) return
+    const all = [...picks, ...Array<null>(items.length - picks.length).fill(null)]
+    onFinish(all, true, simulationPoints(all))
   })
 
   useEffect(() => {
@@ -383,11 +396,15 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
 
   if (!item) return null
 
+  const points = chosen === null ? 0 : questionPoints(chosen === item.answer, hintsUsed)
   const advance = (pick: number) => {
     const next = [...picks, pick]
-    if (next.length === items.length) return onFinish(next, false)
+    const total = timed ? simulationPoints(next) : earned + points
+    if (next.length === items.length) return onFinish(next, false, total)
     setPicks(next)
+    setEarned(total)
     setChosen(null)
+    setHintsUsed(0)
   }
   const choose = (index: number) => (timed ? advance(index) : setChosen(index))
   const progress = t('accessExams.progressLabel', { current: picks.length + 1, total: items.length })
@@ -447,10 +464,19 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
                 ? t('accessExams.right')
                 : t('accessExams.wrong', { answer: item.options[item.answer] })}
             </p>
-            <p className="mt-2 text-sm font-light text-copy">{item.explanation}</p>
           </output>
         )}
       </div>
+      {/* Practice only: the simulation is like the exam, without help. The explanation is the solution. */}
+      {!timed && (
+        <GuideHints
+          hints={examHints(item)}
+          hintsLang="pt"
+          used={hintsUsed}
+          onUse={() => setHintsUsed((used) => used + 1)}
+          outcome={chosen === null ? null : { correct: chosen === item.answer, points }}
+        />
+      )}
       <div className="mt-6 flex flex-wrap gap-3">
         {chosen !== null && (
           <Button onClick={() => advance(chosen)}>
@@ -493,7 +519,7 @@ function Result({ finished, onStart, onBack }: ResultProps) {
             total: items.length,
             value: asPercent(examOverall(topics)),
           })}{' '}
-          {finished.timedOut && t('accessExams.timeUp')}
+          {t('guide.earned', { count: finished.points })} {finished.timedOut && t('accessExams.timeUp')}
         </p>
         <BarList
           label={t('accessExams.byTopic')}

@@ -56,11 +56,20 @@ export type HistoryEvent = {
   ref?: string
 }
 
-/** One finished psychotechnical session: only the scores, never the answers. */
-export type PsychotechResult = { at: string; mode: Mode; level: Level; scores: Scores }
+/**
+ * One finished psychotechnical session: only the scores, never the answers. `points` is the training's personal
+ * points, fewer with each hint (ADR 0033); sessions from before the hints have none.
+ */
+export type PsychotechResult = { at: string; mode: Mode; level: Level; scores: Scores; points?: number }
 
-/** One access-exam session (Exames de acesso): only the grades per topic, never the answers. */
-export type AccessExamResult = { at: string; subject: ExamSubject; mode: ExamMode; topics: TopicScores }
+/** One access-exam session (Exames de acesso): only the grades per topic, never the answers; `points` as above. */
+export type AccessExamResult = {
+  at: string
+  subject: ExamSubject
+  mode: ExamMode
+  topics: TopicScores
+  points?: number
+}
 
 /** One interview sent for review: only when and which area; the answers live with the Kayé team. */
 /** `id` is what the server gave back: with it the person reads the mentor's review (older entries have none). */

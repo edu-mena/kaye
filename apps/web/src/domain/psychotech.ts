@@ -32,8 +32,12 @@ export type Statement = { q: Quantifier; a: string; b: string }
 
 type Base<S extends Skill, O> = { skill: S; level: Level; options: O[]; answer: number }
 
+/** The rule behind a number series: the hints explain it. */
+export type NumberRule =
+  'arithmetic' | 'geometric' | 'growingStep' | 'alternateOps' | 'fibonacci' | 'squares' | 'interleaved'
+
 export type Question =
-  | (Base<'numerical', string> & { kind: 'series'; terms: string[] })
+  | (Base<'numerical', string> & { kind: 'series'; rule: NumberRule; terms: string[] })
   | (Base<'logical', string> & { kind: 'series'; terms: string[] })
   | (Base<'logical', Statement> & { kind: 'syllogism'; premises: Statement[] })
   | (Base<'abstract', Figure> & { kind: 'matrix'; cells: (Figure | null)[] })
@@ -91,17 +95,17 @@ function choices<T>(random: Random, correct: T, candidates: T[], key: (item: T) 
 
 // ---------- Numerical: number series ----------
 
-function numberSeries(random: Random, level: Level): number[] {
+function numberSeries(random: Random, level: Level): { rule: NumberRule; terms: number[] } {
   if (level === 'easy') {
     const start = int(random, 1, 30)
     const step = int(random, 2, 9)
-    return Array.from({ length: 6 }, (_, i) => start + i * step)
+    return { rule: 'arithmetic', terms: Array.from({ length: 6 }, (_, i) => start + i * step) }
   }
   if (level === 'medium') {
     if (random() < 0.5) {
       const start = int(random, 1, 5)
       const ratio = int(random, 2, 3)
-      return Array.from({ length: 6 }, (_, i) => start * ratio ** i)
+      return { rule: 'geometric', terms: Array.from({ length: 6 }, (_, i) => start * ratio ** i) }
     }
     // The differences grow by the same amount each time.
     const terms = [int(random, 1, 10)]
@@ -111,16 +115,19 @@ function numberSeries(random: Random, level: Level): number[] {
       terms.push(terms[terms.length - 1] + step)
       step += growth
     }
-    return terms
+    return { rule: 'growingStep', terms }
   }
   const kind = int(random, 0, 3)
   if (kind === 3) {
     // Two series woven together: the odd places grow by one step, the even places by another.
     const [first, second] = [int(random, 1, 9), int(random, 20, 40)]
     const [up, down] = [int(random, 2, 5), int(random, 2, 6)]
-    return Array.from({ length: 6 }, (_, i) =>
-      i % 2 === 0 ? first + (i / 2) * up : second - ((i - 1) / 2) * down,
-    )
+    return {
+      rule: 'interleaved',
+      terms: Array.from({ length: 6 }, (_, i) =>
+        i % 2 === 0 ? first + (i / 2) * up : second - ((i - 1) / 2) * down,
+      ),
+    }
   }
   if (kind === 0) {
     // Two operations, one after the other: ×2, +k, ×2, +k…
@@ -130,22 +137,22 @@ function numberSeries(random: Random, level: Level): number[] {
       const last = terms[terms.length - 1]
       terms.push(terms.length % 2 === 1 ? last * 2 : last + add)
     }
-    return terms
+    return { rule: 'alternateOps', terms }
   }
   if (kind === 1) {
     // Each term is the sum of the two before it.
     const terms = [int(random, 1, 5), int(random, 2, 7)]
     while (terms.length < 6) terms.push(terms[terms.length - 1] + terms[terms.length - 2])
-    return terms
+    return { rule: 'fibonacci', terms }
   }
   // Squares plus a constant.
   const offset = int(random, -3, 5)
   const first = int(random, 1, 4)
-  return Array.from({ length: 6 }, (_, i) => (first + i) ** 2 + offset)
+  return { rule: 'squares', terms: Array.from({ length: 6 }, (_, i) => (first + i) ** 2 + offset) }
 }
 
 function numerical(random: Random, level: Level): Question {
-  const terms = numberSeries(random, level)
+  const { rule, terms } = numberSeries(random, level)
   const correct = terms[5]
   const lastStep = Math.abs(terms[5] - terms[4]) || 1
   const deltas = shuffle(random, [1, -1, 2, -2, lastStep, -lastStep, 10, -10, 3, -3])
@@ -154,7 +161,15 @@ function numerical(random: Random, level: Level): Question {
     String(correct),
     deltas.map((delta) => String(correct + delta)),
   )
-  return { skill: 'numerical', level, kind: 'series', terms: terms.slice(0, 5).map(String), options, answer }
+  return {
+    skill: 'numerical',
+    level,
+    kind: 'series',
+    rule,
+    terms: terms.slice(0, 5).map(String),
+    options,
+    answer,
+  }
 }
 
 // ---------- Logical: letter series and syllogisms ----------

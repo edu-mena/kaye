@@ -2885,6 +2885,128 @@ export const fr: Messages = {
       'Un trapèze a des bases de {{top}} cm et {{bottom}} cm et une hauteur de {{height}} cm. Quelle est son aire ?',
     math_twoDraws:
       'Un sac contient {{red}} boules rouges et {{blue}} bleues. On en tire deux, l’une après l’autre, sans remise. Quelle est la probabilité que les deux soient rouges ?',
+    next: 'Suivante',
+    finish: 'Voir le résultat',
+    hint_numberClue: 'Écris en dessous la différence entre chaque nombre et le précédent.',
+    hint_number_arithmetic: 'La différence est toujours la même : on ajoute toujours le même nombre.',
+    hint_number_geometric: 'Les nombres grandissent vite : on multiplie toujours par le même nombre.',
+    hint_number_growingStep:
+      'Les différences ne sont pas égales, mais elles augmentent toujours de la même façon : regarde la différence des différences.',
+    hint_number_alternateOps:
+      'Deux opérations alternent : multiplier par 2, puis ajouter toujours le même nombre.',
+    hint_number_fibonacci: 'Chaque nombre est la somme des deux précédents.',
+    hint_number_squares:
+      'Compare chaque nombre aux carrés 1, 4, 9, 16, 25, 36… : la différence est toujours la même.',
+    hint_number_interleaved:
+      'Deux séries sont mélangées : l’une aux places 1, 3 et 5, l’autre aux places 2, 4 et 6.',
+    hint_solveAdd: 'Fais le calcul : {{a}} + {{b}} = {{answer}}.',
+    hint_solveTimes: 'Fais le calcul : {{a}} × {{b}} = {{answer}}.',
+    hint_solveMinus: 'Fais le calcul : {{a}} − {{b}} = {{answer}}.',
+    hint_solveSquare: 'Fais le calcul : {{n}}²{{offset}} = {{answer}}.',
+    hint_letterClue:
+      'Remplace chaque lettre par sa place dans l’alphabet (A = 1, B = 2, C = 3…) et traite-les comme des nombres.',
+    hint_letterStep: 'On avance toujours du même nombre de lettres.',
+    hint_letterAlternate: 'Deux sauts alternent : un plus court et un plus long.',
+    hint_letterGrowing: 'Chaque saut fait une lettre de plus que le précédent.',
+    hint_solveLetter: 'Après {{last}}, avance de {{step}} : {{answer}}. Après Z, on revient à A.',
+    hint_syllogismClue:
+      'Oublie le sens des mots : dessine un cercle par groupe et regarde comment ils se placent.',
+    hint_syllogismChain:
+      'Les {{a}} sont dans les {{b}}, et les {{b}} dans les {{c}} : les {{a}} sont donc aussi dans les {{c}}.',
+    hint_syllogismApart:
+      'Les {{a}} et les {{b}} ne se touchent pas. Tous les {{c}} sont dans les {{a}}, donc ils ne touchent pas non plus les {{b}}.',
+    hint_syllogismSome:
+      'Certains {{c}} sont dans les {{a}}, et tous les {{a}} sont dans les {{b}} : ces {{c}} sont aussi dans les {{b}}.',
+    hint_solveStatement: 'La conclusion qui est vraie à coup sûr : « {{statement}} »',
+    hint_matrixClue: 'Regarde une chose à la fois : la forme, la quantité, et si elle est pleine ou vide.',
+    hint_matrixRows:
+      'Sur chaque ligne la forme reste la même ; dans chaque colonne la quantité reste la même.',
+    hint_matrixShift:
+      'Chaque forme apparaît une fois par ligne, la quantité suit la colonne, et plein ou vide suit la ligne.',
+    hint_matrixAll:
+      'Chaque forme et chaque quantité n’apparaît qu’une fois par ligne ; plein et vide alternent comme sur un damier.',
+    hint_solveFigure: 'Il manque : {{figure}}.',
+    hint_solveMath: 'En faisant les calculs : {{answer}}.',
+    hint_analogyClue: 'Dis en une phrase courte ce qui relie « {{a}} » à « {{b}} ».',
+    hint_analogyMethod:
+      'Reprends la même phrase en commençant par « {{c}} » et essaie chaque option à la fin.',
+    hint_solveAnalogy: '« {{a}} » est à « {{b}} » ce que « {{c}} » est à « {{answer}} ».',
+    hint_synonymClue: 'Mets « {{word}} » dans une phrase courte, à toi.',
+    hint_synonymMethod:
+      'Remplace « {{word}} » par chaque option : garde celle qui ne change pas le sens. Attention aux contraires.',
+    hint_solveSynonym: '« {{word}} » veut dire la même chose que « {{answer}} ».',
+    hint_oddClue: 'Parcours la grille ligne par ligne, toujours dans le même sens, sans sauter.',
+    hint_oddMethod: 'Cherche un « {{odd}} » au milieu des « {{common}} ».',
+    hint_solveOdd: 'Il est à la ligne {{row}}, colonne {{column}}.',
+    hint_mathClue_rectArea: 'L’aire est l’espace que la figure couvre à l’intérieur.',
+    hint_mathMethod_rectArea: 'Aire du rectangle = longueur × largeur = {{w}} × {{h}}.',
+    hint_mathClue_rectPerimeter: 'Le périmètre est la mesure du tour : on additionne tous les côtés.',
+    hint_mathMethod_rectPerimeter: 'Périmètre = 2 × (longueur + largeur) = 2 × ({{w}} + {{h}}).',
+    hint_mathClue_percentOf: '{{percent}} % veut dire {{percent}} sur 100.',
+    hint_mathMethod_percentOf: 'Divise {{total}} par 100 et multiplie par {{percent}}.',
+    hint_mathClue_ruleOfThree: 'Commence par trouver le prix d’un cahier.',
+    hint_mathMethod_ruleOfThree: 'Un cahier coûte {{cost}} ÷ {{a}} ; puis multiplie par {{b}}.',
+    hint_mathClue_triangleAngle: 'Les trois angles d’un triangle font toujours 180° au total.',
+    hint_mathMethod_triangleAngle: '180° − {{a}}° − {{b}}°.',
+    hint_mathClue_average: 'La moyenne est la somme de toutes les valeurs divisée par leur nombre.',
+    hint_mathMethod_average: 'Additionne {{values}} et divise par 5.',
+    hint_mathClue_pythagoras: 'Dans un triangle rectangle, utilise le théorème de Pythagore.',
+    hint_mathMethod_pythagoras: 'Hypoténuse² = {{a}}² + {{b}}² ; puis prends la racine carrée.',
+    hint_mathClue_polygonAngles: 'Un polygone à n côtés se découpe en (n − 2) triangles, chacun de 180°.',
+    hint_mathMethod_polygonAngles: '({{sides}} − 2) × 180° = {{less}} × 180°.',
+    hint_mathClue_discount: 'Avec {{percent}} % de remise, on paie {{pay}} % du prix.',
+    hint_mathMethod_discount: '{{price}} × {{pay}} ÷ 100.',
+    hint_mathClue_speed: 'Convertis les minutes en heures : 60 minutes font 1 heure.',
+    hint_mathMethod_speed: 'Distance = vitesse × temps = {{speed}} × {{minutes}} ÷ 60.',
+    hint_mathClue_cubeVolume: 'Le volume d’un cube est l’arête multipliée trois fois par elle-même.',
+    hint_mathMethod_cubeVolume: '{{edge}} × {{edge}} × {{edge}}.',
+    hint_mathClue_marbles: 'Probabilité = cas favorables ÷ cas possibles.',
+    hint_mathMethod_marbles:
+      'Il y a {{red}} rouges sur {{total}} billes : {{red}}/{{total}}, simplifié si possible.',
+    hint_mathClue_squareFromPerimeter: 'Un carré a 4 côtés égaux : commence par trouver le côté.',
+    hint_mathMethod_squareFromPerimeter: 'Côté = {{perimeter}} ÷ 4 = {{side}} ; aire = {{side}} × {{side}}.',
+    hint_mathClue_lShape: 'Calcule l’aire du rectangle entier et enlève celle du coin qui manque.',
+    hint_mathMethod_lShape: '{{w}} × {{h}} − {{cw}} × {{ch}}.',
+    hint_mathClue_diagonal: 'La diagonale coupe le rectangle en deux triangles rectangles.',
+    hint_mathMethod_diagonal: 'Diagonale² = {{w}}² + {{h}}² ; puis prends la racine carrée.',
+    hint_mathClue_successivePercent:
+      'Monter puis descendre du même pourcentage ne ramène pas au prix de départ.',
+    hint_mathMethod_successivePercent:
+      'D’abord +{{percent}} % sur 1000 Kz ; puis −{{percent}} % sur le nouveau prix, pas sur 1000.',
+    hint_mathClue_similar:
+      'Dans des triangles semblables, tous les côtés grandissent dans la même proportion.',
+    hint_mathMethod_similar:
+      'Le côté de {{a}} m est devenu {{big}} m : il a été multiplié par {{k}}. Multiplie {{b}} par {{k}}.',
+    hint_mathClue_arrangements: 'L’ordre compte : être président n’est pas la même chose qu’être secrétaire.',
+    hint_mathMethod_arrangements:
+      '{{people}} choix pour président et, pour chacun, {{less}} pour secrétaire : {{people}} × {{less}}.',
+    hint_mathClue_workTogether: 'Pense à la part du travail que chacun fait en un jour.',
+    hint_mathMethod_workTogether:
+      'En un jour ils font 1/{{x}} + 1/{{y}} du travail ; les jours sont l’inverse de cette somme.',
+    hint_mathClue_trapezoid: 'Un trapèze a l’aire d’un rectangle qui aurait la moyenne de ses deux bases.',
+    hint_mathMethod_trapezoid: '({{top}} + {{bottom}}) × {{height}} ÷ 2.',
+    hint_mathClue_twoDraws:
+      'Sans remise, au deuxième tirage le sac a une boule de moins, et une rouge de moins.',
+    hint_mathMethod_twoDraws: '{{red}}/{{total}} au premier × {{redLess}}/{{less}} au second.',
+  },
+  guide: {
+    ready:
+      'Essaie d’abord sans aide. Si tu en as besoin, il y a trois indices ; chacun coûte une partie des points de cette question.',
+    level_clue: 'Piste',
+    level_method: 'Méthode',
+    level_solution: 'Résolution',
+    ask_clue: 'Demander une piste',
+    ask_method: 'Voir la méthode',
+    ask_solution: 'Voir la résolution',
+    cost: '−{{percent}} % des points',
+    costAll: 'sans points',
+    right_one: 'Bien joué ! Tu gagnes {{count}} point.',
+    right_other: 'Bien joué ! Tu gagnes {{count}} points.',
+    rightNoPoints:
+      'Bien joué. Avec la résolution affichée, celle-ci ne rapporte pas de points, mais la méthode te reste.',
+    wrong: 'Pas cette fois. Lis la résolution au calme : la suivante compte.',
+    earned_one: 'Tu as gagné {{count}} point dans cet entraînement.',
+    earned_other: 'Tu as gagné {{count}} points dans cet entraînement.',
   },
   interviews: {
     briefTitle: 'Avant de commencer',
