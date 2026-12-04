@@ -5,7 +5,7 @@ Este documento define o método de trabalho. Aplica-se a todo o código, seja es
 ## Princípios
 
 1. **Nada entra sem teste.** Cada comportamento novo tem um teste, e cada bug corrigido ganha um teste que o reproduz.
-2. **O CI decide.** Se uma verificação falha, o código não entra no `main`. Não há exceções "só desta vez".
+2. **O CI decide.** Se uma verificação falha, o código não entra no `main`. Não há exceções "só desta vez". Os testes correm só no CI, a fonte de verdade ([ADR 0034](decisoes/0034-ci-e-a-fonte-de-verdade-dos-testes.md)).
 3. **Reutilizar antes de criar.** Antes de escrever, procura o que já existe.
 4. **Segurança e privacidade desde o primeiro commit.** O público inclui menores.
 5. **A documentação muda no mesmo commit que o código.** Alguns documentos são verificados por testes.
@@ -14,7 +14,7 @@ Este documento define o método de trabalho. Aplica-se a todo o código, seja es
 
 - **`main` está sempre pronto a publicar.** Ninguém faz commit direto no `main`.
 - Cada trabalho vive num ramo curto (`tipo/descricao`, por exemplo `feat/login-google`) e entra por um *pull request* (PR).
-- O PR só entra com o CI todo verde. Entra com *squash merge*: um PR fica um commit.
+- O PR só entra com o CI todo verde **no último commit**: se chega um commit novo, espera-se pelo CI outra vez. O deploy corre em cada push para o `main` sem esperar pelo CI. Entra com *squash merge*: um PR fica um commit.
 - **Proteção do `main` no GitHub** (configurar quando o repositório lá estiver):
   - PR obrigatório;
   - todos os jobs do CI obrigatórios;
@@ -47,7 +47,7 @@ Uma tarefa só está pronta quando cumpre **tudo**:
 - [ ] Procurei código existente para reutilizar (ver [Reutilização](#reutilização)).
 - [ ] Há testes para o comportamento e para os casos de erro. Se o fluxo do utilizador mudou, há também um teste E2E.
 - [ ] A cobertura de testes continua em 90% ou mais na API, e na app web não desce do mínimo do `vite.config.ts` (temporariamente abaixo de 90%, [ADR 0020](decisoes/0020-cobertura-do-frontend-temporaria.md)).
-- [ ] As verificações locais passam: `composer` e `npm run check` (ver [Comandos](#comandos)).
+- [ ] Os testes e as outras verificações correm no CI, não localmente ([ADR 0034](decisoes/0034-ci-e-a-fonte-de-verdade-dos-testes.md)); localmente só os hooks de formatação e lint de cada commit.
 - [ ] Os textos novos existem em pt, en e fr.
 - [ ] Segurança:
   - o servidor valida todo o input;
@@ -151,9 +151,9 @@ O Kayé tem de ser rápido num telemóvel modesto com dados caros. Regras:
 
 | O quê | Onde | Comando |
 |---|---|---|
-| Todas as verificações da API | `apps/api` | `vendor/bin/pint --test && vendor/bin/phpstan analyse && php artisan test` |
+| Todas as verificações da API (corre no CI, [ADR 0034](decisoes/0034-ci-e-a-fonte-de-verdade-dos-testes.md)) | `apps/api` | `vendor/bin/pint --test && vendor/bin/phpstan analyse && php artisan test` |
 | Formatar o PHP | `apps/api` | `vendor/bin/pint` |
-| Todas as verificações da app | `apps/web` | `npm run check` |
+| Todas as verificações da app (corre no CI, [ADR 0034](decisoes/0034-ci-e-a-fonte-de-verdade-dos-testes.md)) | `apps/web` | `npm run check` |
 | Formatar a app | `apps/web` | `npm run format` |
 | Testes da app em modo contínuo | `apps/web` | `npm run test:watch` |
 | End-to-end (compilar primeiro) | `apps/web` | `npm run build && npm run e2e` (o servidor local recria a `kaye_test` e corre `kaye:import`: a app lê o catálogo da API) |
