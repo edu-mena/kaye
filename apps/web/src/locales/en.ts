@@ -6,6 +6,7 @@ export const en: Messages = {
   },
   nav: {
     ranking: 'Ranking',
+    prep: 'Preparation',
     plus: 'Kayé Plus',
     mentors: 'Mentors',
     simulations: 'Simulations',
@@ -3971,6 +3972,52 @@ export const en: Messages = {
     modalityCount_one: '{{count}} modality',
     modalityCount_other: '{{count}} modalities',
     weekly: 'Weekly leagues',
+  },
+  prep: {
+    title: 'Preparation',
+    subtitle:
+      'For the entrance exam and recruitment tests: what to study, in what order, one topic at a time.',
+    slogan: 'Get 1% better every day',
+    sloganBody_one:
+      'The daily minimum is a {{count}}-minute round. It already counts as a day done in your streak.',
+    sloganBody_other:
+      'The daily minimum is a {{count}}-minute round. It already counts as a day done in your streak.',
+    track_engenharia: 'Engineering',
+    track_direito: 'Law',
+    'track_economia-gestao': 'Economics and Management',
+    track_trabalho: 'For work',
+    topicsCount_one: '{{count}} topic',
+    topicsCount_other: '{{count}} topics',
+    mastery: 'Mastery: {{value}}%',
+    open: 'Open Preparation',
+    map: 'Subject map',
+    mapBody: "Each module's mastery is the average of the best grades of its topics.",
+    moduleN: 'Module {{n}}',
+    next: 'Next',
+    limitFree: 'On the free version, 1 topic a day in Preparation. With Kayé Plus, no limit.',
+    limitMinor: '1 topic a day in Preparation.',
+    topicReview: 'Topic review',
+    round: '3-minute round',
+    roundStart: "Do today's round",
+    roundDone: "Today's round done",
+    roundIntro_one:
+      '{{count}} exercise from the topics you have studied. Check each one: at the end, the day counts.',
+    roundIntro_other:
+      '{{count}} exercises from the topics you have studied. Check each one: at the end, the day counts.',
+    roundFirst: 'You have not studied any topic yet: the round uses the first one.',
+    roundAnswered: '{{done}} of {{total}} checked',
+    roundTime: 'Time: {{time}}',
+    roundFinish: 'Finish the round',
+    roundFinished: 'Day done. Tomorrow, another 1%.',
+    backToSubject: 'Back to the subject',
+    credits: 'Sources',
+    creditsBody:
+      'Only free sources (CC BY, CC BY-SA, public domain), used as themes; the text and exercises are by Kayé.',
+    testsBody:
+      'An ordered path to the entrance exam: subjects, modules and topics, with your mastery of each.',
+    accessTitle: 'Study in order',
+    accessBody:
+      'Beyond loose questions, Preparation tells you what to study and in what order, one topic at a time.',
   },
   achievement: {
     licao: 'First lesson',

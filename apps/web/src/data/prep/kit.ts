@@ -1,0 +1,88 @@
+import { seeded, type Random } from '../../domain/daily'
+import { choice, numeric } from '../../domain/exercises/build'
+import type { Exercise } from '../../domain/exercises/types'
+import type { TopicMeta } from '../kursos/topicCourse'
+import { topicUnit } from '../kursos/topicUnit'
+import type { Block, ChoiceItem, UnitContent } from '../kursos/types'
+
+// Tools to write a mathematics topic of the Preparação (ADR 0033): every right answer is computed here from the
+// numbers of the day's variant, never written by hand. Angolan notation: decimal comma ("0,75").
+
+type MathCtx = {
+  int: (min: number, max: number) => number
+  pick: <T>(list: readonly T[]) => T
+  /** A choice question; the right option lands in a random place. Repeated wrong options are dropped. */
+  ask: (prompt: string, right: string, wrong: string[], why: string) => Exercise
+  /** A number to type: right within `tolerance` (exact by default). */
+  num: (prompt: string, answer: number, why: string, tolerance?: number) => Exercise
+}
+
+/** 0.75 → "0,75"; -3 → "−3" (the minus sign, not a hyphen). */
+export const dec = (value: number) =>
+  `${value < 0 ? '−' : ''}${String(Math.round(Math.abs(value) * 1e6) / 1e6).replace('.', ',')}`
+
+const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
+
+/** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
+export function frac(numerator: number, denominator: number): string {
+  const sign = numerator * denominator < 0 ? '−' : ''
+  const divisor = gcd(numerator, denominator) || 1
+  const top = Math.abs(numerator / divisor)
+  const bottom = Math.abs(denominator / divisor)
+  return bottom === 1 ? `${sign}${top}` : `${sign}${top}/${bottom}`
+}
+
+const hash = (text: string) => [...text].reduce((value, char) => (value * 33 + char.charCodeAt(0)) >>> 0, 7)
+
+function context(topic: string, n: number, random: Random, source: string): MathCtx {
+  const meta = (key: string, prompt: string) => ({
+    id: `${topic}-${n}-${hash(key).toString(36)}`,
+    topic,
+    source,
+    prompt,
+  })
+  const int = (min: number, max: number) => min + Math.floor(random() * (max - min + 1))
+  return {
+    int,
+    pick: (list) => list[int(0, list.length - 1)] as never,
+    ask: (prompt, right, wrong, why) => {
+      const options = [...new Set(wrong.filter((option) => option !== right))]
+      const answer = int(0, options.length)
+      options.splice(answer, 0, right)
+      return choice({ ...meta(prompt + right, prompt), options, answer, why })
+    },
+    num: (prompt, answer, why, tolerance = 0) => numeric({ ...meta(prompt, prompt), answer, tolerance, why }),
+  }
+}
+
+export type MathTopicSpec = {
+  id: string
+  intro: string[]
+  rule: string
+  /** Worked examples or a table, between the rule and the exercises. */
+  extra: Block[]
+  points: string[]
+  /** Three questions for the topic's review. */
+  quiz: ChoiceItem[]
+  /** 8 or more: the first 5 are in the lesson, all of them in the bank (rounds and training). */
+  exercises: ((c: MathCtx) => Exercise)[]
+}
+
+/** A topic of a mathematics subject: `topics` is the subject's list, `source` the credit of the themes. */
+export function defineMathTopic(spec: MathTopicSpec, topics: TopicMeta[], source: string): UnitContent {
+  const title = topics.find((topic) => topic.id === spec.id)?.title
+  if (!title) throw new Error(`Unknown topic ${spec.id}`)
+  return topicUnit({
+    id: spec.id,
+    title,
+    intro: spec.intro,
+    rule: spec.rule,
+    blocks: spec.extra,
+    points: spec.points,
+    quiz: spec.quiz,
+    bank: spec.exercises.map(
+      (build, at) => (seed: string) =>
+        build(context(spec.id, at + 1, seeded(`${seed}|${spec.id}|${at + 1}`), source)),
+    ),
+  })
+}

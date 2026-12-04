@@ -6,6 +6,7 @@ export const pt = {
   },
   nav: {
     ranking: 'Ranking',
+    prep: 'Preparação',
     plus: 'Kayé Plus',
     mentors: 'Mentores',
     simulations: 'Simulações',
@@ -3974,6 +3975,52 @@ export const pt = {
     modalityCount_one: '{{count}} modalidade',
     modalityCount_other: '{{count}} modalidades',
     weekly: 'Ligas semanais',
+  },
+  prep: {
+    title: 'Preparação',
+    subtitle:
+      'Para o exame de acesso e os testes de recrutamento: o que estudar, por que ordem, um tópico de cada vez.',
+    slogan: 'Melhora 1% por dia',
+    sloganBody_one:
+      'O mínimo de cada dia é uma ronda de {{count}} minuto. Já conta como dia feito na tua sequência.',
+    sloganBody_other:
+      'O mínimo de cada dia é uma ronda de {{count}} minutos. Já conta como dia feito na tua sequência.',
+    track_engenharia: 'Engenharia',
+    track_direito: 'Direito',
+    'track_economia-gestao': 'Economia e Gestão',
+    track_trabalho: 'Para o trabalho',
+    topicsCount_one: '{{count}} tópico',
+    topicsCount_other: '{{count}} tópicos',
+    mastery: 'Domínio: {{value}}%',
+    open: 'Abrir a Preparação',
+    map: 'Mapa da cadeira',
+    mapBody: 'O domínio de cada módulo é a média das melhores notas dos seus tópicos.',
+    moduleN: 'Módulo {{n}}',
+    next: 'A seguir',
+    limitFree: 'Na versão grátis, 1 tópico por dia na Preparação. No Kayé Plus, sem limite.',
+    limitMinor: '1 tópico por dia na Preparação.',
+    topicReview: 'Revisão do tópico',
+    round: 'Ronda de 3 minutos',
+    roundStart: 'Fazer a ronda de hoje',
+    roundDone: 'Ronda de hoje feita',
+    roundIntro_one:
+      '{{count}} exercício dos tópicos que já estudaste. Verifica cada um: no fim, o dia conta.',
+    roundIntro_other:
+      '{{count}} exercícios dos tópicos que já estudaste. Verifica cada um: no fim, o dia conta.',
+    roundFirst: 'Ainda não estudaste nenhum tópico: a ronda usa o primeiro.',
+    roundAnswered: '{{done}} de {{total}} verificados',
+    roundTime: 'Tempo: {{time}}',
+    roundFinish: 'Concluir a ronda',
+    roundFinished: 'Dia feito. Amanhã, mais 1%.',
+    backToSubject: 'Voltar à cadeira',
+    credits: 'Fontes',
+    creditsBody:
+      'Só fontes livres (CC BY, CC BY-SA, domínio público), usadas como tema; o texto e os exercícios são do Kayé.',
+    testsBody:
+      'Um caminho com ordem para o exame de acesso: cadeiras, módulos e tópicos, com o teu domínio em cada um.',
+    accessTitle: 'Estudar por ordem',
+    accessBody:
+      'Além das perguntas soltas, a Preparação diz o que estudar e por que ordem, um tópico de cada vez.',
   },
   achievement: {
     licao: 'Primeira lição',

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { GuideHints } from '../../components/GuideHints'
 import { Icon } from '../../components/icons'
 import { BarList } from '../../components/ui/BarList'
-import { Button } from '../../components/ui/Button'
+import { Button, ButtonLink } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { Chip } from '../../components/ui/Chip'
 import { SelectField } from '../../components/ui/Field'
@@ -184,6 +184,17 @@ export default function AccessExamsPage() {
             <Subjects inExam={exam.subjects} onStart={start} />
           </div>
         </PlusGate>
+      )}
+      {!finished && (
+        <Card className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-semibold text-night">{t('prep.accessTitle')}</p>
+            <p className="text-sm text-muted">{t('prep.accessBody')}</p>
+          </div>
+          <ButtonLink to="/preparacao" variant="secondary">
+            {t('prep.open')}
+          </ButtonLink>
+        </Card>
       )}
     </>
   )

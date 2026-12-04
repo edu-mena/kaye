@@ -13,6 +13,7 @@ use App\Models\KursoCompletion;
 use App\Models\LeagueMember;
 use App\Models\MessageDelivery;
 use App\Models\PointEvent;
+use App\Models\PrepCompletion;
 use App\Models\User;
 use App\Models\UserData;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -136,6 +137,12 @@ class Accounts
                 'completedOn' => $done->completed_on->toDateString(),
                 'score' => $done->score,
             ])->all(),
+            'prepCompletions' => PrepCompletion::query()->where('user_id', $user->getKey())->oldest('id')->get()->map(fn (PrepCompletion $done): array => [
+                'subject' => $done->subject,
+                'topic' => $done->topic,
+                'completedOn' => $done->completed_on->toDateString(),
+                'score' => $done->score,
+            ])->all(),
             'groupSessions' => GroupSessionRegistration::query()->where('user_id', $user->getKey())->with('groupSession:id,title,starts_at')->oldest('id')->get()->map(fn (GroupSessionRegistration $registration): array => [
                 'title' => $registration->groupSession->title ?? '',
                 'startsAt' => $registration->groupSession?->starts_at->toIso8601String(),
@@ -192,6 +199,7 @@ class Accounts
             $user->consents()->delete();
             // The anonymous counters of kurso_question_stats stay: they never pointed at the person.
             KursoCompletion::query()->where('user_id', $user->getKey())->delete();
+            PrepCompletion::query()->where('user_id', $user->getKey())->delete();
             // The membership goes; `area_counters` stays, so the pioneer number is never given again.
             AreaMembership::query()->where('user_id', $user->getKey())->delete();
             // The points and answers of the ranking go too (ADR 0033); the pseudonym goes with the row.

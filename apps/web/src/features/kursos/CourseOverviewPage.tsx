@@ -11,6 +11,7 @@ import type { Unit } from '../../data/kursos/types'
 import { courseState, EXAM_SIZE, formatMinutes, nextAttemptAt } from '../../domain/kursos'
 import type { KursoProgress } from '../../state/userStore'
 import { isTopicLocked, percent, resumeStep, stepHref, totalMinutes, useCourse, useTopicGate } from './shared'
+import { Credits } from './Credits'
 import { TestBanner } from './TestBanner'
 
 type UnitStatus = 'done' | 'current' | 'todo' | 'soon'
@@ -229,31 +230,7 @@ export default function CourseOverviewPage() {
         </ol>
       </section>
 
-      <section aria-labelledby="creditos">
-        <h2 id="creditos" className="mb-2 text-lg font-semibold text-night">
-          {t('kursos.credits')}
-        </h2>
-        <p className="mb-3 text-sm text-muted">{t('kursos.creditsBody')}</p>
-        <ul className="space-y-2">
-          {course.credits.map((credit) => (
-            <li key={credit.title} className="rounded-2xl bg-ash-100 px-4 py-3 text-sm">
-              <a
-                href={credit.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-night underline"
-              >
-                {credit.title}
-              </a>
-              <span className="text-muted">
-                {' '}
-                · {credit.author} · {credit.license}
-              </span>
-              <p className="text-ink">{credit.use}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <Credits credits={course.credits} title={t('kursos.credits')} body={t('kursos.creditsBody')} />
     </div>
   )
 }

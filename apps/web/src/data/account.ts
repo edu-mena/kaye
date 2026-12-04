@@ -89,6 +89,17 @@ export const completeKursoTopic = (course: string, topic: string, day: string, s
     ...json({ day, score }),
   })
 
+/** A topic of the Preparação finished on the account (ADR 0033): `topic` is "t01", one a day without Plus. */
+export type PrepDone = { subject: string; topic: string; completedOn: string; score: number | null }
+
+export const getPrepProgress = () => api<{ completions: PrepDone[] }>('/preparacao/progress')
+
+export const completePrepTopic = (subject: string, topic: string, day: string, score: number) =>
+  api<{ completedOn: string }>(`/preparacao/${subject}/topics/${topic}/complete`, {
+    method: 'POST',
+    ...json({ day, score }),
+  })
+
 export const logout = () => api<void>('/auth/logout', { method: 'POST' })
 
 export const deleteAccount = () => api<void>('/me', { method: 'DELETE' })

@@ -3,8 +3,10 @@ import {
   ACCOUNTS,
   deleteAccount,
   completeKursoTopic,
+  completePrepTopic,
   getData,
   getKursoProgress,
+  getPrepProgress,
   getMe,
   giveConsent,
   logout,
@@ -172,6 +174,7 @@ async function connect() {
     if (remote.version !== record.version) apply(remote, me.id)
   }
   await pullKursos()
+  await pullPrep()
 }
 
 /** The topics finished on the account join this device's (the server is the one that counts the days). */
@@ -191,6 +194,25 @@ export async function reportKursoTopic(course: string, topic: string, score?: nu
   if (account.status !== 'signedIn') return
   try {
     await completeKursoTopic(course, topic, todayIso(), score)
+  } catch {
+    // Offline or refused: the next pull brings the account's truth.
+  }
+}
+
+/** The Preparação topics finished on the account join this device's (ADR 0033). */
+async function pullPrep() {
+  try {
+    userActions.mergePrepCompletions((await getPrepProgress()).completions)
+  } catch {
+    // No network: this device's copy stays as it is.
+  }
+}
+
+/** A Preparação topic was finished on this device: the account records it with the local day, like the Kursos. */
+export async function reportPrepTopic(subject: string, topic: string, score: number) {
+  if (account.status !== 'signedIn') return
+  try {
+    await completePrepTopic(subject, topic, todayIso(), score)
   } catch {
     // Offline or refused: the next pull brings the account's truth.
   }
