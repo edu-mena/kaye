@@ -1,5 +1,5 @@
 import type { TopicMeta } from '../kursos/topicCourse'
-import type { CourseIcon, UnitContent } from '../kursos/types'
+import type { ChoiceItem, CourseIcon, UnitContent } from '../kursos/types'
 
 // Preparação para a Universidade e o Trabalho (ADR 0033): tracks > subjects > modules > topics. A topic is a Kurso
 // topic (data/kursos/topicUnit.ts): a lesson of about 5 minutes and a bank of engine exercises. Topic ids run
@@ -7,7 +7,13 @@ import type { CourseIcon, UnitContent } from '../kursos/types'
 
 export type TrackId = 'engenharia' | 'direito' | 'economia-gestao' | 'trabalho'
 
-export type PrepModule = { id: string; title: string; topics: TopicMeta[] }
+export type PrepModule = {
+  id: string
+  title: string
+  topics: TopicMeta[]
+  /** Two questions of this module for the subject's diagnostic (prompt 9), written with the module. */
+  diagnostic?: ChoiceItem[]
+}
 
 type Credit = { title: string; author: string; license: string; url: string; use: string }
 
