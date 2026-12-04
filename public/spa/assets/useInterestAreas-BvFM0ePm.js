@@ -1,1 +1,0 @@
-import{n as e}from"./useInterestFilter-DcFlRLiz.js";function t(){return e().areas}export{t};
