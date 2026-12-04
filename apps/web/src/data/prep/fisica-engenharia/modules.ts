@@ -116,7 +116,37 @@ export const MODULES: PrepModule[] = [
       },
     ],
   },
-  { id: 'm04', title: 'Leis de Newton', topics: [] },
+  {
+    id: 'm04',
+    title: 'Leis de Newton',
+    topics: [
+      {
+        id: 't25',
+        title: 'Forças e a lei da inércia',
+        summary: 'A resultante, a 1.ª lei e a massa como inércia.',
+      },
+      { id: 't26', title: 'A 2.ª lei: F = m a', summary: 'Resultante, aceleração e a cinemática.' },
+      { id: 't27', title: 'Peso e massa', summary: 'P = m g na Terra, na Lua e em Marte.' },
+      { id: 't28', title: 'Ação e reação', summary: 'A 3.ª lei: pares de forças em corpos diferentes.' },
+      { id: 't29', title: 'Reação normal e o elevador', summary: 'N = m g, m(g + a) e m(g − a).' },
+      { id: 't30', title: 'Atrito', summary: 'Estático e cinético, μ N e a travagem.' },
+      { id: 't31', title: 'Plano inclinado', summary: 'm g sen θ, N = m g cos θ e o atrito.' },
+      { id: 't32', title: 'Sistemas de corpos', summary: 'Blocos ligados, a tensão e a máquina de Atwood.' },
+    ],
+    diagnostic: [
+      {
+        prompt: 'Uma resultante de 30 N atua num corpo de 6 kg. Qual é a aceleração?',
+        options: ['5 m/s²', '180 m/s²', '0,2 m/s²'],
+        answer: 0,
+      },
+      {
+        prompt:
+          'Uma caixa de 10 kg escorrega num chão horizontal com μ_c = 0,3. Qual é o atrito? (g = 10 m/s²)',
+        options: ['3 N', '30 N', '100 N'],
+        answer: 1,
+      },
+    ],
+  },
   { id: 'm05', title: 'Trabalho, energia e potência', topics: [] },
   { id: 'm06', title: 'Quantidade de movimento e colisões', topics: [] },
   { id: 'm07', title: 'Rotação, gravitação e equilíbrio', topics: [] },
