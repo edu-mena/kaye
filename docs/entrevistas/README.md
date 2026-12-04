@@ -123,17 +123,17 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | Educação | EDU-03 Gestão escolar e Pedagogia | pedagogo, especialista-de-administracao-da-educacao, director-escolar | Técnico Pedagógico / Pedagogo ou Subdirector / Director Escolar | fato | Escrito |
 | Educação | EDU-04 Ensino superior e Formação | docente-do-ensino-superior, formador-profissional, formador-de-tic, tecnico-de-emprego-e-formacao | Assistente ou Formador Júnior / Docente ou Formador / Professor Associado ou Coordenador de Formação | professor | Escrito |
 | Educação | EDU-05 Desporto | professor-de-educacao-fisica, treinador-desportivo, preparador-fisico | Treinador adjunto ou Professor em início / Treinador ou Preparador / Treinador principal | casual | Escrito |
-| Engenharia | ENG-01 Engenharia civil e Obra | engenheiro-civil, tecnico-de-obras, medidor-orcamentista | Técnico de Obra ou Engenheiro Júnior / Engenheiro de Obra / Director de Obra | obra | Por escrever |
-| Engenharia | ENG-02 Topografia | topografo | Auxiliar de Topografia / Topógrafo / Chefe de Topografia | obra | Por escrever |
-| Engenharia | ENG-03 Ofícios da construção | pedreiro, carpinteiro, serralheiro, canalizador | Ajudante / Oficial de 1.ª / Encarregado ou Mestre | obra | Por escrever |
-| Engenharia | ENG-04 Arquitectura e Urbanismo | arquitecto, urbanista, desenhador-projectista | Desenhador ou Arquitecto estagiário / Arquitecto ou Urbanista / Arquitecto coordenador | criativo | Por escrever |
-| Engenharia | ENG-05 Água e Saneamento | engenheiro-hidraulico, tecnico-de-recursos-hidricos | Técnico de Hidráulica / Engenheiro Hidráulico / Chefe de Projecto de Água | obra | Por escrever |
-| Engenharia | ENG-06 Mecânica e Manutenção industrial | engenheiro-mecanico, engenheiro-de-manutencao, engenheiro-mecatronico | Engenheiro Júnior / Engenheiro de Manutenção / Chefe de Manutenção | obra | Por escrever |
-| Engenharia | ENG-07 Produção industrial | engenheiro-de-producao-industrial | Engenheiro de Produção Júnior / Engenheiro de Produção / Director Fabril | obra | Por escrever |
-| Engenharia | ENG-08 Segurança no trabalho (HSE) | tecnico-de-seguranca-no-trabalho | Técnico HSE / Supervisor HSE / Gestor HSE | obra | Por escrever |
-| Engenharia | ENG-09 Electricidade | engenheiro-electrotecnico, tecnico-electricista | Electricista ou Engenheiro Júnior / Engenheiro ou Electricista de 1.ª / Chefe de Electricidade | obra | Por escrever |
-| Engenharia | ENG-10 Energia solar e renovável | engenheiro-de-energias-renovaveis, tecnico-de-paineis-solares | Instalador Solar / Engenheiro de Renováveis / Gestor de Projectos de Energia | obra | Por escrever |
-| Engenharia | ENG-11 Frio e Climatização | tecnico-de-frio | Ajudante de Frio / Técnico de Frio / Chefe de Equipa AVAC | obra | Por escrever |
+| [Engenharia](engenharia.md) | ENG-01 Engenharia civil e Obra | engenheiro-civil, tecnico-de-obras, medidor-orcamentista | Técnico de Obra ou Engenheiro Júnior / Engenheiro de Obra / Director de Obra | obra | Escrito |
+| Engenharia | ENG-02 Topografia | topografo | Auxiliar de Topografia / Topógrafo / Chefe de Topografia | obra | Escrito |
+| Engenharia | ENG-03 Ofícios da construção | pedreiro, carpinteiro, serralheiro, canalizador | Ajudante / Oficial de 1.ª / Encarregado ou Mestre | obra | Escrito |
+| Engenharia | ENG-04 Arquitectura e Urbanismo | arquitecto, urbanista, desenhador-projectista | Desenhador ou Arquitecto estagiário / Arquitecto ou Urbanista / Arquitecto coordenador | criativo | Escrito |
+| Engenharia | ENG-05 Água e Saneamento | engenheiro-hidraulico, tecnico-de-recursos-hidricos | Técnico de Hidráulica / Engenheiro Hidráulico / Chefe de Projecto de Água | obra | Escrito |
+| Engenharia | ENG-06 Mecânica e Manutenção industrial | engenheiro-mecanico, engenheiro-de-manutencao, engenheiro-mecatronico | Engenheiro Júnior / Engenheiro de Manutenção / Chefe de Manutenção | obra | Escrito |
+| Engenharia | ENG-07 Produção industrial | engenheiro-de-producao-industrial | Engenheiro de Produção Júnior / Engenheiro de Produção / Director Fabril | obra | Escrito |
+| Engenharia | ENG-08 Segurança no trabalho (HSE) | tecnico-de-seguranca-no-trabalho | Técnico HSE / Supervisor HSE / Gestor HSE | obra | Escrito |
+| Engenharia | ENG-09 Electricidade | engenheiro-electrotecnico, tecnico-electricista | Electricista ou Engenheiro Júnior / Engenheiro ou Electricista de 1.ª / Chefe de Electricidade | obra | Escrito |
+| Engenharia | ENG-10 Energia solar e renovável | engenheiro-de-energias-renovaveis, tecnico-de-paineis-solares | Instalador Solar / Engenheiro de Renováveis / Gestor de Projectos de Energia | obra | Escrito |
+| Engenharia | ENG-11 Frio e Climatização | tecnico-de-frio | Ajudante de Frio / Técnico de Frio / Chefe de Equipa AVAC | obra | Escrito |
 | Petróleo e Minas | OIL-01 Reservatório e Perfuração | engenheiro-de-petroleos, engenheiro-de-perfuracao | Graduate Engineer / Engenheiro de Petróleos ou Perfuração / Engenheiro Sénior ou Superintendente | offshore | Por escrever |
 | Petróleo e Minas | OIL-02 Processo, Refinação e Produção | engenheiro-de-processos-de-refinacao, engenheiro-quimico, operador-de-producao-petrolifera | Operador ou Engenheiro de Processo Júnior / Engenheiro de Processo ou Operador Sénior / Supervisor de Produção | offshore | Por escrever |
 | Petróleo e Minas | OIL-03 Minas e Geociências | engenheiro-de-minas, geologo, geofisico, engenheiro-metalurgico | Geólogo ou Engenheiro Júnior / Geólogo ou Engenheiro / Chefe de Mina ou Geólogo-chefe | offshore | Por escrever |
