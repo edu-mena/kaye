@@ -1,0 +1,1 @@
+import{n as e}from"./useInterestFilter-BWen7ik_.js";function t(){return e().areas}export{t};

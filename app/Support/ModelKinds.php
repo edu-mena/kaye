@@ -73,6 +73,7 @@ final class ModelKinds
         Models\LeagueMember::class,
         Models\MessageDelivery::class,
         Models\PointEvent::class,
+        Models\PrepCompletion::class,
         Models\PublicCard::class,
         Models\UserData::class,
         Models\WaitlistEntry::class,

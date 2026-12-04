@@ -45,6 +45,7 @@ use App\Http\Controllers\Api\MentorSessionController;
 use App\Http\Controllers\Api\MentorSimulationController;
 use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\OccupationController;
+use App\Http\Controllers\Api\PrepAccountController;
 use App\Http\Controllers\Api\ProgramController;
 use App\Http\Controllers\Api\PseudonymController;
 use App\Http\Controllers\Api\PublicCardController;
@@ -203,6 +204,9 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
         Route::get('/kursos/progress', [KursoAccountController::class, 'progress']);
         Route::post('/kursos/{course}/topics/{topic}/complete', [KursoAccountController::class, 'complete']);
         Route::get('/kursos/{course}/certificate', [KursoAccountController::class, 'certificate']);
+        // The Preparação (ADR 0033): topics finished, one a day without Plus, apart from the Kursos.
+        Route::get('/preparacao/progress', [PrepAccountController::class, 'progress']);
+        Route::post('/preparacao/{subject}/topics/{topic}/complete', [PrepAccountController::class, 'complete']);
         // The ranking (ADR 0033): only the daily challenge, graded here, gives points.
         Route::put('/me/pseudonym', [PseudonymController::class, 'update'])->middleware('throttle:comments');
         Route::get('/challenges/{modality}', [DailyChallengeController::class, 'show']);
