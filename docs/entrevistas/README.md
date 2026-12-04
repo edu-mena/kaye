@@ -106,13 +106,13 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | Ciências sociais | SOC-02 Intervenção social | assistente-social, tecnico-de-salvaguardas-sociais | Técnico Social Júnior / Assistente Social ou Técnico de Salvaguardas / Coordenador Social | casual | Escrito |
 | Ciências sociais | SOC-03 Investigação social | sociologo, antropologo, demografo, investigador-em-ciencias-sociais | Assistente de Investigação / Investigador / Investigador Principal | casual | Escrito |
 | [Humanidades](ciencias-sociais-e-humanidades.md) | HUM-01 Património e Arquivos | historiador, arquivista, tecnico-de-patrimonio-cultural | Técnico de Arquivo ou Património / Técnico Superior / Director de Arquivo ou Museu | casual | Escrito |
-| Comunicação | COM-01 Jornalismo | jornalista | Jornalista estagiário / Jornalista / Editor ou Chefe de Redacção | casual | Por escrever |
-| Comunicação | COM-02 Comunicação institucional | tecnico-de-relacoes-publicas, assessor-de-comunicacao | Assistente de Comunicação / Assessor ou Técnico de RP / Director de Comunicação | fato | Por escrever |
-| Comunicação | COM-03 Audiovisual | editor-de-video, realizador | Assistente de Realização ou Editor Júnior / Editor ou Realizador / Realizador ou Director de Produção | criativo | Por escrever |
-| Comunicação | COM-04 Línguas | tradutor, interprete, revisor-de-textos, linguista | Tradutor ou Revisor Júnior / Tradutor ou Intérprete / Tradutor ou Intérprete Sénior, Coordenador | casual | Por escrever |
-| Artes | ART-01 Artes performativas | actor, musico | Actor ou Músico em início / Profissional / Director artístico ou musical | criativo | Por escrever |
-| Artes | ART-02 Artes visuais e Gestão cultural | artista-plastico, gestor-cultural, gestor-desportivo | Assistente de Produção / Gestor ou Artista / Director de Centro Cultural, Clube ou Galeria | criativo | Por escrever |
-| Artes | ART-03 Moda e Confecção | designer-de-moda, costureiro | Ajudante de costura ou Designer Júnior / Costureiro ou Designer / Mestre Alfaiate ou Director Criativo | criativo | Por escrever |
+| [Comunicação](comunicacao-e-artes.md) | COM-01 Jornalismo | jornalista | Jornalista estagiário / Jornalista / Editor ou Chefe de Redacção | casual | Escrito |
+| Comunicação | COM-02 Comunicação institucional | tecnico-de-relacoes-publicas, assessor-de-comunicacao | Assistente de Comunicação / Assessor ou Técnico de RP / Director de Comunicação | fato | Escrito |
+| Comunicação | COM-03 Audiovisual | editor-de-video, realizador | Assistente de Realização ou Editor Júnior / Editor ou Realizador / Realizador ou Director de Produção | criativo | Escrito |
+| Comunicação | COM-04 Línguas | tradutor, interprete, revisor-de-textos, linguista | Tradutor ou Revisor Júnior / Tradutor ou Intérprete / Tradutor ou Intérprete Sénior, Coordenador | casual | Escrito |
+| [Artes](comunicacao-e-artes.md) | ART-01 Artes performativas | actor, musico | Actor ou Músico em início / Profissional / Director artístico ou musical | criativo | Escrito |
+| Artes | ART-02 Artes visuais e Gestão cultural | artista-plastico, gestor-cultural, gestor-desportivo | Assistente de Produção / Gestor ou Artista / Director de Centro Cultural, Clube ou Galeria | criativo | Escrito |
+| Artes | ART-03 Moda e Confecção | designer-de-moda, costureiro | Ajudante de costura ou Designer Júnior / Costureiro ou Designer / Mestre Alfaiate ou Director Criativo | criativo | Escrito |
 | Ciências | CIE-01 Ciências da vida e Conservação | biologo, tecnico-de-conservacao-da-natureza | Técnico de Campo / Biólogo / Coordenador de Projecto de Conservação | campo | Por escrever |
 | Ciências | CIE-02 Laboratório: Química e Biotecnologia | quimico, biotecnologo | Técnico de Laboratório / Químico ou Biotecnólogo / Responsável de Laboratório | bata | Por escrever |
 | Ciências | CIE-03 Matemática, Física e Estatística | matematico, fisico, estatistico, investigador-cientifico | Estatístico ou Assistente Júnior / Estatístico ou Investigador / Investigador Principal | casual | Por escrever |
