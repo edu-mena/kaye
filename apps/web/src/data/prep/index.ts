@@ -1,5 +1,6 @@
 import type { TopicMeta } from '../kursos/topicCourse'
 import type { UnitContent } from '../kursos/types'
+import { PHYSICS_ENGINEERING } from './fisica-engenharia'
 import { MATH_ENGINEERING } from './matematica-engenharia'
 import type { PrepModule, Subject, TrackId } from './types'
 
@@ -8,7 +9,7 @@ import type { PrepModule, Subject, TrackId } from './types'
 
 const TRACKS: TrackId[] = ['engenharia', 'direito', 'economia-gestao', 'trabalho']
 
-const SUBJECTS: Subject[] = [MATH_ENGINEERING]
+const SUBJECTS: Subject[] = [MATH_ENGINEERING, PHYSICS_ENGINEERING]
 
 const fileOf = (subject: Subject, topic: string) => subject.files[`./${topic}.ts`]
 
