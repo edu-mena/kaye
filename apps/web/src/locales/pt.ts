@@ -3976,6 +3976,28 @@ export const pt = {
     modalityCount_other: '{{count}} modalidades',
     weekly: 'Ligas semanais',
   },
+  studyHour: {
+    question: 'A que horas estás livre para estudar?',
+    body: 'Avisamos-te a essa hora, por email ou no browser, só se ainda não tiveres estudado nesse dia. Nunca entre as 22h e as 7h.',
+    title: 'Hora de estudo',
+    settingsBody:
+      'Um lembrete por dia, à hora que escolheres, só se ainda não estudaste. Nunca entre as 22h e as 7h.',
+    period: 'Parte do dia',
+    morning: 'Manhã',
+    afternoon: 'Tarde',
+    evening: 'Noite',
+    hour: 'Hora',
+    hourOption: '{{hour}}h',
+    pick: 'Escolhe a hora',
+    save: 'Guardar a hora',
+    off: 'Sem lembrete',
+    later: 'Agora não',
+    current: 'Lembrete às {{hour}}h, se ainda não estudaste.',
+    none: 'Sem lembrete de estudo.',
+    saved: 'Guardado.',
+    failed: 'Não foi possível guardar. Tenta de novo.',
+    consentHint: 'Para o lembrete chegar, liga os avisos por email ou no browser.',
+  },
   prep: {
     title: 'Preparação',
     subtitle:

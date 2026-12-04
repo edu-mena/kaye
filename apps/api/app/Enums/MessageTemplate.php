@@ -15,4 +15,6 @@ enum MessageTemplate: string
     case Session = 'session';
     /** The weekly reminder of "O meu plano", when no step was ticked in a week (sent by the scheduler). */
     case Plan = 'plan';
+    /** The daily study reminder, at the hour the person chose, when they did not study yet (sent by the scheduler). */
+    case Study = 'study';
 }

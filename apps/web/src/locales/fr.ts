@@ -4054,6 +4054,28 @@ export const fr: Messages = {
     modalityCount_other: '{{count}} modalités',
     weekly: 'Ligues hebdomadaires',
   },
+  studyHour: {
+    question: 'À quelle heure es-tu libre pour étudier ?',
+    body: "On te le rappelle à cette heure, par email ou dans le navigateur, seulement si tu n'as pas encore étudié ce jour-là. Jamais entre 22 h et 7 h.",
+    title: "Heure d'étude",
+    settingsBody:
+      "Un rappel par jour, à l'heure que tu choisis, seulement si tu n'as pas encore étudié. Jamais entre 22 h et 7 h.",
+    period: 'Moment de la journée',
+    morning: 'Matin',
+    afternoon: 'Après-midi',
+    evening: 'Soir',
+    hour: 'Heure',
+    hourOption: '{{hour}} h',
+    pick: "Choisis l'heure",
+    save: "Enregistrer l'heure",
+    off: 'Pas de rappel',
+    later: 'Pas maintenant',
+    current: "Rappel à {{hour}} h, si tu n'as pas encore étudié.",
+    none: "Pas de rappel d'étude.",
+    saved: 'Enregistré.',
+    failed: "Impossible d'enregistrer. Réessaie.",
+    consentHint: 'Pour recevoir le rappel, active les avis par email ou dans le navigateur.',
+  },
   prep: {
     title: 'Préparation',
     subtitle:

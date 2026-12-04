@@ -21,6 +21,8 @@ export type Me = {
   birthYear: number | null
   /** The public name in the ranking (ADR 0033): always null for a minor. */
   pseudonym: string | null
+  /** The hour (Angola, 7 to 21) of the daily study reminder (ADR 0033); null: no reminder. */
+  studyHour: number | null
   /** Under 18, or no birth year: no ranking and no pseudonym. */
   minor: boolean
   consents: string[]
@@ -60,6 +62,10 @@ export const giveConsent = (kind: ConsentKind, version: string) =>
   api<unknown>('/me/consents', { method: 'POST', ...json({ kind, version }) })
 
 export const revokeConsent = (kind: ConsentKind) => api<void>(`/me/consents/${kind}`, { method: 'DELETE' })
+
+/** The hour of the daily study reminder (7 to 21, Angola), or null to turn it off; 422 outside those hours. */
+export const putStudyHour = (hour: number | null) =>
+  api<{ studyHour: number | null }>('/me/study-hour', { method: 'PUT', ...json({ hour }) })
 
 /** The public VAPID key for Web Push; null while the server has push off. */
 export const getPushKey = () => api<{ key: string | null }>('/push/key').then((answer) => answer.key)

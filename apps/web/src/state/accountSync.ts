@@ -263,6 +263,11 @@ export function setMyPseudonym(pseudonym: string) {
   if (account.me) setAccount({ ...account, me: { ...account.me, pseudonym } })
 }
 
+/** The server kept the hour of the study reminder: the account shows it without asking again. */
+export function setMyStudyHour(studyHour: number | null) {
+  if (account.me) setAccount({ ...account, me: { ...account.me, studyHour } })
+}
+
 export function getAccount(): AccountState {
   return account
 }
