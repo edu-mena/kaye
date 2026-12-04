@@ -106,6 +106,8 @@ return array(
     'Laravel\\Mcp\\Server\\' => array($vendorDir . '/laravel/mcp/src/Server'),
     'Laravel\\Mcp\\' => array($vendorDir . '/laravel/mcp/src'),
     'Kirschbaum\\PowerJoins\\' => array($vendorDir . '/kirschbaum-development/eloquent-power-joins/src'),
+    'Jose\\Unsecured\\' => array($vendorDir . '/web-token/jwt-unsecured'),
+    'Jose\\Rsa15\\' => array($vendorDir . '/web-token/jwt-rsa15'),
     'Jose\\Component\\' => array($vendorDir . '/web-token/jwt-library'),
     'JmesPath\\' => array($vendorDir . '/mtdowling/jmespath.php/src'),
     'Jean85\\' => array($vendorDir . '/jean85/pretty-package-versions/src'),
