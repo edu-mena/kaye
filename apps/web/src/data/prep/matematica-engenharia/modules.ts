@@ -264,7 +264,32 @@ export const MODULES: PrepModule[] = [
       { prompt: 'Se f(x) = x², quanto é f′(3)?', options: ['9', '6', '3'], answer: 1 },
     ],
   },
-  { id: 'm11', title: 'Combinatória e probabilidades', topics: [] },
+  {
+    id: 'm11',
+    title: 'Combinatória e probabilidades',
+    topics: [
+      { id: 't81', title: 'Princípio da contagem', summary: '«E» multiplica, «ou» soma.' },
+      { id: 't82', title: 'Fatorial e permutações', summary: 'Ordenar todos, com e sem repetições.' },
+      { id: 't83', title: 'Arranjos', summary: 'Escolhas em que a ordem importa.' },
+      { id: 't84', title: 'Combinações', summary: 'Grupos e comissões: a ordem não importa.' },
+      { id: 't85', title: 'Binómio de Newton', summary: 'Triângulo de Pascal e termo geral.' },
+      { id: 't86', title: 'Probabilidade', summary: 'Regra de Laplace e acontecimento contrário.' },
+      { id: 't87', title: 'Reunião e extrações', summary: 'P(A ou B) e probabilidades com combinações.' },
+      { id: 't88', title: 'Probabilidade condicionada', summary: 'P(A | B), árvores e independência.' },
+    ],
+    diagnostic: [
+      {
+        prompt: 'De quantas maneiras se podem ordenar 3 livros numa prateleira?',
+        options: ['6', '3', '9'],
+        answer: 0,
+      },
+      {
+        prompt: 'Lança-se um dado. Qual é a probabilidade de sair um número par?',
+        options: ['1/3', '1/2', '1/6'],
+        answer: 1,
+      },
+    ],
+  },
   { id: 'm12', title: 'Vetores e matrizes', topics: [] },
 ]
 
