@@ -30,6 +30,11 @@ const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 export const sup = (value: number) =>
   `${value < 0 ? '⁻' : ''}${[...String(Math.abs(value))].map((digit) => SUPERSCRIPT[Number(digit)]).join('')}`
 
+const SUBSCRIPT = '₀₁₂₃₄₅₆₇₈₉'
+
+/** A term's place written down: u + sub(12) reads u₁₂. */
+export const sub = (value: number) => [...String(value)].map((digit) => SUBSCRIPT[Number(digit)]).join('')
+
 /** A sum of terms with the signs written properly: [[3, 'x'], [−1, 'y'], [2, '']] → "3x − y + 2". */
 export function terms(list: [coef: number, part: string][]): string {
   const shown = list
@@ -100,11 +105,8 @@ const RAISED: Record<string, string> = {
 export const raise = (text: string) =>
   [...text].map((char) => (/\d/.test(char) ? sup(Number(char)) : (RAISED[char] ?? char))).join('')
 
-const SUBSCRIPT = '₀₁₂₃₄₅₆₇₈₉'
-
 /** The name of a logarithm: 10 → "log", 2 → "log₂". */
-export const logOf = (base: number) =>
-  base === 10 ? 'log' : `log${[...String(base)].map((digit) => SUBSCRIPT[Number(digit)]).join('')}`
+export const logOf = (base: number) => (base === 10 ? 'log' : `log${sub(base)}`)
 
 export type Trig = 'sen' | 'cos' | 'tg'
 
