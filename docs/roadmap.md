@@ -294,7 +294,7 @@ Ranking por ligas semanais com pontos corrigidos no servidor, a figurinha do Kay
 - [ ] Prompt 7: banco maior nos exames de acesso (Matemática, Língua Portuguesa, Física, Química; uma disciplina por sessão). Feito: Matemática (+100, 04/12/2026), Língua Portuguesa (+100, 04/12/2026)
 - [x] Prompt 8: estrutura da Preparação (`/preparacao`, trilhas, cadeiras, limite grátis, ronda de 3 minutos; `prep_completions` na conta). Matemática para Engenharia abre com os tópicos 1 e 2 do módulo 1 (4/12/2026)
 - [ ] Prompt 9: diagnóstico e plano até ao exame
-- [ ] Prompt 10: hora de estudo e lembretes (`kaye:study-reminders`)
+- [x] Prompt 10: hora de estudo e lembretes (`kaye:study-reminders`)
 - [ ] Prompts 11+: Matemática para Engenharia, um módulo por prompt (12 módulos). Feito: módulo 1, tópicos 1 e 2 (no prompt 8)
 
 ## Fase 3 — Monetização

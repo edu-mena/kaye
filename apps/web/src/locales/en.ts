@@ -3973,6 +3973,28 @@ export const en: Messages = {
     modalityCount_other: '{{count}} modalities',
     weekly: 'Weekly leagues',
   },
+  studyHour: {
+    question: 'What time are you free to study?',
+    body: "We'll remind you at that time, by email or in the browser, only if you haven't studied that day yet. Never between 10 pm and 7 am.",
+    title: 'Study time',
+    settingsBody:
+      "One reminder a day, at the time you choose, only if you haven't studied yet. Never between 10 pm and 7 am.",
+    period: 'Part of the day',
+    morning: 'Morning',
+    afternoon: 'Afternoon',
+    evening: 'Evening',
+    hour: 'Time',
+    hourOption: '{{hour}}:00',
+    pick: 'Choose the time',
+    save: 'Save the time',
+    off: 'No reminder',
+    later: 'Not now',
+    current: "Reminder at {{hour}}:00, if you haven't studied yet.",
+    none: 'No study reminder.',
+    saved: 'Saved.',
+    failed: "Couldn't save. Try again.",
+    consentHint: 'For the reminder to arrive, turn on the notices by email or in the browser.',
+  },
   prep: {
     title: 'Preparation',
     subtitle:

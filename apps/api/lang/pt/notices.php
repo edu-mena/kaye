@@ -40,6 +40,22 @@ return [
         'stop' => 'Deixar de receber',
     ],
 
+    'study' => [
+        'heading' => 'É a tua hora de estudo',
+        'lines' => [
+            '1% hoje: 3 minutos chegam',
+            'Um tópico hoje, um passo mais perto do exame',
+            'Pouco e todos os dias vale mais do que muito de uma vez',
+            'A tua hora de estudo chegou: uma ronda curta e está feito',
+            'Hoje ainda conta: 3 minutos de Preparação',
+            'Quem estuda um bocadinho por dia chega mais longe',
+            'O que aprendes hoje fica para o exame',
+        ],
+        'body' => 'Ainda não estudaste hoje. Uma ronda de 3 minutos na Preparação chega para o dia contar.',
+        'action' => 'Estudar agora',
+        'stop_hint' => 'Queres mudar a hora ou deixar de receber? Na app, em Definições ou em Notificações.',
+    ],
+
     'session' => [
         'heading' => 'A tua sessão em grupo',
         'subject_day' => 'Amanhã: :title',

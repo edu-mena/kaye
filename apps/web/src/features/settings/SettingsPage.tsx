@@ -10,6 +10,7 @@ import { useAccount } from '../../state/accountSync'
 import { PseudonymForm } from '../ranking/PseudonymForm'
 import { stagger } from '../../lib/ui'
 import { InterestSettings } from './InterestSettings'
+import { StudyHourSettings } from '../prep/StudyHour'
 import { NoticePreferences } from './NoticePreferences'
 import {
   AccountRow,
@@ -60,6 +61,16 @@ function Row({ title, body, action }: { title: string; body?: string; action: Re
       </div>
       {action}
     </div>
+  )
+}
+
+/** The hour of the daily study reminder (ADR 0033), only with an account. */
+function StudyHourRow() {
+  const { t } = useTranslation()
+  const { status } = useAccount()
+  if (status !== 'signedIn') return null
+  return (
+    <Row title={t('studyHour.title')} body={t('studyHour.settingsBody')} action={<StudyHourSettings />} />
   )
 }
 
@@ -127,6 +138,7 @@ export default function SettingsPage() {
           )}
           <Group id="notifications" icon="bell" title={t('profile.notificationsTitle')} index={4}>
             <NoticePreferences />
+            <StudyHourRow />
           </Group>
           <Group id="about" icon="info" title={t('profile.about')} index={5}>
             {installMethod && (

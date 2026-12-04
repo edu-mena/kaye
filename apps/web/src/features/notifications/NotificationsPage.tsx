@@ -18,6 +18,8 @@ import { userActions, useUser } from '../../state/userStore'
 import { DeadlineRow } from '../deadlines/DeadlineRow'
 import { useDeadlines } from '../../state/useDeadlines'
 import { NewsCard } from '../news/NewsCard'
+import { StudyHourSettings } from '../prep/StudyHour'
+import { useAccount } from '../../state/accountSync'
 
 /**
  * Notificações: what is about the person (docs/arquitetura.md, 7): the next step of their path and the news
@@ -56,6 +58,7 @@ function Inbox({ news }: { news: NewsItem[] }) {
   useEffect(() => userActions.seeNotifications(), [])
 
   const deadlines = useDeadlines()
+  const signedIn = useAccount().status === 'signedIn'
   const soon = deadlines.mine.filter((item) => daysUntil(deadlines.today, item.date) <= SOON_DAYS)
   const { mine, companies, subscribed, subscriptions } = useNewsForMe()
   const about = news.filter((item) => isNotification(item, mine, subscribed(item), companies))
@@ -144,6 +147,11 @@ function Inbox({ news }: { news: NewsItem[] }) {
             <Icon name="chevronRight" className="size-3.5" />
           </Link>
         </Panel>
+        {signedIn && (
+          <Panel id="notifications-study" icon="clock" title={t('studyHour.title')}>
+            <StudyHourSettings />
+          </Panel>
+        )}
         <Panel id="notifications-push" icon="bell" title={t('notifications.pushTitle')} action={<Soon />}>
           <p className="text-xs font-light text-copy">{t('notifications.pushBody')}</p>
         </Panel>

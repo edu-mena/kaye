@@ -12,6 +12,7 @@ import { Credits } from '../kursos/Credits'
 import { percent } from '../kursos/shared'
 import { SloganCard } from './SloganCard'
 import { isPrepLocked, subjectHref, usePrepGate, useSubject } from './shared'
+import { StudyHourQuestion } from './StudyHour'
 
 /** A subject (/preparacao/:cadeira): the map of modules with the mastery of each, and its topics in order. */
 export default function SubjectPage() {
@@ -36,6 +37,7 @@ export default function SubjectPage() {
       <SloganCard
         round={{ to: `${subjectHref(subject)}/ronda`, done: progress.rounds.includes(todayIso()) }}
       />
+      <StudyHourQuestion />
       {gate.limited && (
         <p className="flex items-center gap-2 text-sm text-muted">
           <Icon name="lock" className="size-4 shrink-0" />

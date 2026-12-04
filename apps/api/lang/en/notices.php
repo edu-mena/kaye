@@ -37,6 +37,22 @@ return [
         'stop' => 'Stop receiving it',
     ],
 
+    'study' => [
+        'heading' => 'It is your study time',
+        'lines' => [
+            '1% today: 3 minutes are enough',
+            'One topic today, one step closer to the exam',
+            'A little every day beats a lot at once',
+            'Your study time is here: one short round and it is done',
+            'Today still counts: 3 minutes of Preparation',
+            'A little study each day takes you further',
+            'What you learn today stays for the exam',
+        ],
+        'body' => "You haven't studied today yet. One 3-minute round in Preparation is enough for the day to count.",
+        'action' => 'Study now',
+        'stop_hint' => 'Want to change the time or stop receiving it? In the app, under Settings or Notifications.',
+    ],
+
     'session' => [
         'heading' => 'Your group session',
         'subject_day' => 'Tomorrow: :title',
