@@ -2,6 +2,8 @@
 
 Banco de perguntas do simulador de entrevistas, por **grupo de carreiras** e por **nível**. É a fonte de que sai o código (`apps/web/src/data/demo/interviews*`); primeiro escreve-se e revê-se aqui, depois passa-se para os dados.
 
+**Estado (4/12/2026):** completo. 107 grupos, 3745 perguntas (15 por nível em cada grupo), mais 38 perguntas por especialidade (Medicina clínica, Cirurgia) e por disciplina (Ensino secundário). Ficheiros por área: [Tecnologia](tecnologia.md), [Saúde](saude.md), [Gestão](gestao.md), [Direito e Público](direito-e-publico.md), [Ciências sociais e Humanidades](ciencias-sociais-e-humanidades.md), [Comunicação e Artes](comunicacao-e-artes.md), [Ciências](ciencias.md), [Educação](educacao.md), [Engenharia](engenharia.md), [Petróleo e Minas](petroleo-e-minas.md), [Agro e Ambiente](agro-e-ambiente.md), [Logística](logistica.md), [Hotelaria](hotelaria.md).
+
 ## Regras
 
 - **Grupos.** Carreiras tão parecidas que um recrutador faria as mesmas perguntas ficam no mesmo grupo. Cada carreira está em exactamente um grupo.
@@ -148,7 +150,7 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | Logística | LOG-03 Portos e Marinha mercante | gestor-portuario, oficial-da-marinha-mercante | Praticante ou Técnico de Operações / Oficial ou Técnico de Operações / Comandante ou Chefe de Terminal | farda | Escrito |
 | Logística | LOG-04 Aviação civil | inspector-de-aviacao-civil | Técnico de Aviação / Inspector / Inspector-chefe | farda | Escrito |
 | Logística | LOG-05 Mecânica auto | mecanico-auto | Ajudante de Mecânico / Mecânico / Chefe de Oficina | offshore | Escrito |
-| Hotelaria | HOT-01 Hotelaria e Restauração (gestão e recepção) | gestor-hoteleiro, recepcionista-de-hotel, gestor-de-restauracao | Recepcionista ou Empregado / Chefe de Recepção ou de Sala / Director de Hotel ou Restaurante | fato | Por escrever |
-| Hotelaria | HOT-02 Turismo | tecnico-de-turismo, guia-turistico | Guia ou Agente de Viagens / Técnico de Turismo / Gestor de Agência ou Operador | casual | Por escrever |
-| Hotelaria | HOT-03 Cozinha e Pastelaria | chefe-de-cozinha, cozinheiro, pasteleiro | Ajudante de Cozinha ou Commis / Cozinheiro ou Chefe de Partida / Chefe de Cozinha | cozinha | Por escrever |
-| Hotelaria | HOT-04 Beleza | cabeleireiro, esteticista | Assistente / Cabeleireiro ou Esteticista / Responsável de Salão | criativo | Por escrever |
+| [Hotelaria](hotelaria.md) | HOT-01 Hotelaria e Restauração (gestão e recepção) | gestor-hoteleiro, recepcionista-de-hotel, gestor-de-restauracao | Recepcionista ou Empregado / Chefe de Recepção ou de Sala / Director de Hotel ou Restaurante | fato | Escrito |
+| Hotelaria | HOT-02 Turismo | tecnico-de-turismo, guia-turistico | Guia ou Agente de Viagens / Técnico de Turismo / Gestor de Agência ou Operador | casual | Escrito |
+| Hotelaria | HOT-03 Cozinha e Pastelaria | chefe-de-cozinha, cozinheiro, pasteleiro | Ajudante de Cozinha ou Commis / Cozinheiro ou Chefe de Partida / Chefe de Cozinha | cozinha | Escrito |
+| Hotelaria | HOT-04 Beleza | cabeleireiro, esteticista | Assistente / Cabeleireiro ou Esteticista / Responsável de Salão | criativo | Escrito |
