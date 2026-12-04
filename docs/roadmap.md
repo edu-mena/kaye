@@ -286,7 +286,7 @@ Perguntas de nicho por grupo de carreiras e por nível (Júnior, Pleno, Sénior)
 Ranking por ligas semanais com pontos corrigidos no servidor, a figurinha do Kayé e a Preparação para a Universidade e o Trabalho ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)). Um prompt de cada vez, por ordem, de [prompts-ranking-e-preparacao.md](prompts-ranking-e-preparacao.md).
 
 - [x] Prompt 1: ADR 0033, roadmap e legal.md (4/12/2026)
-- [ ] Prompt 2: servidor, pseudónimo, registo de pontos (`point_events`) e desafio do dia por modalidade
+- [x] Prompt 2: servidor, pseudónimo, registo de pontos (`point_events`) e desafio do dia por modalidade
 - [ ] Prompt 3: servidor, ligas semanais (`kaye:leagues`) e API do ranking
 - [ ] Prompt 4: ecrã do ranking, pseudónimo nas definições e desafio do dia por modalidade
 - [ ] Prompt 5: figurinha do Kayé (`KayeGuide`) e dicas em 3 níveis

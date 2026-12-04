@@ -52,6 +52,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
             'xp' => 'integer',
             'last_login_at' => 'datetime',
             'plus_until' => 'datetime',
+            'pseudonym_changed_at' => 'datetime',
         ];
     }
 

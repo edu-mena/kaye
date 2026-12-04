@@ -14,6 +14,7 @@ use App\Http\Controllers\Api\ConsentController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\CvExampleController;
 use App\Http\Controllers\Api\CvSubmissionController;
+use App\Http\Controllers\Api\DailyChallengeController;
 use App\Http\Controllers\Api\DatasetController;
 use App\Http\Controllers\Api\FeedbackController;
 use App\Http\Controllers\Api\FigureController;
@@ -45,6 +46,7 @@ use App\Http\Controllers\Api\MentorSimulationController;
 use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\OccupationController;
 use App\Http\Controllers\Api\ProgramController;
+use App\Http\Controllers\Api\PseudonymController;
 use App\Http\Controllers\Api\PublicCardController;
 use App\Http\Controllers\Api\PublicMentorPostController;
 use App\Http\Controllers\Api\PushSubscriptionController;
@@ -200,6 +202,10 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
         Route::get('/kursos/progress', [KursoAccountController::class, 'progress']);
         Route::post('/kursos/{course}/topics/{topic}/complete', [KursoAccountController::class, 'complete']);
         Route::get('/kursos/{course}/certificate', [KursoAccountController::class, 'certificate']);
+        // The ranking (ADR 0033): only the daily challenge, graded here, gives points.
+        Route::put('/me/pseudonym', [PseudonymController::class, 'update'])->middleware('throttle:comments');
+        Route::get('/challenges/{modality}', [DailyChallengeController::class, 'show']);
+        Route::post('/challenges/{modality}/answers', [DailyChallengeController::class, 'answer'])->middleware('throttle:comments');
         Route::post('/kursos/{course}/answers', [KursoAccountController::class, 'answer'])->middleware('throttle:kurso-answers');
     });
 });

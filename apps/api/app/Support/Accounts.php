@@ -4,12 +4,14 @@ namespace App\Support;
 
 use App\Http\Resources\MeResource;
 use App\Models\AreaMembership;
+use App\Models\ChallengeAnswer;
 use App\Models\Comment;
 use App\Models\Consent;
 use App\Models\GroupSessionRegistration;
 use App\Models\InstitutionClaim;
 use App\Models\KursoCompletion;
 use App\Models\MessageDelivery;
+use App\Models\PointEvent;
 use App\Models\User;
 use App\Models\UserData;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -73,6 +75,10 @@ class Accounts
         }
         if (is_string($profile->education ?? null)) {
             $user->current_education_level = Str::limit($profile->education, 32, '');
+        }
+        // The pseudonym is public and adults only (ADR 0033): whoever is not known to be an adult loses it.
+        if (! $user->isAdult()) {
+            $user->pseudonym = null;
         }
         $user->save();
 
@@ -145,6 +151,12 @@ class Accounts
                 'level' => $membership->level,
                 'pioneerNumber' => $membership->pioneer_number,
             ])->all(),
+            'points' => PointEvent::query()->where('user_id', $user->getKey())->oldest('id')->get()->map(fn (PointEvent $event): array => [
+                'modality' => $event->modality,
+                'points' => $event->points,
+                'source' => $event->source,
+                'day' => $event->day->toDateString(),
+            ])->all(),
             'comments' => Comment::query()->where('user_id', $user->getKey())->oldest('id')->get()->map(fn (Comment $comment): array => [
                 'on' => $comment->subject_type.':'.$comment->subject_id,
                 'text' => $comment->body,
@@ -175,6 +187,9 @@ class Accounts
             KursoCompletion::query()->where('user_id', $user->getKey())->delete();
             // The membership goes; `area_counters` stays, so the pioneer number is never given again.
             AreaMembership::query()->where('user_id', $user->getKey())->delete();
+            // The points and answers of the ranking go too (ADR 0033); the pseudonym goes with the row.
+            PointEvent::query()->where('user_id', $user->getKey())->delete();
+            ChallengeAnswer::query()->where('user_id', $user->getKey())->delete();
             Comment::query()->where('user_id', $user->getKey())->delete();
             DB::table('comment_reports')->where('user_id', $user->getKey())->delete();
             // A morph relation: no foreign key deletes them by itself.

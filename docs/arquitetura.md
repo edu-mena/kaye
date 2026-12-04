@@ -536,6 +536,9 @@ Estas escritas vieram das funções do Vercel com as mesmas respostas: `{"error"
 | POST | `/me/data/merge` | Primeiro login: o aparelho envia o que tem e o servidor funde (nunca apaga) |
 | GET | `/areas/{area}/community` | `{count}`: o total da comunidade da área, só a partir de 50 pessoas (`null` abaixo); nunca devolve pessoas |
 | GET, PUT | `/me/communities/{area}` | O nível autodeclarado da pessoa e o número de pioneiro (`{level, pioneerNumber}`) |
+| PUT | `/me/pseudonym` | `{pseudonym}`: o nome público no ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)). 403 `adults_only` a menores e a quem não tem ano de nascimento; 422 `forbidden` (palavra proibida) ou `taken`; 409 `too_soon` com `opensOn` antes de passarem 30 dias. Responde `{pseudonym, changesOn}` |
+| GET | `/challenges/{modality}` | O desafio do dia (`psychotech`, `math`, `portuguese`, `general`): `{modality, day, attempted, points, questions}`, as 5 perguntas **sem a resposta certa**. 404 se a modalidade não tiver banco no servidor |
+| POST | `/challenges/{modality}/answers` | `{day, answers}` (um índice de opção por pergunta, ou `null`): o servidor corrige, aplica a repetição, a sequência e o teto diário, e grava os pontos. Responde `{points, capped, results}` (com a resposta certa e a explicação). 409 `already_attempted` na segunda tentativa do dia e `day_over` se o dia em Angola já mudou |
 | GET, POST | `/me/consents` | Ver e dar consentimentos (menores não podem dar os de marketing) |
 | DELETE | `/me/consents/{kind}` | Retirar um consentimento |
 | POST, DELETE | `/me/push-subscriptions` | Ligar e desligar o Web Push neste browser (só com um consentimento push) |

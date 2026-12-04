@@ -49,8 +49,8 @@ Nessa altura, estas promessas passam para a tabela acima:
 
 | Promessa | Como a app a cumpre |
 | --- | --- |
-| Só maiores têm pseudónimo e entram no ranking, que mostra só o pseudónimo e a pontuação | A preencher no prompt 2 (recusa no servidor pelo ano de nascimento) e no prompt 3 (API do ranking) |
-| Apagar a conta apaga o pseudónimo e os pontos | `DELETE /api/v1/me` (a confirmar no prompt 2) |
+| Só maiores têm pseudónimo e entram no ranking, que mostra só o pseudónimo e a pontuação | `PUT /api/v1/me/pseudonym` recusa (403) a menores e a quem não tem ano de nascimento, e o servidor apaga o pseudónimo se o ano passar a dizer que não é maior (`Accounts::syncProfile`; teste `DailyChallengeTest`). A API do ranking chega no prompt 3 |
+| Apagar a conta apaga o pseudónimo e os pontos | `DELETE /api/v1/me` apaga a linha de `users` (com o pseudónimo), `point_events` e `challenge_answers` (`Accounts::delete`); a exportação inclui os pontos |
 
 ## Como mudar os textos
 

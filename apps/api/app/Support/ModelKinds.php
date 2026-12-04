@@ -59,6 +59,7 @@ final class ModelKinds
     /** Rows about one person: `PersonalDataPolicy`, not logged. */
     public const PERSONAL = [
         Models\AreaMembership::class,
+        Models\ChallengeAnswer::class,
         Models\Consent::class,
         Models\CvReview::class,
         Models\CvSubmission::class,
@@ -68,6 +69,7 @@ final class ModelKinds
         Models\InterviewReview::class,
         Models\KursoCompletion::class,
         Models\MessageDelivery::class,
+        Models\PointEvent::class,
         Models\PublicCard::class,
         Models\UserData::class,
         Models\WaitlistEntry::class,
