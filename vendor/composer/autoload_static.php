@@ -936,6 +936,7 @@ class ComposerStaticInitbd9f22aecd8ecd97de84d3b9837765de
         'App\\Console\\Commands\\RequeueFailedMail' => __DIR__ . '/../..' . '/app/Console/Commands/RequeueFailedMail.php',
         'App\\Console\\Commands\\SendMessages' => __DIR__ . '/../..' . '/app/Console/Commands/SendMessages.php',
         'App\\Console\\Commands\\SessionReminders' => __DIR__ . '/../..' . '/app/Console/Commands/SessionReminders.php',
+        'App\\Console\\Commands\\TidyNews' => __DIR__ . '/../..' . '/app/Console/Commands/TidyNews.php',
         'App\\Enums\\AiTaskStatus' => __DIR__ . '/../..' . '/app/Enums/AiTaskStatus.php',
         'App\\Enums\\ConsentKind' => __DIR__ . '/../..' . '/app/Enums/ConsentKind.php',
         'App\\Enums\\ContentStatus' => __DIR__ . '/../..' . '/app/Enums/ContentStatus.php',

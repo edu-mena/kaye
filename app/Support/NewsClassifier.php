@@ -24,6 +24,9 @@ final class NewsClassifier
     /** @var array<int, string>|null */
     private ?array $companies = null;
 
+    /** @var list<int>|null */
+    private ?array $topicNeeded = null;
+
     /** @var array<int, string>|null */
     private ?array $institutions = null;
 
@@ -44,6 +47,10 @@ final class NewsClassifier
 
         $topic = self::mentionsAny($text, Config::array('news.topics'));
         $companies = $this->matching($this->companies(), $text);
+        if (! $topic) {
+            // A ministry, court or hospital named in a crime or politics piece does not make it news about work.
+            $companies = array_values(array_diff($companies, $this->topicNeeded()));
+        }
         $institutions = $this->matching($this->institutions(), $text);
         $careers = [];
         $areas = [];
@@ -125,6 +132,18 @@ final class NewsClassifier
     }
 
     /**
+     * The companies of `news.topic_needed_sectors`.
+     *
+     * @return list<int>
+     */
+    private function topicNeeded(): array
+    {
+        return $this->topicNeeded ??= array_values(Company::query()
+            ->whereIn('sector', array_values(array_filter(Config::array('news.topic_needed_sectors'), is_string(...))))
+            ->get(['id'])->map(fn (Company $company): int => $company->id)->all());
+    }
+
+    /**
      * @return array<int, string>
      */
     private function institutions(): array
@@ -140,10 +159,11 @@ final class NewsClassifier
     {
         if ($this->careers === null) {
             $this->careers = [];
+            $ambiguous = Config::array('news.ambiguous_careers');
             foreach (Career::query()->published()->with('group:id,area_id')->get() as $career) {
                 $translated = $career->getTranslation('name', 'pt', false);
                 $name = is_string($translated) ? self::normalise($translated) : '';
-                if (mb_strlen($name) >= self::MIN_NAME_LENGTH + 2) {
+                if (mb_strlen($name) >= self::MIN_NAME_LENGTH + 2 && ! in_array($name, $ambiguous, true)) {
                     $this->careers[$career->id] = ['name' => $name, 'area' => $career->group?->area_id];
                 }
             }

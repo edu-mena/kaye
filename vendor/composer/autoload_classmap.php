@@ -48,6 +48,7 @@ return array(
     'App\\Console\\Commands\\RequeueFailedMail' => $baseDir . '/app/Console/Commands/RequeueFailedMail.php',
     'App\\Console\\Commands\\SendMessages' => $baseDir . '/app/Console/Commands/SendMessages.php',
     'App\\Console\\Commands\\SessionReminders' => $baseDir . '/app/Console/Commands/SessionReminders.php',
+    'App\\Console\\Commands\\TidyNews' => $baseDir . '/app/Console/Commands/TidyNews.php',
     'App\\Enums\\AiTaskStatus' => $baseDir . '/app/Enums/AiTaskStatus.php',
     'App\\Enums\\ConsentKind' => $baseDir . '/app/Enums/ConsentKind.php',
     'App\\Enums\\ContentStatus' => $baseDir . '/app/Enums/ContentStatus.php',
