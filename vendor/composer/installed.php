@@ -3,7 +3,7 @@
         'name' => 'kaye/api',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '7b0c840be2b1e013798fa8171a96905e1b7fdd69',
+        'reference' => 'ebba3d7d6d68390cb5e0ff34dbcef4e97c76df24',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -568,7 +568,7 @@
         'kaye/api' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '7b0c840be2b1e013798fa8171a96905e1b7fdd69',
+            'reference' => 'ebba3d7d6d68390cb5e0ff34dbcef4e97c76df24',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
