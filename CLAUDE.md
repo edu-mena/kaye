@@ -13,10 +13,9 @@ Eduardo requires a DevOps methodology: **everything is tested and verified**. Fo
 - Work on a short branch, never commit to `main`; Conventional Commits (`feat(api): …`).
 - Before writing code, search for something to reuse (table in `docs/engenharia.md#reutilização`).
 - Every change ships with tests, including failure cases. For a security control, disable it once and confirm a test fails.
-- Run the same gates as CI before saying something is done:
-  - `apps/api`: `vendor/bin/pint --test && vendor/bin/phpstan analyse && php artisan test`
-  - `apps/web`: `npm run check && npm run build && npm run e2e`
-  - root: `npm run duplication`
+- **Tests run only in CI** (ADR 0034, Eduardo's decision). Never run tests, coverage, build or e2e locally; the lefthook pre-commit hooks (format, lint) are the only local checks. Push, open the PR and let CI judge; if it fails, fix it in the same PR.
+  - Merge only when every CI job is green on the PR's last commit; a new commit means waiting for CI again (deploy runs on every push to `main`).
+  - A security control's mutation check is done in CI too: a commit with the control off (CI must go red), then a commit turning it back on.
 - Update the affected doc in the same commit. `DocumentationTest` enforces tables, env vars and ADRs.
 - Never weaken a gate silently (PHPStan max, coverage ≥ 90%, zero lint warnings, ≤ 3% duplication, strict CSP on the app): write an ADR in `docs/decisoes/`. The web app's coverage is below 90% until prompt 10, rising at each step (ADR 0020); new or changed frontend code ships with tests, only content changes are exempt.
 
