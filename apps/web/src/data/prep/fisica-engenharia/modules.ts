@@ -39,7 +39,44 @@ export const MODULES: PrepModule[] = [
       },
     ],
   },
-  { id: 'm02', title: 'Movimento retilíneo', topics: [] },
+  {
+    id: 'm02',
+    title: 'Movimento retilíneo',
+    topics: [
+      {
+        id: 't09',
+        title: 'Posição, deslocamento e velocidade média',
+        summary: 'O referencial, Δx e vₘ = Δx/Δt.',
+      },
+      { id: 't10', title: 'Movimento retilíneo uniforme', summary: 'x = x₀ + v t e o gráfico x(t).' },
+      { id: 't11', title: 'Aceleração', summary: 'a = Δv/Δt, v = v₀ + a t, acelerar e travar.' },
+      {
+        id: 't12',
+        title: 'Equações do movimento acelerado',
+        summary: '½ a t², Torricelli e a distância de travagem.',
+      },
+      { id: 't13', title: 'Gráficos do movimento', summary: 'Inclinação e área nos gráficos x(t) e v(t).' },
+      { id: 't14', title: 'Queda livre', summary: 'v = g t, h = 5t² e a massa que não conta.' },
+      { id: 't15', title: 'Lançamento vertical', summary: 'Subida, altura máxima e tempo de voo.' },
+      {
+        id: 't16',
+        title: 'Encontros e velocidade relativa',
+        summary: 'Cruzar, apanhar e o polícia que arranca.',
+      },
+    ],
+    diagnostic: [
+      {
+        prompt: 'Um carro parte do repouso com aceleração de 2 m/s². Que velocidade tem ao fim de 5 s?',
+        options: ['10 m/s', '2,5 m/s', '25 m/s'],
+        answer: 0,
+      },
+      {
+        prompt: 'Uma pedra é largada do repouso e cai durante 2 s. Que distância cai? (g = 10 m/s²)',
+        options: ['10 m', '20 m', '40 m'],
+        answer: 1,
+      },
+    ],
+  },
   { id: 'm03', title: 'Movimento no plano', topics: [] },
   { id: 'm04', title: 'Leis de Newton', topics: [] },
   { id: 'm05', title: 'Trabalho, energia e potência', topics: [] },
