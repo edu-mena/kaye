@@ -94,3 +94,54 @@ export function graphDiagram(
   }
   return { type: 'diagram', caption, alt, width: WIDTH, height: HEIGHT, shapes }
 }
+
+const [FIELD_WIDTH, FIELD_HEIGHT, PAD] = [260, 190, 30]
+const STEPS = 16
+
+/** The path of a projectile (g = 10 m/s²) launched from `height` with velocity (vx, vy), drawn to scale. */
+export function projectileDiagram(
+  caption: string,
+  alt: string,
+  launch: { height: number; vx: number; vy: number },
+): DiagramBlock {
+  const { height, vx, vy } = launch
+  const flight = (vy + Math.sqrt(vy * vy + 20 * height)) / 10
+  const top = height + Math.max(0, vy) ** 2 / 20
+  const scale = Math.min((FIELD_WIDTH - 2 * PAD) / (vx * flight), (FIELD_HEIGHT - 2 * PAD) / top)
+  const ground = FIELD_HEIGHT - PAD
+  const at = (t: number): [number, number] => [
+    PAD + vx * t * scale,
+    ground - (height + vy * t - 5 * t * t) * scale,
+  ]
+  const path = Array.from({ length: STEPS + 1 }, (_, step) => at((flight * step) / STEPS))
+  const [start, end] = [at(0), at(flight)]
+  const speed = Math.hypot(vx, vy)
+  const tip: [number, number] = [start[0] + (vx / speed) * 44, start[1] - (vy / speed) * 44]
+  const shapes: Shape[] = [
+    { kind: 'line', from: [8, ground], to: [FIELD_WIDTH - 8, ground], tone: 'faint' },
+    { kind: 'path', points: path },
+    { kind: 'line', from: start, to: tip, arrow: true, tone: 'accent' },
+    { kind: 'text', at: [tip[0] + 6, tip[1] - 8], text: 'v₀', tone: 'accent' },
+    { kind: 'line', from: [start[0], ground + 12], to: [end[0], ground + 12], dashed: true, tone: 'faint' },
+    { kind: 'text', at: [(start[0] + end[0]) / 2, ground + 24], text: 'alcance', tone: 'faint' },
+  ]
+  if (height > 0)
+    shapes.push(
+      { kind: 'line', from: start, to: [start[0], ground], dashed: true, tone: 'faint' },
+      { kind: 'text', at: [start[0] - 8, (start[1] + ground) / 2], text: 'h', anchor: 'end', tone: 'faint' },
+    )
+  if (vy > 0) {
+    const peak = at(vy / 10)
+    shapes.push(
+      { kind: 'line', from: [peak[0], ground], to: peak, dashed: true, tone: 'faint' },
+      {
+        kind: 'text',
+        at: [peak[0] + 8, (peak[1] + ground) / 2],
+        text: 'hₘₐₓ',
+        anchor: 'start',
+        tone: 'faint',
+      },
+    )
+  }
+  return { type: 'diagram', caption, alt, width: FIELD_WIDTH, height: FIELD_HEIGHT, shapes }
+}

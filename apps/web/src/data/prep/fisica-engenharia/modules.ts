@@ -77,7 +77,45 @@ export const MODULES: PrepModule[] = [
       },
     ],
   },
-  { id: 'm03', title: 'Movimento no plano', topics: [] },
+  {
+    id: 'm03',
+    title: 'Movimento no plano',
+    topics: [
+      {
+        id: 't17',
+        title: 'Posição e velocidade no plano',
+        summary: 'O vetor deslocamento, vₘ = Δr/Δt e o caminho.',
+      },
+      { id: 't18', title: 'Composição de movimentos', summary: 'O barco no rio, o vento e a chuva.' },
+      { id: 't19', title: 'Lançamento horizontal', summary: 'Queda livre mais MRU: tempo e alcance.' },
+      {
+        id: 't20',
+        title: 'Lançamento oblíquo',
+        summary: 'As componentes de v₀, a altura máxima e o tempo de voo.',
+      },
+      { id: 't21', title: 'Alcance e ângulo', summary: 'v₀² sen 2θ / g, os 45° e os complementares.' },
+      { id: 't22', title: 'Movimento circular uniforme', summary: 'Período, frequência, ω e v = ω r.' },
+      { id: 't23', title: 'Aceleração centrípeta', summary: 'v²/r para o centro e a força que a dá.' },
+      {
+        id: 't24',
+        title: 'Transmissão de movimento',
+        summary: 'Correias, engrenagens, a bicicleta e o mesmo eixo.',
+      },
+    ],
+    diagnostic: [
+      {
+        prompt:
+          'Uma bola sai a 5 m/s, na horizontal, de uma mesa com 5 m de altura. A que distância da mesa cai? (g = 10 m/s²)',
+        options: ['5 m', '1 m', '25 m'],
+        answer: 0,
+      },
+      {
+        prompt: 'Um carro anda a 10 m/s numa rotunda com 20 m de raio. Qual é a aceleração centrípeta?',
+        options: ['2 m/s²', '5 m/s²', '0,5 m/s²'],
+        answer: 1,
+      },
+    ],
+  },
   { id: 'm04', title: 'Leis de Newton', topics: [] },
   { id: 'm05', title: 'Trabalho, energia e potência', topics: [] },
   { id: 'm06', title: 'Quantidade de movimento e colisões', topics: [] },
