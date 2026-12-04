@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon, type IconName } from '../../components/icons'
-import { PATH_LINE } from '../../components/PathMark'
+import { PhotoImg } from '../../components/PhotoImg'
+import { FormulaScene, InterviewScene, PuzzleScene, VocationalScene } from '../../components/StudyScenes'
 import { ButtonLink } from '../../components/ui/Button'
 import { Chip } from '../../components/ui/Chip'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { KURSOS } from '../../data/kursos'
+import type { Photo } from '../../data/types'
 import type { CourseTone } from '../../data/kursos/types'
 import { QUESTION_COUNT, READY_SUBJECTS } from '../../domain/accessExams'
 import { AREA_COUNT, GENERAL_COUNT, INTERVIEWS_PER_DAY } from '../../domain/interviews'
@@ -17,8 +19,15 @@ import { FULL_QUESTIONS, FULL_SECONDS, LEVELS, overall, SKILLS } from '../../dom
 import { useUser } from '../../state/userStore'
 import { useTestProgress } from '../../state/useTestProgress'
 import { percent, TONE_CLASS } from '../kursos/shared'
+import { TEST_PHOTOS } from './testPhotos'
 
-type TestCardProps = {
+/** The bento grid of the page: where each card sits, by its place in the list (see LAYOUT). */
+type Layout = 'hero' | 'card' | 'wide' | 'banner'
+
+/** What the card shows on top: a photo, or a drawn picture where a photo would be vague (StudyScenes). */
+type Visual = { photo: Photo; scene?: never } | { scene: ReactNode; photo?: never }
+
+type TestCardProps = Visual & {
   icon: IconName
   tone: CourseTone
   title: string
@@ -29,77 +38,136 @@ type TestCardProps = {
   action: { to: string; label: string }
   /** The tutorial points at this card (components/Tour.tsx). */
   tour?: string
+  /** The career test, not done yet: "Começa por aqui" above the title. */
   featured?: boolean
 }
 
-/** One test: its icon on a block of colour, what it is, real facts from the code and the next step. */
-function TestCard({ icon, tone, title, body, facts, status, action, tour, featured = false }: TestCardProps) {
+/**
+ * Eight cards on three columns (two on a tablet, one on a phone): the first is the big card, then
+ * five cards with the picture on top, one wide card with the picture at the side and, last, a band
+ * across the page. Each row fills up, so the grid has no holes.
+ */
+const LAYOUT: Layout[] = ['hero', 'card', 'card', 'card', 'card', 'card', 'wide', 'banner']
+
+const ARTICLE: Record<Layout, string> = {
+  hero: 'bg-coal text-white shadow-lift sm:col-span-2 sm:min-h-[24rem] sm:flex-row-reverse',
+  card: 'border border-line bg-surface shadow-card',
+  wide: 'border border-line bg-surface shadow-card lg:col-span-2 lg:flex-row',
+  banner: 'border border-line bg-surface shadow-card sm:col-span-2 sm:flex-row lg:col-span-3',
+}
+
+/** The picture: on top on a phone; in the big card, beside the text from a tablet up. */
+const PHOTO_BOX: Record<Layout, string> = {
+  hero: 'aspect-video sm:aspect-auto sm:w-1/2',
+  card: 'aspect-video',
+  wide: 'aspect-video lg:aspect-auto lg:w-1/2',
+  banner: 'aspect-video sm:aspect-auto sm:w-2/5',
+}
+
+/** Below the photo, the icon sits on its edge; next to the photo (wide and band, on larger screens), above the title. */
+const BADGE: Record<Exclude<Layout, 'hero'>, string> = {
+  card: 'absolute -top-6 left-5 ring-4 ring-surface sm:left-6',
+  wide: 'absolute -top-6 left-5 ring-4 ring-surface sm:left-6 lg:static lg:mb-4',
+  banner: 'absolute -top-6 left-5 ring-4 ring-surface sm:static sm:mb-4',
+}
+
+const CONTENT: Record<Layout, string> = {
+  hero: 'justify-end',
+  card: 'pt-9 sm:pt-9',
+  wide: 'pt-9 sm:pt-9 lg:pt-6',
+  banner: 'pt-9 sm:pt-6',
+}
+
+const SIZES: Record<Layout, string> = {
+  hero: '(min-width: 640px) 66vw, 100vw',
+  card: '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw',
+  wide: '(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw',
+  banner: '(min-width: 640px) 40vw, 100vw',
+}
+
+/**
+ * One test: a photo that says what it is at a glance, its icon on a block of colour, what it is,
+ * real facts from the code and the next step.
+ */
+function TestCard({
+  layout,
+  icon,
+  tone,
+  photo,
+  scene,
+  title,
+  body,
+  facts,
+  status,
+  action,
+  tour,
+  featured = false,
+}: TestCardProps & { layout: Layout }) {
   const { t } = useTranslation()
+  const hero = layout === 'hero'
+  const badge = (
+    <span
+      aria-hidden="true"
+      className={`grid size-12 shrink-0 rotate-[-6deg] place-items-center rounded-2xl ${TONE_CLASS[tone]} ${
+        hero ? '' : BADGE[layout]
+      }`}
+    >
+      <Icon name={icon} className="size-6" />
+    </span>
+  )
+  const image = photo ? (
+    <PhotoImg
+      photo={photo}
+      sizes={SIZES[layout]}
+      className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+    />
+  ) : (
+    scene
+  )
+
   return (
     <article
       data-tour={tour}
-      className={`relative flex h-full flex-col overflow-hidden rounded-card p-5 sm:p-6 ${
-        featured
-          ? 'bg-coal text-white shadow-lift sm:col-span-2'
-          : 'border border-line bg-surface shadow-card'
-      }`}
+      data-layout={layout}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-card ${ARTICLE[layout]}`}
     >
-      {featured && (
-        <svg
-          viewBox="0 0 240 112"
-          fill="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute right-4 bottom-4 hidden w-56 opacity-60 sm:block"
-        >
-          <path d={PATH_LINE} className="stroke-white/15" strokeWidth="10" strokeLinecap="round" />
-          <path
-            d={PATH_LINE}
-            className="stroke-gold"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeDasharray="2 9"
-          />
-          <circle cx="8" cy="104" r="7" className="fill-gold" />
-        </svg>
-      )}
-      <div className="relative flex items-start gap-4">
-        <span
-          aria-hidden="true"
-          className={`grid size-12 shrink-0 rotate-[-6deg] place-items-center rounded-2xl ${TONE_CLASS[tone]}`}
-        >
-          <Icon name={icon} className="size-6" />
-        </span>
-        <div className="min-w-0">
-          {featured && (
-            <p className="mb-1 text-xs font-semibold tracking-wide text-gold uppercase">
-              {t('tests.featured')}
-            </p>
-          )}
-          <h2 className={`text-lg leading-snug font-extrabold ${featured ? 'text-white' : 'text-night'}`}>
-            {title}
-          </h2>
-        </div>
-      </div>
-      <p className={`relative mt-3 text-sm font-light ${featured ? 'max-w-md text-white/80' : 'text-copy'}`}>
-        {body}
-      </p>
-      {facts.length > 0 && (
-        <ul className="relative mt-4 flex flex-wrap gap-1.5">
-          {facts.map((fact) => (
-            <li key={fact}>
-              <Chip tone={featured ? 'onDark' : 'neutral'}>{fact}</Chip>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="relative mt-auto pt-5">
-        {status && (
-          <div className={`mb-4 text-sm ${featured ? 'max-w-sm text-white' : 'text-night'}`}>{status}</div>
+      <div className={`relative shrink-0 overflow-hidden bg-ash-100 ${PHOTO_BOX[layout]}`}>{image}</div>
+      <div className={`relative flex flex-1 flex-col items-start p-5 sm:p-6 ${CONTENT[layout]}`}>
+        {hero ? (
+          <div className="flex items-end gap-4">
+            {badge}
+            <div className="min-w-0">
+              {featured && (
+                <p className="mb-1 text-xs font-semibold tracking-wide text-gold uppercase">
+                  {t('tests.featured')}
+                </p>
+              )}
+              <h2 className="text-xl leading-snug font-extrabold text-white sm:text-2xl">{title}</h2>
+            </div>
+          </div>
+        ) : (
+          <>
+            {badge}
+            <h2 className="text-lg leading-snug font-extrabold text-night">{title}</h2>
+          </>
         )}
-        <ButtonLink to={action.to} variant={featured ? 'onDark' : 'primary'}>
-          {action.label}
-          <Icon name="arrowRight" className="size-4" />
-        </ButtonLink>
+        <p className={`mt-3 text-sm font-light ${hero ? 'text-white/85' : 'text-copy'}`}>{body}</p>
+        {facts.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-1.5">
+            {facts.map((fact) => (
+              <li key={fact}>
+                <Chip tone={hero ? 'onDark' : 'neutral'}>{fact}</Chip>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className={hero ? 'pt-5' : 'mt-auto pt-5'}>
+          {status && <div className={`mb-4 text-sm ${hero ? 'text-white' : 'text-night'}`}>{status}</div>}
+          <ButtonLink to={action.to} variant={hero ? 'onDark' : 'primary'}>
+            {action.label}
+            <Icon name="arrowRight" className="size-4" />
+          </ButtonLink>
+        </div>
       </div>
     </article>
   )
@@ -152,6 +220,7 @@ export default function TestsPage() {
   const vocational: TestCardProps = {
     icon: 'compass',
     tone: 'blue',
+    scene: <VocationalScene />,
     title: t('tests.vocationalTitle'),
     body: t('tests.vocationalBody'),
     facts:
@@ -174,6 +243,7 @@ export default function TestsPage() {
     {
       icon: 'brain',
       tone: 'gold',
+      scene: <PuzzleScene />,
       title: t('tests.psychotechTitle'),
       body: t('tests.psychotechBody'),
       facts: [
@@ -197,6 +267,7 @@ export default function TestsPage() {
     {
       icon: 'pencil',
       tone: 'blue',
+      photo: TEST_PHOTOS.accessExams,
       title: t('tests.accessTitle'),
       body: t('tests.accessBody'),
       facts: [
@@ -215,6 +286,7 @@ export default function TestsPage() {
     {
       icon: 'target',
       tone: 'night',
+      scene: <FormulaScene />,
       title: t('prep.title'),
       body: t('prep.testsBody'),
       facts: [
@@ -226,6 +298,7 @@ export default function TestsPage() {
     {
       icon: 'star',
       tone: 'gold',
+      photo: TEST_PHOTOS.ranking,
       title: t('ranking.title'),
       body: t('ranking.testsBody'),
       facts: [
@@ -238,6 +311,7 @@ export default function TestsPage() {
     {
       icon: 'message',
       tone: 'coral',
+      scene: <InterviewScene />,
       title: t('tests.interviewsTitle'),
       body: t('tests.interviewsBody'),
       facts: [
@@ -252,6 +326,7 @@ export default function TestsPage() {
     {
       icon: 'play',
       tone: 'blue',
+      photo: TEST_PHOTOS.simulations,
       title: t('simulations.title'),
       body: t('simulations.tests'),
       facts: [t('simulations.minutes', { count: 8 })],
@@ -267,6 +342,7 @@ export default function TestsPage() {
     {
       icon: 'award',
       tone: 'success',
+      photo: TEST_PHOTOS.kursosExams,
       title: t('tests.examsTitle'),
       body: t('tests.examsBody'),
       facts: [
@@ -278,7 +354,7 @@ export default function TestsPage() {
       action: { to: '/kursos', label: t('tests.seeKursos') },
     },
   ]
-  // Not done yet: the career test comes first and takes two columns; done, it joins the others.
+  // Not done yet: the career test comes first, in the big photo card; done, it joins the others.
   const cards = vocationalDone
     ? [...others.slice(0, 1), vocational, ...others.slice(1)]
     : [vocational, ...others]
@@ -287,8 +363,8 @@ export default function TestsPage() {
     <>
       <PageHeader compact title={t('nav.tests')} subtitle={t('tests.subtitle')} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map((card) => (
-          <TestCard key={card.title} {...card} />
+        {cards.map((card, index) => (
+          <TestCard key={card.title} layout={LAYOUT[index] ?? 'card'} {...card} />
         ))}
       </div>
     </>

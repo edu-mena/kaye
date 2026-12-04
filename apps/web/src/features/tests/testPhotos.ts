@@ -1,0 +1,48 @@
+import hardwareLarge from '../../assets/careers/tecnico-de-hardware-1600.webp'
+import hardwareThumb from '../../assets/careers/tecnico-de-hardware-400.webp'
+import hardwareSmall from '../../assets/careers/tecnico-de-hardware-800.webp'
+import type { Photo } from '../../data/types'
+
+// One photo per card of the Testes page (/testes), so each card says what it is at a glance.
+// From Wikimedia Commons under free licences, like the career photos (data/demo/images.ts): cropped to 16:10 and
+// saved at 400, 800 and 1600 px as assets/tests/<slug>-<width>.webp. Kept apart from images.ts so this page does
+// not load the whole catalogue of photos. Simulações reuses a career photo: it is a day in a profession.
+// The career test, Psicotécnicos, Preparação and Entrevistas show drawn pictures instead (components/StudyScenes.tsx).
+const FILES = import.meta.glob<string>('../../assets/tests/*.webp', { eager: true, import: 'default' })
+
+function photo(slug: string, alt: string, credit: Photo['credit']): Photo {
+  const thumb = FILES[`../../assets/tests/${slug}-400.webp`]
+  const small = FILES[`../../assets/tests/${slug}-800.webp`]
+  const large = FILES[`../../assets/tests/${slug}-1600.webp`]
+  if (!thumb || !small || !large) throw new Error(`Missing photo: tests/${slug}`)
+  return { thumb, small, large, alt, credit }
+}
+
+export const TEST_PHOTOS = {
+  accessExams: photo('access-exams', 'Estudantes a fazer um exame numa universidade de Lagos', {
+    author: 'Addjimedu',
+    license: 'CC0',
+    url: 'https://commons.wikimedia.org/wiki/File:SIDE_VIEW_OF_STUDENTS_WRITING_EXAMINATION_IN_AUGUSTINE_UNIVERSITY,_ILARA_EPE,_EPE,_LAGOS_STATE.jpg',
+  }),
+  ranking: photo('ranking', 'Vencedora de um concurso escolar no Gana a erguer a taça', {
+    author: 'U.S. Embassy Ghana',
+    license: 'Domínio público',
+    url: 'https://commons.wikimedia.org/wiki/File:2020_Ghana_Spelling_Bee_Grand_Finale_1.jpg',
+  }),
+  simulations: {
+    thumb: hardwareThumb,
+    small: hardwareSmall,
+    large: hardwareLarge,
+    alt: 'Jovens a reparar um computador portátil aberto',
+    credit: {
+      author: 'Kristungati',
+      license: 'CC BY-SA 4.0',
+      url: 'https://commons.wikimedia.org/wiki/File:Computer_Repairing_Lilongwe_Malawi.jpg',
+    },
+  },
+  kursosExams: photo('kursos-exams', 'Finalistas de beca a festejar a formatura', {
+    author: 'Thepresido',
+    license: 'CC BY-SA 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:AUN_Students_in_Graduation_Gowns.jpg',
+  }),
+} satisfies Record<string, Photo>
