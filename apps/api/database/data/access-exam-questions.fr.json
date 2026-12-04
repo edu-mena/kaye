@@ -9334,5 +9334,1925 @@
     "answer": 0,
     "explanation": "«Comprimento» é a medida; «cumprimento» é a saudação ou o ato de cumprir.",
     "position": 337
+  },
+  {
+    "id": "qui-estequiometria-1",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "easy",
+    "text": "Qual é a massa molar da água, H₂O? (H = 1, O = 16)",
+    "options": [
+      "18 g/mol",
+      "17 g/mol",
+      "10 g/mol",
+      "34 g/mol"
+    ],
+    "answer": 0,
+    "explanation": "Somam-se as massas dos átomos: 2 × 1 + 16 = 18 g/mol.",
+    "position": 620
+  },
+  {
+    "id": "qui-estequiometria-10",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "hard",
+    "text": "Na reação 2 H₂ + O₂ → 2 H₂O, quantas moles de água se formam a partir de 4 mol de H₂ (com oxigénio em excesso)?",
+    "options": [
+      "4 mol",
+      "2 mol",
+      "8 mol",
+      "1 mol"
+    ],
+    "answer": 0,
+    "explanation": "A proporção H₂ : H₂O é 2 : 2, ou seja 1 : 1. Com 4 mol de H₂ formam-se 4 mol de água.",
+    "position": 629
+  },
+  {
+    "id": "qui-estequiometria-11",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "hard",
+    "text": "Na reação 2 H₂ + O₂ → 2 H₂O, quantas moles de O₂ são precisas para reagir com 4 mol de H₂?",
+    "options": [
+      "2 mol",
+      "4 mol",
+      "8 mol",
+      "1 mol"
+    ],
+    "answer": 0,
+    "explanation": "A proporção H₂ : O₂ é 2 : 1. Para 4 mol de H₂ é preciso metade: 2 mol de O₂.",
+    "position": 630
+  },
+  {
+    "id": "qui-estequiometria-12",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "hard",
+    "text": "Na reação N₂ + 3 H₂ → 2 NH₃, que massa de amoníaco se forma a partir de 6 mol de H₂ (com azoto em excesso)? (N = 14, H = 1)",
+    "options": [
+      "68 g",
+      "34 g",
+      "102 g",
+      "17 g"
+    ],
+    "answer": 0,
+    "explanation": "A proporção H₂ : NH₃ é 3 : 2, logo 6 mol de H₂ dão 4 mol de NH₃. M(NH₃) = 17 g/mol: 4 × 17 = 68 g.",
+    "position": 631
+  },
+  {
+    "id": "qui-estequiometria-13",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Nas condições PTN (0 °C e 1 atm), uma mole de qualquer gás ocupa cerca de…",
+    "options": [
+      "22,4 L",
+      "1 L",
+      "6,02 L",
+      "100 L"
+    ],
+    "answer": 0,
+    "explanation": "É o volume molar dos gases em PTN: 22,4 L/mol, qualquer que seja o gás.",
+    "position": 632
+  },
+  {
+    "id": "qui-estequiometria-14",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "hard",
+    "text": "Que volume ocupam 2 mol de O₂ nas condições PTN?",
+    "options": [
+      "44,8 L",
+      "22,4 L",
+      "11,2 L",
+      "32 L"
+    ],
+    "answer": 0,
+    "explanation": "V = n × 22,4 = 2 × 22,4 = 44,8 L. 32 é a massa molar do O₂, em gramas.",
+    "position": 633
+  },
+  {
+    "id": "qui-estequiometria-15",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Quantas moléculas há em 2 mol de água?",
+    "options": [
+      "1,2 × 10²⁴",
+      "6,02 × 10²³",
+      "3,01 × 10²³",
+      "36"
+    ],
+    "answer": 0,
+    "explanation": "N = n × Nₐ = 2 × 6,02 × 10²³ ≈ 12 × 10²³ = 1,2 × 10²⁴ moléculas.",
+    "position": 634
+  },
+  {
+    "id": "qui-estequiometria-16",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "hard",
+    "text": "Quantos átomos de hidrogénio há em 1 mol de água, H₂O?",
+    "options": [
+      "1,2 × 10²⁴",
+      "6,02 × 10²³",
+      "3,01 × 10²³",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "Cada molécula tem 2 átomos de H: em 1 mol de água há 2 mol de H, ou seja 2 × 6,02 × 10²³ ≈ 1,2 × 10²⁴ átomos.",
+    "position": 635
+  },
+  {
+    "id": "qui-estequiometria-17",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "hard",
+    "text": "Na reação 2 H₂ + O₂ → 2 H₂O misturam-se 2 mol de H₂ e 2 mol de O₂. Qual é o reagente limitante?",
+    "options": [
+      "O H₂",
+      "O O₂",
+      "A água",
+      "Nenhum, reagem os dois por completo"
+    ],
+    "answer": 0,
+    "explanation": "2 mol de H₂ só precisam de 1 mol de O₂: sobra 1 mol de O₂. O hidrogénio acaba primeiro e limita a reação.",
+    "position": 636
+  },
+  {
+    "id": "qui-estequiometria-18",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Qual é a percentagem em massa de oxigénio na água? (H = 1, O = 16)",
+    "options": [
+      "Cerca de 89 %",
+      "50 %",
+      "33 %",
+      "11 %"
+    ],
+    "answer": 0,
+    "explanation": "Em 18 g de água há 16 g de oxigénio: 16 ÷ 18 ≈ 0,89 = 89 %. 33 % seria contar átomos (1 em 3), não massa.",
+    "position": 637
+  },
+  {
+    "id": "qui-estequiometria-19",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Em Química, uma mole é…",
+    "options": [
+      "a quantidade de matéria com 6,02 × 10²³ partículas",
+      "uma unidade de massa",
+      "uma unidade de volume",
+      "o número de protões de um átomo"
+    ],
+    "answer": 0,
+    "explanation": "A mole é a unidade de quantidade de matéria, como uma «dúzia» muito grande: 6,02 × 10²³ partículas.",
+    "position": 638
+  },
+  {
+    "id": "qui-estequiometria-2",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "easy",
+    "text": "Qual é, aproximadamente, o número de Avogadro?",
+    "options": [
+      "6,02 × 10²³",
+      "3 × 10⁸",
+      "9,8",
+      "1,6 × 10⁻¹⁹"
+    ],
+    "answer": 0,
+    "explanation": "É o número de partículas numa mole. 3 × 10⁸ é a velocidade da luz em m/s e 1,6 × 10⁻¹⁹ a carga do eletrão em coulombs.",
+    "position": 621
+  },
+  {
+    "id": "qui-estequiometria-20",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "hard",
+    "text": "Numa reação esperavam-se 50 g de produto, mas obtiveram-se 40 g. Qual foi o rendimento?",
+    "options": [
+      "80 %",
+      "125 %",
+      "40 %",
+      "20 %"
+    ],
+    "answer": 0,
+    "explanation": "Rendimento = obtido ÷ esperado = 40 ÷ 50 = 0,8 = 80 %. Nunca passa de 100 %.",
+    "position": 639
+  },
+  {
+    "id": "qui-estequiometria-3",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Quantas moles há em 36 g de água? (M = 18 g/mol)",
+    "options": [
+      "2 mol",
+      "0,5 mol",
+      "648 mol",
+      "18 mol"
+    ],
+    "answer": 0,
+    "explanation": "n = m ÷ M = 36 ÷ 18 = 2 mol.",
+    "position": 622
+  },
+  {
+    "id": "qui-estequiometria-4",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Qual é a massa de 0,5 mol de CO₂? (C = 12, O = 16)",
+    "options": [
+      "22 g",
+      "44 g",
+      "88 g",
+      "14 g"
+    ],
+    "answer": 0,
+    "explanation": "M(CO₂) = 12 + 2 × 16 = 44 g/mol. m = n × M = 0,5 × 44 = 22 g.",
+    "position": 623
+  },
+  {
+    "id": "qui-estequiometria-5",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Qual é a massa molar do cloreto de sódio, NaCl? (Na = 23, Cl = 35,5)",
+    "options": [
+      "58,5 g/mol",
+      "35,5 g/mol",
+      "23 g/mol",
+      "12,5 g/mol"
+    ],
+    "answer": 0,
+    "explanation": "Somam-se as massas dos dois átomos: 23 + 35,5 = 58,5 g/mol.",
+    "position": 624
+  },
+  {
+    "id": "qui-estequiometria-6",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Quais são os coeficientes que acertam a equação _ H₂ + _ O₂ → _ H₂O?",
+    "options": [
+      "2, 1, 2",
+      "1, 1, 1",
+      "2, 2, 2",
+      "1, 2, 1"
+    ],
+    "answer": 0,
+    "explanation": "2 H₂ + O₂ → 2 H₂O: de cada lado ficam 4 átomos de H e 2 de O.",
+    "position": 625
+  },
+  {
+    "id": "qui-estequiometria-7",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "hard",
+    "text": "Na equação CH₄ + _ O₂ → CO₂ + _ H₂O, que coeficientes faltam (O₂ e H₂O)?",
+    "options": [
+      "2 e 2",
+      "1 e 2",
+      "2 e 1",
+      "3 e 2"
+    ],
+    "answer": 0,
+    "explanation": "Os 4 H do metano dão 2 H₂O. À direita há 2 O (no CO₂) + 2 O (na água) = 4 O, que vêm de 2 O₂.",
+    "position": 626
+  },
+  {
+    "id": "qui-estequiometria-8",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "O que diz a lei de Lavoisier?",
+    "options": [
+      "Numa reação em sistema fechado, a massa total mantém-se",
+      "Numa reação, a massa total aumenta",
+      "Numa reação, a massa total diminui sempre",
+      "Numa reação, os átomos transformam-se noutros elementos"
+    ],
+    "answer": 0,
+    "explanation": "«Na Natureza nada se cria, nada se perde, tudo se transforma»: os átomos reorganizam-se, mas são os mesmos.",
+    "position": 627
+  },
+  {
+    "id": "qui-estequiometria-9",
+    "subject": "quimica",
+    "topic": "estequiometria",
+    "level": "medium",
+    "text": "Queimam-se 12 g de carbono com 32 g de oxigénio e forma-se apenas CO₂, sem sobras. Que massa de CO₂ se forma?",
+    "options": [
+      "44 g",
+      "20 g",
+      "12 g",
+      "32 g"
+    ],
+    "answer": 0,
+    "explanation": "Pela lei de Lavoisier, a massa dos produtos é igual à dos reagentes: 12 + 32 = 44 g.",
+    "position": 628
+  },
+  {
+    "id": "qui-estrutura-1",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "easy",
+    "text": "Que partículas se encontram no núcleo de um átomo?",
+    "options": [
+      "Protões e neutrões",
+      "Eletrões e protões",
+      "Só eletrões",
+      "Eletrões e neutrões"
+    ],
+    "answer": 0,
+    "explanation": "O núcleo tem protões (carga positiva) e neutrões (sem carga). Os eletrões movem-se à volta do núcleo.",
+    "position": 580
+  },
+  {
+    "id": "qui-estrutura-10",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "Os elementos do mesmo grupo da tabela periódica têm…",
+    "options": [
+      "o mesmo número de eletrões de valência",
+      "o mesmo número de níveis de energia",
+      "a mesma massa atómica",
+      "o mesmo número de neutrões"
+    ],
+    "answer": 0,
+    "explanation": "Por isso têm propriedades químicas semelhantes. O número de níveis é o que se repete ao longo de um período.",
+    "position": 589
+  },
+  {
+    "id": "qui-estrutura-11",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "O período de um elemento na tabela periódica indica…",
+    "options": [
+      "o número de níveis de energia ocupados",
+      "o número de eletrões de valência",
+      "o número de neutrões",
+      "a carga do seu ião"
+    ],
+    "answer": 0,
+    "explanation": "Os elementos do 3.º período, por exemplo, têm eletrões em três níveis de energia.",
+    "position": 590
+  },
+  {
+    "id": "qui-estrutura-12",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "easy",
+    "text": "Porque são os gases nobres (grupo 18) muito pouco reativos?",
+    "options": [
+      "Porque têm o último nível de energia completo",
+      "Porque não têm eletrões",
+      "Porque são muito pesados",
+      "Porque são líquidos"
+    ],
+    "answer": 0,
+    "explanation": "Com o último nível completo, são estáveis e quase não precisam de ganhar, perder ou partilhar eletrões.",
+    "position": 591
+  },
+  {
+    "id": "qui-estrutura-13",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "easy",
+    "text": "Os metais alcalinos (lítio, sódio, potássio) estão no grupo…",
+    "options": [
+      "1",
+      "2",
+      "17",
+      "18"
+    ],
+    "answer": 0,
+    "explanation": "Têm 1 eletrão de valência e estão no grupo 1. O grupo 2 é o dos alcalinoterrosos.",
+    "position": 592
+  },
+  {
+    "id": "qui-estrutura-14",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "Os halogéneos (flúor, cloro, bromo, iodo) estão no grupo…",
+    "options": [
+      "17",
+      "1",
+      "2",
+      "18"
+    ],
+    "answer": 0,
+    "explanation": "Têm 7 eletrões de valência e estão no grupo 17: falta-lhes um eletrão para ficarem com o nível completo.",
+    "position": 593
+  },
+  {
+    "id": "qui-estrutura-15",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "hard",
+    "text": "Ao longo de um período, da esquerda para a direita, o raio atómico de modo geral…",
+    "options": [
+      "diminui",
+      "aumenta",
+      "mantém-se",
+      "duplica"
+    ],
+    "answer": 0,
+    "explanation": "O número de níveis é o mesmo, mas a carga do núcleo aumenta e atrai mais os eletrões: o átomo fica mais pequeno.",
+    "position": 594
+  },
+  {
+    "id": "qui-estrutura-16",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "hard",
+    "text": "Ao descer num grupo da tabela periódica, a energia de ionização de modo geral…",
+    "options": [
+      "diminui",
+      "aumenta",
+      "mantém-se",
+      "é nula"
+    ],
+    "answer": 0,
+    "explanation": "Os eletrões de valência ficam em níveis mais afastados do núcleo, menos atraídos: é mais fácil arrancá-los.",
+    "position": 595
+  },
+  {
+    "id": "qui-estrutura-17",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "hard",
+    "text": "Qual é o elemento mais eletronegativo da tabela periódica?",
+    "options": [
+      "Flúor",
+      "Sódio",
+      "Ferro",
+      "Hélio"
+    ],
+    "answer": 0,
+    "explanation": "A eletronegatividade aumenta para a direita e para cima (sem os gases nobres): o flúor está nesse canto.",
+    "position": 596
+  },
+  {
+    "id": "qui-estrutura-18",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "O número de massa (A) de um átomo é igual a…",
+    "options": [
+      "protões + neutrões",
+      "protões + eletrões",
+      "só protões",
+      "neutrões − protões"
+    ],
+    "answer": 0,
+    "explanation": "A conta as partículas do núcleo. A massa dos eletrões é muito pequena e não entra.",
+    "position": 597
+  },
+  {
+    "id": "qui-estrutura-19",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "easy",
+    "text": "Que partícula do átomo tem carga elétrica negativa?",
+    "options": [
+      "O eletrão",
+      "O protão",
+      "O neutrão",
+      "O núcleo"
+    ],
+    "answer": 0,
+    "explanation": "O eletrão é negativo, o protão positivo e o neutrão não tem carga. O núcleo, no seu todo, é positivo.",
+    "position": 598
+  },
+  {
+    "id": "qui-estrutura-2",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "easy",
+    "text": "O número atómico (Z) de um elemento indica…",
+    "options": [
+      "o número de protões",
+      "o número de neutrões",
+      "a massa do átomo",
+      "o número de moléculas"
+    ],
+    "answer": 0,
+    "explanation": "Z é o número de protões no núcleo e identifica o elemento: todos os átomos de carbono têm Z = 6.",
+    "position": 581
+  },
+  {
+    "id": "qui-estrutura-20",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "hard",
+    "text": "Um elemento tem a distribuição eletrónica 2, 8, 7. Onde está na tabela periódica?",
+    "options": [
+      "Grupo 17, 3.º período",
+      "Grupo 7, 2.º período",
+      "Grupo 3, 7.º período",
+      "Grupo 17, 2.º período"
+    ],
+    "answer": 0,
+    "explanation": "Três níveis ocupados: 3.º período. Sete eletrões de valência: grupo 17 (é o cloro).",
+    "position": 599
+  },
+  {
+    "id": "qui-estrutura-3",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "easy",
+    "text": "Um átomo de sódio tem Z = 11 e A = 23. Quantos neutrões tem?",
+    "options": [
+      "12",
+      "11",
+      "23",
+      "34"
+    ],
+    "answer": 0,
+    "explanation": "Neutrões = A − Z = 23 − 11 = 12.",
+    "position": 582
+  },
+  {
+    "id": "qui-estrutura-4",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "Quantos eletrões tem um átomo neutro de cloro (Z = 17)?",
+    "options": [
+      "17",
+      "18",
+      "35",
+      "16"
+    ],
+    "answer": 0,
+    "explanation": "Num átomo neutro, o número de eletrões é igual ao de protões: 17.",
+    "position": 583
+  },
+  {
+    "id": "qui-estrutura-5",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "Quantos eletrões tem o ião cloreto, Cl⁻ (Z = 17)?",
+    "options": [
+      "18",
+      "17",
+      "16",
+      "35"
+    ],
+    "answer": 0,
+    "explanation": "A carga −1 quer dizer que o átomo ganhou um eletrão: 17 + 1 = 18.",
+    "position": 584
+  },
+  {
+    "id": "qui-estrutura-6",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "Quantos eletrões tem o ião Mg²⁺ (Z = 12)?",
+    "options": [
+      "10",
+      "12",
+      "14",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "A carga +2 quer dizer que o átomo perdeu dois eletrões: 12 − 2 = 10.",
+    "position": 585
+  },
+  {
+    "id": "qui-estrutura-7",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "Isótopos são átomos com…",
+    "options": [
+      "o mesmo número de protões e diferente número de neutrões",
+      "o mesmo número de neutrões e diferente número de protões",
+      "a mesma massa e número atómico diferente",
+      "o mesmo número de eletrões e a mesma massa"
+    ],
+    "answer": 0,
+    "explanation": "São o mesmo elemento (mesmo Z) com massas diferentes, porque têm diferente número de neutrões. Exemplo: carbono-12 e carbono-14.",
+    "position": 586
+  },
+  {
+    "id": "qui-estrutura-8",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "medium",
+    "text": "Qual é a distribuição eletrónica do sódio (Z = 11) por níveis de energia?",
+    "options": [
+      "2, 8, 1",
+      "2, 9",
+      "2, 8, 2",
+      "8, 2, 1"
+    ],
+    "answer": 0,
+    "explanation": "O 1.º nível leva até 2 eletrões, o 2.º até 8; sobra 1 eletrão para o 3.º nível: 2, 8, 1.",
+    "position": 587
+  },
+  {
+    "id": "qui-estrutura-9",
+    "subject": "quimica",
+    "topic": "estrutura",
+    "level": "hard",
+    "text": "Qual é a configuração eletrónica do oxigénio (Z = 8) em subníveis?",
+    "options": [
+      "1s² 2s² 2p⁴",
+      "1s² 2s² 2p⁶",
+      "1s² 2p⁶",
+      "1s² 2s⁴ 2p²"
+    ],
+    "answer": 0,
+    "explanation": "Preenche-se por ordem de energia: 1s (2), 2s (2) e os 4 restantes em 2p. Um subnível s leva no máximo 2 eletrões.",
+    "position": 588
+  },
+  {
+    "id": "qui-ligacoes-1",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "easy",
+    "text": "Que tipo de ligação existe no cloreto de sódio (NaCl), o sal de cozinha?",
+    "options": [
+      "Iónica",
+      "Covalente",
+      "Metálica",
+      "Ponte de hidrogénio"
+    ],
+    "answer": 0,
+    "explanation": "O sódio (metal) cede um eletrão ao cloro (não metal): formam-se os iões Na⁺ e Cl⁻, que se atraem.",
+    "position": 600
+  },
+  {
+    "id": "qui-ligacoes-10",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "hard",
+    "text": "Qual é a geometria da molécula de metano (CH₄)?",
+    "options": [
+      "Tetraédrica",
+      "Linear",
+      "Angular",
+      "Quadrangular plana"
+    ],
+    "answer": 0,
+    "explanation": "Quatro ligações à volta do carbono afastam-se o mais possível: apontam para os vértices de um tetraedro, a cerca de 109,5°.",
+    "position": 609
+  },
+  {
+    "id": "qui-ligacoes-11",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "Qual destas moléculas é polar?",
+    "options": [
+      "H₂O",
+      "O₂",
+      "Cl₂",
+      "CO₂"
+    ],
+    "answer": 0,
+    "explanation": "O₂ e Cl₂ têm átomos iguais. O CO₂ tem ligações polares, mas é linear e elas anulam-se. A água é angular: não se anulam.",
+    "position": 610
+  },
+  {
+    "id": "qui-ligacoes-12",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "hard",
+    "text": "As pontes (ligações) de hidrogénio entre as moléculas de água explicam…",
+    "options": [
+      "que a água tenha um ponto de ebulição alto para uma molécula tão pequena",
+      "a cor azul do mar",
+      "a ligação entre o sódio e o cloro",
+      "a radioatividade da água"
+    ],
+    "answer": 0,
+    "explanation": "São forças fortes entre moléculas: é preciso mais energia para as separar, e a água ferve a 100 °C.",
+    "position": 611
+  },
+  {
+    "id": "qui-ligacoes-13",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "Um composto iónico, como o sal de cozinha, conduz a corrente elétrica…",
+    "options": [
+      "quando está fundido ou dissolvido em água",
+      "sempre, mesmo sólido",
+      "nunca, em nenhum estado",
+      "só a temperaturas muito baixas"
+    ],
+    "answer": 0,
+    "explanation": "No sólido os iões estão presos na rede. Fundido ou em solução, os iões movem-se e transportam a carga.",
+    "position": 612
+  },
+  {
+    "id": "qui-ligacoes-14",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "easy",
+    "text": "Qual é a fórmula do composto formado pelos iões Na⁺ e Cl⁻?",
+    "options": [
+      "NaCl",
+      "Na₂Cl",
+      "NaCl₂",
+      "Na₂Cl₃"
+    ],
+    "answer": 0,
+    "explanation": "As cargas +1 e −1 anulam-se com um ião de cada: NaCl.",
+    "position": 613
+  },
+  {
+    "id": "qui-ligacoes-15",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "Qual é a fórmula do composto formado pelos iões Ca²⁺ e Cl⁻?",
+    "options": [
+      "CaCl₂",
+      "CaCl",
+      "Ca₂Cl",
+      "Ca₂Cl₃"
+    ],
+    "answer": 0,
+    "explanation": "Para anular a carga +2 do cálcio são precisos dois cloretos (−1 cada): CaCl₂.",
+    "position": 614
+  },
+  {
+    "id": "qui-ligacoes-16",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "hard",
+    "text": "Qual é a fórmula do composto formado pelos iões Al³⁺ e O²⁻?",
+    "options": [
+      "Al₂O₃",
+      "AlO",
+      "Al₃O₂",
+      "AlO₃"
+    ],
+    "answer": 0,
+    "explanation": "É preciso que as cargas se anulem: 2 × (+3) = +6 e 3 × (−2) = −6. Logo Al₂O₃.",
+    "position": 615
+  },
+  {
+    "id": "qui-ligacoes-17",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "Quantos eletrões de valência tem o carbono (Z = 6)?",
+    "options": [
+      "4",
+      "6",
+      "2",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Distribuição 2, 4: há 4 eletrões no último nível. Por isso o carbono faz, em regra, quatro ligações.",
+    "position": 616
+  },
+  {
+    "id": "qui-ligacoes-18",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "Segundo a regra do octeto, os átomos tendem a ligar-se até ficarem com…",
+    "options": [
+      "8 eletrões no último nível",
+      "8 protões no núcleo",
+      "8 neutrões",
+      "8 níveis de energia"
+    ],
+    "answer": 0,
+    "explanation": "Com 8 eletrões de valência ficam com a configuração estável de um gás nobre. O hidrogénio é exceção: fica com 2.",
+    "position": 617
+  },
+  {
+    "id": "qui-ligacoes-19",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "hard",
+    "text": "Que tipo de ligação existe na molécula de cloreto de hidrogénio (HCl)?",
+    "options": [
+      "Covalente polar",
+      "Covalente apolar",
+      "Iónica",
+      "Metálica"
+    ],
+    "answer": 0,
+    "explanation": "São dois não metais (covalente), mas o cloro é muito mais eletronegativo e puxa os eletrões para si: a ligação é polar.",
+    "position": 618
+  },
+  {
+    "id": "qui-ligacoes-2",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "easy",
+    "text": "Na molécula de água (H₂O), o hidrogénio e o oxigénio estão unidos por ligações…",
+    "options": [
+      "covalentes",
+      "iónicas",
+      "metálicas",
+      "de nenhum tipo"
+    ],
+    "answer": 0,
+    "explanation": "São dois não metais que partilham pares de eletrões: ligação covalente.",
+    "position": 601
+  },
+  {
+    "id": "qui-ligacoes-20",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "easy",
+    "text": "O diamante e a grafite são formados pelo mesmo elemento. Qual?",
+    "options": [
+      "Carbono",
+      "Silício",
+      "Oxigénio",
+      "Ferro"
+    ],
+    "answer": 0,
+    "explanation": "São duas formas do carbono (alótropos) com os átomos ligados de maneiras diferentes, por isso têm propriedades tão diferentes.",
+    "position": 619
+  },
+  {
+    "id": "qui-ligacoes-3",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "A ligação iónica forma-se, em regra, por…",
+    "options": [
+      "transferência de eletrões de um metal para um não metal",
+      "partilha de eletrões entre dois não metais",
+      "um «mar» de eletrões livres",
+      "atração entre moléculas vizinhas"
+    ],
+    "answer": 0,
+    "explanation": "O metal perde eletrões (catião) e o não metal ganha-os (anião); os iões de carga oposta atraem-se.",
+    "position": 602
+  },
+  {
+    "id": "qui-ligacoes-4",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "Na ligação covalente, os átomos…",
+    "options": [
+      "partilham pares de eletrões",
+      "transferem eletrões",
+      "trocam protões",
+      "perdem neutrões"
+    ],
+    "answer": 0,
+    "explanation": "Cada par partilhado fica entre os dois núcleos e mantém-nos unidos. A transferência é própria da ligação iónica.",
+    "position": 603
+  },
+  {
+    "id": "qui-ligacoes-5",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "A ligação metálica, com eletrões livres, explica que os metais…",
+    "options": [
+      "conduzam bem a eletricidade",
+      "sejam todos gasosos",
+      "não conduzam o calor",
+      "se partam como o vidro"
+    ],
+    "answer": 0,
+    "explanation": "Os eletrões livres movem-se pelo metal e transportam carga e energia: os metais conduzem bem a eletricidade e o calor.",
+    "position": 604
+  },
+  {
+    "id": "qui-ligacoes-6",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "medium",
+    "text": "Na molécula de oxigénio (O₂), os dois átomos estão unidos por uma ligação…",
+    "options": [
+      "dupla",
+      "simples",
+      "tripla",
+      "iónica"
+    ],
+    "answer": 0,
+    "explanation": "Cada oxigénio tem 6 eletrões de valência e precisa de 2 para completar o octeto: partilham dois pares, O=O.",
+    "position": 605
+  },
+  {
+    "id": "qui-ligacoes-7",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "hard",
+    "text": "Na molécula de azoto (N₂), os dois átomos estão unidos por uma ligação…",
+    "options": [
+      "tripla",
+      "dupla",
+      "simples",
+      "iónica"
+    ],
+    "answer": 0,
+    "explanation": "Cada azoto tem 5 eletrões de valência e precisa de 3: partilham três pares, N≡N. É uma ligação muito forte.",
+    "position": 606
+  },
+  {
+    "id": "qui-ligacoes-8",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "hard",
+    "text": "Qual é a geometria da molécula de água?",
+    "options": [
+      "Angular",
+      "Linear",
+      "Tetraédrica",
+      "Triangular plana"
+    ],
+    "answer": 0,
+    "explanation": "O oxigénio tem dois pares de eletrões não partilhados, que afastam as ligações O–H: a molécula fica dobrada, com cerca de 104,5°.",
+    "position": 607
+  },
+  {
+    "id": "qui-ligacoes-9",
+    "subject": "quimica",
+    "topic": "ligacoes",
+    "level": "hard",
+    "text": "Qual é a geometria da molécula de dióxido de carbono (CO₂)?",
+    "options": [
+      "Linear",
+      "Angular",
+      "Tetraédrica",
+      "Piramidal"
+    ],
+    "answer": 0,
+    "explanation": "O carbono faz duas ligações duplas e não tem pares livres: as ligações ficam em lados opostos, O=C=O, a 180°.",
+    "position": 608
+  },
+  {
+    "id": "qui-organica-1",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "easy",
+    "text": "A química orgânica estuda sobretudo os compostos de…",
+    "options": [
+      "carbono",
+      "ferro",
+      "gases nobres",
+      "sódio"
+    ],
+    "answer": 0,
+    "explanation": "O carbono faz quatro ligações e forma cadeias longas: é a base dos combustíveis, dos plásticos e dos seres vivos.",
+    "position": 680
+  },
+  {
+    "id": "qui-organica-10",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "O grupo funcional –COOH caracteriza…",
+    "options": [
+      "os ácidos carboxílicos",
+      "os álcoois",
+      "as cetonas",
+      "os éteres"
+    ],
+    "answer": 0,
+    "explanation": "É o grupo carboxilo, presente no ácido do vinagre. O nome termina em «ácido …-oico».",
+    "position": 689
+  },
+  {
+    "id": "qui-organica-11",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "easy",
+    "text": "O etanol, presente nas bebidas alcoólicas, é…",
+    "options": [
+      "um álcool",
+      "um alcano",
+      "um ácido",
+      "um açúcar"
+    ],
+    "answer": 0,
+    "explanation": "A terminação -ol indica um álcool: tem o grupo –OH.",
+    "position": 690
+  },
+  {
+    "id": "qui-organica-12",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "hard",
+    "text": "O ácido acético, que dá o sabor ao vinagre, tem o nome sistemático…",
+    "options": [
+      "ácido etanoico",
+      "ácido metanoico",
+      "etanol",
+      "etanal"
+    ],
+    "answer": 0,
+    "explanation": "Tem 2 carbonos (et-) e o grupo –COOH (ácido …-oico): ácido etanoico, CH₃COOH. O ácido metanoico tem só 1 carbono.",
+    "position": 691
+  },
+  {
+    "id": "qui-organica-13",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "hard",
+    "text": "Isómeros são…",
+    "options": [
+      "compostos com a mesma fórmula molecular e estruturas diferentes",
+      "o mesmo composto com nomes diferentes",
+      "compostos com massas molares diferentes",
+      "átomos do mesmo elemento com neutrões diferentes"
+    ],
+    "answer": 0,
+    "explanation": "Exemplo: o etanol e o éter dimetílico são ambos C₂H₆O, com os átomos ligados de outra forma. Átomos com neutrões diferentes são isótopos.",
+    "position": 692
+  },
+  {
+    "id": "qui-organica-14",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "A combustão completa de um hidrocarboneto produz…",
+    "options": [
+      "dióxido de carbono e água",
+      "monóxido de carbono e hidrogénio",
+      "apenas água",
+      "carbono e oxigénio"
+    ],
+    "answer": 0,
+    "explanation": "Com oxigénio suficiente, o carbono passa a CO₂ e o hidrogénio a H₂O. Com pouco oxigénio forma-se CO, que é tóxico.",
+    "position": 693
+  },
+  {
+    "id": "qui-organica-15",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "hard",
+    "text": "Da reação entre um ácido carboxílico e um álcool formam-se…",
+    "options": [
+      "um éster e água",
+      "um sal e água",
+      "um alcano e oxigénio",
+      "uma amina"
+    ],
+    "answer": 0,
+    "explanation": "É a esterificação. Os ésteres dão o cheiro a muitas frutas e perfumes. Sal e água vêm de ácido com base.",
+    "position": 694
+  },
+  {
+    "id": "qui-organica-16",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "O petróleo bruto é, sobretudo, uma mistura de…",
+    "options": [
+      "hidrocarbonetos",
+      "sais minerais",
+      "metais",
+      "proteínas"
+    ],
+    "answer": 0,
+    "explanation": "É formado por muitos hidrocarbonetos, de cadeias curtas (gases) a muito longas (asfalto).",
+    "position": 695
+  },
+  {
+    "id": "qui-organica-17",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "Nas refinarias, o petróleo é separado em gás, gasolina, gasóleo e outros produtos por…",
+    "options": [
+      "destilação fracionada",
+      "filtração",
+      "decantação",
+      "evaporação simples"
+    ],
+    "answer": 0,
+    "explanation": "Os componentes têm pontos de ebulição diferentes: numa coluna, cada fração condensa a uma altura diferente.",
+    "position": 696
+  },
+  {
+    "id": "qui-organica-18",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "hard",
+    "text": "Quantos átomos de hidrogénio tem o butano, o alcano com 4 carbonos?",
+    "options": [
+      "10",
+      "8",
+      "6",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "Pela fórmula dos alcanos, CₙH₂ₙ₊₂: 2 × 4 + 2 = 10. O butano é C₄H₁₀.",
+    "position": 697
+  },
+  {
+    "id": "qui-organica-19",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "Os polímeros, como o polietileno dos sacos de plástico, formam-se por…",
+    "options": [
+      "união de muitas moléculas pequenas (monómeros)",
+      "divisão de átomos",
+      "evaporação do petróleo",
+      "dissolução em água"
+    ],
+    "answer": 0,
+    "explanation": "Na polimerização, milhares de monómeros (no polietileno, o eteno) ligam-se em cadeias muito longas.",
+    "position": 698
+  },
+  {
+    "id": "qui-organica-2",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "easy",
+    "text": "Qual é a fórmula do metano, o principal componente do gás natural?",
+    "options": [
+      "CH₄",
+      "C₂H₆",
+      "CO₂",
+      "CH₃OH"
+    ],
+    "answer": 0,
+    "explanation": "Um carbono ligado a quatro hidrogénios: CH₄. C₂H₆ é o etano e CH₃OH o metanol.",
+    "position": 681
+  },
+  {
+    "id": "qui-organica-20",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "hard",
+    "text": "O que caracteriza o grupo funcional das cetonas?",
+    "options": [
+      "Um C=O ligado a dois átomos de carbono",
+      "Um grupo –OH",
+      "Um grupo –COOH",
+      "Um grupo –NH₂"
+    ],
+    "answer": 0,
+    "explanation": "É o grupo carbonilo (C=O) no meio da cadeia, como na propanona (acetona). No fim da cadeia seria um aldeído.",
+    "position": 699
+  },
+  {
+    "id": "qui-organica-3",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "Os hidrocarbonetos são compostos formados só por…",
+    "options": [
+      "carbono e hidrogénio",
+      "carbono e oxigénio",
+      "hidrogénio e oxigénio",
+      "carbono e azoto"
+    ],
+    "answer": 0,
+    "explanation": "O nome diz: hidro (hidrogénio) + carboneto (carbono).",
+    "position": 682
+  },
+  {
+    "id": "qui-organica-4",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "Como se chama o alcano com 2 átomos de carbono?",
+    "options": [
+      "Etano",
+      "Metano",
+      "Propano",
+      "Eteno"
+    ],
+    "answer": 0,
+    "explanation": "Os prefixos contam os carbonos: met- (1), et- (2), prop- (3), but- (4). A terminação -ano indica só ligações simples.",
+    "position": 683
+  },
+  {
+    "id": "qui-organica-5",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "Qual é a fórmula geral dos alcanos?",
+    "options": [
+      "CₙH₂ₙ₊₂",
+      "CₙH₂ₙ",
+      "CₙH₂ₙ₋₂",
+      "CₙHₙ"
+    ],
+    "answer": 0,
+    "explanation": "Metano CH₄, etano C₂H₆, propano C₃H₈: o número de H é o dobro dos C mais 2. CₙH₂ₙ é a dos alcenos.",
+    "position": 684
+  },
+  {
+    "id": "qui-organica-6",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "hard",
+    "text": "Qual é a fórmula molecular do propano, usado no gás de botija?",
+    "options": [
+      "C₃H₈",
+      "C₃H₆",
+      "C₃H₄",
+      "C₂H₆"
+    ],
+    "answer": 0,
+    "explanation": "É um alcano com 3 carbonos: CₙH₂ₙ₊₂ com n = 3 dá C₃H₈. C₃H₆ é o propeno.",
+    "position": 685
+  },
+  {
+    "id": "qui-organica-7",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "O eteno (etileno) tem entre os dois carbonos uma ligação…",
+    "options": [
+      "dupla",
+      "tripla",
+      "simples",
+      "iónica"
+    ],
+    "answer": 0,
+    "explanation": "A terminação -eno indica uma ligação dupla C=C: é um alceno.",
+    "position": 686
+  },
+  {
+    "id": "qui-organica-8",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "O etino (acetileno), com uma ligação tripla entre os carbonos, é um…",
+    "options": [
+      "alcino",
+      "alcano",
+      "alceno",
+      "álcool"
+    ],
+    "answer": 0,
+    "explanation": "A terminação -ino indica uma ligação tripla. Alcanos (-ano) têm só simples; alcenos (-eno) têm uma dupla.",
+    "position": 687
+  },
+  {
+    "id": "qui-organica-9",
+    "subject": "quimica",
+    "topic": "organica",
+    "level": "medium",
+    "text": "O grupo –OH ligado a um carbono de uma cadeia saturada caracteriza…",
+    "options": [
+      "os álcoois",
+      "os ácidos carboxílicos",
+      "os ésteres",
+      "as aminas"
+    ],
+    "answer": 0,
+    "explanation": "É o grupo hidroxilo, presente no etanol (CH₃CH₂OH). O nome dos álcoois termina em -ol.",
+    "position": 688
+  },
+  {
+    "id": "qui-reacoes-1",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "easy",
+    "text": "Uma solução com pH 3 é…",
+    "options": [
+      "ácida",
+      "básica",
+      "neutra",
+      "sempre salgada"
+    ],
+    "answer": 0,
+    "explanation": "A 25 °C, pH abaixo de 7 é ácido, 7 é neutro e acima de 7 é básico.",
+    "position": 660
+  },
+  {
+    "id": "qui-reacoes-10",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "hard",
+    "text": "Na reação Zn + Cu²⁺ → Zn²⁺ + Cu, o zinco…",
+    "options": [
+      "oxida-se e é o agente redutor",
+      "reduz-se e é o agente oxidante",
+      "não muda",
+      "ganha eletrões"
+    ],
+    "answer": 0,
+    "explanation": "O zinco passa de 0 a +2: perde dois eletrões, oxida-se. Ao dar eletrões ao cobre, é ele que o reduz: é o redutor.",
+    "position": 669
+  },
+  {
+    "id": "qui-reacoes-11",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "A ferrugem forma-se quando o ferro reage com…",
+    "options": [
+      "o oxigénio e a água",
+      "o azoto",
+      "o hélio",
+      "apenas o sal"
+    ],
+    "answer": 0,
+    "explanation": "É uma oxidação do ferro que precisa de oxigénio e de humidade. O sal acelera-a, mas sozinho não a provoca.",
+    "position": 670
+  },
+  {
+    "id": "qui-reacoes-12",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "Qual destas ações torna, em regra, uma reação mais rápida?",
+    "options": [
+      "Aumentar a temperatura",
+      "Baixar a concentração dos reagentes",
+      "Usar os reagentes em pedaços maiores",
+      "Retirar o catalisador"
+    ],
+    "answer": 0,
+    "explanation": "A temperatura mais alta dá mais energia às partículas: há mais choques eficazes. As outras opções tornam a reação mais lenta.",
+    "position": 671
+  },
+  {
+    "id": "qui-reacoes-13",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "Um catalisador…",
+    "options": [
+      "aumenta a velocidade da reação sem ser consumido",
+      "é um reagente que se gasta",
+      "muda os produtos da reação",
+      "baixa sempre a temperatura"
+    ],
+    "answer": 0,
+    "explanation": "Abre um caminho com menor energia de ativação e, no fim, fica igual. As enzimas são catalisadores do corpo.",
+    "position": 672
+  },
+  {
+    "id": "qui-reacoes-14",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "hard",
+    "text": "Quando uma reação reversível atinge o equilíbrio químico…",
+    "options": [
+      "as reações direta e inversa ocorrem à mesma velocidade",
+      "a reação para por completo",
+      "só existem produtos",
+      "os reagentes acabaram"
+    ],
+    "answer": 0,
+    "explanation": "O equilíbrio é dinâmico: as duas reações continuam, mas à mesma velocidade, por isso as concentrações não mudam.",
+    "position": 673
+  },
+  {
+    "id": "qui-reacoes-15",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "hard",
+    "text": "No equilíbrio N₂ + 3 H₂ ⇌ 2 NH₃, junta-se mais N₂. Segundo Le Chatelier, o equilíbrio…",
+    "options": [
+      "desloca-se no sentido de formar NH₃",
+      "desloca-se no sentido dos reagentes",
+      "não se altera",
+      "deixa de existir"
+    ],
+    "answer": 0,
+    "explanation": "O sistema reage para gastar o que se juntou: consome N₂ e forma mais amoníaco.",
+    "position": 674
+  },
+  {
+    "id": "qui-reacoes-16",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "hard",
+    "text": "No equilíbrio N₂ + 3 H₂ ⇌ 2 NH₃ (tudo gasoso), aumenta-se a pressão. O que acontece?",
+    "options": [
+      "Forma-se mais NH₃",
+      "Formam-se mais N₂ e H₂",
+      "Nada muda",
+      "A reação para"
+    ],
+    "answer": 0,
+    "explanation": "À esquerda há 4 moles de gás e à direita 2. Com mais pressão, o equilíbrio favorece o lado com menos moles de gás: o do NH₃.",
+    "position": 675
+  },
+  {
+    "id": "qui-reacoes-17",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "easy",
+    "text": "Para haver combustão é preciso…",
+    "options": [
+      "combustível, comburente (oxigénio) e uma fonte de energia",
+      "apenas água",
+      "apenas azoto",
+      "apenas luz do sol"
+    ],
+    "answer": 0,
+    "explanation": "É o «triângulo do fogo». Tirar um dos três apaga o fogo: por isso se abafa uma panela a arder.",
+    "position": 676
+  },
+  {
+    "id": "qui-reacoes-18",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "A reação CaCO₃ → CaO + CO₂ é uma reação de…",
+    "options": [
+      "decomposição",
+      "síntese",
+      "neutralização",
+      "combustão"
+    ],
+    "answer": 0,
+    "explanation": "Um só reagente dá origem a duas substâncias mais simples: decomposição. A síntese é o contrário.",
+    "position": 677
+  },
+  {
+    "id": "qui-reacoes-19",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "Uma reação exotérmica é uma reação que…",
+    "options": [
+      "liberta energia, em regra como calor",
+      "absorve energia",
+      "não envolve energia",
+      "só ocorre a baixas temperaturas"
+    ],
+    "answer": 0,
+    "explanation": "A combustão do gás de cozinha é exotérmica. As que absorvem energia chamam-se endotérmicas.",
+    "position": 678
+  },
+  {
+    "id": "qui-reacoes-2",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "easy",
+    "text": "Qual é o pH da água pura a 25 °C?",
+    "options": [
+      "7",
+      "0",
+      "14",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "A água pura é neutra: tem tantos iões H⁺ como OH⁻, e o pH é 7.",
+    "position": 661
+  },
+  {
+    "id": "qui-reacoes-20",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "easy",
+    "text": "Qual destes é um sinal de que ocorreu uma reação química?",
+    "options": [
+      "Libertação de um gás e mudança de cor",
+      "Gelo a derreter",
+      "Açúcar a dissolver-se na água",
+      "Um vidro a partir-se"
+    ],
+    "answer": 0,
+    "explanation": "Formam-se substâncias novas. Derreter, dissolver e partir são transformações físicas: a substância continua a mesma.",
+    "position": 679
+  },
+  {
+    "id": "qui-reacoes-3",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "Na reação entre um ácido e uma base (neutralização), formam-se…",
+    "options": [
+      "um sal e água",
+      "só um gás",
+      "só água oxigenada",
+      "um metal"
+    ],
+    "answer": 0,
+    "explanation": "Exemplo: HCl + NaOH → NaCl + H₂O. O H⁺ do ácido junta-se ao OH⁻ da base e forma água.",
+    "position": 662
+  },
+  {
+    "id": "qui-reacoes-4",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "Segundo Arrhenius, um ácido é uma substância que, em água, liberta…",
+    "options": [
+      "iões H⁺ (H₃O⁺)",
+      "iões OH⁻",
+      "eletrões livres",
+      "neutrões"
+    ],
+    "answer": 0,
+    "explanation": "Os ácidos libertam H⁺, que em água fica como H₃O⁺. As bases libertam OH⁻.",
+    "position": 663
+  },
+  {
+    "id": "qui-reacoes-5",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "O hidróxido de sódio, NaOH, é…",
+    "options": [
+      "uma base",
+      "um ácido",
+      "um sal",
+      "um óxido"
+    ],
+    "answer": 0,
+    "explanation": "Em água liberta iões OH⁻: é uma base forte, usada no fabrico de sabão.",
+    "position": 664
+  },
+  {
+    "id": "qui-reacoes-6",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "hard",
+    "text": "Uma solução tem [H⁺] = 10⁻⁴ mol/L. Qual é o seu pH?",
+    "options": [
+      "4",
+      "−4",
+      "10",
+      "0,0001"
+    ],
+    "answer": 0,
+    "explanation": "pH = −log[H⁺] = −log(10⁻⁴) = 4.",
+    "position": 665
+  },
+  {
+    "id": "qui-reacoes-7",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "hard",
+    "text": "O pH de uma solução passa de 2 para 4. A concentração de H⁺…",
+    "options": [
+      "fica 100 vezes menor",
+      "fica 2 vezes menor",
+      "fica 100 vezes maior",
+      "não muda"
+    ],
+    "answer": 0,
+    "explanation": "A escala de pH é logarítmica: cada unidade a mais divide [H⁺] por 10. Duas unidades: 10 × 10 = 100 vezes menos.",
+    "position": 666
+  },
+  {
+    "id": "qui-reacoes-8",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "Num meio básico, a fenolftaleína fica…",
+    "options": [
+      "carmim (cor-de-rosa forte)",
+      "incolor",
+      "azul",
+      "amarela"
+    ],
+    "answer": 0,
+    "explanation": "A fenolftaleína é incolor em meio ácido ou neutro e carmim em meio básico.",
+    "position": 667
+  },
+  {
+    "id": "qui-reacoes-9",
+    "subject": "quimica",
+    "topic": "reacoes",
+    "level": "medium",
+    "text": "Numa reação de oxidação-redução, a oxidação é…",
+    "options": [
+      "a perda de eletrões",
+      "o ganho de eletrões",
+      "o ganho de protões",
+      "a perda de neutrões"
+    ],
+    "answer": 0,
+    "explanation": "Quem se oxida perde eletrões (o número de oxidação sobe); quem se reduz ganha-os.",
+    "position": 668
+  },
+  {
+    "id": "qui-solucoes-1",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "easy",
+    "text": "Numa solução de sal em água, qual é o soluto?",
+    "options": [
+      "O sal",
+      "A água",
+      "A mistura toda",
+      "O recipiente"
+    ],
+    "answer": 0,
+    "explanation": "O soluto é o que se dissolve (em menor quantidade); o solvente é o que dissolve, aqui a água.",
+    "position": 640
+  },
+  {
+    "id": "qui-solucoes-10",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Para a maioria dos sólidos, aumentar a temperatura da água…",
+    "options": [
+      "aumenta a solubilidade",
+      "diminui a solubilidade",
+      "não muda a solubilidade",
+      "faz o soluto evaporar"
+    ],
+    "answer": 0,
+    "explanation": "Em água quente dissolve-se, em regra, mais açúcar ou sal do que em água fria.",
+    "position": 649
+  },
+  {
+    "id": "qui-solucoes-11",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "hard",
+    "text": "Os gases, como o oxigénio, dissolvem-se menos na água…",
+    "options": [
+      "quente",
+      "fria",
+      "em repouso",
+      "a uma pressão mais alta"
+    ],
+    "answer": 0,
+    "explanation": "Ao contrário da maioria dos sólidos, os gases são menos solúveis a temperaturas altas. Por isso os peixes sofrem em águas muito quentes.",
+    "position": 650
+  },
+  {
+    "id": "qui-solucoes-12",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "easy",
+    "text": "Que processo permite obter sal a partir da água do mar, nas salinas?",
+    "options": [
+      "Evaporação",
+      "Filtração",
+      "Decantação",
+      "Separação magnética"
+    ],
+    "answer": 0,
+    "explanation": "O sol evapora a água e o sal, que estava dissolvido, fica. A filtração não separa o que está dissolvido.",
+    "position": 651
+  },
+  {
+    "id": "qui-solucoes-13",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "easy",
+    "text": "Que processo separa a areia da água?",
+    "options": [
+      "Filtração",
+      "Destilação",
+      "Evaporação",
+      "Cromatografia"
+    ],
+    "answer": 0,
+    "explanation": "A areia não se dissolve: fica retida no filtro e a água passa.",
+    "position": 652
+  },
+  {
+    "id": "qui-solucoes-14",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Que processo separa dois líquidos que se misturam, como a água e o álcool?",
+    "options": [
+      "Destilação fracionada",
+      "Filtração",
+      "Decantação",
+      "Peneiração"
+    ],
+    "answer": 0,
+    "explanation": "Têm pontos de ebulição diferentes: o álcool evapora primeiro e é recolhido depois de condensar.",
+    "position": 653
+  },
+  {
+    "id": "qui-solucoes-15",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "hard",
+    "text": "Dissolvem-se 10 g de açúcar em 90 g de água. Qual é a percentagem em massa de açúcar?",
+    "options": [
+      "10 %",
+      "11 %",
+      "90 %",
+      "9 %"
+    ],
+    "answer": 0,
+    "explanation": "A massa da solução é 10 + 90 = 100 g. 10 ÷ 100 = 10 %. Dividir por 90 (a água) dá o erro de 11 %.",
+    "position": 654
+  },
+  {
+    "id": "qui-solucoes-16",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Que substância é conhecida como «solvente universal»?",
+    "options": [
+      "A água",
+      "O álcool",
+      "A gasolina",
+      "O azeite"
+    ],
+    "answer": 0,
+    "explanation": "A água dissolve muitas substâncias, sobretudo as polares e as iónicas, por ser uma molécula polar.",
+    "position": 655
+  },
+  {
+    "id": "qui-solucoes-17",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Porque é que o azeite e a água não se misturam?",
+    "options": [
+      "Porque a água é polar e o azeite é apolar",
+      "Porque o azeite é mais pesado do que a água",
+      "Porque a água é apolar",
+      "Porque ambos são compostos iónicos"
+    ],
+    "answer": 0,
+    "explanation": "«Semelhante dissolve semelhante»: substâncias polares misturam-se com polares e apolares com apolares. O azeite flutua por ser menos denso.",
+    "position": 656
+  },
+  {
+    "id": "qui-solucoes-18",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "hard",
+    "text": "Que massa de NaOH (M = 40 g/mol) é precisa para preparar 200 mL de solução 0,5 mol/L?",
+    "options": [
+      "4 g",
+      "10 g",
+      "40 g",
+      "0,1 g"
+    ],
+    "answer": 0,
+    "explanation": "n = c × V = 0,5 × 0,2 = 0,1 mol. m = n × M = 0,1 × 40 = 4 g.",
+    "position": 657
+  },
+  {
+    "id": "qui-solucoes-19",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "hard",
+    "text": "Misturam-se 100 mL de uma solução 1 mol/L com 300 mL de uma solução 3 mol/L do mesmo soluto. Qual é a concentração final?",
+    "options": [
+      "2,5 mol/L",
+      "2 mol/L",
+      "4 mol/L",
+      "1,5 mol/L"
+    ],
+    "answer": 0,
+    "explanation": "Soluto total: 0,1 × 1 + 0,3 × 3 = 1 mol. Volume total: 0,4 L. c = 1 ÷ 0,4 = 2,5 mol/L. A média simples (2) ignora os volumes.",
+    "position": 658
+  },
+  {
+    "id": "qui-solucoes-2",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "easy",
+    "text": "Qual destas é uma mistura homogénea?",
+    "options": [
+      "Água com açúcar dissolvido",
+      "Água com areia",
+      "Azeite com água",
+      "Granito"
+    ],
+    "answer": 0,
+    "explanation": "Na mistura homogénea não se distinguem os componentes, nem ao microscópio comum: é uma solução.",
+    "position": 641
+  },
+  {
+    "id": "qui-solucoes-20",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "easy",
+    "text": "Qual é a unidade da concentração molar?",
+    "options": [
+      "mol/L",
+      "g/mol",
+      "L/mol",
+      "kg"
+    ],
+    "answer": 0,
+    "explanation": "É a quantidade de soluto (mol) por volume de solução (L). g/mol é a unidade da massa molar.",
+    "position": 659
+  },
+  {
+    "id": "qui-solucoes-3",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Dissolvem-se 20 g de sal em água até 0,5 L de solução. Qual é a concentração mássica?",
+    "options": [
+      "40 g/L",
+      "10 g/L",
+      "20 g/L",
+      "0,025 g/L"
+    ],
+    "answer": 0,
+    "explanation": "c = m ÷ V = 20 g ÷ 0,5 L = 40 g/L.",
+    "position": 642
+  },
+  {
+    "id": "qui-solucoes-4",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Dissolvem-se 2 mol de soluto até 4 L de solução. Qual é a concentração molar?",
+    "options": [
+      "0,5 mol/L",
+      "2 mol/L",
+      "8 mol/L",
+      "4 mol/L"
+    ],
+    "answer": 0,
+    "explanation": "c = n ÷ V = 2 ÷ 4 = 0,5 mol/L.",
+    "position": 643
+  },
+  {
+    "id": "qui-solucoes-5",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "hard",
+    "text": "Dissolvem-se 5,85 g de NaCl (M = 58,5 g/mol) em água até 250 mL de solução. Qual é a concentração molar?",
+    "options": [
+      "0,4 mol/L",
+      "0,1 mol/L",
+      "0,025 mol/L",
+      "23,4 mol/L"
+    ],
+    "answer": 0,
+    "explanation": "n = 5,85 ÷ 58,5 = 0,1 mol. V = 250 mL = 0,25 L. c = 0,1 ÷ 0,25 = 0,4 mol/L.",
+    "position": 644
+  },
+  {
+    "id": "qui-solucoes-6",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Diluem-se 100 mL de uma solução 2 mol/L com água até 400 mL. Qual é a nova concentração?",
+    "options": [
+      "0,5 mol/L",
+      "8 mol/L",
+      "2 mol/L",
+      "1 mol/L"
+    ],
+    "answer": 0,
+    "explanation": "A quantidade de soluto não muda: c₁·V₁ = c₂·V₂, logo c₂ = 2 × 100 ÷ 400 = 0,5 mol/L.",
+    "position": 645
+  },
+  {
+    "id": "qui-solucoes-7",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "hard",
+    "text": "Que volume de uma solução 1 mol/L é preciso para preparar 500 mL de solução 0,2 mol/L?",
+    "options": [
+      "100 mL",
+      "250 mL",
+      "50 mL",
+      "2500 mL"
+    ],
+    "answer": 0,
+    "explanation": "c₁·V₁ = c₂·V₂: V₁ = 0,2 × 500 ÷ 1 = 100 mL. Depois junta-se água até aos 500 mL.",
+    "position": 646
+  },
+  {
+    "id": "qui-solucoes-8",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Quando se dilui uma solução com água, a quantidade de soluto…",
+    "options": [
+      "mantém-se",
+      "aumenta",
+      "diminui",
+      "desaparece"
+    ],
+    "answer": 0,
+    "explanation": "Junta-se só solvente: o soluto é o mesmo, espalhado por mais volume. Por isso a concentração baixa.",
+    "position": 647
+  },
+  {
+    "id": "qui-solucoes-9",
+    "subject": "quimica",
+    "topic": "solucoes",
+    "level": "medium",
+    "text": "Uma solução saturada é uma solução que…",
+    "options": [
+      "já não dissolve mais soluto àquela temperatura",
+      "não tem soluto",
+      "tem muito pouco soluto",
+      "é sempre ácida"
+    ],
+    "answer": 0,
+    "explanation": "Atingiu o limite de solubilidade: o soluto que se juntar a mais fica no fundo, sem se dissolver.",
+    "position": 648
   }
 ]

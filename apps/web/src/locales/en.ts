@@ -3133,6 +3133,12 @@ export const en: Messages = {
     topic_termodinamica: 'Heat and thermodynamics',
     topic_eletricidade: 'Electricity and magnetism',
     topic_ondas: 'Waves and optics',
+    topic_estrutura: 'Atomic structure and periodic table',
+    topic_ligacoes: 'Chemical bonds',
+    topic_estequiometria: 'Mole and stoichiometry',
+    topic_solucoes: 'Solutions',
+    topic_reacoes: 'Chemical reactions',
+    topic_organica: 'Organic chemistry',
   },
   tests: {
     accessTitle: 'Access exams',
