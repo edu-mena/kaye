@@ -48,6 +48,8 @@ Uma pessoa com conta. O login é feito só com o Google (e, no iOS, com a Apple)
 | `apple_sub` | varchar, único, pode ser vazio | Identificador Apple (Fase 2, iOS) |
 | `email` | varchar, único | Vem do Google |
 | `name` | varchar | |
+| `pseudonym` | varchar(20), único, pode ser vazio | O nome **público** no ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)): 3 a 20 letras, números ou `_`, sem as palavras de `App\Ranking\Pseudonym`. Só maiores: o servidor recusa-o a menores e a quem não tem ano de nascimento, e apaga-o se o ano passar a dizer que não é maior. Único sem distinguir maiúsculas |
+| `pseudonym_changed_at` | timestamp, pode ser vazio | Quando o pseudónimo mudou; muda no máximo uma vez a cada 30 dias |
 | `avatar_url` | varchar(2048) | Fotografia do Google |
 | `birth_year` | smallint | **Só o ano**, não a data (Lei n.º 22/11: recolher o mínimo). Define se é menor |
 | `province` | varchar(64) | Província, nunca a morada |
@@ -878,6 +880,28 @@ Os Kursos na conta ([ADR 0025](decisoes/0025-kursos-diarios-e-fim-do-tudo-gratis
 #### `area_memberships` e `area_counters`
 
 As comunidades por área ([ADR 0025](decisoes/0025-kursos-diarios-e-fim-do-tudo-gratis.md)). `area_memberships` (apagada com a conta): `user_id` (fk), `area` (o slug da área do mercado), `level` (`student`, `aspirant`, `graduate`, `professional`; autodeclarado, nunca verificado; menores e quem não tem ano de nascimento ficam sempre `student`), `pioneer_number` (pode ser vazio; só se atribui a maiores, depois do primeiro tópico concluído num Kurso da área), único por `user_id`+`area` e por `area`+`pioneer_number`. `area_counters` (`area`, `last_number`) guarda o último número dado em cada área e **não** se apaga com a conta, por isso um número nunca se repete. A contagem pública (`GET /areas/{area}/community`) só conta quem deu o consentimento próprio `community_count` e só aparece a partir de 50 pessoas.
+
+#### `point_events` e `challenge_answers`
+
+Os pontos do ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)). Só entram os que o servidor corrigiu: o desafio do dia por modalidade (`App\Ranking\DailyChallenge` escolhe as 5 perguntas do dia por uma semente com a chave da app; `App\Ranking\ChallengePoints` corrige e dá os pontos).
+
+`point_events` (apagada com a conta): `user_id` (fk), `modality` (`psychotech`, `math`, `portuguese`, `general`; `App\Enums\Modality`; Inglês fica de fora até haver banco no servidor), `points`, `source` (por agora só `daily_challenge`), `ref` (`{modalidade}:{dia}`), `day` (o dia em Angola, WAT), timestamps. **Único por `user_id`+`source`+`ref`**: dar pontos é idempotente e é isto que garante uma tentativa por modalidade por dia. Índices por `user_id`+`day` (teto diário) e `modality`+`day` (ligas).
+
+`challenge_answers` (apagada com a conta): `user_id` (fk), `question` (`exam:{slug}` de `access_exam_questions`, ou `psy:{lista}:{nível}:{posição}` do dataset `psychotech`), `correct`, `day`, timestamps. Serve a regra da repetição (a mesma pergunta vale `20 ÷ (vezes vista + 1)`) e o bónus de rever um erro (+5).
+
+Regras atuais: 20 pontos por resposta certa à primeira, multiplicador da sequência de dias seguidos (+0,04 por dia, máx. ×1,2), **teto de 250 pontos por dia** em todas as modalidades juntas, igual com e sem Plus.
+
+#### `leagues` e `league_members`
+
+As ligas semanais do ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)), em `App\Ranking\Leagues`. A semana começa à segunda às 00:00 de Angola.
+
+`leagues`: `modality`, `week` (a segunda-feira em que a semana começa), `tier` (o nível, de 1, o mais baixo, a 10), timestamps. Não tem dados pessoais.
+
+`league_members` (apagada com a conta): `league_id` (fk), `user_id` (fk), `points` (o total da semana, escrito quando ela fecha), timestamps; único por `league_id`+`user_id`. Durante a semana os pontos somam-se dos `point_events` da modalidade, guardados 5 minutos na cache em ficheiros (`local`, [ADR 0029](decisoes/0029-cache-em-ficheiros.md)).
+
+- **Fecho** (`kaye:leagues`, segunda às 00:05): em cada liga, os 5 primeiros com pontos sobem um nível e os 5 últimos dos restantes descem (menos numa liga com menos de 10 pessoas: metade, no máximo). Empate: fica à frente quem tem conta há mais tempo. Depois, quem ganhou pontos na modalidade na semana anterior é distribuído pelas ligas da nova semana, ~30 por liga em cada nível. Quem entra pela primeira vez começa no nível 1; quem volta depois de uma pausa, no nível da última liga.
+- **A meio da semana**, quem abre o ranking sem liga entra na primeira liga com lugar do seu nível (o mais baixo, se for novo).
+- **Só maiores com pseudónimo** são colocados ou mostrados. Um menor, ou quem não tem ano de nascimento, nunca aparece, mesmo que uma linha antiga o ponha numa liga: o filtro está na leitura e na distribuição.
 
 #### `comments` e `comment_reports`
 

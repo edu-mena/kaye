@@ -281,6 +281,22 @@ Perguntas de nicho por grupo de carreiras e por nível (Júnior, Pleno, Sénior)
 - [x] Simulador: a apresentação do Kayé, a escolha do nível e da empresa, 7 perguntas (2 gerais, 2 do grupo, 3 do nível); botão "Treinar uma entrevista para esta empresa" na página da empresa (4/12/2026)
 - [x] Entrevistador 2D em SVG com 11 roupas e boca a mexer, pergunta escrita letra a letra com "Mostrar tudo" e sem animação para quem a desliga (4/12/2026)
 
+## Ranking e Preparação (4/12/2026)
+
+Ranking por ligas semanais com pontos corrigidos no servidor, a figurinha do Kayé e a Preparação para a Universidade e o Trabalho ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)). Um prompt de cada vez, por ordem, de [prompts-ranking-e-preparacao.md](prompts-ranking-e-preparacao.md).
+
+- [x] Prompt 1: ADR 0033, roadmap e legal.md (4/12/2026)
+- [x] Prompt 2: servidor, pseudónimo, registo de pontos (`point_events`) e desafio do dia por modalidade
+- [x] Prompt 3: servidor, ligas semanais (`kaye:leagues`) e API do ranking
+- [ ] Prompt 4: ecrã do ranking, pseudónimo nas definições e desafio do dia por modalidade
+- [ ] Prompt 5: figurinha do Kayé (`KayeGuide`) e dicas em 3 níveis
+- [ ] Prompt 6: rondas curtas e os erros que voltam (1, 3 e 7 dias)
+- [ ] Prompt 7: banco maior nos exames de acesso (Matemática, Língua Portuguesa, Física, Química; uma disciplina por sessão)
+- [ ] Prompt 8: estrutura da Preparação (`/preparacao`, trilhas, cadeiras, limite grátis)
+- [ ] Prompt 9: diagnóstico e plano até ao exame
+- [ ] Prompt 10: hora de estudo e lembretes (`kaye:study-reminders`)
+- [ ] Prompts 11+: Matemática para Engenharia, um módulo por prompt (12 módulos)
+
 ## Fase 3 — Monetização
 
 O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md): Kayé Plus a 1.999 Kz/mês, atrás de uma flag, ainda sem cobrar.

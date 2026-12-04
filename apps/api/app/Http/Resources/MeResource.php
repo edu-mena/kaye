@@ -38,6 +38,8 @@ class MeResource extends JsonResource
             'province' => $user->province,
             'education' => $user->current_education_level,
             'locale' => $user->locale->value,
+            // The public name in the ranking (ADR 0033): adults only, so always null for a minor.
+            'pseudonym' => $user->pseudonym,
             'minor' => ! $user->isAdult(),
             'consents' => $user->consents()->active()->oldest('id')->get()
                 ->map(fn (Consent $consent): string => $consent->kind->value)->unique()->values()->all(),
