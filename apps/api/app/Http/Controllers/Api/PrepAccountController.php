@@ -60,8 +60,7 @@ class PrepAccountController extends Controller
             return response()->json(['completedOn' => $existing->completed_on->toDateString()]);
         }
 
-        // Mutation check (ADR 0034): the limit is off for one commit (2 a day), CI must go red.
-        if ($this->limited($user) && $this->finishedOn($user, $day) >= 2) {
+        if ($this->limited($user) && $this->finishedOn($user, $day) >= 1) {
             return response()->json(['code' => 'daily_limit', 'opensOn' => $day->copy()->addDay()->toDateString()], 409);
         }
 
