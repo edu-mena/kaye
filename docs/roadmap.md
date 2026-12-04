@@ -273,7 +273,8 @@ Perguntas de nicho por grupo de carreiras e por nível (Júnior, Pleno, Sénior)
 - [x] Perguntas das Ciências (CIE-01 a CIE-05, 175 perguntas)
 - [x] Perguntas da Educação (EDU-01 a EDU-05, 175 perguntas mais 22 por disciplina)
 - [x] Perguntas da Engenharia (ENG-01 a ENG-11, 385 perguntas)
-- [ ] Perguntas de Petróleo e Minas, Agro e Ambiente, Logística, Hotelaria
+- [x] Perguntas do Petróleo e Minas (OIL-01 a OIL-05, 175 perguntas)
+- [ ] Perguntas de Agro e Ambiente, Logística, Hotelaria
 - [ ] ADR e dados: banco por grupo e nível em `apps/web/src/data/demo/`, com testes (todas as carreiras têm grupo, pelo menos 15 perguntas por nível); as perguntas feitas por modelo ficam como plano B
 - [ ] Simulador: escolher o nível e juntar as perguntas gerais às do grupo
 - [ ] Entrevistador 2D em SVG (roupa por grupo, efeito de escrita com "mostrar tudo" e sem animação para quem a desliga) e apresentação do Kayé (empresa, setor, tipos de pergunta)
