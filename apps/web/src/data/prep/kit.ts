@@ -30,6 +30,31 @@ const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 export const sup = (value: number) =>
   `${value < 0 ? '⁻' : ''}${[...String(Math.abs(value))].map((digit) => SUPERSCRIPT[Number(digit)]).join('')}`
 
+/** A sum of terms with the signs written properly: [[3, 'x'], [−1, 'y'], [2, '']] → "3x − y + 2". */
+export function terms(list: [coef: number, part: string][]): string {
+  const shown = list
+    .filter(([coef]) => coef !== 0)
+    .map(([coef, part]) => {
+      const size = Math.abs(coef)
+      return { negative: coef < 0, body: part === '' ? dec(size) : `${size === 1 ? '' : dec(size)}${part}` }
+    })
+  if (shown.length === 0) return '0'
+  return shown
+    .map(({ negative, body }, at) =>
+      at === 0 ? `${negative ? '−' : ''}${body}` : `${negative ? '−' : '+'} ${body}`,
+    )
+    .join(' ')
+}
+
+/** A polynomial from its coefficients, highest power first: [1, −3, 2] → "x² − 3x + 2". */
+export const poly = (coefs: number[], variable = 'x') =>
+  terms(
+    coefs.map((coef, at) => {
+      const power = coefs.length - 1 - at
+      return [coef, power === 0 ? '' : `${variable}${power > 1 ? sup(power) : ''}`]
+    }),
+  )
+
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
 /** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
