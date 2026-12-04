@@ -1,5 +1,1925 @@
 [
   {
+    "id": "fis-cinematica-1",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "easy",
+    "text": "Um carro percorre 120 km em 2 h. Qual é a sua velocidade média?",
+    "options": [
+      "60 km/h",
+      "240 km/h",
+      "120 km/h",
+      "30 km/h"
+    ],
+    "answer": 0,
+    "explanation": "Velocidade média = distância ÷ tempo = 120 km ÷ 2 h = 60 km/h.",
+    "position": 460
+  },
+  {
+    "id": "fis-cinematica-10",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Num gráfico velocidade-tempo, a área entre a linha e o eixo do tempo representa…",
+    "options": [
+      "o deslocamento",
+      "a aceleração",
+      "a massa",
+      "a força"
+    ],
+    "answer": 0,
+    "explanation": "Área = velocidade × tempo, que dá uma distância: o deslocamento. A aceleração é a inclinação da linha.",
+    "position": 469
+  },
+  {
+    "id": "fis-cinematica-11",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Uma pedra cai livremente a partir do repouso (g = 10 m/s²). Qual é a sua velocidade ao fim de 3 s?",
+    "options": [
+      "30 m/s",
+      "10 m/s",
+      "45 m/s",
+      "3 m/s"
+    ],
+    "answer": 0,
+    "explanation": "Na queda livre, v = g·t = 10 × 3 = 30 m/s. 45 é a distância percorrida, em metros.",
+    "position": 470
+  },
+  {
+    "id": "fis-cinematica-12",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Uma pedra cai livremente a partir do repouso (g = 10 m/s²). Quantos metros cai nos primeiros 3 s?",
+    "options": [
+      "45 m",
+      "30 m",
+      "90 m",
+      "15 m"
+    ],
+    "answer": 0,
+    "explanation": "h = ½·g·t² = ½ × 10 × 9 = 45 m.",
+    "position": 471
+  },
+  {
+    "id": "fis-cinematica-13",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "hard",
+    "text": "Uma bola é lançada na vertical, para cima, a 20 m/s (g = 10 m/s²). Que altura máxima atinge?",
+    "options": [
+      "20 m",
+      "40 m",
+      "10 m",
+      "200 m"
+    ],
+    "answer": 0,
+    "explanation": "No ponto mais alto, v = 0. De v² = v₀² − 2·g·h vem h = v₀² ÷ (2g) = 400 ÷ 20 = 20 m.",
+    "position": 472
+  },
+  {
+    "id": "fis-cinematica-14",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "hard",
+    "text": "Uma bola é lançada na vertical, para cima, a 20 m/s (g = 10 m/s²). Quanto tempo demora a chegar ao ponto mais alto?",
+    "options": [
+      "2 s",
+      "4 s",
+      "1 s",
+      "20 s"
+    ],
+    "answer": 0,
+    "explanation": "A velocidade perde 10 m/s em cada segundo: 0 = 20 − 10·t, logo t = 2 s. 4 s é o tempo de subida e descida.",
+    "position": 473
+  },
+  {
+    "id": "fis-cinematica-15",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "No vácuo, uma pedra e uma pena largadas da mesma altura, ao mesmo tempo…",
+    "options": [
+      "chegam ao chão ao mesmo tempo",
+      "a pedra chega primeiro",
+      "a pena chega primeiro",
+      "a pena não cai"
+    ],
+    "answer": 0,
+    "explanation": "Sem ar, todos os corpos caem com a mesma aceleração, g, qualquer que seja a massa. No ar, a pena cai mais devagar por causa da resistência do ar.",
+    "position": 474
+  },
+  {
+    "id": "fis-cinematica-16",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "easy",
+    "text": "Um ciclista anda 3 km para norte e depois 4 km para leste. Que distância percorreu?",
+    "options": [
+      "7 km",
+      "5 km",
+      "1 km",
+      "12 km"
+    ],
+    "answer": 0,
+    "explanation": "A distância percorrida soma todo o caminho feito: 3 + 4 = 7 km. 5 km é o deslocamento, em linha reta.",
+    "position": 475
+  },
+  {
+    "id": "fis-cinematica-17",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Um ciclista anda 3 km para norte e depois 4 km para leste. Qual é o módulo do seu deslocamento?",
+    "options": [
+      "5 km",
+      "7 km",
+      "1 km",
+      "12 km"
+    ],
+    "answer": 0,
+    "explanation": "O deslocamento liga o ponto de partida ao de chegada. Os dois troços são perpendiculares: √(3² + 4²) = √25 = 5 km.",
+    "position": 476
+  },
+  {
+    "id": "fis-cinematica-18",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Uma roda dá 2 voltas completas por segundo. Qual é o período do movimento?",
+    "options": [
+      "0,5 s",
+      "2 s",
+      "1 s",
+      "4 s"
+    ],
+    "answer": 0,
+    "explanation": "A frequência é 2 voltas por segundo (2 Hz). O período é o tempo de uma volta: T = 1 ÷ f = 0,5 s.",
+    "position": 477
+  },
+  {
+    "id": "fis-cinematica-19",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "hard",
+    "text": "No movimento circular uniforme, a aceleração…",
+    "options": [
+      "aponta para o centro da trajetória",
+      "é nula",
+      "aponta no sentido do movimento",
+      "aponta para fora da trajetória"
+    ],
+    "answer": 0,
+    "explanation": "O módulo da velocidade não muda, mas a direção muda sempre: isso exige uma aceleração centrípeta, dirigida para o centro.",
+    "position": 478
+  },
+  {
+    "id": "fis-cinematica-2",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "easy",
+    "text": "Quanto é 72 km/h em m/s?",
+    "options": [
+      "20 m/s",
+      "72 m/s",
+      "7,2 m/s",
+      "259,2 m/s"
+    ],
+    "answer": 0,
+    "explanation": "1 m/s = 3,6 km/h, por isso divide-se por 3,6: 72 ÷ 3,6 = 20 m/s. Multiplicar (259,2) seria o caminho inverso.",
+    "position": 461
+  },
+  {
+    "id": "fis-cinematica-20",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "hard",
+    "text": "Dois carros partem ao mesmo tempo de duas cidades a 300 km uma da outra, um ao encontro do outro, a 60 km/h e a 90 km/h. Ao fim de quanto tempo se cruzam?",
+    "options": [
+      "2 h",
+      "3 h",
+      "5 h",
+      "1,5 h"
+    ],
+    "answer": 0,
+    "explanation": "A distância entre eles diminui 60 + 90 = 150 km em cada hora: 300 ÷ 150 = 2 h.",
+    "position": 479
+  },
+  {
+    "id": "fis-cinematica-3",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "easy",
+    "text": "Um corredor mantém a velocidade de 5 m/s durante 20 s. Que distância percorre?",
+    "options": [
+      "100 m",
+      "4 m",
+      "25 m",
+      "15 m"
+    ],
+    "answer": 0,
+    "explanation": "Em movimento uniforme, d = v × t = 5 m/s × 20 s = 100 m.",
+    "position": 462
+  },
+  {
+    "id": "fis-cinematica-4",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Um corpo parte do repouso com aceleração constante de 2 m/s². Qual é a sua velocidade ao fim de 5 s?",
+    "options": [
+      "10 m/s",
+      "2,5 m/s",
+      "7 m/s",
+      "25 m/s"
+    ],
+    "answer": 0,
+    "explanation": "v = v₀ + a·t = 0 + 2 × 5 = 10 m/s.",
+    "position": 463
+  },
+  {
+    "id": "fis-cinematica-5",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Um corpo parte do repouso com aceleração constante de 2 m/s². Que distância percorre nos primeiros 5 s?",
+    "options": [
+      "25 m",
+      "10 m",
+      "50 m",
+      "5 m"
+    ],
+    "answer": 0,
+    "explanation": "d = v₀·t + ½·a·t² = 0 + ½ × 2 × 5² = 25 m.",
+    "position": 464
+  },
+  {
+    "id": "fis-cinematica-6",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Um carro a 20 m/s trava e para em 4 s, com aceleração constante. Qual é a aceleração?",
+    "options": [
+      "−5 m/s²",
+      "5 m/s²",
+      "−80 m/s²",
+      "−0,2 m/s²"
+    ],
+    "answer": 0,
+    "explanation": "a = (v − v₀) ÷ t = (0 − 20) ÷ 4 = −5 m/s². O sinal negativo indica que a velocidade diminui.",
+    "position": 465
+  },
+  {
+    "id": "fis-cinematica-7",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "hard",
+    "text": "Um carro a 20 m/s trava e para em 4 s, com aceleração constante. Que distância percorre a travar?",
+    "options": [
+      "40 m",
+      "80 m",
+      "20 m",
+      "160 m"
+    ],
+    "answer": 0,
+    "explanation": "Com aceleração constante, a velocidade média é (20 + 0) ÷ 2 = 10 m/s; em 4 s percorre 10 × 4 = 40 m.",
+    "position": 466
+  },
+  {
+    "id": "fis-cinematica-8",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "easy",
+    "text": "Num movimento retilíneo uniforme, a velocidade…",
+    "options": [
+      "é constante",
+      "aumenta sempre",
+      "diminui sempre",
+      "é zero"
+    ],
+    "answer": 0,
+    "explanation": "«Uniforme» quer dizer que a velocidade não muda: percorre distâncias iguais em tempos iguais.",
+    "position": 467
+  },
+  {
+    "id": "fis-cinematica-9",
+    "subject": "fisica",
+    "topic": "cinematica",
+    "level": "medium",
+    "text": "Num gráfico posição-tempo, uma reta inclinada a subir representa…",
+    "options": [
+      "um movimento com velocidade constante",
+      "um corpo em repouso",
+      "um movimento acelerado",
+      "um movimento circular"
+    ],
+    "answer": 0,
+    "explanation": "A inclinação do gráfico posição-tempo é a velocidade. Uma reta tem inclinação constante, logo velocidade constante. O repouso seria uma reta horizontal.",
+    "position": 468
+  },
+  {
+    "id": "fis-dinamica-1",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "easy",
+    "text": "Segundo a 1.ª lei de Newton (lei da inércia), um corpo sobre o qual a força resultante é nula…",
+    "options": [
+      "fica em repouso ou em movimento retilíneo uniforme",
+      "para sempre ao fim de algum tempo",
+      "acelera sempre",
+      "cai para o chão"
+    ],
+    "answer": 0,
+    "explanation": "Sem força resultante, a velocidade não muda: quem está parado fica parado e quem se move continua em linha reta à mesma velocidade.",
+    "position": 480
+  },
+  {
+    "id": "fis-dinamica-10",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "hard",
+    "text": "Um bloco de 5 kg desliza numa superfície horizontal. O coeficiente de atrito cinético é 0,3 (g = 10 m/s²). Qual é a força de atrito?",
+    "options": [
+      "15 N",
+      "1,5 N",
+      "50 N",
+      "150 N"
+    ],
+    "answer": 0,
+    "explanation": "Numa superfície horizontal, a reação normal é igual ao peso: N = 5 × 10 = 50 N. F atrito = μ·N = 0,3 × 50 = 15 N.",
+    "position": 489
+  },
+  {
+    "id": "fis-dinamica-11",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "hard",
+    "text": "Uma pessoa de 50 kg está num elevador que sobe com aceleração de 2 m/s² (g = 10 m/s²). Qual é a força que o chão do elevador exerce sobre ela?",
+    "options": [
+      "600 N",
+      "500 N",
+      "400 N",
+      "100 N"
+    ],
+    "answer": 0,
+    "explanation": "A resultante aponta para cima: N − P = m·a, logo N = m·(g + a) = 50 × 12 = 600 N. Por isso a pessoa «sente-se» mais pesada.",
+    "position": 490
+  },
+  {
+    "id": "fis-dinamica-12",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "Um carro anda numa estrada reta e horizontal com velocidade constante. A força resultante sobre ele…",
+    "options": [
+      "é nula",
+      "é igual ao peso",
+      "aponta no sentido do movimento",
+      "é igual ao atrito"
+    ],
+    "answer": 0,
+    "explanation": "Velocidade constante quer dizer aceleração nula; pela 2.ª lei, a resultante também é nula. A força do motor equilibra o atrito e a resistência do ar.",
+    "position": 491
+  },
+  {
+    "id": "fis-dinamica-13",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "Uma mola de constante elástica 200 N/m está esticada 0,1 m. Que força exerce?",
+    "options": [
+      "20 N",
+      "2000 N",
+      "2 N",
+      "200 N"
+    ],
+    "answer": 0,
+    "explanation": "Lei de Hooke: F = k·x = 200 × 0,1 = 20 N.",
+    "position": 492
+  },
+  {
+    "id": "fis-dinamica-14",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "hard",
+    "text": "Se a distância entre dois corpos duplicar, a força de atração gravitacional entre eles…",
+    "options": [
+      "passa a um quarto",
+      "passa a metade",
+      "duplica",
+      "quadruplica"
+    ],
+    "answer": 0,
+    "explanation": "A força gravitacional é inversamente proporcional ao quadrado da distância: com o dobro da distância, a força fica 2² = 4 vezes menor.",
+    "position": 493
+  },
+  {
+    "id": "fis-dinamica-15",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "hard",
+    "text": "Um carro de 1000 kg faz uma curva de raio 50 m a 10 m/s. Qual é a força centrípeta necessária?",
+    "options": [
+      "2000 N",
+      "200 N",
+      "500 N",
+      "20 000 N"
+    ],
+    "answer": 0,
+    "explanation": "F = m·v² ÷ r = 1000 × 100 ÷ 50 = 2000 N.",
+    "position": 494
+  },
+  {
+    "id": "fis-dinamica-16",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "easy",
+    "text": "Qual é a unidade de força no Sistema Internacional?",
+    "options": [
+      "newton (N)",
+      "joule (J)",
+      "watt (W)",
+      "quilograma (kg)"
+    ],
+    "answer": 0,
+    "explanation": "A força mede-se em newtons: 1 N = 1 kg·m/s². O joule é de energia, o watt de potência e o quilograma de massa.",
+    "position": 495
+  },
+  {
+    "id": "fis-dinamica-17",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "Quando um autocarro trava de repente, os passageiros são projetados para a frente. Porquê?",
+    "options": [
+      "Por inércia, o corpo tende a manter a velocidade que tinha",
+      "Porque os travões os empurram",
+      "Por causa da gravidade",
+      "Porque o ar os empurra"
+    ],
+    "answer": 0,
+    "explanation": "O autocarro para, mas o corpo dos passageiros tende a continuar em movimento: é a inércia (1.ª lei de Newton). Por isso se usa o cinto de segurança.",
+    "position": 496
+  },
+  {
+    "id": "fis-dinamica-18",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "hard",
+    "text": "Um bloco desliza num plano inclinado de 30°, sem atrito (g = 10 m/s²). Qual é a sua aceleração?",
+    "options": [
+      "5 m/s²",
+      "10 m/s²",
+      "8,7 m/s²",
+      "2,5 m/s²"
+    ],
+    "answer": 0,
+    "explanation": "Só a componente do peso paralela ao plano acelera o bloco: a = g·sen 30° = 10 × 0,5 = 5 m/s². 8,7 viria do cosseno.",
+    "position": 497
+  },
+  {
+    "id": "fis-dinamica-19",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "Um corpo de 2 kg passa de 0 a 10 m/s em 5 s, com aceleração constante. Qual é a força resultante?",
+    "options": [
+      "4 N",
+      "10 N",
+      "2 N",
+      "20 N"
+    ],
+    "answer": 0,
+    "explanation": "Primeiro a aceleração: a = 10 ÷ 5 = 2 m/s². Depois F = m·a = 2 × 2 = 4 N.",
+    "position": 498
+  },
+  {
+    "id": "fis-dinamica-2",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "easy",
+    "text": "Uma força resultante de 20 N atua num corpo de 4 kg. Qual é a aceleração?",
+    "options": [
+      "5 m/s²",
+      "80 m/s²",
+      "0,2 m/s²",
+      "24 m/s²"
+    ],
+    "answer": 0,
+    "explanation": "Pela 2.ª lei de Newton, a = F ÷ m = 20 ÷ 4 = 5 m/s².",
+    "position": 481
+  },
+  {
+    "id": "fis-dinamica-20",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "hard",
+    "text": "Dois blocos ligados por um fio, de 3 kg e 2 kg, são puxados por uma força horizontal de 20 N, sem atrito. Qual é a aceleração do conjunto?",
+    "options": [
+      "4 m/s²",
+      "10 m/s²",
+      "6,7 m/s²",
+      "20 m/s²"
+    ],
+    "answer": 0,
+    "explanation": "Os dois blocos andam juntos: a massa total é 5 kg. a = 20 ÷ 5 = 4 m/s².",
+    "position": 499
+  },
+  {
+    "id": "fis-dinamica-3",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "easy",
+    "text": "Qual é o peso de uma pessoa com 60 kg de massa (g = 10 m/s²)?",
+    "options": [
+      "600 N",
+      "60 N",
+      "6 N",
+      "60 kg"
+    ],
+    "answer": 0,
+    "explanation": "P = m·g = 60 × 10 = 600 N. O peso é uma força, mede-se em newtons; o quilograma é a unidade de massa.",
+    "position": 482
+  },
+  {
+    "id": "fis-dinamica-4",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "Um astronauta viaja da Terra para a Lua. O que acontece à sua massa e ao seu peso?",
+    "options": [
+      "A massa mantém-se e o peso diminui",
+      "A massa e o peso diminuem",
+      "A massa diminui e o peso mantém-se",
+      "Nada muda"
+    ],
+    "answer": 0,
+    "explanation": "A massa é a quantidade de matéria e não depende do lugar. O peso é m·g, e na Lua g é cerca de seis vezes menor.",
+    "position": 483
+  },
+  {
+    "id": "fis-dinamica-5",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "Quando empurras uma parede, a parede…",
+    "options": [
+      "empurra-te com uma força igual e de sentido oposto",
+      "não exerce força nenhuma",
+      "empurra-te com uma força maior",
+      "puxa-te na sua direção"
+    ],
+    "answer": 0,
+    "explanation": "É a 3.ª lei de Newton (ação e reação): as duas forças têm a mesma intensidade, a mesma direção e sentidos opostos, e atuam em corpos diferentes.",
+    "position": 484
+  },
+  {
+    "id": "fis-dinamica-6",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "Duas forças de 6 N e 8 N atuam no mesmo ponto e são perpendiculares. Qual é a intensidade da resultante?",
+    "options": [
+      "10 N",
+      "14 N",
+      "2 N",
+      "48 N"
+    ],
+    "answer": 0,
+    "explanation": "Forças perpendiculares somam-se pelo teorema de Pitágoras: √(6² + 8²) = √100 = 10 N.",
+    "position": 485
+  },
+  {
+    "id": "fis-dinamica-7",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "easy",
+    "text": "Duas forças de 6 N e 8 N atuam no mesmo ponto, na mesma direção e em sentidos opostos. Qual é a intensidade da resultante?",
+    "options": [
+      "2 N",
+      "14 N",
+      "10 N",
+      "48 N"
+    ],
+    "answer": 0,
+    "explanation": "Em sentidos opostos subtraem-se: 8 − 6 = 2 N, no sentido da força maior. 14 N seria no mesmo sentido.",
+    "position": 486
+  },
+  {
+    "id": "fis-dinamica-8",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "Um caixote de 10 kg é puxado com uma força horizontal de 50 N. A força de atrito é de 20 N. Qual é a aceleração?",
+    "options": [
+      "3 m/s²",
+      "5 m/s²",
+      "7 m/s²",
+      "2 m/s²"
+    ],
+    "answer": 0,
+    "explanation": "A força resultante é 50 − 20 = 30 N, porque o atrito se opõe ao movimento. a = 30 ÷ 10 = 3 m/s².",
+    "position": 487
+  },
+  {
+    "id": "fis-dinamica-9",
+    "subject": "fisica",
+    "topic": "dinamica",
+    "level": "medium",
+    "text": "A força de atrito cinético entre um bloco que desliza e o chão tem…",
+    "options": [
+      "sentido oposto ao do movimento",
+      "o mesmo sentido do movimento",
+      "sentido para cima",
+      "sentido para o centro da Terra"
+    ],
+    "answer": 0,
+    "explanation": "O atrito opõe-se ao deslizamento: atua ao longo da superfície, contra o movimento.",
+    "position": 488
+  },
+  {
+    "id": "fis-eletricidade-1",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "easy",
+    "text": "Uma resistência de 10 Ω é percorrida por uma corrente de 2 A. Qual é a tensão aos seus terminais?",
+    "options": [
+      "20 V",
+      "5 V",
+      "12 V",
+      "0,2 V"
+    ],
+    "answer": 0,
+    "explanation": "Lei de Ohm: U = R·I = 10 × 2 = 20 V.",
+    "position": 540
+  },
+  {
+    "id": "fis-eletricidade-10",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Se a distância entre duas cargas elétricas triplicar, a força entre elas…",
+    "options": [
+      "passa a um nono",
+      "passa a um terço",
+      "triplica",
+      "fica nove vezes maior"
+    ],
+    "answer": 0,
+    "explanation": "Lei de Coulomb: a força é inversamente proporcional ao quadrado da distância. 3² = 9, logo fica nove vezes menor.",
+    "position": 549
+  },
+  {
+    "id": "fis-eletricidade-11",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Qual destes materiais é um bom condutor elétrico?",
+    "options": [
+      "Cobre",
+      "Borracha",
+      "Vidro",
+      "Madeira seca"
+    ],
+    "answer": 0,
+    "explanation": "Os metais, como o cobre dos fios elétricos, têm eletrões livres. A borracha, o vidro e a madeira seca são isoladores.",
+    "position": 550
+  },
+  {
+    "id": "fis-eletricidade-12",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "hard",
+    "text": "Um ferro de engomar de 1000 W fica ligado 30 minutos por dia durante 30 dias. Quanta energia gasta?",
+    "options": [
+      "15 kWh",
+      "30 kWh",
+      "900 kWh",
+      "1,5 kWh"
+    ],
+    "answer": 0,
+    "explanation": "Por dia: 1 kW × 0,5 h = 0,5 kWh. Em 30 dias: 0,5 × 30 = 15 kWh.",
+    "position": 551
+  },
+  {
+    "id": "fis-eletricidade-13",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "hard",
+    "text": "Duas lâmpadas iguais estão ligadas em paralelo a uma pilha. Uma delas funde-se. A outra…",
+    "options": [
+      "continua acesa, com o mesmo brilho",
+      "apaga-se",
+      "brilha o dobro e funde-se também",
+      "começa a piscar"
+    ],
+    "answer": 0,
+    "explanation": "Em paralelo, cada lâmpada tem o seu próprio caminho e a mesma tensão da pilha. Se um caminho se corta, o outro não muda.",
+    "position": 552
+  },
+  {
+    "id": "fis-eletricidade-14",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Num conjunto de lâmpadas ligadas em série, uma delas funde-se. O que acontece?",
+    "options": [
+      "Todas se apagam",
+      "Só essa se apaga",
+      "As outras brilham mais",
+      "Nada muda"
+    ],
+    "answer": 0,
+    "explanation": "Em série há um só caminho para a corrente. Se uma lâmpada se funde, o circuito fica aberto e a corrente para em todas.",
+    "position": 553
+  },
+  {
+    "id": "fis-eletricidade-15",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Uma corrente de 2 A passa num fio durante 10 s. Que carga elétrica passou?",
+    "options": [
+      "20 C",
+      "5 C",
+      "0,2 C",
+      "12 C"
+    ],
+    "answer": 0,
+    "explanation": "A corrente é carga por unidade de tempo: Q = I·t = 2 × 10 = 20 C (coulombs).",
+    "position": 554
+  },
+  {
+    "id": "fis-eletricidade-16",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "O que acontece quando se aproximam os polos de dois ímanes?",
+    "options": [
+      "Polos iguais repelem-se e polos diferentes atraem-se",
+      "Todos os polos se atraem",
+      "Todos os polos se repelem",
+      "Só o polo norte atrai"
+    ],
+    "answer": 0,
+    "explanation": "Norte com norte, ou sul com sul, repelem-se; norte com sul atraem-se. É a mesma regra das cargas elétricas.",
+    "position": 555
+  },
+  {
+    "id": "fis-eletricidade-17",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "hard",
+    "text": "Aproximar e afastar repetidamente um íman de uma bobina ligada a uma lâmpada…",
+    "options": [
+      "produz corrente elétrica na bobina",
+      "não produz efeito nenhum",
+      "apenas aquece o íman",
+      "desmagnetiza o íman"
+    ],
+    "answer": 0,
+    "explanation": "É a indução eletromagnética: um campo magnético que varia cria uma corrente na bobina. É assim que funcionam os geradores das barragens.",
+    "position": 556
+  },
+  {
+    "id": "fis-eletricidade-18",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "hard",
+    "text": "Um transformador tem 200 espiras no primário e 20 no secundário. Entram 220 V. Que tensão sai?",
+    "options": [
+      "22 V",
+      "2200 V",
+      "220 V",
+      "11 V"
+    ],
+    "answer": 0,
+    "explanation": "A tensão é proporcional ao número de espiras: U₂ = 220 × 20 ÷ 200 = 22 V. É um transformador que baixa a tensão, como o de um carregador.",
+    "position": 557
+  },
+  {
+    "id": "fis-eletricidade-19",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Para que serve um fusível num circuito?",
+    "options": [
+      "Para interromper o circuito quando a corrente é excessiva",
+      "Para aumentar a tensão",
+      "Para guardar energia",
+      "Para medir a corrente"
+    ],
+    "answer": 0,
+    "explanation": "Se a corrente passa de um certo valor, o fio do fusível derrete e abre o circuito, protegendo os aparelhos e evitando incêndios.",
+    "position": 558
+  },
+  {
+    "id": "fis-eletricidade-2",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "easy",
+    "text": "Qual é a unidade de resistência elétrica?",
+    "options": [
+      "ohm (Ω)",
+      "volt (V)",
+      "ampere (A)",
+      "watt (W)"
+    ],
+    "answer": 0,
+    "explanation": "A resistência mede-se em ohms. O volt é de tensão, o ampere de corrente e o watt de potência.",
+    "position": 541
+  },
+  {
+    "id": "fis-eletricidade-20",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "hard",
+    "text": "Um fio tem uma certa resistência. Outro fio, do mesmo material e com a mesma secção, tem o dobro do comprimento. A sua resistência…",
+    "options": [
+      "duplica",
+      "passa a metade",
+      "quadruplica",
+      "mantém-se"
+    ],
+    "answer": 0,
+    "explanation": "R = ρ·L ÷ A: a resistência é proporcional ao comprimento. Duplicando L, R duplica.",
+    "position": 559
+  },
+  {
+    "id": "fis-eletricidade-3",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Aplica-se uma tensão de 12 V a uma resistência de 4 Ω. Que corrente a percorre?",
+    "options": [
+      "3 A",
+      "48 A",
+      "16 A",
+      "0,33 A"
+    ],
+    "answer": 0,
+    "explanation": "I = U ÷ R = 12 ÷ 4 = 3 A.",
+    "position": 542
+  },
+  {
+    "id": "fis-eletricidade-4",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Qual é a resistência equivalente de duas resistências de 2 Ω e 3 Ω ligadas em série?",
+    "options": [
+      "5 Ω",
+      "1,2 Ω",
+      "6 Ω",
+      "1 Ω"
+    ],
+    "answer": 0,
+    "explanation": "Em série, as resistências somam-se: 2 + 3 = 5 Ω. 1,2 Ω seria em paralelo.",
+    "position": 543
+  },
+  {
+    "id": "fis-eletricidade-5",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "hard",
+    "text": "Qual é a resistência equivalente de duas resistências de 6 Ω e 3 Ω ligadas em paralelo?",
+    "options": [
+      "2 Ω",
+      "9 Ω",
+      "18 Ω",
+      "4,5 Ω"
+    ],
+    "answer": 0,
+    "explanation": "Em paralelo: 1/R = 1/6 + 1/3 = 1/6 + 2/6 = 3/6, logo R = 2 Ω. A equivalente em paralelo é sempre menor do que a menor.",
+    "position": 544
+  },
+  {
+    "id": "fis-eletricidade-6",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Um aparelho ligado a 220 V é percorrido por 5 A. Qual é a sua potência?",
+    "options": [
+      "1100 W",
+      "44 W",
+      "225 W",
+      "215 W"
+    ],
+    "answer": 0,
+    "explanation": "P = U·I = 220 × 5 = 1100 W.",
+    "position": 545
+  },
+  {
+    "id": "fis-eletricidade-7",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "easy",
+    "text": "O amperímetro mede…",
+    "options": [
+      "a corrente elétrica",
+      "a tensão",
+      "a resistência",
+      "a potência"
+    ],
+    "answer": 0,
+    "explanation": "O nome diz: mede amperes, a unidade de corrente. Liga-se em série no circuito.",
+    "position": 546
+  },
+  {
+    "id": "fis-eletricidade-8",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "medium",
+    "text": "Para medir a tensão aos terminais de uma lâmpada, o voltímetro liga-se…",
+    "options": [
+      "em paralelo com a lâmpada",
+      "em série com a lâmpada",
+      "sem fios, perto da lâmpada",
+      "só ao interruptor"
+    ],
+    "answer": 0,
+    "explanation": "O voltímetro mede a diferença de potencial entre dois pontos: liga-se a esses dois pontos, em paralelo. O amperímetro é que se liga em série.",
+    "position": 547
+  },
+  {
+    "id": "fis-eletricidade-9",
+    "subject": "fisica",
+    "topic": "eletricidade",
+    "level": "easy",
+    "text": "Duas cargas elétricas do mesmo sinal…",
+    "options": [
+      "repelem-se",
+      "atraem-se",
+      "anulam-se",
+      "não exercem força uma sobre a outra"
+    ],
+    "answer": 0,
+    "explanation": "Cargas do mesmo sinal repelem-se; de sinais opostos atraem-se.",
+    "position": 548
+  },
+  {
+    "id": "fis-energia-1",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "easy",
+    "text": "Qual é a energia cinética de um corpo de 2 kg que se move a 3 m/s?",
+    "options": [
+      "9 J",
+      "6 J",
+      "18 J",
+      "3 J"
+    ],
+    "answer": 0,
+    "explanation": "Ec = ½·m·v² = ½ × 2 × 3² = 9 J. Esquecer o quadrado dá 3 J; esquecer o ½ dá 18 J.",
+    "position": 500
+  },
+  {
+    "id": "fis-energia-10",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "easy",
+    "text": "Qual é a unidade de potência no Sistema Internacional?",
+    "options": [
+      "watt (W)",
+      "joule (J)",
+      "newton (N)",
+      "volt (V)"
+    ],
+    "answer": 0,
+    "explanation": "A potência mede-se em watts: 1 W = 1 J por segundo.",
+    "position": 509
+  },
+  {
+    "id": "fis-energia-11",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Uma lâmpada de 100 W fica acesa durante 10 horas. Quanta energia gasta?",
+    "options": [
+      "1 kWh",
+      "10 kWh",
+      "1000 kWh",
+      "0,1 kWh"
+    ],
+    "answer": 0,
+    "explanation": "E = P·t = 100 W × 10 h = 1000 Wh = 1 kWh, a unidade das faturas de eletricidade.",
+    "position": 510
+  },
+  {
+    "id": "fis-energia-12",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "hard",
+    "text": "Uma bomba eleva 100 kg de água a 10 m de altura em 20 s (g = 10 m/s²). Qual é a potência útil?",
+    "options": [
+      "500 W",
+      "10 000 W",
+      "50 W",
+      "2000 W"
+    ],
+    "answer": 0,
+    "explanation": "O trabalho é a energia potencial ganha: 100 × 10 × 10 = 10 000 J. P = 10 000 ÷ 20 = 500 W.",
+    "position": 511
+  },
+  {
+    "id": "fis-energia-13",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Numa barragem hidroelétrica, a energia transforma-se sobretudo de…",
+    "options": [
+      "potencial gravítica da água em energia elétrica",
+      "elétrica em potencial gravítica",
+      "química em elétrica",
+      "nuclear em elétrica"
+    ],
+    "answer": 0,
+    "explanation": "A água desce, a energia potencial passa a cinética, faz rodar as turbinas e o gerador produz eletricidade.",
+    "position": 512
+  },
+  {
+    "id": "fis-energia-14",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "hard",
+    "text": "Um motor recebe 1000 J de energia e fornece 750 J de energia útil. Qual é o seu rendimento?",
+    "options": [
+      "75 %",
+      "25 %",
+      "133 %",
+      "750 %"
+    ],
+    "answer": 0,
+    "explanation": "Rendimento = energia útil ÷ energia recebida = 750 ÷ 1000 = 0,75 = 75 %. Os 25 % restantes perdem-se, sobretudo em calor. Nunca passa de 100 %.",
+    "position": 513
+  },
+  {
+    "id": "fis-energia-15",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Qual é a quantidade de movimento (momento linear) de uma bola de 0,5 kg a 4 m/s?",
+    "options": [
+      "2 kg·m/s",
+      "8 kg·m/s",
+      "0,125 kg·m/s",
+      "4 kg·m/s"
+    ],
+    "answer": 0,
+    "explanation": "p = m·v = 0,5 × 4 = 2 kg·m/s.",
+    "position": 514
+  },
+  {
+    "id": "fis-energia-16",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "hard",
+    "text": "Um carrinho de 2 kg a 3 m/s choca com outro de 1 kg, parado, e ficam presos um ao outro. A que velocidade seguem juntos?",
+    "options": [
+      "2 m/s",
+      "3 m/s",
+      "1 m/s",
+      "1,5 m/s"
+    ],
+    "answer": 0,
+    "explanation": "A quantidade de movimento conserva-se: 2 × 3 = (2 + 1)·v, logo v = 6 ÷ 3 = 2 m/s.",
+    "position": 515
+  },
+  {
+    "id": "fis-energia-17",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "hard",
+    "text": "No choque anterior (2 kg a 3 m/s contra 1 kg parado, ficando presos), a energia cinética do conjunto…",
+    "options": [
+      "diminui de 9 J para 6 J",
+      "mantém-se em 9 J",
+      "aumenta para 12 J",
+      "mantém-se em 6 J"
+    ],
+    "answer": 0,
+    "explanation": "Antes: ½ × 2 × 3² = 9 J. Depois: ½ × 3 × 2² = 6 J. Num choque em que os corpos ficam juntos, parte da energia cinética passa a calor e deformação.",
+    "position": 516
+  },
+  {
+    "id": "fis-energia-18",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "O princípio da conservação da energia diz que a energia…",
+    "options": [
+      "não se cria nem se destrói, apenas se transforma",
+      "perde-se sempre que há movimento",
+      "é criada pelos motores",
+      "só existe nos corpos em movimento"
+    ],
+    "answer": 0,
+    "explanation": "Num sistema isolado, a energia total mantém-se: muda de forma (cinética, potencial, térmica…), mas não desaparece.",
+    "position": 517
+  },
+  {
+    "id": "fis-energia-19",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "hard",
+    "text": "Um corpo de 2 kg desce 3 m na vertical (g = 10 m/s²). Que trabalho realiza o seu peso?",
+    "options": [
+      "60 J",
+      "−60 J",
+      "6 J",
+      "0 J"
+    ],
+    "answer": 0,
+    "explanation": "O peso aponta para baixo e o corpo desce: o trabalho é positivo. W = m·g·h = 2 × 10 × 3 = 60 J. Se o corpo subisse, seria −60 J.",
+    "position": 518
+  },
+  {
+    "id": "fis-energia-2",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "easy",
+    "text": "Qual é a energia potencial gravítica de um corpo de 5 kg a 2 m do chão (g = 10 m/s²)?",
+    "options": [
+      "100 J",
+      "10 J",
+      "50 J",
+      "20 J"
+    ],
+    "answer": 0,
+    "explanation": "Ep = m·g·h = 5 × 10 × 2 = 100 J, tomando o chão como referência.",
+    "position": 501
+  },
+  {
+    "id": "fis-energia-20",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Uma força de 20 N faz um ângulo de 60° com o deslocamento, que é de 4 m. Que trabalho realiza?",
+    "options": [
+      "40 J",
+      "80 J",
+      "69 J",
+      "20 J"
+    ],
+    "answer": 0,
+    "explanation": "W = F·d·cos θ = 20 × 4 × cos 60° = 80 × 0,5 = 40 J. Só a componente da força ao longo do deslocamento realiza trabalho.",
+    "position": 519
+  },
+  {
+    "id": "fis-energia-3",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "easy",
+    "text": "Qual é a unidade de energia no Sistema Internacional?",
+    "options": [
+      "joule (J)",
+      "newton (N)",
+      "watt (W)",
+      "pascal (Pa)"
+    ],
+    "answer": 0,
+    "explanation": "Energia e trabalho medem-se em joules: 1 J = 1 N × 1 m.",
+    "position": 502
+  },
+  {
+    "id": "fis-energia-4",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Uma força de 10 N empurra um corpo 5 m, na direção e no sentido do movimento. Que trabalho realiza?",
+    "options": [
+      "50 J",
+      "2 J",
+      "15 J",
+      "0,5 J"
+    ],
+    "answer": 0,
+    "explanation": "W = F·d = 10 × 5 = 50 J, porque a força tem a direção e o sentido do deslocamento.",
+    "position": 503
+  },
+  {
+    "id": "fis-energia-5",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Uma força perpendicular ao deslocamento realiza um trabalho…",
+    "options": [
+      "nulo",
+      "máximo",
+      "negativo",
+      "igual ao peso"
+    ],
+    "answer": 0,
+    "explanation": "W = F·d·cos θ e cos 90° = 0. Por isso o peso não realiza trabalho num deslocamento horizontal.",
+    "position": 504
+  },
+  {
+    "id": "fis-energia-6",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Se a velocidade de um corpo duplicar, a sua energia cinética…",
+    "options": [
+      "quadruplica",
+      "duplica",
+      "mantém-se",
+      "passa a metade"
+    ],
+    "answer": 0,
+    "explanation": "Ec depende do quadrado da velocidade: (2v)² = 4v². Por isso um carro a 100 km/h é muito mais perigoso do que a 50 km/h.",
+    "position": 505
+  },
+  {
+    "id": "fis-energia-7",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Um corpo cai do repouso de uma altura de 5 m, sem resistência do ar (g = 10 m/s²). A que velocidade chega ao chão?",
+    "options": [
+      "10 m/s",
+      "50 m/s",
+      "5 m/s",
+      "100 m/s"
+    ],
+    "answer": 0,
+    "explanation": "A energia potencial passa a cinética: m·g·h = ½·m·v², logo v = √(2·g·h) = √100 = 10 m/s. A massa não interessa.",
+    "position": 506
+  },
+  {
+    "id": "fis-energia-8",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "hard",
+    "text": "Um pêndulo, sem atrito, sobe até 0,2 m acima do seu ponto mais baixo (g = 10 m/s²). Que velocidade tem ao passar pelo ponto mais baixo?",
+    "options": [
+      "2 m/s",
+      "4 m/s",
+      "0,2 m/s",
+      "1 m/s"
+    ],
+    "answer": 0,
+    "explanation": "No ponto mais alto só há energia potencial; no mais baixo, só cinética: v = √(2 × 10 × 0,2) = √4 = 2 m/s.",
+    "position": 507
+  },
+  {
+    "id": "fis-energia-9",
+    "subject": "fisica",
+    "topic": "energia",
+    "level": "medium",
+    "text": "Um motor realiza um trabalho de 600 J em 3 s. Qual é a sua potência?",
+    "options": [
+      "200 W",
+      "1800 W",
+      "600 W",
+      "0,005 W"
+    ],
+    "answer": 0,
+    "explanation": "Potência = trabalho ÷ tempo = 600 ÷ 3 = 200 W.",
+    "position": 508
+  },
+  {
+    "id": "fis-ondas-1",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "easy",
+    "text": "O som propaga-se no vácuo?",
+    "options": [
+      "Não: precisa de um meio material",
+      "Sim, e mais depressa do que no ar",
+      "Sim, à mesma velocidade que no ar",
+      "Só se for muito forte"
+    ],
+    "answer": 0,
+    "explanation": "O som é uma onda mecânica: é a vibração das partículas de um meio (ar, água, sólidos). No vácuo não há partículas para vibrar.",
+    "position": 560
+  },
+  {
+    "id": "fis-ondas-10",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "A luz é uma onda…",
+    "options": [
+      "eletromagnética",
+      "mecânica",
+      "sonora",
+      "que só se propaga na água"
+    ],
+    "answer": 0,
+    "explanation": "A luz não precisa de meio material: propaga-se no vácuo, a cerca de 300 000 km/s. É uma onda eletromagnética.",
+    "position": 569
+  },
+  {
+    "id": "fis-ondas-11",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "easy",
+    "text": "Um raio de luz incide num espelho plano com um ângulo de incidência de 30°. Qual é o ângulo de reflexão?",
+    "options": [
+      "30°",
+      "60°",
+      "90°",
+      "15°"
+    ],
+    "answer": 0,
+    "explanation": "Lei da reflexão: o ângulo de reflexão é igual ao de incidência, ambos medidos em relação à normal.",
+    "position": 570
+  },
+  {
+    "id": "fis-ondas-12",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "Um lápis dentro de um copo de água parece partido. Porquê?",
+    "options": [
+      "A luz muda de velocidade e de direção ao passar da água para o ar",
+      "A água dobra o lápis",
+      "A luz reflete-se no vidro do copo",
+      "É apenas uma ilusão sem causa física"
+    ],
+    "answer": 0,
+    "explanation": "É a refração: ao mudar de meio, a luz muda de velocidade e desvia-se. Os olhos veem o lápis noutro sítio.",
+    "position": 571
+  },
+  {
+    "id": "fis-ondas-13",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "hard",
+    "text": "A luz propaga-se num vidro a 2 × 10⁸ m/s. Sabendo que no vácuo é 3 × 10⁸ m/s, qual é o índice de refração do vidro?",
+    "options": [
+      "1,5",
+      "0,67",
+      "6",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "n = c ÷ v = 3 × 10⁸ ÷ 2 × 10⁸ = 1,5. O índice de refração é sempre maior do que 1 num meio material.",
+    "position": 572
+  },
+  {
+    "id": "fis-ondas-14",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "easy",
+    "text": "Uma lupa é uma lente…",
+    "options": [
+      "convergente",
+      "divergente",
+      "plana",
+      "opaca"
+    ],
+    "answer": 0,
+    "explanation": "A lupa junta os raios de luz num ponto (o foco) e aumenta a imagem dos objetos próximos: é convergente.",
+    "position": 573
+  },
+  {
+    "id": "fis-ondas-15",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "hard",
+    "text": "A miopia corrige-se com lentes…",
+    "options": [
+      "divergentes",
+      "convergentes",
+      "planas",
+      "espelhadas"
+    ],
+    "answer": 0,
+    "explanation": "No olho míope a imagem forma-se antes da retina. Uma lente divergente afasta os raios para a imagem se formar na retina.",
+    "position": 574
+  },
+  {
+    "id": "fis-ondas-16",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "Quando a luz branca atravessa um prisma, separa-se em várias cores. Como se chama este fenómeno?",
+    "options": [
+      "Dispersão",
+      "Reflexão",
+      "Polarização",
+      "Interferência"
+    ],
+    "answer": 0,
+    "explanation": "Cada cor tem um índice de refração um pouco diferente e desvia-se de forma diferente: é a dispersão. O arco-íris forma-se da mesma maneira, nas gotas de chuva.",
+    "position": 575
+  },
+  {
+    "id": "fis-ondas-17",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "Num espelho plano, a imagem de um objeto é…",
+    "options": [
+      "virtual, direita e do mesmo tamanho",
+      "real e invertida",
+      "maior do que o objeto",
+      "menor e invertida"
+    ],
+    "answer": 0,
+    "explanation": "A imagem forma-se «atrás» do espelho (virtual), não está invertida de cima para baixo e tem o tamanho do objeto.",
+    "position": 576
+  },
+  {
+    "id": "fis-ondas-18",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "hard",
+    "text": "Uma pessoa está a 2 m de um espelho plano. A que distância está da sua imagem?",
+    "options": [
+      "4 m",
+      "2 m",
+      "1 m",
+      "0 m"
+    ],
+    "answer": 0,
+    "explanation": "A imagem está tão atrás do espelho como a pessoa está à frente: 2 m + 2 m = 4 m.",
+    "position": 577
+  },
+  {
+    "id": "fis-ondas-19",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "Qual destas ondas eletromagnéticas tem maior frequência?",
+    "options": [
+      "Raios X",
+      "Ondas de rádio",
+      "Micro-ondas",
+      "Luz visível"
+    ],
+    "answer": 0,
+    "explanation": "Por ordem crescente de frequência: rádio, micro-ondas, infravermelho, luz visível, ultravioleta, raios X, raios gama.",
+    "position": 578
+  },
+  {
+    "id": "fis-ondas-2",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "Uma onda tem frequência de 10 Hz e comprimento de onda de 2 m. Qual é a sua velocidade?",
+    "options": [
+      "20 m/s",
+      "5 m/s",
+      "0,2 m/s",
+      "12 m/s"
+    ],
+    "answer": 0,
+    "explanation": "v = λ·f = 2 × 10 = 20 m/s.",
+    "position": 561
+  },
+  {
+    "id": "fis-ondas-20",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "hard",
+    "text": "Uma lente convergente tem distância focal de 0,5 m. Qual é a sua vergência?",
+    "options": [
+      "2 dioptrias",
+      "0,5 dioptrias",
+      "5 dioptrias",
+      "−2 dioptrias"
+    ],
+    "answer": 0,
+    "explanation": "V = 1 ÷ f, com f em metros: 1 ÷ 0,5 = 2 dioptrias. É positiva porque a lente é convergente.",
+    "position": 579
+  },
+  {
+    "id": "fis-ondas-3",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "Qual é o período de uma onda com frequência de 50 Hz?",
+    "options": [
+      "0,02 s",
+      "50 s",
+      "0,5 s",
+      "2 s"
+    ],
+    "answer": 0,
+    "explanation": "T = 1 ÷ f = 1 ÷ 50 = 0,02 s.",
+    "position": 562
+  },
+  {
+    "id": "fis-ondas-4",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "easy",
+    "text": "Qual é a unidade de frequência?",
+    "options": [
+      "hertz (Hz)",
+      "metro (m)",
+      "decibel (dB)",
+      "segundo (s)"
+    ],
+    "answer": 0,
+    "explanation": "Um hertz é uma oscilação por segundo. O decibel mede o nível sonoro.",
+    "position": 563
+  },
+  {
+    "id": "fis-ondas-5",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "O som do trovão ouve-se 3 s depois de se ver o relâmpago. O som anda a cerca de 340 m/s no ar. A que distância caiu?",
+    "options": [
+      "1020 m",
+      "113 m",
+      "340 m",
+      "3 km"
+    ],
+    "answer": 0,
+    "explanation": "A luz chega quase instantaneamente; o som demora 3 s. d = 340 × 3 = 1020 m, cerca de 1 km.",
+    "position": 564
+  },
+  {
+    "id": "fis-ondas-6",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "hard",
+    "text": "Uma pessoa grita em frente a uma parede e ouve o eco 2 s depois. O som anda a 340 m/s. A que distância está a parede?",
+    "options": [
+      "340 m",
+      "680 m",
+      "170 m",
+      "1360 m"
+    ],
+    "answer": 0,
+    "explanation": "Em 2 s o som vai e volta: percorre 340 × 2 = 680 m, o dobro da distância. A parede está a 340 m.",
+    "position": 565
+  },
+  {
+    "id": "fis-ondas-7",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "Um som ser agudo ou grave depende…",
+    "options": [
+      "da frequência",
+      "da amplitude",
+      "da velocidade do som",
+      "apenas do meio"
+    ],
+    "answer": 0,
+    "explanation": "Sons agudos têm frequência alta; graves, frequência baixa. A amplitude decide se é forte ou fraco.",
+    "position": 566
+  },
+  {
+    "id": "fis-ondas-8",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "medium",
+    "text": "Um som ser forte ou fraco depende sobretudo…",
+    "options": [
+      "da amplitude",
+      "da frequência",
+      "do período",
+      "da cor"
+    ],
+    "answer": 0,
+    "explanation": "Quanto maior a amplitude da vibração, mais energia leva a onda e mais forte se ouve o som.",
+    "position": 567
+  },
+  {
+    "id": "fis-ondas-9",
+    "subject": "fisica",
+    "topic": "ondas",
+    "level": "easy",
+    "text": "No ar, as ondas sonoras são…",
+    "options": [
+      "mecânicas e longitudinais",
+      "eletromagnéticas",
+      "mecânicas e transversais",
+      "ondas de luz"
+    ],
+    "answer": 0,
+    "explanation": "Precisam de um meio (mecânicas) e o ar vibra na mesma direção em que a onda avança (longitudinais).",
+    "position": 568
+  },
+  {
+    "id": "fis-termodinamica-1",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "easy",
+    "text": "Quanto é, aproximadamente, 25 °C em kelvin?",
+    "options": [
+      "298 K",
+      "248 K",
+      "25 K",
+      "273 K"
+    ],
+    "answer": 0,
+    "explanation": "T(K) = T(°C) + 273 = 25 + 273 = 298 K.",
+    "position": 520
+  },
+  {
+    "id": "fis-termodinamica-10",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Enquanto o gelo derrete a 0 °C, à pressão normal, a temperatura da mistura de gelo e água…",
+    "options": [
+      "mantém-se constante",
+      "sobe",
+      "desce",
+      "oscila"
+    ],
+    "answer": 0,
+    "explanation": "Durante a mudança de estado, a energia recebida serve para separar as partículas (calor latente), não para subir a temperatura.",
+    "position": 529
+  },
+  {
+    "id": "fis-termodinamica-11",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "hard",
+    "text": "O calor latente de fusão do gelo é de cerca de 334 kJ/kg. Que energia é preciso para derreter 2 kg de gelo a 0 °C?",
+    "options": [
+      "668 kJ",
+      "167 kJ",
+      "334 kJ",
+      "336 kJ"
+    ],
+    "answer": 0,
+    "explanation": "Q = m·L = 2 × 334 = 668 kJ. Não há ΔT: a temperatura fica nos 0 °C.",
+    "position": 530
+  },
+  {
+    "id": "fis-termodinamica-12",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Porque se deixam pequenos espaços entre os carris de uma linha de comboio?",
+    "options": [
+      "Por causa da dilatação térmica",
+      "Por causa do atrito",
+      "Para a ferrugem sair",
+      "Por causa da gravidade"
+    ],
+    "answer": 0,
+    "explanation": "Com o calor, o metal dilata (aumenta de comprimento). Sem folga, os carris empenavam.",
+    "position": 531
+  },
+  {
+    "id": "fis-termodinamica-13",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "hard",
+    "text": "Um gás ideal mantém a temperatura constante e a sua pressão duplica. O volume…",
+    "options": [
+      "passa a metade",
+      "duplica",
+      "mantém-se",
+      "quadruplica"
+    ],
+    "answer": 0,
+    "explanation": "Lei de Boyle-Mariotte: a temperatura constante, p·V é constante. Se p duplica, V passa a metade.",
+    "position": 532
+  },
+  {
+    "id": "fis-termodinamica-14",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "hard",
+    "text": "Um gás ideal num recipiente fechado e rígido passa de 300 K para 600 K. A sua pressão…",
+    "options": [
+      "duplica",
+      "passa a metade",
+      "mantém-se",
+      "quadruplica"
+    ],
+    "answer": 0,
+    "explanation": "A volume constante, p é proporcional à temperatura absoluta: a temperatura em kelvin duplica, a pressão também.",
+    "position": 533
+  },
+  {
+    "id": "fis-termodinamica-15",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "O zero absoluto corresponde a…",
+    "options": [
+      "0 K, cerca de −273 °C",
+      "0 °C",
+      "−100 °C",
+      "273 K"
+    ],
+    "answer": 0,
+    "explanation": "É a temperatura mais baixa possível, o zero da escala kelvin: 0 K ≈ −273 °C. 273 K é a temperatura de fusão do gelo.",
+    "position": 534
+  },
+  {
+    "id": "fis-termodinamica-16",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "hard",
+    "text": "Um gás recebe 500 J de calor e realiza 200 J de trabalho sobre o exterior. Qual é a variação da sua energia interna?",
+    "options": [
+      "300 J",
+      "700 J",
+      "−300 J",
+      "200 J"
+    ],
+    "answer": 0,
+    "explanation": "1.ª lei da termodinâmica: ΔU = Q − W = 500 − 200 = 300 J. Parte da energia recebida saiu como trabalho.",
+    "position": 535
+  },
+  {
+    "id": "fis-termodinamica-17",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "hard",
+    "text": "Porque é que nenhuma máquina térmica tem rendimento de 100 %?",
+    "options": [
+      "Porque parte do calor tem sempre de passar para a fonte fria",
+      "Porque o atrito é infinito",
+      "Porque a energia se destrói no motor",
+      "Porque o combustível é caro"
+    ],
+    "answer": 0,
+    "explanation": "Pela 2.ª lei da termodinâmica, uma máquina térmica só funciona entre uma fonte quente e uma fria, e tem sempre de ceder calor à fria. A energia não se destrói.",
+    "position": 536
+  },
+  {
+    "id": "fis-termodinamica-18",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "easy",
+    "text": "Que instrumento mede a temperatura?",
+    "options": [
+      "O termómetro",
+      "O barómetro",
+      "O amperímetro",
+      "O dinamómetro"
+    ],
+    "answer": 0,
+    "explanation": "O barómetro mede a pressão atmosférica, o amperímetro a corrente elétrica e o dinamómetro a força.",
+    "position": 537
+  },
+  {
+    "id": "fis-termodinamica-19",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Ao sol, uma camisola clara aquece menos do que uma escura. Porquê?",
+    "options": [
+      "Porque reflete mais radiação",
+      "Porque absorve mais radiação",
+      "Porque é mais pesada",
+      "Porque conduz melhor o calor"
+    ],
+    "answer": 0,
+    "explanation": "As superfícies claras refletem grande parte da radiação; as escuras absorvem-na e aquecem mais.",
+    "position": 538
+  },
+  {
+    "id": "fis-termodinamica-2",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "easy",
+    "text": "Ao nível do mar, a água pura ferve a…",
+    "options": [
+      "100 °C",
+      "0 °C",
+      "37 °C",
+      "273 °C"
+    ],
+    "answer": 0,
+    "explanation": "À pressão atmosférica normal, a água ferve a 100 °C e congela a 0 °C. Em altitude, com menos pressão, ferve abaixo de 100 °C.",
+    "position": 521
+  },
+  {
+    "id": "fis-termodinamica-20",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Mistura-se 1 kg de água a 80 °C com 1 kg de água a 20 °C, sem perdas de calor. Qual é a temperatura final?",
+    "options": [
+      "50 °C",
+      "100 °C",
+      "60 °C",
+      "40 °C"
+    ],
+    "answer": 0,
+    "explanation": "O calor que a água quente perde é igual ao que a fria ganha. Com massas iguais da mesma substância, a temperatura final é a média: (80 + 20) ÷ 2 = 50 °C.",
+    "position": 539
+  },
+  {
+    "id": "fis-termodinamica-3",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "easy",
+    "text": "Em Física, o calor é…",
+    "options": [
+      "energia transferida de um corpo para outro por diferença de temperatura",
+      "a temperatura de um corpo",
+      "uma substância que existe dentro dos corpos",
+      "o contrário do frio, que também é uma energia"
+    ],
+    "answer": 0,
+    "explanation": "Um corpo não «tem» calor: tem energia interna. Calor é a energia que passa entre corpos a temperaturas diferentes.",
+    "position": 522
+  },
+  {
+    "id": "fis-termodinamica-4",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Espontaneamente, o calor passa…",
+    "options": [
+      "do corpo mais quente para o mais frio",
+      "do corpo mais frio para o mais quente",
+      "do corpo maior para o mais pequeno",
+      "em qualquer sentido, ao acaso"
+    ],
+    "answer": 0,
+    "explanation": "O calor flui sempre do corpo a temperatura mais alta para o de temperatura mais baixa, até ficarem em equilíbrio térmico.",
+    "position": 523
+  },
+  {
+    "id": "fis-termodinamica-5",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Que energia é preciso para aquecer 2 kg de água de 20 °C para 30 °C? (c da água = 4200 J/(kg·°C))",
+    "options": [
+      "84 000 J",
+      "8400 J",
+      "42 000 J",
+      "840 J"
+    ],
+    "answer": 0,
+    "explanation": "Q = m·c·ΔT = 2 × 4200 × 10 = 84 000 J.",
+    "position": 524
+  },
+  {
+    "id": "fis-termodinamica-6",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Como chega à Terra a energia do Sol, atravessando o espaço vazio?",
+    "options": [
+      "Por radiação",
+      "Por condução",
+      "Por convecção",
+      "Por evaporação"
+    ],
+    "answer": 0,
+    "explanation": "Condução e convecção precisam de matéria. A radiação (ondas eletromagnéticas) propaga-se também no vazio.",
+    "position": 525
+  },
+  {
+    "id": "fis-termodinamica-7",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Numa panela ao lume, a água quente sobe e a fria desce. Que forma de transmissão de calor é esta?",
+    "options": [
+      "Convecção",
+      "Condução",
+      "Radiação",
+      "Fusão"
+    ],
+    "answer": 0,
+    "explanation": "Nos líquidos e gases, o fluido quente, menos denso, sobe e o frio desce, formando correntes de convecção.",
+    "position": 526
+  },
+  {
+    "id": "fis-termodinamica-8",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "easy",
+    "text": "Uma colher de metal dentro de uma sopa quente fica quente também no cabo. Porquê?",
+    "options": [
+      "Por condução",
+      "Por convecção",
+      "Por radiação",
+      "Por sublimação"
+    ],
+    "answer": 0,
+    "explanation": "O calor passa de partícula em partícula ao longo do metal, sem o metal se deslocar: é condução. Os metais são bons condutores.",
+    "position": 527
+  },
+  {
+    "id": "fis-termodinamica-9",
+    "subject": "fisica",
+    "topic": "termodinamica",
+    "level": "medium",
+    "text": "Como se chama a passagem do estado sólido ao estado líquido?",
+    "options": [
+      "Fusão",
+      "Solidificação",
+      "Vaporização",
+      "Condensação"
+    ],
+    "answer": 0,
+    "explanation": "Sólido → líquido é fusão; o inverso é solidificação. Líquido → gás é vaporização; gás → líquido é condensação.",
+    "position": 528
+  },
+  {
     "id": "mat-algebra-1",
     "subject": "matematica",
     "topic": "algebra",
