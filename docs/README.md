@@ -22,6 +22,7 @@
 | [entrevistas/](entrevistas/README.md) | As perguntas do simulador de entrevistas por grupo de carreiras e nível (Júnior, Pleno, Sénior) |
 | [mentores.md](mentores.md) | Regras para os mentores, como são aprovados e o consentimento |
 | [ia.md](ia.md) | Como ligar o Claude ao catálogo (MCP), pedir pesquisas no painel e rever as propostas da IA |
+| [prompts-ranking-e-preparacao.md](prompts-ranking-e-preparacao.md) | Os prompts, por ordem, para construir o Ranking Kayé, a figurinha e a Preparação para a Universidade e o Trabalho |
 | [decisoes/](decisoes/README.md) | Porque decidimos o que decidimos (ADR) |
 
 Para pôr o projeto a correr, vê o [README](../README.md) na raiz.

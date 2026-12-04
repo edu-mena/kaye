@@ -12,7 +12,7 @@ Para quem mantém os Termos de uso e a Política de privacidade (`/termos` e `/p
 | Lei n.º 23/11, de 20 de junho (Comunicações Eletrónicas e Serviços da Sociedade da Informação)     | O prestador identifica-se; comunicações não solicitadas só com consentimento prévio; contratos por via eletrónica                                                                                                                                                    | Termos, secções 1 e 14; consentimento por canal e por tipo; link de "deixar de receber" assinado em cada email                                    |
 | Lei n.º 7/17, de 16 de fevereiro (Proteção das Redes e Sistemas Informáticos)                      | Proíbe o acesso ilegítimo e a perturbação dos sistemas                                                                                                                                                                                                               | Termos, regras de utilização (secção 9)                                                                                                           |
 | Legislação de defesa do consumidor (Lei n.º 15/03 e a que a tenha substituído) e INADEC            | Informação clara sobre preço e condições; direitos que o contrato não pode afastar                                                                                                                                                                                   | Termos, secções 5, 17 e 23: preço antes de pagar, cancelar quando quiser, limites de responsabilidade que respeitam a lei                         |
-| Lei sobre a Proteção e Desenvolvimento Integral da Criança e Código Civil (maioridade aos 18 anos) | Menores de 18 anos agem por meio dos representantes legais                                                                                                                                                                                                           | Termos, secção 3; Política, secção 6: com conhecimento do encarregado de educação, sem pagamento, sem promoções, sem perfil público, sem salários |
+| Lei sobre a Proteção e Desenvolvimento Integral da Criança e Código Civil (maioridade aos 18 anos) | Menores de 18 anos agem por meio dos representantes legais                                                                                                                                                                                                           | Termos, secção 3; Política, secção 6: com conhecimento do encarregado de educação, sem pagamento, sem promoções, sem perfil público, sem salários, sem pseudónimo nem ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)) |
 | Direitos de autor e propriedade industrial                                                         | Respeitar licenças de fotos e marcas; proteger a marca Kayé                                                                                                                                                                                                          | Termos, secções 10, 11 e 12                                                                                                                       |
 
 Os números das leis e dos órgãos (APD, INADEC) são os que conhecemos; **confirma-os no Diário da República** antes de os alterares ou de os citares noutros documentos.
@@ -35,6 +35,22 @@ Cada promessa abaixo está nos textos e tem de continuar verdadeira. Se mudares 
 | O Sentry nunca recebe dados pessoais                                                                                 | `send_default_pii = false`                                                                                 |
 | Responder a pedidos de dados em 30 dias                                                                              | Compromisso do texto: tem de haver quem leia `ola@kayeangola.com`                                          |
 | Cópias de segurança até 4 semanas                                                                                    | Cópias da Hostinger e cópia semanal fora dela ([infraestrutura.md](infraestrutura.md#cópias-de-segurança)) |
+
+### A acrescentar: o pseudónimo do ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md))
+
+O Ranking Kayé traz o **primeiro dado público escolhido pela pessoa**: o pseudónimo, só de maiores. Até agora nada do que a pessoa dá é público (a página do cartão só mostra o que ela escolheu partilhar por ligação, [ADR 0014](decisoes/0014-pagina-publica-do-cartao.md)). Quando o código chegar (prompts 2 e 4 de [prompts-ranking-e-preparacao.md](prompts-ranking-e-preparacao.md)), a Política de privacidade passa a dizer, nas três línguas, e sobe a `LEGAL_VERSION`:
+
+- o que é público: o pseudónimo e a pontuação da semana, só para quem está na mesma liga; nunca o nome, a foto, a província ou a idade;
+- que é opcional (sem pseudónimo, a pessoa não entra no ranking, mas continua com o seu XP), que se muda no máximo uma vez a cada 30 dias e que apagar a conta o apaga, com os pontos;
+- que os menores não têm pseudónimo, não entram no ranking e não aparecem em lado nenhum;
+- os lembretes de estudo: à hora que a pessoa escolheu, no máximo um por dia, nunca entre as 22h e as 7h, com o consentimento por canal que já existe.
+
+Nessa altura, estas promessas passam para a tabela acima:
+
+| Promessa | Como a app a cumpre |
+| --- | --- |
+| Só maiores têm pseudónimo e entram no ranking, que mostra só o pseudónimo e a pontuação | A preencher no prompt 2 (recusa no servidor pelo ano de nascimento) e no prompt 3 (API do ranking) |
+| Apagar a conta apaga o pseudónimo e os pontos | `DELETE /api/v1/me` (a confirmar no prompt 2) |
 
 ## Como mudar os textos
 
