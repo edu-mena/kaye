@@ -56,6 +56,7 @@ use App\Http\Controllers\Api\ReviewReportController;
 use App\Http\Controllers\Api\ScholarshipController;
 use App\Http\Controllers\Api\SimulationController;
 use App\Http\Controllers\Api\SkillController;
+use App\Http\Controllers\Api\StudyHourController;
 use App\Http\Controllers\Api\SupportProgramController;
 use App\Http\Controllers\Api\TestimonialController;
 use App\Http\Controllers\Api\VideoStoryController;
@@ -208,6 +209,7 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
         Route::get('/preparacao/progress', [PrepAccountController::class, 'progress']);
         Route::post('/preparacao/{subject}/topics/{topic}/complete', [PrepAccountController::class, 'complete']);
         // The ranking (ADR 0033): only the daily challenge, graded here, gives points.
+        Route::put('/me/study-hour', [StudyHourController::class, 'update'])->middleware('throttle:comments');
         Route::put('/me/pseudonym', [PseudonymController::class, 'update'])->middleware('throttle:comments');
         Route::get('/challenges/{modality}', [DailyChallengeController::class, 'show']);
         Route::post('/challenges/{modality}/answers', [DailyChallengeController::class, 'answer'])->middleware('throttle:comments');

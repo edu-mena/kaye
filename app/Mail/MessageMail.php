@@ -48,6 +48,7 @@ class MessageMail extends NoticeMail
             MessageTemplate::Deadline => $this->markdownView('mail.deadline', $with),
             MessageTemplate::Session => $this->markdownView('mail.session', $with),
             MessageTemplate::Plan => $this->markdownView('mail.plan', $with),
+            MessageTemplate::Study => $this->markdownView('mail.study', $with),
             MessageTemplate::Notice => $this->markdownView('mail.notice', $with),
         };
     }

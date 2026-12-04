@@ -37,6 +37,22 @@ return [
         'stop' => 'Ne plus le recevoir',
     ],
 
+    'study' => [
+        'heading' => 'C’est ton heure d’étude',
+        'lines' => [
+            '1 % aujourd’hui : 3 minutes suffisent',
+            'Un sujet aujourd’hui, un pas de plus vers l’examen',
+            'Un peu chaque jour vaut mieux que beaucoup d’un coup',
+            'Ton heure d’étude est arrivée : une courte manche et c’est fait',
+            'Aujourd’hui compte encore : 3 minutes de Préparation',
+            'Étudier un peu chaque jour mène plus loin',
+            'Ce que tu apprends aujourd’hui reste pour l’examen',
+        ],
+        'body' => 'Tu n’as pas encore étudié aujourd’hui. Une manche de 3 minutes dans la Préparation suffit pour que la journée compte.',
+        'action' => 'Étudier maintenant',
+        'stop_hint' => 'Tu veux changer l’heure ou ne plus le recevoir ? Dans l’app, dans Paramètres ou Notifications.',
+    ],
+
     'session' => [
         'heading' => 'Ta session en groupe',
         'subject_day' => 'Demain : :title',
