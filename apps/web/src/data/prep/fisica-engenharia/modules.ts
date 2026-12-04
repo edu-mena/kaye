@@ -185,7 +185,45 @@ export const MODULES: PrepModule[] = [
       },
     ],
   },
-  { id: 'm06', title: 'Quantidade de movimento e colisões', topics: [] },
+  {
+    id: 'm06',
+    title: 'Quantidade de movimento e colisões',
+    topics: [
+      { id: 't41', title: 'Quantidade de movimento', summary: 'p = m v, o sinal e a soma de um sistema.' },
+      { id: 't42', title: 'Impulso', summary: 'I = F Δt = Δp, a força média e o airbag.' },
+      {
+        id: 't43',
+        title: 'Conservação da quantidade de movimento',
+        summary: 'Sistemas isolados, recuos e explosões.',
+      },
+      {
+        id: 't44',
+        title: 'Colisões em que os corpos ficam juntos',
+        summary: 'A velocidade comum e a energia perdida.',
+      },
+      {
+        id: 't45',
+        title: 'Colisões elásticas',
+        summary: 'Trocar de velocidade e o coeficiente de restituição.',
+      },
+      { id: 't46', title: 'Colisões no plano', summary: 'Componentes, cruzamentos e o bilhar a 90°.' },
+      { id: 't47', title: 'Centro de massa', summary: 'A média pesada e o movimento do centro de massa.' },
+      { id: 't48', title: 'Propulsão de foguetes', summary: 'O empuxo, descolar e a massa que diminui.' },
+    ],
+    diagnostic: [
+      {
+        prompt: 'Qual é a quantidade de movimento de um corpo de 3 kg a 4 m/s?',
+        options: ['12 kg·m/s', '7 kg·m/s', '0,75 kg·m/s'],
+        answer: 0,
+      },
+      {
+        prompt:
+          'Um carrinho de 2 kg a 3 m/s choca com outro de 1 kg parado e ficam juntos. A que velocidade seguem?',
+        options: ['3 m/s', '2 m/s', '1,5 m/s'],
+        answer: 1,
+      },
+    ],
+  },
   { id: 'm07', title: 'Rotação, gravitação e equilíbrio', topics: [] },
   { id: 'm08', title: 'Fluidos', topics: [] },
   { id: 'm09', title: 'Calor e termodinâmica', topics: [] },
