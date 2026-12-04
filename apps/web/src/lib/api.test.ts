@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { mockFetchJson } from '../test/render'
 import { api, ApiError } from './api'
 import { changeLocale } from './i18n'
@@ -73,5 +73,21 @@ describe('api', () => {
 
     expect(error).toBeInstanceOf(ApiError)
     expect(error).toMatchObject({ status: 404 })
+  })
+
+  it('keeps the code and the details of a refusal, and copes with a body that is not JSON', async () => {
+    mockFetchJson({ code: 'too_soon', opensOn: '2026-12-30' }, 409)
+    const refused = await api('/me/pseudonym', { method: 'PUT', body: '{}' }).catch(
+      (caught: unknown) => caught,
+    )
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<typeof fetch>(async () => new Response('Server Error', { status: 500 })),
+    )
+    const broken = await api('/me').catch((caught: unknown) => caught)
+
+    expect(refused).toMatchObject({ status: 409, code: 'too_soon', body: { opensOn: '2026-12-30' } })
+    expect(broken).toMatchObject({ status: 500, code: null, body: {} })
   })
 })

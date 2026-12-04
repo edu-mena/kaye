@@ -7,6 +7,7 @@ type NavKey =
   | 'careers'
   | 'areas'
   | 'tests'
+  | 'ranking'
   | 'courses'
   | 'kursos'
   | 'academies'
@@ -54,6 +55,7 @@ const TESTS: NavItem = {
   icon: 'brain',
   also: ['/teste', '/treino', '/entrevistas'],
 }
+const RANKING: NavItem = { to: '/ranking', key: 'ranking', icon: 'star' }
 const COURSES: NavItem = { to: '/cursos', key: 'courses', icon: 'cap' }
 const KURSOS: NavItem = { to: '/kursos', key: 'kursos', icon: 'book' }
 const ACADEMIES: NavItem = { to: '/academias', key: 'academies', icon: 'landmark' }
@@ -78,7 +80,7 @@ const SETTINGS: NavItem = { to: '/configuracoes', key: 'settings', icon: 'slider
 // The bottom bar is only a shortcut to the five used most; nothing leaves the menu for being there.
 export const NAV_GROUPS: NavGroup[] = [
   { key: 'groupDiscover', items: [HOME, SEARCH, CAREERS, AREAS, COURSES, ACADEMIES, COMPANIES, MARKET] },
-  { key: 'groupPrepare', items: [TESTS, CV, PLAN, KURSOS, SIMULATIONS] },
+  { key: 'groupPrepare', items: [TESTS, RANKING, CV, PLAN, KURSOS, SIMULATIONS] },
   { key: 'groupOpportunities', items: [OPPORTUNITIES, DEADLINES, NO_DEGREE, ...MENTORS_ITEM, NEWS] },
   { key: 'groupYou', items: [NOTIFICATIONS, PROFILE] },
 ]

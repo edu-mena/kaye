@@ -15,7 +15,9 @@ import { formatKz } from '../../domain/format'
 import { todayIso } from '../../domain/scholarships'
 import { useInterestAreas } from '../../lib/useInterestAreas'
 import { useShowsSalaries } from '../../state/useShowsSalaries'
+import { useAccount } from '../../state/accountSync'
 import { userActions, useUser } from '../../state/userStore'
+import { RankedChallenge } from './RankedChallenge'
 
 /** The challenge of today, made from the catalogue, or null while it loads or when the catalogue cannot make one. */
 function useChallenge(): Challenge | null {
@@ -73,8 +75,17 @@ function contextOf(challenge: Challenge, entry: boolean) {
   return challenge.kind === 'demand' ? 'forYou.dailyContextDemand' : 'forYou.dailyContextTime'
 }
 
-/** One question a day: pick an answer, see the right one, with where the number comes from. */
+/**
+ * The challenge of the day. With an account, the ranked one of the chosen modality, graded on the server
+ * (ADR 0033); without one, a question from the catalogue, answered on this device (personal XP only).
+ */
 export function DailyChallenge() {
+  const { status } = useAccount()
+  return status === 'signedIn' ? <RankedChallenge /> : <CatalogueChallenge />
+}
+
+/** One question a day from the catalogue: pick an answer, see the right one, with where the number comes from. */
+function CatalogueChallenge() {
   const { t } = useTranslation()
   const { daily } = useUser()
   const { data: careers } = useCareers()
