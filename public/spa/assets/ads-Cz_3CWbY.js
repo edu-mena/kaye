@@ -1,0 +1,1 @@
+import{F as e,P as t}from"./source-DkFCckXC.js";var n=e=>e===`institution`?`/me/institution/ads`:`/me/mentor/ads`,r=t=>e(n(t)),i=(t,r)=>e(n(t),{method:`POST`,body:JSON.stringify(r)});async function a(){try{return await e(`/me/institution`)}catch(e){if(e instanceof t&&(e.status===401||e.status===403))return null;throw e}}export{r as n,i as r,a as t};

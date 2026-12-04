@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Enums\Modality;
 use App\Http\Controllers\Controller;
+use App\Models\PointEvent;
 use App\Ranking\Leagues;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -31,8 +32,9 @@ class RankingController extends Controller
             $this->leagues->players($kind) < Leagues::MIN_PLAYERS => 'growing',
             default => 'ok',
         };
+        $xp = $this->xp($user->id);
         if ($status !== 'ok') {
-            return response()->json(['status' => $status, 'xp' => $user->xp])->header('Cache-Control', 'no-store');
+            return response()->json(['status' => $status, 'xp' => $xp])->header('Cache-Control', 'no-store');
         }
 
         $league = $this->leagues->join($user, $kind);
@@ -43,7 +45,7 @@ class RankingController extends Controller
 
         return response()->json([
             'status' => 'ok',
-            'xp' => $user->xp,
+            'xp' => $xp,
             'modality' => $kind->value,
             'week' => $league->week->toDateString(),
             'endsAt' => Carbon::parse($league->week->toDateString(), Config::string('app.schedule_timezone', 'Africa/Luanda'))->addWeek()->toIso8601String(),
@@ -59,6 +61,12 @@ class RankingController extends Controller
                 'me' => $index === $position,
             ], $table, array_keys($table)),
         ])->header('Cache-Control', 'no-store');
+    }
+
+    /** The person's XP: every point the server gave them, in every modality and week (`users.xp` is never written). */
+    private function xp(int $userId): int
+    {
+        return (int) PointEvent::query()->where('user_id', $userId)->sum('points');
     }
 
     /**
