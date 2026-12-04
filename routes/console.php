@@ -38,6 +38,9 @@ Schedule::command('kaye:deadline-reminders')->dailyAt('08:00');
 Schedule::command('kaye:plan-reminders')->weeklyOn(1, '08:00')->withoutOverlapping();
 Schedule::command('kaye:session-reminders')->hourly()->withoutOverlapping(10);
 
+// The ranking's weekly leagues (ADR 0033): the week ends on Monday at 00:00; 5 up and 5 down, then the new leagues.
+Schedule::command('kaye:leagues')->weeklyOn(1, '00:05')->withoutOverlapping(10);
+
 // Angola's news about training, work and careers, every 2 hours (docs/fontes-de-noticias.md). One bounded request
 // per source; a source that fails is skipped.
 Schedule::command('kaye:fetch-news')->everyTwoHours()->withoutOverlapping();
