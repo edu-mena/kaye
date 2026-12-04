@@ -85,6 +85,27 @@ export const STRICT: Record<Op, Op> = { '<': '≤', '≤': '<', '>': '≥', '≥
 /** p(x) by Horner's rule, coefficients highest power first. */
 export const evaluate = (coefs: number[], x: number) => coefs.reduce((total, coef) => total * x + coef, 0)
 
+const RAISED: Record<string, string> = {
+  x: 'ˣ',
+  t: 'ᵗ',
+  n: 'ⁿ',
+  '+': '⁺',
+  '−': '⁻',
+  '(': '⁽',
+  ')': '⁾',
+  ' ': '',
+}
+
+/** An exponent with letters written up: "2x − 3" → "²ˣ⁻³", so "5" + raise("x + 1") reads 5ˣ⁺¹. */
+export const raise = (text: string) =>
+  [...text].map((char) => (/\d/.test(char) ? sup(Number(char)) : (RAISED[char] ?? char))).join('')
+
+const SUBSCRIPT = '₀₁₂₃₄₅₆₇₈₉'
+
+/** The name of a logarithm: 10 → "log", 2 → "log₂". */
+export const logOf = (base: number) =>
+  base === 10 ? 'log' : `log${[...String(base)].map((digit) => SUBSCRIPT[Number(digit)]).join('')}`
+
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
 /** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
