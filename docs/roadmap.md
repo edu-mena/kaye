@@ -289,7 +289,7 @@ Ranking por ligas semanais com pontos corrigidos no servidor, a figurinha do Kay
 - [x] Prompt 2: servidor, pseudónimo, registo de pontos (`point_events`) e desafio do dia por modalidade
 - [x] Prompt 3: servidor, ligas semanais (`kaye:leagues`) e API do ranking
 - [x] Prompt 4: ecrã do ranking, pseudónimo nas definições e desafio do dia por modalidade
-- [ ] Prompt 5: figurinha do Kayé (`KayeGuide`) e dicas em 3 níveis
+- [x] Prompt 5: figurinha do Kayé (`KayeGuide`) e dicas em 3 níveis
 - [ ] Prompt 6: rondas curtas e os erros que voltam (1, 3 e 7 dias)
 - [ ] Prompt 7: banco maior nos exames de acesso (Matemática, Língua Portuguesa, Física, Química; uma disciplina por sessão)
 - [ ] Prompt 8: estrutura da Preparação (`/preparacao`, trilhas, cadeiras, limite grátis)

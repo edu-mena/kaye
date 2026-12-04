@@ -734,6 +734,8 @@ As perguntas do treino de entrevistas (`data/demo/interviews.ts`).
 
 O psicotécnico não tem tabela: as perguntas são geradas no aparelho (`domain/psychotech.ts`) a partir das listas de analogias, sinónimos e palavras inventadas, que ficam em `datasets` (`psychotech`). A competência quantitativa (geometria, percentagens, proporções, médias e probabilidades) não usa listas: `domain/psychotechMath.ts` calcula cada resposta a partir dos números da semente, e a simulação completa tem 24 perguntas (4 de cada uma das 6 competências) em 18 minutos.
 
+As dicas em 3 níveis (pista, método, resolução; [ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)) também não têm tabela. As do psicotécnico geram-se no aparelho a partir do tipo de pergunta (`domain/psychotechHints.ts`). Nos exames de acesso, a resolução é a `explanation`; a pista e o método de cada pergunta estão na app (`data/demo/accessExams/*Hints.ts`) e não vão para `access_exam_questions`. Cada dica reduz os pontos dessa pergunta no treino (−25%, −50%, sem pontos), que se guardam só em `points` do resultado da sessão; o ranking não conta o treino.
+
 #### `kursos`
 
 Os Kursos (`Course` de `data/kursos/types.ts`, ADR 0016) e os anunciados "Em breve" (`AnnouncedCourse`).
