@@ -4,6 +4,7 @@ import { Icon } from '../../components/icons'
 import { Button } from '../../components/ui/Button'
 import type { Block, ChoiceItem, ExerciseBlock, GapItem, MatchItem, OrderItem } from '../../data/kursos/types'
 import { ChoiceOptions } from './ChoiceOptions'
+import { Diagram } from './Diagram'
 import { PracticeCard } from './ExerciseCard'
 import { itemCorrect, itemKey, shuffle, type Answer } from '../../domain/kursos'
 
@@ -117,6 +118,8 @@ export function BlockView({ block, lang }: { block: Block; lang: string }) {
           {block.caption && <figcaption className="mt-2 text-sm text-muted">{block.caption}</figcaption>}
         </figure>
       )
+    case 'diagram':
+      return <Diagram block={block} />
     case 'exercise':
       return <PracticeExercise block={block} lang={lang} />
     case 'practice':

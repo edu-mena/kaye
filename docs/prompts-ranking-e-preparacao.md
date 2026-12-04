@@ -124,3 +124,11 @@ Segue o ADR 0033 e o formato da cadeira de Matemática para Engenharia em /prepa
 ```
 
 Depois da Matemática, o mesmo modelo para Física (com diagramas em SVG) e, a seguir, as outras cadeiras da trilha.
+
+## Física para Engenharia (um módulo por prompt)
+
+Onde fica: `apps/web/src/data/prep/fisica-engenharia/`, com o mesmo kit e o mesmo `topic()` da Matemática (g = 10 m/s² salvo indicação). Os diagramas são blocos `diagram` (`data/kursos/types.ts`), desenhados em SVG a partir de dados pelo `features/kursos/Diagram.tsx`; para vetores e forças há o `vectorDiagram` em `data/prep/figures.ts`. Cada figura tem `alt`, a descrição em palavras para quem não a vê. Fonte dos temas: OpenStax College Physics 2e (CC BY 4.0).
+
+Módulos propostos (cerca de 8 tópicos cada): 1 Grandezas, unidades e vetores · 2 Movimento retilíneo · 3 Movimento no plano · 4 Leis de Newton · 5 Trabalho, energia e potência · 6 Quantidade de movimento e colisões · 7 Rotação, gravitação e equilíbrio · 8 Fluidos · 9 Calor e termodinâmica · 10 Oscilações, ondas e ótica · 11 Eletrostática · 12 Corrente elétrica e magnetismo.
+
+O prompt é o da Matemática, com "Física para Engenharia" e "com diagramas em SVG onde ajudam".
