@@ -13,13 +13,15 @@ export type Skill = (typeof SKILLS)[number]
 export const LEVELS = ['easy', 'medium', 'hard'] as const
 export type Level = (typeof LEVELS)[number]
 
-/** "Simulação completa" or one skill. */
-export type Mode = 'full' | Skill
+/** "Ronda" (short, every skill, the mistakes to review first), "Simulação completa" or one skill. */
+export type Mode = 'round' | 'full' | Skill
 
 /** Four questions of each of the six skills. */
 export const FULL_QUESTIONS = 24
 export const FULL_SECONDS = 18 * 60
 export const PRACTICE_QUESTIONS = 10
+/** A round: about 5 to 7 minutes (ADR 0033). */
+export const ROUND_QUESTIONS = 8
 /** Attention questions are against the clock: unanswered in time counts as wrong. */
 export const ATTENTION_SECONDS: Record<Level, number> = { easy: 20, medium: 15, hard: 12 }
 /** Below this share of right answers a skill gets tips. */
@@ -30,7 +32,18 @@ export type Figure = { shape: Shape; count: 1 | 2 | 3; filled: boolean }
 type Quantifier = 'all' | 'none' | 'some' | 'someNot'
 export type Statement = { q: Quantifier; a: string; b: string }
 
-type Base<S extends Skill, O> = { skill: S; level: Level; options: O[]; answer: number }
+/**
+ * `seed`: what generated the question, so a mistake can come back (set by buildSession). `review`: it is a mistake
+ * that came back, worth a bonus when right.
+ */
+type Base<S extends Skill, O> = {
+  skill: S
+  level: Level
+  options: O[]
+  answer: number
+  seed?: number
+  review?: true
+}
 
 /** The rule behind a number series: the hints explain it. */
 export type NumberRule =
@@ -358,29 +371,58 @@ function generate(skill: Skill, level: Level, seed: number): Question {
 /** What the question asks, without the order of its options: two equal keys are a repeat. */
 function questionKey(question: Question) {
   return JSON.stringify(question, (key, value: unknown) =>
-    key === 'options' || key === 'answer' ? undefined : value,
+    key === 'options' || key === 'answer' || key === 'seed' || key === 'review' ? undefined : value,
   )
 }
 
-/** The questions of one session, without repeats; the full simulation mixes every skill equally. */
-export function buildSession(mode: Mode, level: Level, seed: number): Question[] {
+/** The skills of a session, in order: every skill once in a round, the rest of it at random. */
+function sessionSkills(mode: Mode, random: Random): Skill[] {
+  if (mode === 'full')
+    return shuffle(
+      random,
+      SKILLS.flatMap((skill) => Array<Skill>(FULL_QUESTIONS / SKILLS.length).fill(skill)),
+    )
+  if (mode === 'round')
+    return shuffle(random, [...SKILLS, ...shuffle(random, SKILLS).slice(0, ROUND_QUESTIONS - SKILLS.length)])
+  return Array<Skill>(PRACTICE_QUESTIONS).fill(mode)
+}
+
+/** The key of a question in the spaced review (domain/spacedReview.ts), or null without its seed. */
+export const reviewKey = (question: Question) =>
+  question.seed === undefined ? null : `p:${question.skill}:${question.level}:${question.seed}`
+
+/** The question a review key names again, or null when the key is not one (an older app's). */
+function fromReviewKey(key: string): Question | null {
+  const [kind, skill, level, seed] = key.split(':')
+  if (kind !== 'p' || !SKILLS.includes(skill as Skill) || !LEVELS.includes(level as Level)) return null
+  const number = Number(seed)
+  if (!Number.isInteger(number)) return null
+  return { ...generate(skill as Skill, level as Level, number), seed: number, review: true }
+}
+
+/**
+ * The questions of one session, without repeats; the full simulation mixes every skill equally. A round starts
+ * with the mistakes due for review (`reviews`, their keys), then the rest.
+ */
+export function buildSession(mode: Mode, level: Level, seed: number, reviews: string[] = []): Question[] {
   const random = seeded(seed)
-  const skills =
-    mode === 'full'
-      ? shuffle(
-          random,
-          SKILLS.flatMap((skill) => Array<Skill>(FULL_QUESTIONS / SKILLS.length).fill(skill)),
-        )
-      : Array<Skill>(PRACTICE_QUESTIONS).fill(mode)
-  const seen = new Set<string>()
-  return skills.map((skill, index) => {
-    let question = generate(skill, level, seed + index * 7919)
-    // A few tries for a new one; the short verbal lists may still repeat in a long session.
-    for (let attempt = 1; attempt < 12 && seen.has(questionKey(question)); attempt++)
-      question = generate(skill, level, seed + index * 7919 + attempt * 104729)
-    seen.add(questionKey(question))
-    return question
-  })
+  const first =
+    mode === 'round' ? reviews.flatMap((key) => fromReviewKey(key) ?? []).slice(0, ROUND_QUESTIONS) : []
+  const seen = new Set(first.map(questionKey))
+  const rest = sessionSkills(mode, random)
+    .slice(first.length)
+    .map((skill, index) => {
+      let questionSeed = seed + index * 7919
+      let question = generate(skill, level, questionSeed)
+      // A few tries for a new one; the short verbal lists may still repeat in a long session.
+      for (let attempt = 1; attempt < 12 && seen.has(questionKey(question)); attempt++) {
+        questionSeed = seed + index * 7919 + attempt * 104729
+        question = generate(skill, level, questionSeed)
+      }
+      seen.add(questionKey(question))
+      return Object.assign(question, { seed: questionSeed })
+    })
+  return [...first, ...rest]
 }
 
 // ---------- Scores ----------

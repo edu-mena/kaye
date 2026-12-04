@@ -4,6 +4,7 @@ import { GuideHints } from '../../components/GuideHints'
 import { Icon } from '../../components/icons'
 import { BarList } from '../../components/ui/BarList'
 import { Button } from '../../components/ui/Button'
+import { Chip } from '../../components/ui/Chip'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { Panel } from '../../components/ui/Panel'
 import { ProgressBar } from '../../components/ui/ProgressBar'
@@ -17,6 +18,8 @@ import {
   LEVELS,
   overall,
   PRACTICE_QUESTIONS,
+  reviewKey,
+  ROUND_QUESTIONS,
   type Answer,
   type Level,
   type Mode,
@@ -29,10 +32,12 @@ import {
   weakSkills,
 } from '../../domain/psychotech'
 import { questionPoints } from '../../domain/hints'
+import { todayIso } from '../../domain/scholarships'
+import { dueKeys, withReviewBonus } from '../../domain/spacedReview'
 import { useFocus } from '../../lib/focusMode'
 import { shareFile } from '../../lib/shareFile'
 import { usePlus } from '../../lib/plan'
-import { userActions, useUser } from '../../state/userStore'
+import { getUser, userActions, useUser } from '../../state/userStore'
 import { PlusGate } from '../plus/PlusGate'
 import { useHintTexts } from './questionWords'
 import { QuestionView } from './QuestionView'
@@ -40,12 +45,14 @@ import { storyImage } from './storyImage'
 
 type Session = { mode: Mode; level: Level; questions: Question[]; startedAt: number }
 type Finished = { mode: Mode; level: Level; scores: Scores; points: number; timedOut: boolean }
-/** An answer and the points it kept (fewer with each hint). */
-type Given = Answer & { points: number }
+/** An answer and the points it kept (fewer with each hint); `key`: the question in the spaced review. */
+type Given = Answer & { points: number; key: string | null }
 /** Practice only: the answer on screen while its correction shows (`picked` -1 when the time ran out). */
 type Feedback = Given & { picked: number }
 
 const TIPS = [1, 2, 3] as const
+/** The modes with attention questions, which have their own clock. */
+const WITH_ATTENTION = new Set<Mode>(['round', 'full', 'attention'])
 const clock = (seconds: number) => {
   const whole = Math.max(0, Math.ceil(seconds))
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
@@ -57,7 +64,7 @@ const clock = (seconds: number) => {
  */
 export default function PsychotechPage() {
   const { t } = useTranslation()
-  const [mode, setMode] = useState<Mode>('full')
+  const [mode, setMode] = useState<Mode>('round')
   const [level, setLevel] = useState<Level>('medium')
   const [session, setSession] = useState<Session | null>(null)
   const [finished, setFinished] = useState<Finished | null>(null)
@@ -73,7 +80,8 @@ export default function PsychotechPage() {
     setSession({
       mode: nextMode,
       level,
-      questions: buildSession(nextMode, level, Date.now()),
+      // A round starts with the mistakes due for review (ADR 0033).
+      questions: buildSession(nextMode, level, Date.now(), dueKeys(getUser().reviews, todayIso(), 'p:')),
       startedAt: Date.now(),
     })
   }
@@ -82,6 +90,7 @@ export default function PsychotechPage() {
     if (!session) return
     const scores = score(answers)
     const points = answers.reduce((sum, answer) => sum + answer.points, 0)
+    userActions.reviewAnswers(answers.flatMap(({ key, correct }) => (key === null ? [] : [{ key, correct }])))
     userActions.addPsychotech({
       at: new Date().toISOString(),
       mode: session.mode,
@@ -117,6 +126,13 @@ export default function PsychotechPage() {
   )
 }
 
+/** "Ronda", "Simulação completa" or the skill's name. */
+function useModeLabel() {
+  const { t } = useTranslation()
+  return (mode: Mode) =>
+    t(mode === 'round' || mode === 'full' ? `psychotech.mode_${mode}` : `psychotech.skill_${mode}`)
+}
+
 type SetupProps = {
   mode: Mode
   level: Level
@@ -128,8 +144,11 @@ type SetupProps = {
 function Setup({ mode, level, onMode, onLevel, onStart }: SetupProps) {
   const { t, i18n } = useTranslation()
   const { psychotech: history } = useUser()
-  const modeLabel = (value: Mode) =>
-    t(value === 'full' ? 'psychotech.mode_full' : `psychotech.skill_${value}`)
+  const modeLabel = useModeLabel()
+  const info = {
+    round: t('psychotech.roundInfo', { count: ROUND_QUESTIONS }),
+    full: t('psychotech.fullInfo', { count: FULL_QUESTIONS, minutes: FULL_SECONDS / 60 }),
+  }
 
   return (
     <div className="space-y-4">
@@ -137,7 +156,10 @@ function Setup({ mode, level, onMode, onLevel, onStart }: SetupProps) {
         <div className="space-y-4">
           <Segmented
             label={t('psychotech.modeLabel')}
-            options={(['full', ...SKILLS] as Mode[]).map((value) => ({ value, label: modeLabel(value) }))}
+            options={(['round', 'full', ...SKILLS] as Mode[]).map((value) => ({
+              value,
+              label: modeLabel(value),
+            }))}
             value={mode}
             onChange={(value) => value && onMode(value)}
           />
@@ -148,12 +170,10 @@ function Setup({ mode, level, onMode, onLevel, onStart }: SetupProps) {
             onChange={(value) => value && onLevel(value)}
           />
           <p className="text-sm font-light text-copy">
-            {mode === 'full'
-              ? t('psychotech.fullInfo', { count: FULL_QUESTIONS, minutes: FULL_SECONDS / 60 })
-              : t('psychotech.practiceInfo', { count: PRACTICE_QUESTIONS })}{' '}
-            {mode !== 'full' && t(`psychotech.skillBody_${mode}`)}{' '}
-            {(mode === 'full' || mode === 'attention') &&
-              t('psychotech.attentionInfo', { seconds: ATTENTION_SECONDS[level] })}
+            {mode === 'round' || mode === 'full'
+              ? info[mode]
+              : `${t('psychotech.practiceInfo', { count: PRACTICE_QUESTIONS })} ${t(`psychotech.skillBody_${mode}`)}`}{' '}
+            {WITH_ATTENTION.has(mode) && t('psychotech.attentionInfo', { seconds: ATTENTION_SECONDS[level] })}
           </p>
           <Button onClick={onStart}>{t('psychotech.start')}</Button>
           <p className="text-xs font-light text-muted">{t('psychotech.note')}</p>
@@ -216,7 +236,13 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
   const settle = (picked: number, ms: number | null) => {
     if (!question) return
     const correct = picked === question.answer
-    const given = { skill: question.skill, correct, ms, points: questionPoints(correct, hintsUsed) }
+    const given = {
+      skill: question.skill,
+      correct,
+      ms,
+      points: withReviewBonus(questionPoints(correct, hintsUsed), question.review),
+      key: reviewKey(question),
+    }
     if (full) record(given)
     else setFeedback({ ...given, picked })
   }
@@ -228,7 +254,7 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
       // Out of time: what was not answered counts as wrong.
       const rest = questions
         .slice(answers.length)
-        .map((item) => ({ skill: item.skill, correct: false, ms: null, points: 0 }))
+        .map((item) => ({ skill: item.skill, correct: false, ms: null, points: 0, key: reviewKey(item) }))
       onFinish([...answers, ...rest], true)
     } else if (question.skill === 'attention' && attentionLeftAt(at) <= 0) {
       settle(-1, null)
@@ -279,6 +305,11 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
         label={t('assessment.progress', { current: answers.length + 1, total: questions.length })}
         className="mb-5"
       />
+      {question.review && (
+        <p className="mb-4">
+          <Chip tone="gold">{t('guide.reviewBadge')}</Chip>
+        </p>
+      )}
       <QuestionView
         key={answers.length}
         question={question}
@@ -332,6 +363,7 @@ function Result({ finished, onAgain, onTrain }: ResultProps) {
     { correct: 0, total: 0 },
   )
   const skillName = (skill: Skill) => t(`psychotech.skill_${skill}`)
+  const modeLabel = useModeLabel()
 
   /** A story image with the score, for the person to post: the app's best advertising. */
   const shareStory = async () => {
@@ -344,7 +376,7 @@ function Result({ finished, onAgain, onTrain }: ResultProps) {
         score: `${Math.round(overall(scores) * 100)}%`,
         summary: t('psychotech.storySummary', {
           ...totals,
-          mode: t(finished.mode === 'full' ? 'psychotech.mode_full' : `psychotech.skill_${finished.mode}`),
+          mode: modeLabel(finished.mode),
           level: t(`psychotech.level_${finished.level}`),
         }),
         skills: rows.map(({ skill, entry }) => ({
@@ -401,7 +433,17 @@ function Result({ finished, onAgain, onTrain }: ResultProps) {
         )}
       </Panel>
       <div className="flex flex-wrap gap-3">
-        <Button onClick={() => void shareStory()} disabled={sharing}>
+        {finished.mode === 'round' && (
+          <Button onClick={() => onTrain('round')}>
+            {t('psychotech.moreRound')}
+            <Icon name="arrowRight" className="size-4" />
+          </Button>
+        )}
+        <Button
+          variant={finished.mode === 'round' ? 'secondary' : 'primary'}
+          onClick={() => void shareStory()}
+          disabled={sharing}
+        >
           <Icon name="share" className="size-4" />
           {t('psychotech.share')}
         </Button>

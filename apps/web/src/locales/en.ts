@@ -2719,6 +2719,7 @@ export const en: Messages = {
     modeLabel: 'What to practise',
     levelLabel: 'Level',
     mode_full: 'Full simulation',
+    mode_round: 'Round',
     skill_numerical: 'Numerical',
     skill_logical: 'Logical',
     skill_abstract: 'Abstract',
@@ -2734,6 +2735,8 @@ export const en: Messages = {
     level_hard: 'Hard',
     fullInfo: '{{count}} questions from every skill, {{minutes}} minutes in total.',
     practiceInfo: '{{count}} questions, no overall time limit.',
+    roundInfo:
+      '{{count}} questions from several skills, 5 to 7 minutes, corrected after each answer. The mistakes due for review come first.',
     attentionInfo: 'Each attention question has {{seconds}} seconds.',
     start: 'Start',
     note: 'This is practice, not an IQ test or a diagnosis: the result only shows what to practise. We keep only the scores, on this device.',
@@ -2773,6 +2776,7 @@ export const en: Messages = {
     noTips: 'You got at least 60% in every skill. Try the next level.',
     again: 'Practise again',
     trainSkill: 'Practise: {{skill}}',
+    moreRound: 'One more round?',
     hint: 'Many public competitions and scholarships include aptitude tests: practise here.',
     tip_numerical_1:
       'Look at the difference between consecutive terms; if it is not constant, look at the difference of the differences.',
@@ -2950,6 +2954,7 @@ export const en: Messages = {
     wrong: 'Not this time. Read the solution calmly: the next one counts.',
     earned_one: 'You earned {{count}} point in this practice.',
     earned_other: 'You earned {{count}} points in this practice.',
+    reviewBadge: 'Mistake to review: getting it right now earns a bonus',
   },
   interviews: {
     briefTitle: 'Before you start',
@@ -3074,9 +3079,10 @@ export const en: Messages = {
     notYet: 'You have not practised this subject yet.',
     progress: '{{value}}% right · {{count}} sessions',
     weakest: 'To review: {{topic}}',
-    practice: 'Practice',
+    practice: 'Round',
     simulation: 'Mock exam',
-    practiceInfo: '{{count}} questions, untimed, corrected after each answer.',
+    practiceInfo:
+      '{{count}} questions, 5 to 7 minutes, corrected after each answer. The mistakes due for review come first.',
     simulationInfo:
       '{{count}} questions in {{minutes}} minutes, as in the exam. Corrections come at the end.',
     note: 'Original Kayé questions at the level of the official secondary-school programmes (INIDE/MED). They are not questions from past exams. The questions are in Portuguese, the language of the exam.',
@@ -3101,6 +3107,7 @@ export const en: Messages = {
     noAnswer: 'Not answered',
     rightAnswer: 'Right answer: {{answer}}',
     again: 'Practise again',
+    moreRound: 'One more round?',
     back: 'Other subjects',
     prepare: 'Get ready for the exam',
     subject_matematica: 'Mathematics',

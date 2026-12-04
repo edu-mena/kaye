@@ -2718,6 +2718,7 @@ export const pt = {
     modeLabel: 'O que treinar',
     levelLabel: 'Nível',
     mode_full: 'Simulação completa',
+    mode_round: 'Ronda',
     skill_numerical: 'Numérico',
     skill_logical: 'Lógico',
     skill_abstract: 'Abstrato',
@@ -2733,6 +2734,8 @@ export const pt = {
     level_hard: 'Difícil',
     fullInfo: '{{count}} perguntas de todas as competências, {{minutes}} minutos no total.',
     practiceInfo: '{{count}} perguntas, sem limite de tempo total.',
+    roundInfo:
+      '{{count}} perguntas de várias competências, 5 a 7 minutos, com a correção a cada resposta. Os erros que estão para rever vêm primeiro.',
     attentionInfo: 'Cada pergunta de atenção tem {{seconds}} segundos.',
     start: 'Começar',
     note: 'Isto é treino, não é um teste de QI nem um diagnóstico: o resultado só mostra o que praticar. Guardamos só as pontuações, neste dispositivo.',
@@ -2772,6 +2775,7 @@ export const pt = {
     noTips: 'Acertaste pelo menos 60% em todas as competências. Experimenta o nível seguinte.',
     again: 'Treinar de novo',
     trainSkill: 'Treinar: {{skill}}',
+    moreRound: 'Mais uma ronda?',
     hint: 'Muitos concursos e bolsas têm provas psicotécnicas: treina aqui.',
     tip_numerical_1:
       'Procura a diferença entre termos seguidos; se não for sempre igual, vê a diferença das diferenças.',
@@ -2950,6 +2954,7 @@ export const pt = {
     wrong: 'Desta vez não. Lê a resolução com calma: a próxima conta.',
     earned_one: 'Ganhaste {{count}} ponto neste treino.',
     earned_other: 'Ganhaste {{count}} pontos neste treino.',
+    reviewBadge: 'Erro a rever: acertar agora dá bónus',
   },
   interviews: {
     briefTitle: 'Antes de começar',
@@ -3077,9 +3082,10 @@ export const pt = {
     notYet: 'Ainda não treinaste esta disciplina.',
     progress: 'Acertas {{value}}% · {{count}} sessões',
     weakest: 'A rever: {{topic}}',
-    practice: 'Treino',
+    practice: 'Ronda',
     simulation: 'Simulação',
-    practiceInfo: '{{count}} perguntas, sem tempo, com a correção a cada resposta.',
+    practiceInfo:
+      '{{count}} perguntas, 5 a 7 minutos, com a correção a cada resposta. Os erros que estão para rever vêm primeiro.',
     simulationInfo: '{{count}} perguntas em {{minutes}} minutos, como no exame. A correção vem no fim.',
     note: 'Perguntas originais do Kayé, ao nível dos programas oficiais do ensino secundário (INIDE/MED). Não são perguntas de exames anteriores.',
     quit: 'Sair',
@@ -3103,6 +3109,7 @@ export const pt = {
     noAnswer: 'Ficou sem resposta',
     rightAnswer: 'Resposta certa: {{answer}}',
     again: 'Treinar outra vez',
+    moreRound: 'Mais uma ronda?',
     back: 'Outras disciplinas',
     prepare: 'Prepara-te para o exame',
     subject_matematica: 'Matemática',

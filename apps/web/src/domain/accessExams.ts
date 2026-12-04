@@ -8,20 +8,24 @@ import {
 } from '../data/demo/accessExams'
 import { seeded, shuffle } from './psychotech'
 
-// Exames de acesso: practice by subject, from the bank of original questions. "Treino" is short, untimed and
-// corrected at each answer; "Simulação" is longer, against the clock and corrected at the end. Only the grades
-// per topic are kept, never the answers.
+// Exames de acesso: practice by subject, from the bank of original questions. "Ronda" (mode `practice`) is short,
+// untimed, corrected at each answer and starts with the mistakes due for review; "Simulação" is longer, against
+// the clock and corrected at the end. Only the grades per topic are kept, never the answers.
 
 export type ExamMode = 'practice' | 'simulation'
 
-export const PRACTICE_SIZE = 10
+/** A round: about 5 to 7 minutes (ADR 0033). */
+export const ROUND_SIZE = 8
 export const SIMULATION_SIZE = 30
 export const SIMULATION_SECONDS = 60 * 60
 /** Below this share of right answers a topic is one to review. */
 const REVIEW_BELOW = 0.6
 
-/** A question as asked: its options in this session's order. */
-export type ExamItem = ExamQuestion
+/** A question as asked: its options in this session's order; `review` when it is a mistake that came back. */
+export type ExamItem = ExamQuestion & { review?: true }
+
+/** The key of a question in the spaced review (domain/spacedReview.ts). */
+export const examReviewKey = (subject: ExamSubject, id: string) => `e:${subject}:${id}`
 
 export const bankOf = (subject: ExamSubject) => ACCESS_EXAM_BANK[subject]
 
@@ -44,17 +48,24 @@ function shuffled(question: ExamQuestion, random: () => number): ExamItem {
 
 /**
  * The questions of one session, without repeats. The simulation takes the topics in turn, so every one is there;
- * practice can stay on one topic (the one to review).
+ * a round can stay on one topic (the one to review), and starts with the mistakes due (`reviews`, their keys).
  */
 export function buildExamSession(
   subject: ExamSubject,
   mode: ExamMode,
   seed: number,
   topic?: ExamTopic,
+  reviews: string[] = [],
 ): ExamItem[] {
   const random = seeded(seed)
-  const bank = bankOf(subject).filter((question) => !topic || question.topic === topic)
-  const size = mode === 'practice' ? PRACTICE_SIZE : SIMULATION_SIZE
+  const due = new Set(mode === 'practice' ? reviews : [])
+  const first = bankOf(subject).filter(
+    (question) => due.has(examReviewKey(subject, question.id)) && (!topic || question.topic === topic),
+  )
+  const bank = bankOf(subject).filter(
+    (question) => (!topic || question.topic === topic) && !first.includes(question),
+  )
+  const size = (mode === 'practice' ? ROUND_SIZE : SIMULATION_SIZE) - first.length
   const pools = topicsOf(subject)
     .map((name) =>
       shuffle(
@@ -69,7 +80,10 @@ export function buildExamSession(
       if (picked.length < size && pool[round]) picked.push(pool[round])
     }
   }
-  return shuffle(random, picked).map((question) => shuffled(question, random))
+  return [
+    ...first.map((question) => Object.assign(shuffled(question, random), { review: true as const })),
+    ...shuffle(random, picked).map((question) => shuffled(question, random)),
+  ]
 }
 
 // ---------- Hints (ADR 0033) ----------

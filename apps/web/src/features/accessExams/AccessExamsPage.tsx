@@ -18,11 +18,12 @@ import {
   bankOf,
   buildExamSession,
   examHints,
+  examReviewKey,
   type ExamItem,
   type ExamMode,
   examOverall,
-  PRACTICE_SIZE,
   rankedTopics,
+  ROUND_SIZE,
   scoreByTopic,
   SIMULATION_SECONDS,
   SIMULATION_SIZE,
@@ -35,10 +36,12 @@ import {
 } from '../../domain/accessExams'
 import { admissionsFor } from '../../domain/admissions'
 import { questionPoints } from '../../domain/hints'
+import { todayIso } from '../../domain/scholarships'
+import { dueKeys, withReviewBonus } from '../../domain/spacedReview'
 import { useFocus } from '../../lib/focusMode'
 import { usePlus } from '../../lib/plan'
 import { useUrlFilters } from '../../lib/useUrlFilters'
-import { userActions, useUser } from '../../state/userStore'
+import { getUser, userActions, useUser } from '../../state/userStore'
 import { PlusGate } from '../plus/PlusGate'
 import { AdmissionBlock } from '../training/AdmissionBlock'
 
@@ -124,7 +127,14 @@ export default function AccessExamsPage() {
       subject,
       mode,
       topic,
-      items: buildExamSession(subject, mode, Date.now(), topic),
+      // A round starts with this subject's mistakes due for review (ADR 0033).
+      items: buildExamSession(
+        subject,
+        mode,
+        Date.now(),
+        topic,
+        dueKeys(getUser().reviews, todayIso(), examReviewKey(subject, '')),
+      ),
       startedAt: Date.now(),
     })
     window.scrollTo({ top: 0 })
@@ -134,6 +144,12 @@ export default function AccessExamsPage() {
     if (!session) return
     const topics = scoreByTopic(
       session.items.map((item, index) => ({ topic: item.topic, correct: picks[index] === item.answer })),
+    )
+    userActions.reviewAnswers(
+      session.items.map((item, index) => ({
+        key: examReviewKey(session.subject, item.id),
+        correct: picks[index] === item.answer,
+      })),
     )
     // Only the grades per topic are kept, never the answers.
     userActions.addAccessExam({
@@ -257,7 +273,7 @@ function Subjects({ inExam, onStart }: { inExam: Set<ExamSubject>; onStart: Star
       </h2>
       <p className="mt-1 max-w-3xl text-sm font-light text-copy">
         <strong className="font-semibold text-night">{t('accessExams.practice')}:</strong>{' '}
-        {t('accessExams.practiceInfo', { count: PRACTICE_SIZE })}{' '}
+        {t('accessExams.practiceInfo', { count: ROUND_SIZE })}{' '}
         <strong className="font-semibold text-night">{t('accessExams.simulation')}:</strong>{' '}
         {t('accessExams.simulationInfo', { count: SIMULATION_SIZE, minutes: SIMULATION_SECONDS / 60 })}
       </p>
@@ -396,7 +412,8 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
 
   if (!item) return null
 
-  const points = chosen === null ? 0 : questionPoints(chosen === item.answer, hintsUsed)
+  const points =
+    chosen === null ? 0 : withReviewBonus(questionPoints(chosen === item.answer, hintsUsed), item.review)
   const advance = (pick: number) => {
     const next = [...picks, pick]
     const total = timed ? simulationPoints(next) : earned + points
@@ -432,6 +449,11 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
     >
       <ProgressBar value={picks.length / items.length} label={progress} className="mb-2" />
       <p className="mb-5 text-xs font-light text-muted">{progress}</p>
+      {item.review && (
+        <p className="mb-4">
+          <Chip tone="gold">{t('guide.reviewBadge')}</Chip>
+        </p>
+      )}
       {/* The questions are in Portuguese, whatever the language of the app. */}
       <div lang="pt" key={item.id}>
         {item.passage && (
@@ -584,7 +606,7 @@ function Result({ finished, onStart, onBack }: ResultProps) {
       </Panel>
       <div className="flex flex-wrap gap-3">
         <Button onClick={() => onStart(subject, finished.mode, finished.topic)}>
-          {t('accessExams.again')}
+          {finished.mode === 'practice' ? t('accessExams.moreRound') : t('accessExams.again')}
         </Button>
         <Button variant="secondary" onClick={onBack}>
           {t('accessExams.back')}

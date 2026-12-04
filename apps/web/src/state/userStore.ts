@@ -34,6 +34,7 @@ import type { PlusFeature } from '../lib/plan'
 import type { Level, Mode, Scores } from '../domain/psychotech'
 import type { ExamMode, TopicScores } from '../domain/accessExams'
 import type { ExamSubject } from '../data/demo/accessExams'
+import { afterAnswer, type Reviews } from '../domain/spacedReview'
 
 // What the person has done in the app. Until the API exists it lives only on this
 // device (localStorage); later each action becomes a /api/v1 call (docs/decisoes/0005).
@@ -195,6 +196,11 @@ export type UserData = {
   dismissed?: string[]
   /** When Novidades on the home were last seen (ISO), so the newest are marked "Novo". */
   newsSeenAt?: string | null
+  /**
+   * The psychotechnical and access-exam questions answered wrong, by key, and when each comes back (1, 3 and
+   * 7 days, domain/spacedReview.ts). Only which question, never the answer given. Optional: older copies lack it.
+   */
+  reviews?: Reviews
   /** The Kayé Plus features the person already tried once for free (lib/plan.ts). */
   plusTrials?: Partial<Record<PlusFeature, true>>
 }
@@ -670,6 +676,17 @@ export const userActions = {
 
   addAccessExam: (result: AccessExamResult) =>
     update((user) => ({ ...user, accessExams: [result, ...user.accessExams].slice(0, MAX_ACCESS_EXAMS) })),
+
+  /** The answers of a finished session move each question in the spaced review (`key`: domain/spacedReview.ts). */
+  reviewAnswers: (answers: { key: string; correct: boolean }[]) =>
+    update((user) => {
+      const today = todayIso()
+      const reviews = answers.reduce(
+        (current, { key, correct }) => afterAnswer(current, key, correct, today),
+        user.reviews ?? {},
+      )
+      return reviews === user.reviews ? user : { ...user, reviews }
+    }),
 
   /** "Gostei / não gostei" after a simulation; answering again replaces the earlier answer. */
   rateSimulation: (result: SimulationResult) =>

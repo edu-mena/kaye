@@ -736,6 +736,8 @@ O psicotécnico não tem tabela: as perguntas são geradas no aparelho (`domain/
 
 As dicas em 3 níveis (pista, método, resolução; [ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)) também não têm tabela. As do psicotécnico geram-se no aparelho a partir do tipo de pergunta (`domain/psychotechHints.ts`). Nos exames de acesso, a resolução é a `explanation`; a pista e o método de cada pergunta estão na app (`data/demo/accessExams/*Hints.ts`) e não vão para `access_exam_questions`. Cada dica reduz os pontos dessa pergunta no treino (−25%, −50%, sem pontos), que se guardam só em `points` do resultado da sessão; o ranking não conta o treino.
 
+As **rondas** (5 a 7 minutos, 8 perguntas, com "Mais uma ronda?" no fim) e a **revisão espaçada** também ficam na app ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)). Cada pergunta errada (numa ronda, num treino ou numa simulação) volta passados 1, 3 e 7 dias (`domain/spacedReview.ts`): acertá-la quando volta passa ao intervalo seguinte e, depois do de 7 dias, sai da lista; errá-la recomeça em 1 dia. O início de cada ronda mistura até 3 erros que estão para rever, e acertar um deles dá +2 pontos de bónus no treino. Guardam-se em `reviews` do `user_data`, por chave: `p:{competência}:{nível}:{semente}` no psicotécnico (a semente volta a gerar a mesma pergunta) e `e:{disciplina}:{id}` nos exames de acesso.
+
 #### `kursos`
 
 Os Kursos (`Course` de `data/kursos/types.ts`, ADR 0016) e os anunciados "Em breve" (`AnnouncedCourse`).
@@ -810,7 +812,7 @@ A tabela já existe ([acima](#users)). Acrescenta-se `last_login_at` (timestamp)
 
 #### `user_data`
 
-O estado da pessoa na app (`UserData` de `state/userStore.ts`): plano, guardados, respostas e resultados dos testes, CVs, Kursos, valências, subscrições das Novidades e, da home «Para ti», os campos opcionais `activity` (dias com uma ação útil, no máximo 60), `daily` (a resposta ao desafio de cada dia, no máximo 60), `dismissed` (cartões do feed ocultados, no máximo 200), `newsSeenAt` (a última vez que viu as novidades da home) e `plusTrials` (as experiências grátis do Kayé Plus já usadas). No `plan`, também opcionais: `reminders` (o lembrete semanal; sem o campo conta como ligado) e `lastDoneAt` (o dia em que marcou um passo pela última vez; desmarcar não o apaga), lidos por `kaye:plan-reminders`. Como são opcionais, não sobe a `version` do `UserData`; na fusão, as listas juntam-se e `newsSeenAt` fica com a data maior (`UserDataMerger`).
+O estado da pessoa na app (`UserData` de `state/userStore.ts`): plano, guardados, respostas e resultados dos testes, CVs, Kursos, valências, subscrições das Novidades e, da home «Para ti», os campos opcionais `activity` (dias com uma ação útil, no máximo 60), `daily` (a resposta ao desafio de cada dia, no máximo 60), `dismissed` (cartões do feed ocultados, no máximo 200), `newsSeenAt` (a última vez que viu as novidades da home), `plusTrials` (as experiências grátis do Kayé Plus já usadas) e `reviews` (as perguntas do psicotécnico e dos exames de acesso que a pessoa errou, por chave, com o passo e o dia em que voltam; no máximo 300, sem a resposta dada). No `plan`, também opcionais: `reminders` (o lembrete semanal; sem o campo conta como ligado) e `lastDoneAt` (o dia em que marcou um passo pela última vez; desmarcar não o apaga), lidos por `kaye:plan-reminders`. Como são opcionais, não sobe a `version` do `UserData`; na fusão, as listas juntam-se e `newsSeenAt` fica com a data maior (`UserDataMerger`).
 
 | Coluna | Tipo | Notas |
 |---|---|---|
