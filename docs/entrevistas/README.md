@@ -78,7 +78,7 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | Saúde | SAU-15 Reabilitação | fisioterapeuta, ortoprotesico, ortoptista | Terapeuta júnior / Terapeuta / Coordenador de Reabilitação | farda-saude | Escrito |
 | Saúde | SAU-16 Nutrição | nutricionista | Nutricionista júnior / Nutricionista / Coordenador de Nutrição | bata | Escrito |
 | Saúde | SAU-17 Saúde oral | medico-dentista, tecnico-estomatologia | Técnico ou Dentista júnior / Médico Dentista / Director Clínico | bata | Escrito |
-| Ciências sociais | SOC-01 Psicologia | psicologo-clinico, psicologo-escolar, psicologo-forense | Psicólogo júnior / Psicólogo / Psicólogo coordenador | casual | Por escrever |
+| [Ciências sociais](ciencias-sociais-e-humanidades.md) | SOC-01 Psicologia | psicologo-clinico, psicologo-escolar, psicologo-forense | Psicólogo júnior / Psicólogo / Psicólogo coordenador | casual | Escrito |
 | [Gestão](gestao.md) | GES-01 Contabilidade e Fiscalidade | contabilista, tecnico-de-contabilidade, tecnico-de-impostos | Técnico de Contabilidade / Contabilista / Contabilista-chefe ou Director Fiscal | fato | Escrito |
 | Gestão | GES-02 Auditoria e Compliance | auditor, auditor-interno, tecnico-de-compliance | Auditor Assistente / Auditor Sénior (na prática, Pleno) / Gerente de Auditoria ou Compliance Officer | fato | Escrito |
 | Gestão | GES-03 Finanças empresariais | analista-financeiro, controller-de-gestao, tesoureiro | Analista Financeiro Júnior / Analista ou Controller / Director Financeiro | fato | Escrito |
@@ -103,9 +103,9 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | [Público](direito-e-publico.md) | PUB-01 Administração pública | tecnico-superior-de-administracao-publica, tecnico-de-contratacao-publica | Técnico Superior de 3.ª / Técnico Superior de 1.ª / Chefe de Departamento | fato | Escrito |
 | Público | PUB-02 Relações internacionais | diplomata, tecnico-de-cooperacao-internacional, analista-politico | Adido ou Técnico Júnior / Secretário de Embaixada ou Técnico / Conselheiro ou Coordenador | fato | Escrito |
 | Público | PUB-03 Polícia e Investigação criminal | investigador-criminal, oficial-de-policia, perito-criminalista | Subinspector ou Agente / Inspector ou Oficial / Superintendente ou Chefe de Brigada | farda | Escrito |
-| Ciências sociais | SOC-02 Intervenção social | assistente-social, tecnico-de-salvaguardas-sociais | Técnico Social Júnior / Assistente Social ou Técnico de Salvaguardas / Coordenador Social | casual | Por escrever |
-| Ciências sociais | SOC-03 Investigação social | sociologo, antropologo, demografo, investigador-em-ciencias-sociais | Assistente de Investigação / Investigador / Investigador Principal | casual | Por escrever |
-| Humanidades | HUM-01 Património e Arquivos | historiador, arquivista, tecnico-de-patrimonio-cultural | Técnico de Arquivo ou Património / Técnico Superior / Director de Arquivo ou Museu | casual | Por escrever |
+| Ciências sociais | SOC-02 Intervenção social | assistente-social, tecnico-de-salvaguardas-sociais | Técnico Social Júnior / Assistente Social ou Técnico de Salvaguardas / Coordenador Social | casual | Escrito |
+| Ciências sociais | SOC-03 Investigação social | sociologo, antropologo, demografo, investigador-em-ciencias-sociais | Assistente de Investigação / Investigador / Investigador Principal | casual | Escrito |
+| [Humanidades](ciencias-sociais-e-humanidades.md) | HUM-01 Património e Arquivos | historiador, arquivista, tecnico-de-patrimonio-cultural | Técnico de Arquivo ou Património / Técnico Superior / Director de Arquivo ou Museu | casual | Escrito |
 | Comunicação | COM-01 Jornalismo | jornalista | Jornalista estagiário / Jornalista / Editor ou Chefe de Redacção | casual | Por escrever |
 | Comunicação | COM-02 Comunicação institucional | tecnico-de-relacoes-publicas, assessor-de-comunicacao | Assistente de Comunicação / Assessor ou Técnico de RP / Director de Comunicação | fato | Por escrever |
 | Comunicação | COM-03 Audiovisual | editor-de-video, realizador | Assistente de Realização ou Editor Júnior / Editor ou Realizador / Realizador ou Director de Produção | criativo | Por escrever |
