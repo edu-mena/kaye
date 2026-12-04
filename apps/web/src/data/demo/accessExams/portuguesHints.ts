@@ -451,4 +451,344 @@ export const PORTUGUES_HINTS: ExamHints = {
     'Pergunta-se pela palavra que NÃO é da família.',
     'Vê de onde vem cada palavra: três vêm de «terra», uma vem de outra palavra.',
   ],
+
+  // ---------- Banco maior (04/12/2026) ----------
+  // Interpretação
+  'por-interpretacao-39': [
+    'Uma árvore pode mesmo «guardar» alguma coisa?',
+    'Quando se dá a uma coisa uma ação própria de pessoas, que recurso é?',
+  ],
+  'por-interpretacao-40': [
+    'Olha para a primeira palavra de cada um dos dois versos.',
+    'Repetir sons de consoantes é uma coisa; repetir a mesma palavra no início de versos é outra.',
+  ],
+  'por-interpretacao-41': [
+    'Pensa no que o embondeiro dá a quem passa e a quem fica.',
+    'Junta a sombra, o fruto e a companhia: que imagem dá isso da árvore?',
+  ],
+  'por-interpretacao-42': [
+    'Compara o fim dos versos pares.',
+    'Procura o mesmo som no fim do 2.º e do 4.º versos.',
+  ],
+  'por-interpretacao-43': [
+    'A resposta está na frase que começa com «Esse hábito».',
+    'Relê o que vem depois dos dois pontos: por onde se deve começar?',
+  ],
+  'por-interpretacao-44': [
+    'O autor diz o que o problema não é, e depois o que é.',
+    'Lê a frase com «não é… mas…»: a resposta vem depois do «mas».',
+  ],
+  'por-interpretacao-45': [
+    'Compara o que os jovens dizem com o que fazem.',
+    'Se dizem que não gostam de ler mas passam horas a ler, o que quer o autor mostrar?',
+  ],
+  'por-interpretacao-46': [
+    '«Portanto» tira uma conclusão do que veio antes.',
+    'Procura nas opções o conector com o mesmo valor: os outros opõem, explicam ou concedem.',
+  ],
+  'por-interpretacao-47': [
+    'Pergunta: pedem a quem?',
+    'Procura o sujeito da frase, a pessoa de quem se está a falar.',
+  ],
+  'por-interpretacao-48': [
+    'Procura o verbo que diz o que a aluna quer.',
+    'Relê o que vem depois de «solicitar»: o que pede ela?',
+  ],
+  'por-interpretacao-49': [
+    'Pensa em a quem a carta é escrita.',
+    'Repara nas fórmulas de cortesia do início e do fim: como se fala com um diretor?',
+  ],
+  'por-interpretacao-50': [
+    'É uma abreviatura que aparece quando a aluna se dirige ao diretor.',
+    'Por extenso lê-se «Vossa Excelência»: para que serve essa expressão?',
+  ],
+  'por-interpretacao-51': [
+    'Pensa no que um diretor teme quando empresta uma sala.',
+    'Prometer cuidar do equipamento ajuda a quê?',
+  ],
+  'por-interpretacao-52': [
+    '«A fim de» pode ser trocado por uma palavra muito curta.',
+    'Troca por «para»: indica uma causa, um tempo, uma condição ou um objetivo?',
+  ],
+  'por-interpretacao-53': [
+    'A razão está na primeira frase.',
+    'Repara no «Por isso» da segunda frase: liga os painéis a que facto?',
+  ],
+  'por-interpretacao-54': [
+    'Há personagens, versos ou falas no texto?',
+    'Um texto que explica como uma coisa funciona é de que tipo?',
+  ],
+  'por-interpretacao-55': [
+    'Vê o que vem antes e depois de «Ainda assim».',
+    'Antes estão as vantagens, depois os limites: o que faz a expressão a essas ideias?',
+  ],
+  'por-interpretacao-56': [
+    'Pergunta-se pelo que NÃO está no texto.',
+    'Relê a última frase e risca as limitações que lá aparecem.',
+  ],
+  'por-interpretacao-57': [
+    '«Onde» refere-se a um lugar já dito.',
+    'Pergunta: a rede elétrica não chega a onde? Procura o nome logo antes.',
+  ],
+  'por-interpretacao-58': [
+    'Repara nos nomes em maiúsculas antes de cada fala.',
+    'Um texto feito de falas para ser representado é de que tipo?',
+  ],
+  'por-interpretacao-59': [
+    'Não são ditas pelas personagens.',
+    'São indicações para os atores sobre o que fazer: como se chamam no texto dramático?',
+  ],
+  'por-interpretacao-60': [
+    'Alguém consegue estudar de olhos fechados?',
+    'Se a mãe diz uma coisa e pensa o contrário, que recurso usa?',
+  ],
+  'por-interpretacao-61': [
+    'Lê a frase em voz alta.',
+    'Repara no som que se repete no início de várias palavras.',
+  ],
+  'por-interpretacao-62': [
+    'Procura duas palavras de sentido contrário.',
+    'Quando se juntam ideias opostas na mesma frase, que recurso é?',
+  ],
+  'por-interpretacao-63': [
+    'Compara a velocidade de cada verbo.',
+    'Os verbos estão por ordem crescente: que recurso faz isso?',
+  ],
+  // Gramática
+  'por-gramatica-36': [
+    'A palavra diz quantos cadernos há.',
+    'Palavras que indicam uma quantidade exata pertencem a que classe?',
+  ],
+  'por-gramatica-37': [
+    'Pensa em jornal e nos jornais.',
+    'As palavras em -al trocam o «l» por quê no plural?',
+  ],
+  'por-gramatica-38': [
+    'Pensa em útil e úteis.',
+    'As palavras graves em -il fazem o plural em -eis, com o acento na mesma sílaba.',
+  ],
+  'por-gramatica-39': [
+    'Junta-se -es, como em português e portugueses.',
+    'Conta as sílabas no plural e vê se a palavra ainda precisa de acento.',
+  ],
+  'por-gramatica-40': [
+    'Como genro e nora, o feminino é outra palavra.',
+    'Pensa no animal fêmea da mesma espécie.',
+  ],
+  'por-gramatica-41': [
+    '«Bom» é irregular no comparativo.',
+    'Não se diz «mais bom»: qual é a palavra própria?',
+  ],
+  'por-gramatica-42': [
+    'Pede-se a forma numa só palavra.',
+    'Os adjetivos em -vel recuperam a forma latina -bil antes de -íssimo.',
+  ],
+  'por-gramatica-43': [
+    'Tira a parte do início: «leal» existe sozinha?',
+    'Juntou-se algo antes ou depois da palavra?',
+  ],
+  'por-gramatica-44': [
+    'A condição é possível e é sobre amanhã.',
+    'Com «se» a falar do futuro, usa-se o futuro do conjuntivo do verbo «ter».',
+  ],
+  'por-gramatica-45': [
+    'Depois de «quando», a falar do futuro, que modo se usa?',
+    'Futuro do conjuntivo de «fazer»: irregular, como «disser» em dizer.',
+  ],
+  'por-gramatica-46': [
+    'A frase é uma ordem negativa a «tu».',
+    'O imperativo negativo usa as formas do conjuntivo: que tu…',
+  ],
+  'por-gramatica-47': [
+    'Quem fez a ação? Esse passa a sujeito.',
+    'Mantém o tempo verbal: «foi escrita» está no pretérito perfeito.',
+  ],
+  'por-gramatica-48': [
+    'Mudam três coisas: a pessoa, o tempo do verbo e a palavra «amanhã».',
+    'O futuro passa a condicional e «amanhã» passa a uma expressão relativa ao momento em que ela falou.',
+  ],
+  'por-gramatica-49': [
+    'A palavra «que» puxa o pronome.',
+    'Nas orações com «que», o pronome vai antes ou depois do verbo?',
+  ],
+  'por-gramatica-50': [
+    'O verbo termina em -r.',
+    'Depois de -r, o «o» passa a «lo» e o «r» cai; vê se precisa de acento.',
+  ],
+  'por-gramatica-51': [
+    'O verbo termina em som nasal (-am).',
+    'Depois de som nasal, o «o» ganha uma consoante: qual?',
+  ],
+  'por-gramatica-52': [
+    'Sabes quem bateu à porta?',
+    'Quando há alguém que faz a ação mas não se sabe quem, que sujeito é?',
+  ],
+  'por-gramatica-53': [
+    'A expressão diz o que a Joana passou a ser.',
+    'Caracteriza o sujeito ou o complemento direto?',
+  ],
+  'por-gramatica-54': [
+    'Experimenta tirar «Ontem» da frase.',
+    'Se a frase fica completa sem ela, não é um complemento: que função é?',
+  ],
+  'por-gramatica-55': [
+    'O verbo «gostar» pede uma preposição.',
+    'Tenta trocar por «o» ou por «lhe»: se nenhum serve, que complemento é?',
+  ],
+  'por-gramatica-56': [
+    'Vê o que «logo» liga.',
+    'Passar no exame é consequência de estudar: que tipo de coordenada?',
+  ],
+  'por-gramatica-57': [
+    'Vê a palavra «porque».',
+    'A oração diz o motivo, o objetivo, o tempo ou um obstáculo?',
+  ],
+  'por-gramatica-58': ['Vê a expressão «para que».', 'A oração diz o motivo ou o objetivo do estudo?'],
+  'por-gramatica-59': [
+    'Pergunta: o Paulo disse o quê?',
+    'A oração completa o verbo: funciona como complemento direto. Retoma algum nome?',
+  ],
+  'por-gramatica-60': [
+    'Vê a palavra «se».',
+    'A oração diz o que é preciso para passar: que tipo de oração é?',
+  ],
+  // Ortografia
+  'por-ortografia-31': [
+    'Depois de «n», o «s» já soa como «ss».',
+    'Junta «con-» e «seguir»: não precisa de «ç» nem de «ss».',
+  ],
+  'por-ortografia-32': ['Pensa em exceder.', 'O início é como em exceder, o fim como em excessivo.'],
+  'por-ortografia-33': ['Pensa no verbo cozer.', 'A palavra vem desse verbo: mantém a mesma letra.'],
+  'por-ortografia-34': ['Pensa em surpreender.', 'Verifica o «r» na primeira sílaba e a letra com som de z.'],
+  'por-ortografia-35': ['A palavra vem de «meteoro».', 'Escreve meteoro e junta-lhe «-logia».'],
+  'por-ortografia-36': ['É uma das palavras com «x» com som de «ch».', 'Pensa em puxão: que letra tem?'],
+  'por-ortografia-37': [
+    'Pensa na bebida que se põe na chávena.',
+    'Começa como chá; conta as sílabas para saber se leva acento.',
+  ],
+  'por-ortografia-38': ['Pensa em necessidade.', 'Primeiro um «c», depois um «ss».'],
+  'por-ortografia-39': ['Não tem «h» no início.', 'Leva o mesmo acento que «têm» e a letra de «exame».'],
+  'por-ortografia-40': [
+    'A palavra vem do grego «dys-» (mal) + «enteron» (intestino).',
+    'Junta as duas partes e mantém as vogais de cada uma.',
+  ],
+  'por-ortografia-41': ['Pensa em permitir e permissão.', 'Admitir faz admissão da mesma maneira.'],
+  'por-ortografia-42': ['Pensa no verbo discutir.', 'Discutir faz o nome como admitir faz admissão.'],
+  'por-ortografia-43': [
+    'O sujeito é «eles», plural.',
+    'Ele vem, eles…: que sinal distingue o plural na escrita?',
+  ],
+  'por-ortografia-44': [
+    'A frase fala de ontem, do passado.',
+    'Pode (presente) e … (passado): qual leva acento para os distinguir?',
+  ],
+  'por-ortografia-45': ['Troca por «bem»: «portou-se bem».', 'Mal opõe-se a bem; mau opõe-se a bom.'],
+  'por-ortografia-46': [
+    'Troca por «caso contrário».',
+    'Se a troca faz sentido, a palavra escreve-se junta ou separada?',
+  ],
+  'por-ortografia-47': [
+    'A frase exprime uma condição.',
+    'Troca por «caso não chova»: «se» e «não» ficam juntos ou separados?',
+  ],
+  'por-ortografia-48': ['Não se fala de horas do relógio.', 'Indica alternância: escreve-se com ou sem «h»?'],
+  'por-ortografia-49': [
+    'Diz a palavra e procura a sílaba mais forte.',
+    'Se a sílaba tónica é a antepenúltima, a palavra leva sempre acento.',
+  ],
+  'por-ortografia-50': [
+    'Divide em sílabas: pro-i-be.',
+    'O «i» tónico fica sozinho na sílaba, como em saída: leva acento?',
+  ],
+  'por-ortografia-51': ['Pensa em ressurgir.', 'Duplica o «s» do início e o «r» do meio.'],
+  'por-ortografia-52': [
+    'O português de Angola e de Portugal não usa trema.',
+    'Pensa em cinco: como se escreve o som «ku» aqui?',
+  ],
+  'por-ortografia-53': [
+    'Vê a vogal antes do som «ch».',
+    'Depois de ditongo («ai»), qual é a letra mais comum?',
+  ],
+  'por-ortografia-54': [
+    'É uma palavra de uma só sílaba.',
+    'Vê a primeira e a última letras: g ou j, s ou z?',
+  ],
+  'por-ortografia-55': ['Pensa em assessoria.', 'Conta os «s»: são dois pares.'],
+  // Vocabulário
+  'por-vocabulario-32': [
+    'Um trabalho árduo cansa muito.',
+    'Procura a palavra que quer dizer «difícil, que custa».',
+  ],
+  'por-vocabulario-33': ['Pede-se o contrário.', 'Aumentar é tornar maior; o contrário é tornar…'],
+  'por-vocabulario-34': ['Pensa em «residir».', 'Residir é morar: qual palavra tem esse sentido?'],
+  'por-vocabulario-35': [
+    'Pede-se o contrário.',
+    'Humilde não se acha superior; procura quem se acha superior.',
+  ],
+  'por-vocabulario-36': [
+    'Pensa em «assiduidade» numa pauta.',
+    'É uma qualidade ligada à presença nas aulas.',
+  ],
+  'por-vocabulario-37': [
+    'O condutor foi multado por desrespeitar uma regra.',
+    'Infringir e infligir: qual é desrespeitar e qual é aplicar um castigo?',
+  ],
+  'por-vocabulario-38': [
+    'A bolsa foi concedida: o pedido foi aceite.',
+    'Deferir é aceitar; diferir é adiar. Qual serve?',
+  ],
+  'por-vocabulario-39': [
+    'Fala-se de luz, não de subir.',
+    'Acender é pôr a luz a funcionar; ascender é subir.',
+  ],
+  'por-vocabulario-40': [
+    'O ecrã partiu: o telemóvel precisa de ser reparado.',
+    'Consertar é reparar: qual é o nome?',
+  ],
+  'por-vocabulario-41': ['Trata-se de uma contagem.', 'Censo é contagem; senso é juízo. Qual serve aqui?'],
+  'por-vocabulario-42': ['Quem tem a cabeça nas nuvens não está aqui.', 'Onde está a atenção dessa pessoa?'],
+  'por-vocabulario-43': [
+    'Os olhos são muito valiosos.',
+    'Se uma coisa custa algo tão valioso, como é o preço?',
+  ],
+  'por-vocabulario-44': [
+    'Ninguém põe as mãos no fogo sem ter a certeza.',
+    'O que sente quem arrisca tanto por outra pessoa?',
+  ],
+  'por-vocabulario-45': [
+    'Se já está molhado, a chuva muda alguma coisa?',
+    'Aplica isso a quem repete o que já se sabe.',
+  ],
+  'por-vocabulario-46': ['Petiscar é aqui ganhar alguma coisa.', 'O que acontece a quem nunca arrisca?'],
+  'por-vocabulario-47': [
+    'A água é fraca, a pedra é dura.',
+    'O que faz a água vencer a pedra? Bater uma vez ou muitas?',
+  ],
+  'por-vocabulario-48': [
+    'Os alunos aceitaram logo a proposta.',
+    'Uma expressão quer dizer «estar de acordo» e a outra «chocar com».',
+  ],
+  'por-vocabulario-49': ['Não tem relação com «idoso».', 'Diz-se de quem merece confiança para uma função.'],
+  'por-vocabulario-50': [
+    'Uma pessoa parcimoniosa gasta pouco.',
+    'Procura a palavra para quem não desperdiça.',
+  ],
+  'por-vocabulario-51': ['Altruísta pensa nos outros.', 'Pede-se o contrário: quem só pensa em si.'],
+  'por-vocabulario-52': [
+    'Pede-se o contrário.',
+    'Expandir é tornar maior; procura a palavra que torna menor.',
+  ],
+  'por-vocabulario-53': [
+    'Um vestígio é o que fica de alguma coisa.',
+    'Não te deixes enganar por palavras parecidas no som.',
+  ],
+  'por-vocabulario-54': [
+    'Pergunta-se pela palavra que NÃO é da família.',
+    'Três falam do mar; uma só começa pelas mesmas letras.',
+  ],
+  'por-vocabulario-55': ['«Banco» tem vários sentidos.', 'Em qual das frases se fala de dinheiro?'],
+  'por-vocabulario-56': [
+    'Não vem de «mentir».',
+    'Pensa numa pessoa com experiência que ajuda alguém mais novo.',
+  ],
 }

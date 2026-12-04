@@ -32,6 +32,21 @@ const MALARIA =
 const PONTUALIDADE =
   '— Que pontualidade! — disse o professor, quando o Kiala entrou na sala, quarenta minutos depois do início da aula.'
 
+const EMBONDEIRO =
+  'O velho embondeiro\nguarda a sombra do caminho;\nquem passa leva o fruto,\nquem fica nunca está sozinho.'
+
+const LEITURA =
+  'Muitos jovens dizem que não gostam de ler, mas passam horas a ler mensagens e publicações no telemóvel. O problema, portanto, não é a leitura em si, mas a falta de hábito de ler textos mais longos. Esse hábito constrói-se aos poucos: começar por livros curtos, sobre temas de que se gosta, e ler um pouco todos os dias. Quem lê mais escreve melhor, tem mais vocabulário e compreende mais depressa o que lhe pedem num exame.'
+
+const PEDIDO =
+  'Exmo. Senhor Diretor da Escola,\nVenho, por este meio, solicitar a V. Ex.ª autorização para utilizar a sala de informática aos sábados de manhã, a fim de organizar, com outros alunos da 12.ª classe, um grupo de estudo para o exame de acesso. Comprometemo-nos a cuidar do equipamento e a deixar a sala arrumada.\nSem outro assunto de momento, subscrevo-me com elevada consideração.\nAna Domingos'
+
+const SOLAR =
+  'Angola recebe sol forte durante quase todo o ano. Por isso, os painéis solares são uma forma de levar eletricidade a aldeias onde a rede elétrica não chega. Um painel transforma a luz do sol em energia elétrica, que pode ser guardada em baterias para ser usada à noite. Ainda assim, a energia solar não resolve tudo: as baterias são caras e precisam de manutenção, e nos dias muito nublados produz-se menos.'
+
+const CENA =
+  'MÃE — Teresa, já são onze horas! Ainda estás na cama?\nTERESA (a esconder o telemóvel debaixo da almofada) — Estava a estudar, mãe.\nMÃE (a sorrir) — A estudar de olhos fechados? Isso é que é talento!'
+
 export const PORTUGUES: ExamQuestion[] = [
   // ---------- Interpretação de texto ----------
   interpretacao(
@@ -982,5 +997,741 @@ export const PORTUGUES: ExamQuestion[] = [
     'Qual palavra NÃO pertence à família de «terra»?',
     ['terrível', 'terreno', 'enterrar', 'terráqueo'],
     '«Terrível» vem de «terror», não de «terra». As outras partilham o radical terr- de terra.',
+  ),
+  // ---------- Banco maior (04/12/2026): new questions go at the end of each topic, so the ids stay stable ----------
+
+  // ---------- Interpretação de texto ----------
+  interpretacao(
+    'medium',
+    'Que recurso expressivo há em «O velho embondeiro / guarda a sombra do caminho»?',
+    ['Personificação', 'Comparação', 'Hipérbole', 'Eufemismo'],
+    'Atribui-se a uma árvore uma ação de pessoa: guardar. Não há «como» (comparação) nem exagero (hipérbole).',
+    EMBONDEIRO,
+  ),
+  interpretacao(
+    'hard',
+    'Nos versos «quem passa leva o fruto, / quem fica nunca está sozinho», a repetição de «quem» no início de versos seguidos chama-se…',
+    ['anáfora', 'aliteração', 'enumeração', 'rima'],
+    'A anáfora é a repetição da mesma palavra no início de versos ou frases seguidos. A aliteração repete sons de consoantes.',
+    EMBONDEIRO,
+  ),
+  interpretacao(
+    'medium',
+    'Como é apresentado o embondeiro no poema?',
+    [
+      'Como uma presença que acolhe quem está por perto',
+      'Como uma árvore perigosa',
+      'Como um obstáculo no caminho',
+      'Como uma árvore que vai morrer',
+    ],
+    'Dá sombra, dá fruto a quem passa e companhia a quem fica: acolhe todos. «Velho» indica idade, não doença.',
+    EMBONDEIRO,
+  ),
+  interpretacao(
+    'easy',
+    'Que palavras rimam no poema?',
+    ['caminho e sozinho', 'embondeiro e fruto', 'passa e fica', 'velho e sombra'],
+    'Rimam o 2.º e o 4.º versos: «caminho» e «sozinho» terminam com o mesmo som, «-inho».',
+    EMBONDEIRO,
+  ),
+  interpretacao(
+    'easy',
+    'Que conselho dá o texto para criar o hábito de ler?',
+    [
+      'Começar por livros curtos, sobre temas de que se gosta',
+      'Ler só livros muito grandes',
+      'Deixar de usar o telemóvel',
+      'Ler apenas na semana do exame',
+    ],
+    'O texto diz que o hábito «constrói-se aos poucos: começar por livros curtos, sobre temas de que se gosta, e ler um pouco todos os dias».',
+    LEITURA,
+  ),
+  interpretacao(
+    'medium',
+    'Segundo o autor, qual é o verdadeiro problema?',
+    [
+      'A falta de hábito de ler textos mais longos',
+      'Os jovens não saberem ler',
+      'Os telemóveis serem proibidos',
+      'Os livros serem caros',
+    ],
+    'A segunda frase diz: o problema «não é a leitura em si, mas a falta de hábito de ler textos mais longos».',
+    LEITURA,
+  ),
+  interpretacao(
+    'hard',
+    'Porque começa o autor por referir as mensagens e publicações no telemóvel?',
+    [
+      'Para mostrar que os jovens já leem, ao contrário do que dizem',
+      'Para criticar o uso do telemóvel',
+      'Para aconselhar a ler só mensagens',
+      'Para provar que os jovens não leem nada',
+    ],
+    'Os jovens dizem que não gostam de ler, mas leem mensagens durante horas: o autor usa essa contradição para mostrar que o problema é outro.',
+    LEITURA,
+  ),
+  interpretacao(
+    'medium',
+    'No texto, «portanto» pode ser substituído, sem mudar o sentido, por…',
+    ['logo', 'contudo', 'porque', 'embora'],
+    'Ambas são conclusivas: do que se observou tira-se uma conclusão. «Contudo» opõe, «porque» explica a causa, «embora» concede.',
+    LEITURA,
+  ),
+  interpretacao(
+    'medium',
+    'Em «compreende mais depressa o que lhe pedem», o pronome «lhe» refere-se…',
+    ['a quem lê', 'ao exame', 'ao vocabulário', 'ao autor'],
+    'O sujeito da frase é «Quem lê mais»: pedem-lhe, isto é, pedem a quem lê.',
+    LEITURA,
+  ),
+  interpretacao(
+    'easy',
+    'Qual é a finalidade do texto?',
+    [
+      'Pedir autorização para usar a sala de informática',
+      'Queixar-se do diretor',
+      'Convidar o diretor para uma festa',
+      'Agradecer uma oferta de computadores',
+    ],
+    'A aluna escreve para «solicitar a V. Ex.ª autorização para utilizar a sala de informática».',
+    PEDIDO,
+  ),
+  interpretacao(
+    'easy',
+    'Que registo de língua usa a autora?',
+    ['Formal', 'Familiar', 'Popular', 'Calão'],
+    'Escreve a um diretor, com fórmulas de cortesia como «Exmo. Senhor», «V. Ex.ª» e «com elevada consideração»: registo formal.',
+    PEDIDO,
+  ),
+  interpretacao(
+    'medium',
+    'No texto, «V. Ex.ª» é…',
+    [
+      'uma forma de tratamento de respeito',
+      'a abreviatura de «vosso exame»',
+      'a assinatura da aluna',
+      'um título académico',
+    ],
+    '«V. Ex.ª» é a abreviatura de «Vossa Excelência», forma de tratamento usada para pessoas em cargos de responsabilidade.',
+    PEDIDO,
+  ),
+  interpretacao(
+    'medium',
+    'Com a frase «Comprometemo-nos a cuidar do equipamento», os alunos pretendem…',
+    [
+      'dar confiança ao diretor para aceitar o pedido',
+      'pedir equipamento novo',
+      'dizer que o equipamento está estragado',
+      'recusar arrumar a sala',
+    ],
+    'Ao prometerem cuidar da sala, mostram responsabilidade e respondem a uma preocupação que o diretor podia ter.',
+    PEDIDO,
+  ),
+  interpretacao(
+    'hard',
+    'No texto, a expressão «a fim de organizar» exprime…',
+    ['a finalidade do pedido', 'a causa do pedido', 'o momento do pedido', 'uma condição para o pedido'],
+    '«A fim de» quer dizer «para»: indica para que serve a sala, isto é, a finalidade.',
+    PEDIDO,
+  ),
+  interpretacao(
+    'easy',
+    'Segundo o texto, porque é a energia solar adequada a Angola?',
+    [
+      'Porque o país recebe sol forte durante quase todo o ano',
+      'Porque as baterias são baratas',
+      'Porque não há nuvens em Angola',
+      'Porque a rede elétrica chega a todas as aldeias',
+    ],
+    'A primeira frase dá a razão, e «Por isso» liga-a ao uso dos painéis. O texto diz que as baterias são caras e que há dias nublados.',
+    SOLAR,
+  ),
+  interpretacao(
+    'easy',
+    'Que tipo de texto predomina?',
+    ['Expositivo', 'Narrativo', 'Poético', 'Dramático'],
+    'Explica um assunto (como funciona a energia solar, vantagens e limites), sem personagens nem história.',
+    SOLAR,
+  ),
+  interpretacao(
+    'medium',
+    'No texto, a expressão «Ainda assim» introduz…',
+    ['uma ressalva ao que foi dito antes', 'uma conclusão', 'uma causa', 'um exemplo'],
+    'Depois das vantagens, «Ainda assim» introduz os limites da energia solar: opõe-se em parte ao que vinha antes.',
+    SOLAR,
+  ),
+  interpretacao(
+    'medium',
+    'Que limitação da energia solar NÃO é referida no texto?',
+    [
+      'Os painéis estragam-se com a chuva',
+      'As baterias são caras',
+      'As baterias precisam de manutenção',
+      'Nos dias muito nublados produz-se menos',
+    ],
+    'A última frase refere o preço e a manutenção das baterias e os dias nublados. A chuva a estragar os painéis não aparece.',
+    SOLAR,
+  ),
+  interpretacao(
+    'hard',
+    'Em «aldeias onde a rede elétrica não chega», a palavra «onde» retoma…',
+    ['aldeias', 'rede elétrica', 'painéis solares', 'Angola'],
+    '«Onde» é um relativo: a rede não chega às aldeias. Retoma o nome que vem imediatamente antes.',
+    SOLAR,
+  ),
+  interpretacao(
+    'easy',
+    'A que tipo de texto pertence este excerto?',
+    ['Dramático', 'Poético', 'Expositivo', 'Argumentativo'],
+    'É feito de falas de personagens, com o nome de quem fala antes de cada uma: é um texto dramático, para representar.',
+    CENA,
+  ),
+  interpretacao(
+    'hard',
+    'Como se chamam as indicações entre parênteses, como «(a sorrir)»?',
+    ['Didascálias', 'Réplicas', 'Estrofes', 'Notas de rodapé'],
+    'As didascálias dizem aos atores o que fazer ou como falar. As réplicas são as falas das personagens.',
+    CENA,
+  ),
+  interpretacao(
+    'medium',
+    'A mãe acredita que a Teresa estava a estudar?',
+    [
+      'Não: responde com ironia',
+      'Sim: elogia o talento da filha',
+      'Sim: está preocupada com o cansaço dela',
+      'Não se percebe pelo texto',
+    ],
+    '«A estudar de olhos fechados? Isso é que é talento!» diz o contrário do que a mãe pensa: percebeu que a filha estava a dormir ou ao telemóvel.',
+    CENA,
+  ),
+  interpretacao(
+    'medium',
+    'Que recurso há em «O vento varre a vila vazia»?',
+    ['Aliteração', 'Anáfora', 'Antítese', 'Eufemismo'],
+    'Repete-se o som da consoante «v» em várias palavras seguidas: aliteração.',
+  ),
+  interpretacao(
+    'medium',
+    'Que recurso há em «Era rico de amigos e pobre de dinheiro»?',
+    ['Antítese', 'Comparação', 'Hipérbole', 'Gradação'],
+    'Põem-se lado a lado duas ideias opostas, «rico» e «pobre»: antítese.',
+  ),
+  interpretacao(
+    'hard',
+    'Que recurso há em «Andou, correu, voou para chegar a tempo»?',
+    ['Gradação', 'Antítese', 'Eufemismo', 'Ironia'],
+    'Os verbos seguem uma ordem crescente de intensidade (andar, correr, voar): gradação. Uma simples enumeração não tem essa ordem.',
+  ),
+
+  // ---------- Gramática ----------
+  gramatica(
+    'medium',
+    'Em «Comprei três cadernos», a que classe pertence «três»?',
+    ['Quantificador numeral', 'Adjetivo', 'Advérbio', 'Pronome pessoal'],
+    'Indica a quantidade exata do nome «cadernos»: é um quantificador numeral.',
+  ),
+  gramatica(
+    'easy',
+    'Qual é o plural de «animal»?',
+    ['animais', 'animales', 'animals', 'animaes'],
+    'Os nomes terminados em -al fazem o plural em -ais: animal, animais; jornal, jornais.',
+  ),
+  gramatica(
+    'easy',
+    'Qual é o plural de «fácil»?',
+    ['fáceis', 'fácils', 'fácilis', 'facéis'],
+    'As palavras graves terminadas em -il fazem o plural em -eis: fácil, fáceis; útil, úteis. O acento fica na mesma sílaba.',
+  ),
+  gramatica(
+    'medium',
+    'Qual é o plural de «mês»?',
+    ['meses', 'mêses', 'mezes', 'mês'],
+    'Junta-se -es: meses. No plural a palavra passa a ter duas sílabas, é grave terminada em -es e já não leva acento.',
+  ),
+  gramatica(
+    'easy',
+    'Qual é o feminino de «bode»?',
+    ['cabra', 'boda', 'bodeira', 'ovelha'],
+    'Como genro e nora, o feminino de bode é uma palavra diferente: cabra. «Boda» é uma festa de casamento.',
+  ),
+  gramatica(
+    'easy',
+    'Completa: «Este caderno é ___ do que aquele.»',
+    ['melhor', 'mais bom', 'mais melhor', 'bem'],
+    '«Bom» tem um comparativo próprio: melhor. «Mais bom» e «mais melhor» estão errados.',
+  ),
+  gramatica(
+    'hard',
+    'Qual é o superlativo absoluto sintético de «amável»?',
+    ['amabilíssimo', 'amavelíssimo', 'muito amável', 'o mais amável'],
+    'Os adjetivos em -vel formam o superlativo em -bilíssimo: amável, amabilíssimo; terrível, terribilíssimo. «Muito amável» é o analítico e «o mais amável» o relativo.',
+  ),
+  gramatica(
+    'easy',
+    'Como se formou a palavra «desleal»?',
+    ['Por prefixação', 'Por sufixação', 'Por composição', 'Por parassíntese'],
+    'Junta-se o prefixo des- à palavra «leal». «Leal» existe sozinha, por isso não é parassíntese.',
+  ),
+  gramatica(
+    'medium',
+    'Completa: «Se ___ tempo amanhã, vou visitar-te.»',
+    ['tiver', 'ter', 'tenho', 'tivesse'],
+    'Uma condição possível no futuro, com «se», pede o futuro do conjuntivo: se eu tiver. «Tivesse» é para hipóteses pouco prováveis.',
+  ),
+  gramatica(
+    'medium',
+    'Completa: «Quando ___ o trabalho, aviso-te.»',
+    ['fizer', 'fazer', 'faço', 'fazia'],
+    'Depois de «quando», a falar do futuro, usa-se o futuro do conjuntivo. «Fazer» é irregular: quando eu fizer.',
+  ),
+  gramatica(
+    'medium',
+    'Completa com o verbo «chegar»: «Não ___ tarde, Paulo!»',
+    ['chegues', 'chega', 'chegas', 'chegue'],
+    'O imperativo negativo usa as formas do conjuntivo: não chegues (tu). «Chega» é o imperativo afirmativo.',
+  ),
+  gramatica(
+    'medium',
+    'Qual é a ativa de «A carta foi escrita pela Rosa»?',
+    [
+      'A Rosa escreveu a carta.',
+      'A Rosa escrevia a carta.',
+      'A Rosa tinha escrito a carta.',
+      'A carta escreveu a Rosa.',
+    ],
+    'O agente da passiva («pela Rosa») passa a sujeito e o verbo fica no mesmo tempo: «foi escrita» (pretérito perfeito) dá «escreveu».',
+  ),
+  gramatica(
+    'hard',
+    'Ela disse: «Amanhã irei ao Lubango.» Qual é a frase em discurso indireto?',
+    [
+      'Ela disse que no dia seguinte iria ao Lubango.',
+      'Ela disse que amanhã irei ao Lubango.',
+      'Ela disse que no dia seguinte irá ao Lubango.',
+      'Ela disse que no dia seguinte foi ao Lubango.',
+    ],
+    'No discurso indireto, o futuro («irei») passa a condicional («iria»), a 1.ª pessoa passa à 3.ª e «amanhã» passa a «no dia seguinte».',
+  ),
+  gramatica(
+    'medium',
+    'Qual destas frases tem o pronome bem colocado?',
+    [
+      'Espero que te sintas melhor.',
+      'Espero que sintas-te melhor.',
+      'Espero que sintaste melhor.',
+      'Espero que sintas melhor-te.',
+    ],
+    'Nas orações começadas por «que», o pronome vai para antes do verbo: que te sintas.',
+  ),
+  gramatica(
+    'medium',
+    'Substitui «o livro» por um pronome: «Vou comprar o livro.»',
+    ['Vou comprá-lo.', 'Vou comprar-lo.', 'Vou comprar-o.', 'Vou compra-lo.'],
+    'Depois de uma forma verbal terminada em -r, o «o» passa a «lo» e o «r» cai: comprar + o = comprá-lo, com acento.',
+  ),
+  gramatica(
+    'hard',
+    'Substitui «o trabalho» por um pronome: «Fizeram o trabalho.»',
+    ['Fizeram-no.', 'Fizeram-o.', 'Fizeram-lo.', 'Fizeram-lho.'],
+    'Depois de uma forma verbal terminada em som nasal (-am, -em, -ão), o «o» passa a «no»: fizeram-no.',
+  ),
+  gramatica(
+    'hard',
+    'Qual é o sujeito de «Bateram à porta»?',
+    ['Indeterminado', 'Nulo subentendido (eles)', 'Inexistente', '«à porta»'],
+    'Alguém bateu, mas não se sabe nem se quer dizer quem: sujeito indeterminado. Não se refere a um «eles» já conhecido.',
+  ),
+  gramatica(
+    'hard',
+    'Em «Os alunos elegeram a Joana delegada de turma», que função desempenha «delegada de turma»?',
+    ['Predicativo do complemento direto', 'Predicativo do sujeito', 'Complemento indireto', 'Sujeito'],
+    'Atribui uma característica ao complemento direto («a Joana»), não ao sujeito: predicativo do complemento direto.',
+  ),
+  gramatica(
+    'medium',
+    'Em «Ontem, no mercado, comprei fruta», que função desempenha «Ontem»?',
+    ['Modificador', 'Complemento direto', 'Sujeito', 'Predicativo do sujeito'],
+    'Indica o tempo e pode ser retirado sem a frase ficar incompleta: é um modificador. O complemento direto é «fruta».',
+  ),
+  gramatica(
+    'hard',
+    'Em «Ele gosta de música», que função desempenha «de música»?',
+    ['Complemento oblíquo', 'Complemento direto', 'Complemento indireto', 'Modificador'],
+    'O verbo «gostar» pede um complemento com a preposição «de», que não pode ser substituído por «o» nem por «lhe»: complemento oblíquo.',
+  ),
+  gramatica(
+    'medium',
+    'Em «Estudou muito, logo passou no exame», a oração «logo passou no exame» é coordenada…',
+    ['conclusiva', 'adversativa', 'copulativa', 'disjuntiva'],
+    '«Logo» introduz uma conclusão do que foi dito antes: coordenada conclusiva.',
+  ),
+  gramatica(
+    'easy',
+    'Em «Fui ao centro de saúde porque tinha febre», a oração «porque tinha febre» é subordinada adverbial…',
+    ['causal', 'final', 'temporal', 'concessiva'],
+    'Diz a razão de ter ido ao centro de saúde: causal.',
+  ),
+  gramatica(
+    'medium',
+    'Em «Estuda para que tenhas boas notas», a oração «para que tenhas boas notas» é subordinada adverbial…',
+    ['final', 'causal', 'condicional', 'consecutiva'],
+    '«Para que» indica o objetivo do estudo: final.',
+  ),
+  gramatica(
+    'hard',
+    'Em «O Paulo disse que viria», a oração «que viria» é…',
+    [
+      'subordinada substantiva completiva',
+      'subordinada adjetiva relativa',
+      'subordinada adverbial causal',
+      'coordenada explicativa',
+    ],
+    'Completa o verbo «disse» e funciona como complemento direto (disse isso): completiva. Não retoma nenhum nome, por isso não é relativa.',
+  ),
+  gramatica(
+    'easy',
+    'Em «Se estudares, passas», a oração «Se estudares» é subordinada adverbial…',
+    ['condicional', 'temporal', 'concessiva', 'final'],
+    '«Se» apresenta a condição para passar: condicional.',
+  ),
+
+  // ---------- Ortografia ----------
+  ortografia(
+    'easy',
+    'Qual palavra está bem escrita?',
+    ['conseguir', 'conceguir', 'consseguir', 'comseguir'],
+    'Con-se-guir: com «s» depois de «n», porque aí o «s» já soa como «ss».',
+  ),
+  ortografia(
+    'medium',
+    'Qual palavra está bem escrita?',
+    ['excesso', 'exceço', 'escesso', 'excésso'],
+    'Escreve-se com «xc» e «ss», como exceder e excessivo.',
+  ),
+  ortografia(
+    'easy',
+    'Qual palavra está bem escrita?',
+    ['cozinha', 'cosinha', 'couzinha', 'cozínha'],
+    'Vem de «cozer» (cozinhar), com «z»: cozinha, cozinheiro.',
+  ),
+  ortografia(
+    'medium',
+    'Qual palavra está bem escrita?',
+    ['surpresa', 'surpreza', 'supresa', 'surprêsa'],
+    'Sur-pre-sa: com «r» na primeira sílaba e «s» com som de z, como surpreender.',
+  ),
+  ortografia(
+    'hard',
+    'Qual palavra está bem escrita?',
+    ['meteorologia', 'metereologia', 'meteriologia', 'meteorolojia'],
+    'Vem de «meteoro» + «-logia»: meteorologia. O erro comum é trocar a ordem das vogais.',
+  ),
+  ortografia(
+    'easy',
+    'Qual palavra está bem escrita?',
+    ['puxar', 'puchar', 'pucsar', 'puxár'],
+    'Puxar escreve-se com «x».',
+  ),
+  ortografia(
+    'medium',
+    'Qual palavra está bem escrita?',
+    ['chávena', 'xávena', 'chavena', 'xavena'],
+    'Escreve-se com «ch», como chá, e leva acento por ser esdrúxula: chá-ve-na.',
+  ),
+  ortografia(
+    'medium',
+    'Qual palavra está bem escrita?',
+    ['necessário', 'nescessário', 'necesário', 'nessessário'],
+    'Ne-ces-sá-rio: «c» na segunda sílaba e «ss» na terceira, como necessidade.',
+  ),
+  ortografia(
+    'medium',
+    'Qual palavra está bem escrita?',
+    ['êxito', 'éxito', 'êsito', 'hêxito'],
+    'Escreve-se com «x» e acento circunflexo, sem «h»: êxito.',
+  ),
+  ortografia(
+    'hard',
+    'Qual palavra está bem escrita?',
+    ['disenteria', 'desinteria', 'desenteria', 'disinteria'],
+    'Vem do grego «dys-» (mal) + «enteron» (intestino): dis-en-te-ri-a.',
+  ),
+  ortografia(
+    'medium',
+    'Qual palavra está bem escrita?',
+    ['admissão', 'admição', 'admisão', 'adimissão'],
+    'Vem de «admitir»: admissão, com «ss», como permitir e permissão.',
+  ),
+  ortografia(
+    'medium',
+    'Qual palavra está bem escrita?',
+    ['discussão', 'discução', 'discusão', 'descussão'],
+    'Vem de «discutir»: discussão, com «ss» e «-ão».',
+  ),
+  ortografia(
+    'medium',
+    'Completa: «Eles ___ de Benguela todos os meses.»',
+    ['vêm', 'vem', 'vém', 'venhem'],
+    'Na 3.ª pessoa do plural, «vir» leva acento circunflexo: ele vem, eles vêm.',
+  ),
+  ortografia(
+    'medium',
+    'Completa: «Ontem ele não ___ ir à aula.»',
+    ['pôde', 'pode', 'póde', 'podê'],
+    'No pretérito perfeito, «pôde» leva acento para se distinguir de «pode», no presente.',
+  ),
+  ortografia(
+    'easy',
+    'Completa: «Ele portou-se ___ na festa.»',
+    ['mal', 'mau', 'mao', 'mall'],
+    '«Mal» opõe-se a «bem» (portou-se bem / mal). «Mau» opõe-se a «bom» (um bom / mau aluno).',
+  ),
+  ortografia(
+    'medium',
+    'Completa: «Estuda, ___ chumbas no exame.»',
+    ['senão', 'se não', 'cenão', 'sinão'],
+    'Aqui quer dizer «caso contrário»: escreve-se junto, «senão».',
+  ),
+  ortografia(
+    'hard',
+    'Qual destas frases está bem escrita?',
+    [
+      'Se não chover, vamos à praia.',
+      'Senão chover, vamos à praia.',
+      'Cenão chover, vamos à praia.',
+      'Se-não chover, vamos à praia.',
+    ],
+    'Aqui há uma condição (caso não chova): «se» + «não», separados. «Senão» junto quer dizer «caso contrário».',
+  ),
+  ortografia(
+    'medium',
+    'Completa: «___ chove, ___ faz sol.»',
+    ['Ora… ora', 'Hora… hora', 'Óra… óra', 'Hora… ora'],
+    '«Ora… ora» indica alternância e escreve-se sem «h». «Hora» é a unidade de tempo.',
+  ),
+  ortografia(
+    'easy',
+    'Qual palavra está bem escrita?',
+    ['lâmpada', 'lampada', 'lâmpeda', 'lampáda'],
+    'Lâm-pa-da é esdrúxula (acento na antepenúltima sílaba): todas as esdrúxulas levam acento.',
+  ),
+  ortografia(
+    'medium',
+    'Completa: «A escola ___ o uso de telemóveis nos exames.»',
+    ['proíbe', 'proibe', 'próibe', 'proíbi'],
+    'Pro-í-be: o «i» tónico em hiato, sozinho na sílaba, leva acento, como em saída.',
+  ),
+  ortografia(
+    'hard',
+    'Qual palavra está bem escrita?',
+    ['ressurreição', 'ressureição', 'resurreição', 'ressurreisão'],
+    'Vem de «ressurgir»: «ss» no início, «rr» no meio e terminação «-ção».',
+  ),
+  ortografia(
+    'medium',
+    'Qual palavra está bem escrita?',
+    ['cinquenta', 'cincoenta', 'cinqüenta', 'sinquenta'],
+    'Escreve-se cinquenta, com «qu» e sem trema.',
+  ),
+  ortografia(
+    'easy',
+    'Qual palavra está bem escrita?',
+    ['baixo', 'baicho', 'baxo', 'báixo'],
+    'Depois de ditongo («ai», «ei», «ou») escreve-se geralmente «x»: baixo, caixa, peixe.',
+  ),
+  ortografia(
+    'hard',
+    'Qual palavra está bem escrita?',
+    ['assessor', 'acessor', 'assesor', 'asessor'],
+    'Assessor tem dois pares de «ss»: as-ses-sor, como assessoria.',
+  ),
+  ortografia(
+    'easy',
+    'Qual palavra está bem escrita?',
+    ['giz', 'gis', 'jiz', 'gíz'],
+    'Escreve-se com «g» e «z» final, sem acento: giz.',
+  ),
+
+  // ---------- Vocabulário ----------
+  vocabulario(
+    'medium',
+    'Qual é o sinónimo de «árduo»?',
+    ['custoso', 'fácil', 'ardente', 'rápido'],
+    'Árduo é o que exige muito esforço: custoso, difícil. Não confundir com «ardente», que vem de arder.',
+  ),
+  vocabulario(
+    'easy',
+    'Qual é o antónimo de «aumentar»?',
+    ['diminuir', 'acrescentar', 'crescer', 'subir'],
+    'Aumentar é tornar maior; o contrário é diminuir. As outras opções têm o mesmo sentido de aumentar.',
+  ),
+  vocabulario(
+    'easy',
+    'Qual é o sinónimo de «residência»?',
+    ['morada', 'viagem', 'resistência', 'recado'],
+    'Residência é o lugar onde se vive: morada, casa.',
+  ),
+  vocabulario(
+    'easy',
+    'Qual é o antónimo de «humilde»?',
+    ['arrogante', 'modesto', 'simples', 'pobre'],
+    'Humilde é quem não se acha superior aos outros; arrogante é quem se acha. «Modesto» e «simples» são sinónimos.',
+  ),
+  vocabulario(
+    'medium',
+    'Um aluno «assíduo» é um aluno que…',
+    ['não falta às aulas', 'chega sempre atrasado', 'tem más notas', 'fala muito'],
+    'Assíduo é quem está presente com regularidade; a assiduidade é a presença constante.',
+  ),
+  vocabulario(
+    'hard',
+    'Completa: «O condutor ___ o código da estrada e foi multado.»',
+    ['infringiu', 'infligiu', 'infringio', 'enfrigiu'],
+    'Infringir é desrespeitar uma regra; infligir é aplicar um castigo («infligir uma pena»).',
+  ),
+  vocabulario(
+    'hard',
+    'Completa: «O pedido de bolsa foi ___: a bolsa foi concedida.»',
+    ['deferido', 'diferido', 'indeferido', 'difundido'],
+    'Deferir é aceitar um pedido; diferir é adiar ou ser diferente. Indeferido seria recusado.',
+  ),
+  vocabulario(
+    'medium',
+    'Completa: «Já ___ a luz da sala.»',
+    ['acendi', 'ascendi', 'assendi', 'acendí'],
+    'Acender é pôr a luz ou o fogo a funcionar; ascender é subir.',
+  ),
+  vocabulario(
+    'medium',
+    'Completa: «Levei o telemóvel para ___ porque o ecrã partiu.»',
+    ['conserto', 'concerto', 'consserto', 'comserto'],
+    '«Conserto» é a reparação (de consertar); «concerto» é o espetáculo de música.',
+  ),
+  vocabulario(
+    'medium',
+    'Completa: «O ___ da população conta quantas pessoas vivem no país.»',
+    ['censo', 'senso', 'censso', 'cenço'],
+    '«Censo» é a contagem da população; «senso» é juízo («bom senso»).',
+  ),
+  vocabulario(
+    'easy',
+    'O que quer dizer «estar com a cabeça nas nuvens»?',
+    ['Estar distraído', 'Estar com dores de cabeça', 'Viajar de avião', 'Estar muito contente com o tempo'],
+    'Diz-se de quem está distraído, a pensar noutra coisa.',
+  ),
+  vocabulario(
+    'easy',
+    'O que quer dizer «custar os olhos da cara»?',
+    ['Ser muito caro', 'Causar dor nos olhos', 'Ser muito bonito', 'Ser difícil de ver'],
+    'É uma expressão para dizer que algo tem um preço muito alto.',
+  ),
+  vocabulario(
+    'medium',
+    'O que quer dizer «pôr as mãos no fogo por alguém»?',
+    [
+      'Confiar totalmente nessa pessoa',
+      'Castigar essa pessoa',
+      'Cozinhar para essa pessoa',
+      'Desconfiar dessa pessoa',
+    ],
+    'Quem põe as mãos no fogo por alguém garante a sua honestidade, mesmo correndo riscos.',
+  ),
+  vocabulario(
+    'medium',
+    'O que quer dizer «chover no molhado»?',
+    [
+      'Insistir no que já se sabe, sem resultado',
+      'Falar do tempo',
+      'Ter muita sorte',
+      'Resolver um problema difícil',
+    ],
+    'Se já está molhado, a chuva não muda nada: é repetir o que já foi dito ou feito, sem efeito.',
+  ),
+  vocabulario(
+    'easy',
+    'O provérbio «Quem não arrisca não petisca» quer dizer que…',
+    [
+      'sem correr algum risco não se consegue nada',
+      'é perigoso comer fora de casa',
+      'quem arrisca perde sempre',
+      'não se deve petiscar',
+    ],
+    'Petiscar é aqui ganhar alguma coisa: quem nunca tenta não alcança nada.',
+  ),
+  vocabulario(
+    'medium',
+    'O provérbio «Água mole em pedra dura tanto bate até que fura» quer dizer que…',
+    [
+      'com persistência consegue-se o que parece difícil',
+      'a água estraga as pedras',
+      'quem é duro nunca muda',
+      'não vale a pena insistir',
+    ],
+    'Uma coisa fraca (a água), repetida muitas vezes, vence uma dura (a pedra): é o valor da persistência.',
+  ),
+  vocabulario(
+    'hard',
+    'Completa: «A proposta vai ___ do que os alunos pediam: aceitaram-na logo.»',
+    ['ao encontro', 'de encontro', 'a encontro', 'em encontro'],
+    '«Ir ao encontro de» é estar de acordo; «ir de encontro a» é chocar, opor-se. Os alunos aceitaram: está de acordo.',
+  ),
+  vocabulario(
+    'hard',
+    'Uma pessoa «idónea» é uma pessoa…',
+    ['adequada e de confiança', 'muito idosa', 'que fala muitas línguas', 'desonesta'],
+    'Idóneo é quem tem as qualidades certas para uma função e merece confiança. Não tem relação com «idoso».',
+  ),
+  vocabulario(
+    'hard',
+    'Qual é o sinónimo de «parcimonioso»?',
+    ['poupado', 'esbanjador', 'parcial', 'apressado'],
+    'Parcimonioso é quem gasta com moderação: poupado. «Esbanjador» é o antónimo.',
+  ),
+  vocabulario(
+    'medium',
+    'Qual é o antónimo de «altruísta»?',
+    ['egoísta', 'generoso', 'solidário', 'artista'],
+    'Altruísta é quem pensa nos outros; egoísta é quem só pensa em si.',
+  ),
+  vocabulario(
+    'easy',
+    'Qual é o antónimo de «expandir»?',
+    ['reduzir', 'alargar', 'espalhar', 'exportar'],
+    'Expandir é tornar maior ou mais amplo; o contrário é reduzir. «Alargar» e «espalhar» são próximos de expandir.',
+  ),
+  vocabulario(
+    'medium',
+    'Qual é o sinónimo de «vestígio»?',
+    ['sinal', 'vestido', 'prestígio', 'festa'],
+    'Vestígio é o sinal ou rasto que fica de alguma coisa que passou.',
+  ),
+  vocabulario(
+    'medium',
+    'Qual palavra NÃO pertence à família de «mar»?',
+    ['martelo', 'marinheiro', 'marítimo', 'maré'],
+    '«Martelo» começa pelas mesmas letras, mas não tem nada a ver com o mar. As outras partilham o radical mar-.',
+  ),
+  vocabulario(
+    'medium',
+    'Em qual frase «banco» quer dizer instituição financeira?',
+    [
+      'Abri uma conta no banco.',
+      'Sentei-me no banco do jardim.',
+      'O jogador ficou no banco.',
+      'Encontrou-se um banco de areia no rio.',
+    ],
+    '«Banco» tem vários sentidos (é polissémico). Só onde se abre uma conta é a instituição que guarda dinheiro.',
+  ),
+  vocabulario(
+    'easy',
+    'Um «mentor» é…',
+    [
+      'alguém que orienta e aconselha outra pessoa',
+      'alguém que mente muito',
+      'um aluno que chumbou',
+      'um aparelho de medida',
+    ],
+    'O mentor é uma pessoa com experiência que guia alguém mais novo. Não vem de «mentir».',
   ),
 ]
