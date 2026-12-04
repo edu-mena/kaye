@@ -44,14 +44,17 @@ export function Briefing({ career, companyId, onStart, onMissing, onBack }: Brie
     if (missing) giveUp()
   }, [missing])
 
-  if (bank.isPending) {
+  // Loading, or waiting for the page to fall back: the way back is always there.
+  if (!bank.data) {
     return (
       <Panel id="interview-brief" icon="message" title={t('interviews.briefTitle')}>
         <p className="text-sm font-light text-muted">{t('interviews.briefLoading')}</p>
+        <Button variant="ghost" className="mt-4" onClick={onBack}>
+          {t('interviews.back')}
+        </Button>
       </Panel>
     )
   }
-  if (!bank.data) return null
   const loaded = bank.data
 
   return (
@@ -69,7 +72,7 @@ export function Briefing({ career, companyId, onStart, onMissing, onBack }: Brie
           {LEVELS.map((item) => (
             <label
               key={item}
-              className={`flex cursor-pointer flex-col gap-1 rounded-card p-4 shadow-card transition-colors ${
+              className={`flex cursor-pointer flex-col gap-1 rounded-card p-4 shadow-card transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold has-[:focus-visible]:ring-offset-2 ${
                 level === item ? 'bg-blue text-white' : 'bg-surface text-night'
               }`}
             >
@@ -114,9 +117,13 @@ export function Briefing({ career, companyId, onStart, onMissing, onBack }: Brie
 
 type SpeechProps = { career: string; company?: Company; briefing: string }
 
-/** What the guide says, typed as it speaks. */
+/**
+ * What the guide says, typed as it speaks. The group's briefing is written in Portuguese only
+ * (docs/entrevistas): in English and French the guide says the rest, in one language.
+ */
 function Speech({ career, company, briefing }: SpeechProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const portuguese = i18n.language.startsWith('pt')
   const text = [
     t('interviews.briefIntro', { career }),
     company &&
@@ -125,7 +132,7 @@ function Speech({ career, company, briefing }: SpeechProps) {
         sector: t(`companies.sector_${company.sector}`),
         summary: company.summary,
       }),
-    briefing,
+    portuguese && briefing,
     t('interviews.briefTips'),
     t('interviews.briefLuck'),
   ]

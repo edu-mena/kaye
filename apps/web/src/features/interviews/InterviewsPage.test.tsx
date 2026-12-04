@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { i18n } from '../../lib/i18n'
 import { getUser } from '../../state/userStore'
 import { fakeClock, jumpTime } from '../../test/clock'
 import { renderWithApp } from '../../test/render'
@@ -8,11 +9,20 @@ import { seedUser } from '../../test/user'
 import InterviewsPage from './InterviewsPage'
 
 // The bank of questions can be swapped for "nothing for this career", to test the old interview.
-const bank = vi.hoisted(() => ({ missing: false }))
+const bank = vi.hoisted(() => ({ missing: false, noCareerPage: false }))
 vi.mock('../../data/interviews/bank', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../data/interviews/bank')>()
   return {
     loadCareerBank: (slug: string) => (bank.missing ? Promise.resolve(null) : actual.loadCareerBank(slug)),
+  }
+})
+
+// And the career's page can be missing too (an API without it, or no network).
+vi.mock('../../data/source', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../data/source')>()
+  return {
+    ...actual,
+    getCareer: (slug: string) => (bank.noCareerPage ? Promise.resolve(null) : actual.getCareer(slug)),
   }
 })
 
@@ -67,6 +77,7 @@ beforeEach(() => {
 afterEach(() => {
   FakeRecognition.last = null
   bank.missing = false
+  bank.noCareerPage = false
 })
 
 describe('InterviewsPage', () => {
@@ -151,18 +162,41 @@ describe('InterviewsPage', () => {
   it('comes from a company: its careers first, and the guide sets the interview there', SLOW, async () => {
     renderWithApp(<InterviewsPage />, { route: '/entrevistas?empresa=unitel' })
     const careers = await screen.findByRole('region', { name: 'Por profissão' })
-    const cards = await within(careers).findAllByRole('button', { name: /Na Unitel/ })
+    const cards = await within(careers).findAllByRole('button', { name: /Empresa: Unitel/ })
     expect(cards.length).toBeGreaterThan(0)
     await userEvent.click(cards[0] as HTMLElement)
 
     const brief = await screen.findByRole('region', { name: 'Antes de começar' })
     expect(await within(brief).findByRole('combobox', { name: 'Empresa (opcional)' })).toHaveValue('unitel')
-    expect(within(brief).getByText(/Imagina que é na Unitel \(Telecomunicações\)/)).toBeInTheDocument()
+    expect(
+      within(brief).getByText(/Imagina que a entrevista é para Unitel \(Telecomunicações\)/),
+    ).toBeInTheDocument()
     await userEvent.selectOptions(within(brief).getByRole('combobox', { name: 'Empresa (opcional)' }), '')
-    expect(within(brief).queryByText(/Imagina que é na Unitel/)).not.toBeInTheDocument()
+    expect(within(brief).queryByText(/Imagina que a entrevista é para Unitel/)).not.toBeInTheDocument()
 
     await userEvent.click(within(brief).getByRole('button', { name: 'Voltar às entrevistas' }))
     expect(await screen.findByRole('heading', { name: 'Como funciona' })).toBeInTheDocument()
+  })
+
+  it('speaks one language: in English the guide leaves out the Portuguese briefing', SLOW, async () => {
+    await i18n.changeLanguage('en')
+    renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
+    const careers = await screen.findByRole('region', { name: 'By profession' })
+    await userEvent.click(await within(careers).findByRole('button', { name: /Analista de Cibersegurança/ }))
+    const brief = await screen.findByRole('region', { name: 'Before you start' })
+    expect(await within(brief).findByText(/Let's practise an interview for/)).toBeInTheDocument()
+    expect(within(brief).queryByText(/Prepara-te/)).not.toBeInTheDocument()
+  })
+
+  it('goes back to the list, saying so, when an interview cannot be prepared at all', SLOW, async () => {
+    bank.missing = true
+    // No questions in the bank and no career page to build them from.
+    bank.noCareerPage = true
+    renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
+    const careers = await screen.findByRole('region', { name: 'Por profissão' })
+    await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível preparar esta entrevista')
+    expect(screen.getByRole('heading', { name: 'Como funciona' })).toBeInTheDocument()
   })
 
   it('falls back to the questions built from the career page when the bank has none', SLOW, async () => {
@@ -186,8 +220,9 @@ describe('InterviewsPage', () => {
     })
     renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
     const careers = await screen.findByRole('region', { name: 'Por profissão' })
+    // The questions built from the career page have one on salary: a minor never gets it.
+    bank.missing = true
     await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
-    await userEvent.click(await screen.findByRole('button', { name: 'Começar a entrevista' }))
 
     const kinds: string[] = []
     for (;;) {

@@ -2834,7 +2834,7 @@ export const pt = {
     briefTitle: 'Antes de começar',
     briefLoading: 'A preparar as perguntas…',
     briefIntro: 'Olá! Vamos treinar uma entrevista para {{career}}.',
-    briefCompany: 'Imagina que é na {{company}} ({{sector}}): {{summary}}',
+    briefCompany: 'Imagina que a entrevista é para {{company}} ({{sector}}): {{summary}}',
     briefTips:
       'Responde com exemplos concretos do que já fizeste: no curso, num estágio, num projecto teu. Diz o que fizeste tu, como e com que resultado. Se não souberes, diz com honestidade como irias descobrir.',
     briefLuck: 'Boa sorte!',
@@ -2848,8 +2848,10 @@ export const pt = {
     levelHint_senior: 'Mais de 6 anos: decides e orientas outros',
     companyLabel: 'Empresa (opcional)',
     companyNone: 'Nenhuma em especial',
-    atCompany: 'Na {{company}}',
+    atCompany: 'Empresa: {{company}}',
     showAll: 'Mostrar tudo',
+    prepareFailed:
+      'Não foi possível preparar esta entrevista. Verifica a ligação e tenta de novo, ou escolhe uma área.',
     title: 'Simulador de entrevistas',
     subtitle:
       'Treina as perguntas que costumam aparecer numa entrevista de emprego ou estágio. No fim envias as respostas e a equipa do Kayé analisa-as e entra em contacto contigo.',

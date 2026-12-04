@@ -2887,7 +2887,7 @@ export const fr: Messages = {
     briefTitle: 'Avant de commencer',
     briefLoading: 'Préparation des questions…',
     briefIntro: 'Bonjour ! On va s’entraîner à un entretien pour {{career}}.',
-    briefCompany: 'Imagine que c’est chez {{company}} ({{sector}}) : {{summary}}',
+    briefCompany: 'Imagine que l’entretien est pour {{company}} ({{sector}}).',
     briefTips:
       'Réponds avec des exemples concrets de ce que tu as déjà fait : en cours, en stage, dans un projet personnel. Dis ce que tu as fait, comment et avec quel résultat. Si tu ne sais pas, dis honnêtement comment tu trouverais la réponse.',
     briefLuck: 'Bonne chance !',
@@ -2901,8 +2901,10 @@ export const fr: Messages = {
     levelHint_senior: 'Plus de 6 ans : tu décides et tu guides les autres',
     companyLabel: 'Entreprise (facultatif)',
     companyNone: 'Aucune en particulier',
-    atCompany: 'Chez {{company}}',
+    atCompany: 'Entreprise : {{company}}',
     showAll: 'Tout afficher',
+    prepareFailed:
+      'Impossible de préparer cet entretien. Vérifie ta connexion et réessaie, ou choisis un domaine.',
     title: "Simulateur d'entretien",
     subtitle:
       "Entraîne-toi aux questions qui reviennent souvent en entretien d'embauche ou de stage. À la fin tu envoies tes réponses et l'équipe Kayé les analyse et te contacte.",

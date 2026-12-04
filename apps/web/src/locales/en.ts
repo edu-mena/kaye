@@ -2836,7 +2836,7 @@ export const en: Messages = {
     briefTitle: 'Before you start',
     briefLoading: 'Getting the questions ready…',
     briefIntro: "Hi! Let's practise an interview for {{career}}.",
-    briefCompany: 'Imagine it is at {{company}} ({{sector}}): {{summary}}',
+    briefCompany: 'Imagine the interview is for {{company}} ({{sector}}).',
     briefTips:
       'Answer with real examples of what you have done: at school, in an internship, in a project of your own. Say what you did, how, and what came of it. If you do not know, say honestly how you would find out.',
     briefLuck: 'Good luck!',
@@ -2850,8 +2850,10 @@ export const en: Messages = {
     levelHint_senior: 'Over 6 years: you decide and guide others',
     companyLabel: 'Company (optional)',
     companyNone: 'None in particular',
-    atCompany: 'At {{company}}',
+    atCompany: 'Company: {{company}}',
     showAll: 'Show all',
+    prepareFailed:
+      'This interview could not be prepared. Check your connection and try again, or choose an area.',
     title: 'Interview simulator',
     subtitle:
       'Practise the questions that usually come up in a job or internship interview. At the end you send your answers and the Kayé team reviews them and gets in touch.',

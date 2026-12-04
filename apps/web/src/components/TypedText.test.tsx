@@ -35,11 +35,14 @@ describe('TypedText', () => {
     expect(screen.queryByRole('button', { name: 'Mostrar tudo' })).not.toBeInTheDocument()
   })
 
-  it('shows everything at once on "Mostrar tudo"', async () => {
+  it('shows everything at once on "Mostrar tudo", and keeps the focus on the text', async () => {
     reduceMotion(false)
     render(<Typed />)
-    await userEvent.click(screen.getByRole('button', { name: 'Mostrar tudo' }))
+    await userEvent.tab()
+    expect(screen.getByRole('button', { name: 'Mostrar tudo' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
     expect(screen.getByText(TEXT)).not.toHaveClass('sr-only')
+    expect(screen.getByText(TEXT)).toHaveFocus()
   })
 
   it('writes it at once for whoever asked for less motion', () => {

@@ -98,9 +98,16 @@ export function parseArea(markdown: string): BankGroup[] {
     else group.levels[section].push(item)
   }
 
+  // A question started and not finished (no "*Avalia:*" or no "*Boa resposta:*") is an error,
+  // never a question silently left out.
+  const finished = () => {
+    if (pending) throw new Error(`${pending.id}: "${pending.text}" has no *Avalia:* and *Boa resposta:*`)
+  }
+
   for (const line of markdown.split(/\r?\n/)) {
     const heading = /^## ([A-Z]{3}-\d{2}) (.+)$/.exec(line)
     if (heading?.[1] && heading[2]) {
+      finished()
       group = {
         id: heading[1],
         name: heading[2].trim(),
@@ -130,22 +137,29 @@ export function parseArea(markdown: string): BankGroup[] {
       group.briefing = briefing[1]
       continue
     }
+    if (line.startsWith('---')) {
+      finished()
+      section = null
+      continue
+    }
     const sectionHeading = /^### (\S+)/.exec(line)
     if (sectionHeading?.[1]) {
+      finished()
       section = SECTION[sectionHeading[1].toLowerCase()] ?? null
       if (!section) throw new Error(`${group.id}: unknown section ${line}`)
       if (section === 'extras') group.extrasEveryLevel = line.startsWith('### Por disciplina')
       continue
     }
-    if (!section) continue
+    if (!section || !line.trim()) continue
 
     const numbered = /^\s*(\d+)\. \*\*(.+)\*\*\s*$/.exec(line)
     if (numbered?.[1] && numbered[2]) {
+      finished()
       pending = question(group.id, section, Number(numbered[1]), numbered[2])
       continue
     }
     const goal = /^\s+\*Avalia:\*\s*(.+)$/.exec(line)
-    if (goal?.[1] && pending) {
+    if (goal?.[1] && pending && !pending.goal) {
       pending.goal = goal[1].trim()
       continue
     }
@@ -157,14 +171,18 @@ export function parseArea(markdown: string): BankGroup[] {
     }
     const extra = /^- \*\*(.+?)\*\* \*Avalia:\* (.+?) \*Boa resposta:\* (.+)$/.exec(line)
     if (extra?.[1] && extra[2] && extra[3]) {
+      finished()
       const index = group.extras.length + 1
       push({
         ...question(group.id, 'extras', index, extra[1]),
         goal: extra[2].trim(),
         answer: extra[3].trim(),
       })
+      continue
     }
+    throw new Error(`${group.id}: line not understood: ${line.trim()}`)
   }
+  finished()
 
   for (const item of groups) {
     if (item.careers.length === 0) throw new Error(`${item.id}: no careers`)
@@ -271,30 +289,38 @@ export function tagMatches(tag: string, slug: string, name: string): boolean {
 const BANK_GENERAL_COUNT = 2
 const BANK_SHARED_COUNT = 2
 const BANK_LEVEL_COUNT = 3
+/** Most of the bank are cases and technical questions: the time the technical ones always had. */
+export const BANK_ANSWER_SECONDS = 180
+/** The general question about salary expectations: not for a minor. */
+const SALARY_QUESTION = 'g-salary'
 
 const toQuestion = (item: BankQuestion): InterviewQuestion => ({
   id: item.id,
   text: item.text,
   goal: item.goal,
   model: item.answer,
+  answerSeconds: BANK_ANSWER_SECONDS,
 })
 
 /**
  * Seven questions: two general ones, two of the group's common and specialty questions, three of
- * the level. Tagged questions only for the careers they name.
+ * the level. Tagged questions only for the careers they name; no salary question for a minor
+ * (`salary: false`).
  */
 export function buildBankInterview(
   group: BankGroup,
   level: Level,
   career: { slug: string; name: string },
   seed: number,
+  { salary }: { salary: boolean },
 ): InterviewQuestion[] {
   const random = seeded(seed)
   const forCareer = (item: BankQuestion) => !item.tag || tagMatches(item.tag, career.slug, career.name)
   const ofLevel = group.levels[level].filter(forCareer)
   const extras = level === 'junior' && !group.extrasEveryLevel ? [] : group.extras.filter(forCareer)
+  const general = GENERAL_QUESTIONS.filter((item) => salary || item.id !== SALARY_QUESTION)
   return [
-    ...shuffle(random, GENERAL_QUESTIONS).slice(0, BANK_GENERAL_COUNT),
+    ...shuffle(random, general).slice(0, BANK_GENERAL_COUNT),
     ...shuffle(random, [...group.common, ...extras]).slice(0, BANK_SHARED_COUNT),
     ...shuffle(random, ofLevel).slice(0, BANK_LEVEL_COUNT),
   ].map((item) => ('answer' in item ? toQuestion(item) : item))

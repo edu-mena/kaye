@@ -46,7 +46,8 @@ type Session = {
   outfit?: Outfit
 }
 type Stage =
-  | { name: 'setup' }
+  /** `failed`: the interview of a career could not be prepared (no network, no questions). */
+  | { name: 'setup'; failed?: boolean }
   | { name: 'brief'; career: CareerSummary }
   | { name: 'running'; session: Session }
   | { name: 'send'; session: Session; answers: InterviewAnswer[] }
@@ -66,9 +67,13 @@ export default function InterviewsPage() {
   const showsSalaries = useShowsSalaries()
   useFocus(stage.name === 'running' || stage.name === 'send')
 
+  /** The interview built from the career's page: when the bank has no questions for it. */
   const startCareer = async (slug: string) => {
-    const career = await getCareer(slug)
-    if (!career) return
+    const career = await getCareer(slug).catch(() => null)
+    if (!career) {
+      setStage({ name: 'setup', failed: true })
+      return
+    }
     setStage({
       name: 'running',
       session: {
@@ -90,7 +95,7 @@ export default function InterviewsPage() {
       session: {
         area: GROUP_AREAS[career.group],
         career: { slug: career.slug, name: `${career.name} · ${t(`interviews.level_${level}`)}` },
-        questions: buildBankInterview(bank.group, level, career, Date.now()),
+        questions: buildBankInterview(bank.group, level, career, Date.now(), { salary: showsSalaries }),
         startedAt: new Date().toISOString(),
         outfit: bank.group.outfit,
       },
@@ -139,7 +144,11 @@ export default function InterviewsPage() {
       ) : stage.name === 'sent' ? (
         <Sent session={stage.session} onBack={() => setStage({ name: 'setup' })} />
       ) : (
-        <Setup onStart={start} onStartCareer={(career) => setStage({ name: 'brief', career })} />
+        <Setup
+          failed={stage.name === 'setup' && stage.failed === true}
+          onStart={start}
+          onStartCareer={(career) => setStage({ name: 'brief', career })}
+        />
       )}
     </>
   )
@@ -270,9 +279,13 @@ function CareerInterviews({ disabled, onStart }: CareerInterviewsProps) {
   )
 }
 
-type SetupProps = { onStart: (area: MarketArea) => void; onStartCareer: (career: CareerSummary) => void }
+type SetupProps = {
+  failed: boolean
+  onStart: (area: MarketArea) => void
+  onStartCareer: (career: CareerSummary) => void
+}
 
-function Setup({ onStart, onStartCareer }: SetupProps) {
+function Setup({ failed, onStart, onStartCareer }: SetupProps) {
   const { t, i18n } = useTranslation()
   const [params] = useSearchParams()
   const { discovery, interviews: history } = useUser()
@@ -284,6 +297,11 @@ function Setup({ onStart, onStartCareer }: SetupProps) {
 
   return (
     <div className="space-y-4">
+      {failed && (
+        <p role="alert" className="rounded-2xl bg-ash-100 p-4 text-sm font-normal text-coral">
+          {t('interviews.prepareFailed')}
+        </p>
+      )}
       <Panel id="interview-how" icon="info" title={t('interviews.howTitle')}>
         <p className="text-sm font-light text-copy">
           {t('interviews.info', {

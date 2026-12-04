@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { GENERAL_QUESTIONS } from '../data/demo/interviews'
-import { buildBankInterview, buildIndex, parseArea, parseTitles, tagMatches } from './interviewBank'
+import {
+  BANK_ANSWER_SECONDS,
+  buildBankInterview,
+  buildIndex,
+  parseArea,
+  parseTitles,
+  tagMatches,
+} from './interviewBank'
+
+const ADULT = { salary: true }
 
 const question = (number: number, text: string) =>
   `${number}. **${text}**\n   *Avalia:* objectivo ${number}.\n   *Boa resposta:* resposta ${number}.`
@@ -67,6 +76,16 @@ describe('parseArea', () => {
     expect(group?.extrasEveryLevel).toBe(true)
   })
 
+  it('refuses a question left unfinished or a line it does not understand, never dropping it', () => {
+    const misspelled = AREA.replace('   *Boa resposta:* resposta 2.', '   *Boa resposta*: resposta 2.')
+    expect(() => parseArea(misspelled)).toThrow('line not understood: *Boa resposta*: resposta 2.')
+    const noGoal = AREA.replace('   *Avalia:* objectivo 1.\n', '')
+    expect(() => parseArea(noGoal)).toThrow('line not understood: *Boa resposta:* resposta 1.')
+    expect(() => parseArea(`${AREA}\n1. **Sem resposta no fim?**\n`)).toThrow('Sem resposta no fim?')
+    const loose = AREA.replace('### Pleno\n', '### Pleno\n\nUma nota solta.\n')
+    expect(() => parseArea(loose)).toThrow('line not understood: Uma nota solta.')
+  })
+
   it('refuses an unknown outfit, an unknown section and a group without careers or briefing', () => {
     expect(() => parseArea(AREA.replace('`bata`', '`pijama`'))).toThrow('unknown outfit')
     expect(() => parseArea(AREA.replace('### Pleno', '### Outro'))).toThrow('unknown section')
@@ -91,7 +110,7 @@ describe('parseTitles and buildIndex', () => {
   it('refuses a row without three titles, a group without titles and a career in two groups', () => {
     expect(() => parseTitles(README.replace(' / Chefe de serviço', ''))).toThrow('three titles')
     expect(() => buildIndex([{ file: 'teste', groups: parseArea(AREA) }], {})).toThrow('no titles')
-    const twice = parseArea(AREA + AREA.replace(/TST-01/g, 'TST-02'))
+    const twice = parseArea(AREA + AREA.replace('# Entrevistas: Teste', '').replace(/TST-01/g, 'TST-02'))
     const titles = {
       'TST-01': { junior: 'a', pleno: 'b', senior: 'c' },
       'TST-02': { junior: 'a', pleno: 'b', senior: 'c' },
@@ -128,7 +147,7 @@ describe('buildBankInterview', () => {
   const cardio = { slug: 'medico-cardiologista', name: 'Médico Cardiologista' }
 
   it('starts with two general questions and keeps tagged questions for their careers', () => {
-    const questions = buildBankInterview(group, 'pleno', cardio, 1)
+    const questions = buildBankInterview(group, 'pleno', cardio, 1, ADULT)
     const general = new Set(GENERAL_QUESTIONS.map((item) => item.id))
     expect(questions.slice(0, 2).every((item) => general.has(item.id))).toBe(true)
     const ids = questions.map((item) => item.id)
@@ -137,10 +156,32 @@ describe('buildBankInterview', () => {
     expect(questions.find((item) => item.id === 'TST-01-x1')).toMatchObject({ model: 'enfarte inferior.' })
   })
 
+  it('never asks a minor about salary, and gives the bank questions three minutes', () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const ids = buildBankInterview(group, 'junior', cardio, seed, { salary: false }).map((item) => item.id)
+      expect(ids).not.toContain('g-salary')
+    }
+    const adult = Array.from({ length: 200 }, (_, seed) =>
+      buildBankInterview(group, 'junior', cardio, seed, ADULT),
+    )
+    expect(adult.some((questions) => questions.some((item) => item.id === 'g-salary'))).toBe(true)
+    const [first] = adult
+    expect(
+      first
+        ?.filter((item) => item.id.startsWith('TST-01'))
+        .every((item) => item.answerSeconds === BANK_ANSWER_SECONDS),
+    ).toBe(true)
+    expect(
+      first?.filter((item) => item.id.startsWith('g-')).every((item) => item.answerSeconds === undefined),
+    ).toBe(true)
+  })
+
   it('leaves specialty extras out of the Júnior, and is the same for the same seed', () => {
-    expect(buildBankInterview(group, 'junior', cardio, 1).map((item) => item.id)).not.toContain('TST-01-x1')
-    expect(buildBankInterview(group, 'senior', cardio, 7)).toEqual(
-      buildBankInterview(group, 'senior', cardio, 7),
+    expect(buildBankInterview(group, 'junior', cardio, 1, ADULT).map((item) => item.id)).not.toContain(
+      'TST-01-x1',
+    )
+    expect(buildBankInterview(group, 'senior', cardio, 7, ADULT)).toEqual(
+      buildBankInterview(group, 'senior', cardio, 7, ADULT),
     )
   })
 })
