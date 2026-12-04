@@ -144,6 +144,93 @@ class NewsCollectionTest extends TestCase
             ->assertJsonPath('0.source.label', 'Jornal A');
     }
 
+    public function test_a_feed_with_html_entities_is_still_read(): void
+    {
+        Http::fake(['a.test/*' => Http::response('', 500), 'b.test/*' => Http::response(
+            $this->sitemap([['Concurso público com 18 vagas &ndash; candidaturas até Janeiro', 'https://b.test/n/2', $this->today()]]),
+        )]);
+
+        Artisan::call('kaye:fetch-news');
+
+        $this->assertSame('Concurso público com 18 vagas – candidaturas até Janeiro', News::query()->sole()->getTranslation('title', 'pt'));
+    }
+
+    public function test_paid_content_and_opinion_stay_out_and_doubled_slashes_are_cleaned(): void
+    {
+        Http::fake(['a.test/*' => Http::response('', 500), 'b.test/*' => Http::response($this->sitemap([
+            ['Banco patrocina bolsas de estudo', 'http://b.test//weekend/patrocinado/detalhe/1', $this->today()],
+            ['O emprego visto por um colunista', 'http://b.test//opiniao/detalhe/2', $this->today()],
+            ['Abertas 50 vagas de estágio', 'http://b.test//empresas/detalhe/3', $this->today()],
+        ]))]);
+
+        Artisan::call('kaye:fetch-news');
+
+        $news = News::query()->sole();
+        $this->assertSame('Abertas 50 vagas de estágio', $news->getTranslation('title', 'pt'));
+        $this->assertSame('http://b.test/empresas/detalhe/3', $news->source_url);
+        $this->assertSame('http://b.test/empresas/detalhe/3', $news->source['url'] ?? null);
+    }
+
+    public function test_stock_exchanges_and_career_names_that_are_common_words_do_not_make_news(): void
+    {
+        $group = \App\Models\CareerGroup::factory()->create();
+        Career::factory()->create(['career_group_id' => $group->id, 'name' => ['pt' => 'Físico'], 'status' => ContentStatus::Published]);
+        Http::fake(['a.test/*' => Http::response($this->rss([
+            ['Bolsas globais recuam na semana', 'https://a.test/p/20', $this->today(), 'O Brent valorizou.', null],
+            ['Editor lança modelo para livros físicos e o livro físico volta', 'https://a.test/p/21', $this->today(), '', null],
+        ])), 'b.test/*' => Http::response('', 500)]);
+
+        Artisan::call('kaye:fetch-news');
+
+        $this->assertSame(0, News::query()->count());
+    }
+
+    public function test_a_ministry_or_court_named_in_a_crime_story_needs_a_word_about_work(): void
+    {
+        $court = Company::factory()->create(['name' => 'Tribunal Supremo', 'sector' => 'justica', 'status' => ContentStatus::Published]);
+        Http::fake(['a.test/*' => Http::response($this->rss([
+            ['Magistrado julgado no Tribunal Supremo por violência doméstica', 'https://a.test/p/30', $this->today(), '', null],
+            ['Tribunal Supremo abre concurso público para oficiais de justiça', 'https://a.test/p/31', $this->today(), '', null],
+            ['Jogo do Petro acaba empatado e há vagas no plantel', 'https://a.test/desporto/p/32', $this->today(), '', null],
+        ])), 'b.test/*' => Http::response('', 500)]);
+
+        Artisan::call('kaye:fetch-news');
+
+        $news = News::query()->sole();
+        $this->assertSame('Tribunal Supremo abre concurso público para oficiais de justiça', $news->getTranslation('title', 'pt'));
+        $this->assertSame([$court->id], $news->companies()->pluck('companies.id')->all());
+    }
+
+    public function test_tidy_reports_by_default_and_with_apply_removes_what_would_not_enter_now_and_fixes_the_rest(): void
+    {
+        $area = Area::factory()->create(['slug' => 'education', 'status' => ContentStatus::Published]);
+        $stock = $this->collectedNews('Bolsas globais recuam na semana', 'Jornal B', 'https://b.test/n/1');
+        $gone = $this->collectedNews('Concurso público para professores', 'Fonte que saiu', 'https://x.test/n/2');
+        $paid = $this->collectedNews('Concurso público patrocinado', 'Jornal B', 'https://b.test/patrocinado/n/3');
+        $kept = $this->collectedNews('Professores: concurso público abre', 'Jornal B', 'http://b.test//n/4');
+        $manual = News::factory()->create(['title' => ['pt' => 'Bolsas globais recuam'], 'url_hash' => null]);
+
+        $this->assertSame(0, Artisan::call('kaye:tidy-news'));
+        $this->assertSame(5, News::query()->count());
+
+        $this->assertSame(0, Artisan::call('kaye:tidy-news', ['--apply' => true]));
+
+        $this->assertSame([$kept->id, $manual->id], News::query()->orderBy('id')->pluck('id')->all());
+        $this->assertSame(3, News::onlyTrashed()->whereKey([$stock->id, $gone->id, $paid->id])->count());
+        $kept->refresh();
+        $this->assertSame('http://b.test/n/4', $kept->source_url);
+        $this->assertSame('cursos', $kept->kind);
+        $this->assertSame([$area->id], $kept->areas()->pluck('areas.id')->all());
+    }
+
+    private function collectedNews(string $title, string $source, string $url): News
+    {
+        return News::factory()->create([
+            'title' => ['pt' => $title], 'summary' => ['pt' => 'Resumo.'], 'kind' => 'analise', 'body' => null, 'source' => ['label' => $source, 'url' => $url],
+            'source_url' => $url, 'url_hash' => hash('sha256', $url), 'title_hash' => hash('sha256', $title),
+        ]);
+    }
+
     private function today(): string
     {
         return now()->toRfc2822String();

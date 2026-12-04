@@ -41,9 +41,15 @@ return [
     'sources' => [
         ['id' => 'novo-jornal', 'name' => 'Novo Jornal', 'type' => 'sitemap', 'url' => 'https://novojornal.co.ao/google_news.ashx'],
         ['id' => 'expansao', 'name' => 'Expansão', 'type' => 'sitemap', 'url' => 'https://expansao.co.ao/google_news.ashx'],
-        ['id' => 'o-telegrama', 'name' => 'O Telegrama', 'type' => 'rss', 'url' => 'https://otelegrama.com/feed'],
-        ['id' => 'maptss', 'name' => 'MAPTSS', 'type' => 'rss', 'url' => 'https://maptss.gov.ao/feed'],
+        ['id' => 'maptss', 'name' => 'MAPTSS', 'type' => 'rss', 'url' => 'https://maptss.gov.ao/feed/'],
     ],
+
+    /**
+     * Sections that are not news for Kayé: paid content (nothing paid enters Kayé), opinion and sport. Matched in the link's path.
+     *
+     * @var list<string>
+     */
+    'excluded_paths' => ['/patrocinado/', '/opiniao/', '/cartoon/', '/desporto/'],
 
     /**
      * Words that make a piece about training, work, grants, public competitions or careers (no accents, lowercase).
@@ -52,12 +58,29 @@ return [
      * @var list<string>
      */
     'topics' => [
-        'bolsa de estudo', 'bolsas de estudo', 'bolsas', 'concurso publico', 'concursos publicos',
+        'bolsa de estudo', 'bolsas de estudo', 'bolsas de merito', 'bolsas internas', 'bolsas externas', 'bolseiro',
+        'bolseiros', 'concurso publico', 'concursos publicos',
         'emprego', 'empregos', 'desemprego', 'vagas', 'recrutamento', 'estagio', 'estagios', 'formacao profissional',
         'formacao', 'ensino superior', 'universidade', 'universidades', 'instituto superior', 'politecnico', 'curso',
         'cursos', 'exame de acesso', 'exames de acesso', 'ano lectivo', 'ano letivo', 'primeiro emprego',
-        'empreendedorismo', 'carreira', 'carreiras', 'qualificacao', 'competencias',
+        'empreendedorismo', 'carreira', 'carreiras', 'qualificacao', 'competencias', 'escola superior',
+        'ensino tecnico', 'tecnico-profissional', 'exame de admissao', 'exames de admissao',
     ],
+
+    /**
+     * Sectors of the catalogue whose employers fill the crime and politics pages (ministries, courts, hospitals): their
+     * name alone does not make a piece about work; it needs a word of `topics` too.
+     *
+     * @var list<string>
+     */
+    'topic_needed_sectors' => ['estado', 'justica', 'saude'],
+
+    /**
+     * Career names that are also common words ("livro físico", "indústria química"): a piece is not linked to them.
+     *
+     * @var list<string>
+     */
+    'ambiguous_careers' => ['fisico', 'quimico', 'matematico', 'estatistico', 'farmaceutico', 'interprete'],
 
     /**
      * Words of each area of the catalogue (slugs as in `areas`), no accents, lowercase.
