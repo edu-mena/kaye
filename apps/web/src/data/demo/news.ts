@@ -135,6 +135,63 @@ const YOUTH_PROGRAMS: NewsItem[] = COMPANIES.flatMap((company) =>
 /** Short pieces from public sources (dated when they reached Kayé): on Novidades, never on Notificações. */
 const ANALYSIS: NewsItem[] = [
   {
+    id: 'minint-defice-efectivos-2026-12',
+    date: '2026-12-02',
+    kind: 'analise',
+    title: 'MININT diz que faltam mais de 200 mil efectivos e prepara novas entradas',
+    summary:
+      'O ministro do Interior disse no Parlamento que a Polícia, o SIC, a Migração, o Serviço Penitenciário e os Bombeiros precisam de mais de 200 mil efectivos.',
+    body: [
+      'A Polícia Nacional tem cerca de 123 mil efectivos, um número que o próprio ministério considera insuficiente. Manuel Homem falou na discussão do Orçamento Geral do Estado para 2027.',
+      'O Executivo está a acabar os procedimentos para passar cerca de 5 mil militares das FAA para a Polícia Nacional.',
+      'Está em curso um concurso público de ingresso para 7.682 novos efectivos dos órgãos do MININT. Segundo o Novo Jornal, deve terminar em meados de 2027.',
+    ],
+    source: {
+      label: 'Novo Jornal',
+      url: 'https://novojornal.co.ao/sociedade/detalhe/defice-nos-orgaos-do-minint-pais-precisa-de-mais-de-200-mil-efectivos-e-policia-prepara-incorporacao-de-5-mil-provenientes-das-faa-76409.html',
+    },
+    careers: ['oficial-de-policia', 'investigador-criminal'],
+    image: CAREER_IMAGES['oficial-de-policia'],
+  },
+  {
+    id: 'escisah-mbanza-kongo-2026-12',
+    date: '2026-12-01',
+    kind: 'analise',
+    title: 'Mbanza Kongo vai ter uma escola superior de Ciências Sociais, Artes e Humanidades',
+    summary:
+      'O Presidente da República autorizou 65 milhões de euros, com IVA, para projectar, construir e equipar a ESCISAH, no Zaire.',
+    body: [
+      'A escola é pública e o objectivo, segundo o despacho, é dar ao ensino superior instalações à altura do desenvolvimento científico, cultural e económico do país.',
+      'A obra vai ser contratada por procedimento simplificado, porque tem financiamento externo. O ministro do Ensino Superior, Ciência, Tecnologia e Inovação conduz o processo e assina o contrato.',
+      'Ainda não se sabe que empresa vai construir nem quando abre.',
+    ],
+    source: {
+      label: 'Novo Jornal',
+      url: 'https://novojornal.co.ao/politica/detalhe/pr-autoriza-65-milhoes-de-euros-para-construir-escola-superior-em-mbanza-kongo-76389.html',
+    },
+    careers: ['docente-do-ensino-superior', 'historiador', 'sociologo', 'artista-plastico'],
+    image: CAREER_IMAGES.historiador,
+  },
+  {
+    id: '35-escolas-minha-escola-meu-futuro-2026-11',
+    date: '2026-11-30',
+    kind: 'analise',
+    title: '35 escolas novas em Benguela, Huambo, Huíla, Luanda e Lunda-Norte',
+    summary:
+      'O Governo cancelou 3.000 casas em Cabinda e passou os 200 milhões de dólares do empréstimo para construir e equipar 35 escolas.',
+    body: [
+      'As escolas fazem parte do programa «Minha Escola, Meu Futuro», aprovado em Agosto, e serão dos tipos T24 e T12.',
+      'O despacho presidencial justifica a troca com a urgência de abrir mais salas, melhorar as condições de ensino e reduzir as diferenças entre províncias.',
+      'O financiamento é da Luminar Finance (grupo Mitrelli). Mais escolas vão precisar de professores, mas o despacho não fala de contratações.',
+    ],
+    source: {
+      label: 'Novo Jornal',
+      url: 'https://novojornal.co.ao/politica/detalhe/governo-substitui-projecto-de-3000-habitacoes-em-cabinda-por-35-escolas-em-cinco-provincias-e-redirecciona-emprestimo-de-200-milhoes-usd-da-mitrelli-para-o-projecto-76368.html',
+    },
+    careers: ['professor-do-ensino-primario', 'engenheiro-civil', 'arquitecto'],
+    image: CAREER_IMAGES['engenheiro-civil'],
+  },
+  {
     id: 'analise-fin-summit-2026',
     date: '2026-11-02',
     kind: 'analise',
