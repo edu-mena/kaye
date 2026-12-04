@@ -98,7 +98,10 @@ async function resources(locale: Locale): Promise<Record<string, Data>> {
     testimonials: await source.listTestimonials(),
     kursos: await kursos(),
     'kursos-announced': ANNOUNCED,
-    'access-exam-questions': Object.values(ACCESS_EXAM_BANK).flat(),
+    // The hints (clue and method) stay in the app: the server does not store them.
+    'access-exam-questions': Object.values(ACCESS_EXAM_BANK)
+      .flat()
+      .map(({ hints: _hints, ...question }) => question),
     'interview-questions': [
       ...GENERAL_QUESTIONS.map((question) => Object.assign({}, question, { area: null })),
       ...Object.entries(AREA_QUESTIONS).flatMap(([area, list]) =>

@@ -38,8 +38,14 @@ export type ExamQuestion = {
   options: [string, string, string, string]
   /** Index of the right option; the session shuffles the options. */
   answer: 0 | 1 | 2 | 3
+  /** The solution, the third hint (ADR 0033). */
   explanation: string
+  /** The first two hints: a clue, then the method; never the final answer. */
+  hints?: readonly [clue: string, method: string]
 }
+
+/** A clue and the method for each question, by id. */
+export type ExamHints = Record<string, readonly [clue: string, method: string]>
 
 type Options = ExamQuestion['options']
 

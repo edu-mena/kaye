@@ -1,19 +1,15 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { Diagram, Figure, Question, Statement } from '../../domain/psychotech'
+import type { Diagram, Figure, Question } from '../../domain/psychotech'
+import { useFigureWords, useStatement } from './questionWords'
 
 const OPTION =
-  'rounded-2xl border border-line bg-surface px-4 py-3 text-left text-sm font-normal text-night transition-colors hover:border-night hover:bg-ash-100'
+  'rounded-2xl border bg-surface px-4 py-3 text-left text-sm font-normal text-night transition-colors disabled:cursor-default'
 
 /** Up to three shapes in a row, outlined or filled. */
 function FigureMark({ figure }: { figure: Figure }) {
-  const { t } = useTranslation()
   const step = 60 / (figure.count + 1)
-  const label = t('psychotech.figure', {
-    count: figure.count,
-    shape: t(`psychotech.shape_${figure.shape}`),
-    fill: t(figure.filled ? 'psychotech.filled' : 'psychotech.empty'),
-  })
+  const label = useFigureWords()(figure)
   return (
     // An inline drawing made from the question's data, so there is no file for an <img>; role="img" plus a label
     // is how such a drawing is announced as one picture.
@@ -136,11 +132,6 @@ function DiagramView({ diagram, label }: { diagram: Diagram; label: string }) {
   )
 }
 
-function useStatement() {
-  const { t } = useTranslation()
-  return (statement: Statement) => t(`psychotech.q_${statement.q}`, { a: statement.a, b: statement.b })
-}
-
 const figureKey = (figure: Figure) => `${figure.count}-${figure.shape}-${figure.filled}`
 
 /** A number or letter series; the terms can repeat, and their place in the row is what identifies them. */
@@ -161,17 +152,34 @@ function Series({ terms, ask }: { terms: string[]; ask: string }) {
   )
 }
 
-type Props = { question: Question; onAnswer: (index: number) => void }
+type Props = {
+  question: Question
+  onAnswer: (index: number) => void
+  /** In practice, once answered: the option chosen (-1 when time ran out). The options lock and show the right one. */
+  picked?: number | null
+}
 
 /** One question and its options; choosing an option answers it (no going back, as in the real tests). */
-export function QuestionView({ question, onAnswer }: Props) {
+export function QuestionView({ question, onAnswer, picked = null }: Props) {
   const { t } = useTranslation()
   const say = useStatement()
+  const answered = picked !== null
+  const tone = (index: number) => {
+    if (!answered) return `${OPTION} border-line hover:border-night hover:bg-ash-100`
+    if (index === question.answer) return `${OPTION} border-success ring-1 ring-success`
+    return `${OPTION} ${index === picked ? 'border-coral' : 'border-line opacity-60'}`
+  }
 
   const textOptions = (options: string[]) => (
     <div className="grid grid-cols-2 gap-3">
       {options.map((option, index) => (
-        <button key={option} type="button" className={OPTION} onClick={() => onAnswer(index)}>
+        <button
+          key={option}
+          type="button"
+          disabled={answered}
+          className={tone(index)}
+          onClick={() => onAnswer(index)}
+        >
           {option}
         </button>
       ))}
@@ -202,7 +210,13 @@ export function QuestionView({ question, onAnswer }: Props) {
           <p className="text-sm font-light text-copy">{t('psychotech.ask_syllogism')}</p>
           <div className="grid gap-3">
             {question.options.map((option, index) => (
-              <button key={say(option)} type="button" className={OPTION} onClick={() => onAnswer(index)}>
+              <button
+                key={say(option)}
+                type="button"
+                disabled={answered}
+                className={tone(index)}
+                onClick={() => onAnswer(index)}
+              >
                 {say(option)}
               </button>
             ))}
@@ -233,7 +247,8 @@ export function QuestionView({ question, onAnswer }: Props) {
               <button
                 key={figureKey(option)}
                 type="button"
-                className={`${OPTION} grid place-items-center`}
+                disabled={answered}
+                className={`${tone(index)} grid place-items-center`}
                 onClick={() => onAnswer(index)}
               >
                 <FigureMark figure={option} />
@@ -286,8 +301,17 @@ export function QuestionView({ question, onAnswer }: Props) {
                 key={index}
                 type="button"
                 aria-label={t('psychotech.cellLabel', { n: index + 1, symbol })}
+                disabled={answered}
                 onClick={() => onAnswer(index)}
-                className="grid aspect-square place-items-center rounded-lg bg-ash-100 text-xl font-semibold text-night hover:bg-ash-200"
+                className={`grid aspect-square place-items-center rounded-lg text-xl font-semibold text-night ${
+                  !answered
+                    ? 'bg-ash-100 hover:bg-ash-200'
+                    : index === question.answer
+                      ? 'bg-ash-100 ring-2 ring-success'
+                      : index === picked
+                        ? 'bg-ash-100 ring-2 ring-coral'
+                        : 'bg-ash-100 opacity-60'
+                }`}
               >
                 {symbol}
               </button>

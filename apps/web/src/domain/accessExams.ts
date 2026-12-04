@@ -72,6 +72,20 @@ export function buildExamSession(
   return shuffle(random, picked).map((question) => shuffled(question, random))
 }
 
+// ---------- Hints (ADR 0033) ----------
+
+/** For a question still without its own clue and method: what works on any exam question. */
+const ANY_QUESTION = [
+  'Relê a pergunta devagar e sublinha o que é pedido.',
+  'Afasta as opções que de certeza estão erradas e compara as que sobram.',
+] as const
+
+/** The clue, the method and the solution (the explanation) of a question, in Portuguese like the questions. */
+export const examHints = (item: ExamItem): [string, string, string] => {
+  const [clue, method] = item.hints ?? ANY_QUESTION
+  return [clue, method, item.explanation]
+}
+
 // ---------- Grades by topic ----------
 
 export type TopicScore = { correct: number; total: number }

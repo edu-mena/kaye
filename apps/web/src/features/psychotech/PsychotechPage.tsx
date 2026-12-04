@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { GuideHints } from '../../components/GuideHints'
 import { Icon } from '../../components/icons'
 import { BarList } from '../../components/ui/BarList'
 import { Button } from '../../components/ui/Button'
@@ -27,16 +28,22 @@ import {
   type Skill,
   weakSkills,
 } from '../../domain/psychotech'
+import { questionPoints } from '../../domain/hints'
 import { useFocus } from '../../lib/focusMode'
 import { shareFile } from '../../lib/shareFile'
 import { usePlus } from '../../lib/plan'
 import { userActions, useUser } from '../../state/userStore'
 import { PlusGate } from '../plus/PlusGate'
+import { useHintTexts } from './questionWords'
 import { QuestionView } from './QuestionView'
 import { storyImage } from './storyImage'
 
 type Session = { mode: Mode; level: Level; questions: Question[]; startedAt: number }
-type Finished = { mode: Mode; level: Level; scores: Scores; timedOut: boolean }
+type Finished = { mode: Mode; level: Level; scores: Scores; points: number; timedOut: boolean }
+/** An answer and the points it kept (fewer with each hint). */
+type Given = Answer & { points: number }
+/** Practice only: the answer on screen while its correction shows (`picked` -1 when the time ran out). */
+type Feedback = Given & { picked: number }
 
 const TIPS = [1, 2, 3] as const
 const clock = (seconds: number) => {
@@ -71,17 +78,19 @@ export default function PsychotechPage() {
     })
   }
 
-  const finish = (answers: Answer[], timedOut: boolean) => {
+  const finish = (answers: Given[], timedOut: boolean) => {
     if (!session) return
     const scores = score(answers)
+    const points = answers.reduce((sum, answer) => sum + answer.points, 0)
     userActions.addPsychotech({
       at: new Date().toISOString(),
       mode: session.mode,
       level: session.level,
       scores,
+      points,
     })
     plus.spendTrial('training')
-    setFinished({ mode: session.mode, level: session.level, scores, timedOut })
+    setFinished({ mode: session.mode, level: session.level, scores, points, timedOut })
     setSession(null)
   }
 
@@ -173,13 +182,15 @@ function Setup({ mode, level, onMode, onLevel, onStart }: SetupProps) {
 
 type RunnerProps = {
   session: Session
-  onFinish: (answers: Answer[], timedOut: boolean) => void
+  onFinish: (answers: Given[], timedOut: boolean) => void
   onQuit: () => void
 }
 
 function Runner({ session, onFinish, onQuit }: RunnerProps) {
   const { t } = useTranslation()
-  const [answers, setAnswers] = useState<Answer[]>([])
+  const [answers, setAnswers] = useState<Given[]>([])
+  const [hintsUsed, setHintsUsed] = useState(0)
+  const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [questionStartedAt, setQuestionStartedAt] = useState(session.startedAt)
   const [now, setNow] = useState(session.startedAt)
   const { questions, mode, level } = session
@@ -187,27 +198,40 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
   const full = mode === 'full'
   const sessionLeftAt = (at: number) => FULL_SECONDS - (at - session.startedAt) / 1000
   const attentionLeftAt = (at: number) => ATTENTION_SECONDS[level] - (at - questionStartedAt) / 1000
+  // While a practice correction shows, the question's clock stops where it was answered.
+  const shownAt = feedback ? questionStartedAt + (feedback.ms ?? ATTENTION_SECONDS[level] * 1000) : now
   const sessionLeft = sessionLeftAt(now)
-  const attentionLeft = attentionLeftAt(now)
+  const attentionLeft = attentionLeftAt(shownAt)
 
-  const record = (answer: Answer) => {
+  const record = (answer: Given) => {
     const next = [...answers, answer]
     if (next.length === questions.length) return onFinish(next, false)
     setAnswers(next)
+    setHintsUsed(0)
+    setFeedback(null)
     setQuestionStartedAt(Date.now())
+  }
+
+  /** The simulation moves on at once, as in the real tests; practice shows the correction first. */
+  const settle = (picked: number, ms: number | null) => {
+    if (!question) return
+    const correct = picked === question.answer
+    const given = { skill: question.skill, correct, ms, points: questionPoints(correct, hintsUsed) }
+    if (full) record(given)
+    else setFeedback({ ...given, picked })
   }
 
   // Each tick of the clock checks the time limits, so running out of time is handled where time passes.
   const onTick = useEffectEvent((at: number) => {
-    if (!question) return
+    if (!question || feedback) return
     if (full && sessionLeftAt(at) <= 0) {
       // Out of time: what was not answered counts as wrong.
       const rest = questions
         .slice(answers.length)
-        .map((item) => ({ skill: item.skill, correct: false, ms: null }))
+        .map((item) => ({ skill: item.skill, correct: false, ms: null, points: 0 }))
       onFinish([...answers, ...rest], true)
     } else if (question.skill === 'attention' && attentionLeftAt(at) <= 0) {
-      record({ skill: 'attention', correct: false, ms: null })
+      settle(-1, null)
     }
   })
 
@@ -222,15 +246,14 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
 
   if (!question) return null
 
-  const answer = (index: number) =>
-    record({ skill: question.skill, correct: index === question.answer, ms: Date.now() - questionStartedAt })
+  const answer = (index: number) => settle(index, Date.now() - questionStartedAt)
 
   const timer =
     question.skill === 'attention'
       ? { label: t('psychotech.questionLeft'), value: clock(attentionLeft) }
       : full
         ? { label: t('psychotech.timeLeft'), value: clock(sessionLeft) }
-        : { label: t('psychotech.elapsed'), value: clock((now - questionStartedAt) / 1000) }
+        : { label: t('psychotech.elapsed'), value: clock((shownAt - questionStartedAt) / 1000) }
 
   return (
     <Panel
@@ -256,12 +279,40 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
         label={t('assessment.progress', { current: answers.length + 1, total: questions.length })}
         className="mb-5"
       />
-      <QuestionView key={answers.length} question={question} onAnswer={answer} />
-      <Button variant="ghost" size="sm" className="mt-6" onClick={onQuit}>
-        {t('psychotech.quit')}
-      </Button>
+      <QuestionView
+        key={answers.length}
+        question={question}
+        onAnswer={answer}
+        picked={feedback?.picked ?? null}
+      />
+      {!full && (
+        <Hints
+          question={question}
+          used={hintsUsed}
+          onUse={() => setHintsUsed((used) => used + 1)}
+          outcome={feedback}
+        />
+      )}
+      <div className="mt-6 flex flex-wrap gap-3">
+        {feedback && (
+          <Button onClick={() => record(feedback)}>
+            {answers.length + 1 === questions.length ? t('psychotech.finish') : t('psychotech.next')}
+            <Icon name="arrowRight" className="size-4" />
+          </Button>
+        )}
+        <Button variant="ghost" size="sm" onClick={onQuit}>
+          {t('psychotech.quit')}
+        </Button>
+      </div>
     </Panel>
   )
+}
+
+type HintsProps = Omit<Parameters<typeof GuideHints>[0], 'hints'> & { question: Question }
+
+/** The guide and the hints of a practice question, made from the question itself. */
+function Hints({ question, ...rest }: HintsProps) {
+  return <GuideHints hints={useHintTexts(question)} {...rest} />
 }
 
 type ResultProps = { finished: Finished; onAgain: () => void; onTrain: (mode: Mode) => void }
@@ -314,7 +365,8 @@ function Result({ finished, onAgain, onTrain }: ResultProps) {
     <div className="space-y-4">
       <Panel id="psychotech-result" icon="chart" title={t('psychotech.resultTitle')}>
         <p className="mb-4 text-base font-normal text-night">
-          {t('psychotech.resultSummary', totals)} {finished.timedOut && t('psychotech.timeUp')}
+          {t('psychotech.resultSummary', totals)} {t('guide.earned', { count: finished.points })}{' '}
+          {finished.timedOut && t('psychotech.timeUp')}
         </p>
         <BarList
           label={t('psychotech.scoresLabel')}

@@ -29,12 +29,19 @@ async function answerFirst() {
   await userEvent.click(first as HTMLElement)
 }
 
+/** Practice shows the correction first: then "Seguinte" (or "Ver o resultado") moves on. */
+async function moveOn() {
+  const next = screen.queryByRole('button', { name: /^(Seguinte|Ver o resultado)/ })
+  if (next) await userEvent.click(next)
+}
+
 async function answerAll(count: number) {
   for (let question = 1; question <= count; question++) {
     expect(
       screen.getByRole('region', { name: new RegExp(`Pergunta ${question} de ${count}`) }),
     ).toBeInTheDocument()
     await answerFirst()
+    await moveOn()
   }
 }
 
@@ -54,6 +61,8 @@ describe('PsychotechPage', () => {
     await answerAll(24)
 
     expect(await screen.findByRole('heading', { name: /resultado/i })).toBeInTheDocument()
+    // The simulation is like the real test: no hints and no correction along the way.
+    expect(screen.queryByText(/Pedir uma pista/)).not.toBeInTheDocument()
     expect(getUser().psychotech).toHaveLength(1)
     expect(getUser().psychotech[0]).toMatchObject({ mode: 'full', level: 'medium' })
 
@@ -112,6 +121,9 @@ describe('PsychotechPage', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Começar' }))
         expect(within(panel()).getByText('Tempo para esta pergunta')).toBeInTheDocument()
         await jumpTime(16_000)
+        // In practice the guide shows the solution, and the clock waits.
+        expect(await screen.findByText(/Desta vez não/)).toBeInTheDocument()
+        await userEvent.click(screen.getByRole('button', { name: 'Seguinte' }))
         expect(await screen.findByRole('region', { name: /Pergunta 2 de 10/ })).toBeInTheDocument()
         await userEvent.click(screen.getByRole('button', { name: 'Desistir' }))
 
