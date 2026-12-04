@@ -9,11 +9,24 @@ import { seedUser } from '../../test/user'
 import InterviewsPage from './InterviewsPage'
 
 // The bank of questions can be swapped for "nothing for this career", to test the old interview.
-const bank = vi.hoisted(() => ({ missing: false, noCareerPage: false }))
+// It can also fail to load (no network), and the career page can arrive late (`slowPage`).
+const bank = vi.hoisted(() => ({
+  missing: false,
+  failing: false,
+  noCareerPage: false,
+  slowPage: null as Promise<void> | null,
+  /** A career the list shows as not curated yet (only the API has those). */
+  uncurated: null as string | null,
+}))
 vi.mock('../../data/interviews/bank', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../data/interviews/bank')>()
   return {
-    loadCareerBank: (slug: string) => (bank.missing ? Promise.resolve(null) : actual.loadCareerBank(slug)),
+    loadCareerBank: (slug: string) =>
+      bank.failing
+        ? Promise.reject(new Error('chunk not loaded'))
+        : bank.missing
+          ? Promise.resolve(null)
+          : actual.loadCareerBank(slug),
   }
 })
 
@@ -22,7 +35,14 @@ vi.mock('../../data/source', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../data/source')>()
   return {
     ...actual,
-    getCareer: (slug: string) => (bank.noCareerPage ? Promise.resolve(null) : actual.getCareer(slug)),
+    listCareers: async () =>
+      (await actual.listCareers()).map((career) =>
+        career.slug === bank.uncurated ? Object.assign({}, career, { detailed: false }) : career,
+      ),
+    getCareer: async (slug: string) => {
+      if (bank.slowPage) await bank.slowPage
+      return bank.noCareerPage ? null : actual.getCareer(slug)
+    },
   }
 })
 
@@ -78,6 +98,9 @@ afterEach(() => {
   FakeRecognition.last = null
   bank.missing = false
   bank.noCareerPage = false
+  bank.failing = false
+  bank.slowPage = null
+  bank.uncurated = null
 })
 
 describe('InterviewsPage', () => {
@@ -126,6 +149,7 @@ describe('InterviewsPage', () => {
       const careers = await screen.findByRole('region', { name: 'Por profissão' })
       const card = await within(careers).findByRole('button', { name: /Analista de Cibersegurança/ })
       expect(card).toHaveTextContent('O teu destino')
+      expect(card).toHaveTextContent('7 perguntas do nível que escolheres')
       await userEvent.click(card)
 
       // The guide introduces it: the career, what to prepare for and the three levels with their titles.
@@ -197,6 +221,64 @@ describe('InterviewsPage', () => {
     await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível preparar esta entrevista')
     expect(screen.getByRole('heading', { name: 'Como funciona' })).toBeInTheDocument()
+  })
+
+  it('opens the briefing with the keyboard focus in it', SLOW, async () => {
+    renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
+    const careers = await screen.findByRole('region', { name: 'Por profissão' })
+    await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
+    const brief = await screen.findByRole('region', { name: 'Antes de começar' })
+    expect(document.activeElement?.contains(brief)).toBe(true)
+  })
+
+  it(
+    "keeps the person's destination among the cards when a company hires for many careers",
+    SLOW,
+    async () => {
+      seedUser({ targetCareer: 'enfermeiro' })
+      renderWithApp(<InterviewsPage />, { route: '/entrevistas?empresa=unitel' })
+      const careers = await screen.findByRole('region', { name: 'Por profissão' })
+      expect(await within(careers).findByRole('button', { name: /O teu destino/ })).toBeInTheDocument()
+      expect(within(careers).getAllByRole('button', { name: /Empresa: Unitel/ }).length).toBeGreaterThan(0)
+    },
+  )
+
+  it('falls back at once when the questions fail to load', SLOW, async () => {
+    bank.failing = true
+    renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
+    const careers = await screen.findByRole('region', { name: 'Por profissão' })
+    await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
+    // No retries: the page's questions within a second, not after seconds of "A preparar".
+    expect(
+      await screen.findByRole('region', { name: 'Pergunta 1 de 8' }, { timeout: 1500 }),
+    ).toBeInTheDocument()
+  })
+
+  it('does not start an interview the person went back from', SLOW, async () => {
+    bank.missing = true
+    let release: (() => void) | undefined
+    bank.slowPage = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
+    const careers = await screen.findByRole('region', { name: 'Por profissão' })
+    await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Voltar às entrevistas' }))
+    release?.()
+    expect(await screen.findByRole('heading', { name: 'Como funciona' })).toBeInTheDocument()
+    await new Promise((resolve) => setTimeout(resolve, 50))
+    expect(screen.queryByRole('region', { name: /Pergunta 1 de/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('does not build questions from a page that is not curated', SLOW, async () => {
+    bank.missing = true
+    bank.uncurated = CYBER
+    renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
+    const careers = await screen.findByRole('region', { name: 'Por profissão' })
+    await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível preparar esta entrevista')
+    expect(screen.queryByRole('region', { name: /Pergunta 1 de/ })).not.toBeInTheDocument()
   })
 
   it('falls back to the questions built from the career page when the bank has none', SLOW, async () => {

@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import { Icon, type IconName } from '../../components/icons'
@@ -67,9 +67,16 @@ export default function InterviewsPage() {
   const showsSalaries = useShowsSalaries()
   useFocus(stage.name === 'running' || stage.name === 'send')
 
+  /** The career whose page is being read for the fallback; null once the person goes back. */
+  const waiting = useRef<string | null>(null)
+
   /** The interview built from the career's page: when the bank has no questions for it. */
   const startCareer = async (slug: string) => {
+    waiting.current = slug
     const career = await getCareer(slug).catch(() => null)
+    // The person went back (or elsewhere) meanwhile: the answer arrived too late.
+    if (waiting.current !== slug) return
+    waiting.current = null
     if (!career) {
       setStage({ name: 'setup', failed: true })
       return
@@ -122,8 +129,16 @@ export default function InterviewsPage() {
           career={stage.career}
           companyId={params.get('empresa')}
           onStart={(bank, level) => startBank(stage.career, bank, level)}
-          onMissing={() => void startCareer(stage.career.slug)}
-          onBack={() => setStage({ name: 'setup' })}
+          onMissing={() =>
+            // Only a curated page makes good questions; without one, say so instead.
+            stage.career.detailed
+              ? void startCareer(stage.career.slug)
+              : setStage({ name: 'setup', failed: true })
+          }
+          onBack={() => {
+            waiting.current = null
+            setStage({ name: 'setup' })
+          }}
         />
       ) : stage.name === 'running' ? (
         <InterviewRunner
@@ -223,7 +238,8 @@ function CareerInterviews({ disabled, onStart }: CareerInterviewsProps) {
   const linked = params.get('carreira')
   const company = companies.find((item) => item.id === params.get('empresa'))
   const fromCompany = new Set(company?.careers ?? [])
-  const slugs = [...new Set([linked, ...fromCompany, targetCareer, ...savedCareers])].filter(
+  // The person's own destination before the company's careers: a company with many must not hide it.
+  const slugs = [...new Set([linked, targetCareer, ...fromCompany, ...savedCareers])].filter(
     (slug): slug is string => Boolean(slug && bySlug.has(slug)),
   )
   const chipOf = (slug: string) =>

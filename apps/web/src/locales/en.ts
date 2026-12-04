@@ -2860,11 +2860,11 @@ export const en: Messages = {
     howTitle: 'How it works',
     info: '{{general}} general questions and {{area}} about the area. For each you have {{think}} seconds to think and {{answer}} minutes to answer, typing or dictating with the microphone. At the end you send it all for review.',
     infoCareer:
-      'In the profession interview the questions come from the profession page and your fit: 4 technical ones (3 minutes each), your personal and career goals and your salary expectation.',
+      'In the profession interview you choose the level of the post (Junior, Mid-level or Senior): 2 general questions, 2 about the profession and 3 for the level, with 3 minutes to answer each profession question. Before you start, Kayé tells you what to prepare.',
     careersTitle: 'By profession',
     careersIntro:
-      'More complete: technical questions, goals and salary expectation, from the profession page.',
-    careerDetail: '8 questions: technical, goals and salary',
+      'More complete: questions about the profession and the level of the post, introduced by Kayé before you start.',
+    careerDetail: '7 questions for the level you choose',
     fromPage: 'You came from here',
     target: 'Your destination',
     otherCareer: 'Another profession',

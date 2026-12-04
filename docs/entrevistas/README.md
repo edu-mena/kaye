@@ -29,7 +29,7 @@ Uma pergunta com etiqueta, como "(Cardiologia)" ou "(Mobile)", só sai às carre
    *Boa resposta:* os pontos que uma boa resposta toca, no nível certo.
 ```
 
-Na app, a _Boa resposta_ é a resposta modelo que a pessoa vê depois de enviar a entrevista; os erros a evitar, quando importam, vão escritos nela. Uma pergunta a que falte o _Avalia:_ ou a _Boa resposta:_, ou uma linha que o conversor não perceba, faz falhar o `npm run interviews:build`.
+Na app, a _Boa resposta_ é a resposta modelo que a pessoa vê depois de enviar a entrevista; os erros a evitar, quando importam, vão escritos nela. Uma pergunta a que falte o _Avalia:_ ou a _Boa resposta:_, uma linha que o conversor não perceba, uma pergunta fora de uma secção (antes do primeiro `###` ou depois de um `---`) ou duas perguntas com o mesmo número na mesma secção fazem falhar o `npm run interviews:build`.
 
 ## Roupa do entrevistador
 

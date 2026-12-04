@@ -2911,11 +2911,11 @@ export const fr: Messages = {
     howTitle: 'Comment ça marche',
     info: '{{general}} questions générales et {{area}} sur le domaine. Pour chacune tu as {{think}} secondes pour réfléchir et {{answer}} minutes pour répondre, en écrivant ou en dictant au micro. À la fin tu envoies tout pour analyse.',
     infoCareer:
-      "Dans l'entretien par métier, les questions viennent de la page du métier et de ta compatibilité : 4 techniques (3 minutes chacune), tes objectifs personnels et professionnels et ta prétention salariale.",
+      "Dans l'entretien par métier, tu choisis le niveau du poste (Junior, Confirmé ou Senior) : 2 questions générales, 2 sur le métier et 3 du niveau, avec 3 minutes pour répondre à chaque question du métier. Avant de commencer, Kayé te dit quoi préparer.",
     careersTitle: 'Par métier',
     careersIntro:
-      'Plus complet : questions techniques, objectifs et prétention salariale, à partir de la page du métier.',
-    careerDetail: '8 questions : techniques, objectifs et salaire',
+      'Plus complet : questions du métier et du niveau du poste, présentées par Kayé avant de commencer.',
+    careerDetail: '7 questions du niveau que tu choisis',
     fromPage: 'Tu viens de là',
     target: 'Ta destination',
     otherCareer: 'Un autre métier',

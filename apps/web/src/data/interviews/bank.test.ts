@@ -16,7 +16,8 @@ import { loadCareerBank } from './bank'
 // at least 15 questions for each level of every career. The docs live outside the app, so they
 // are read from disk (Vite does not serve them).
 
-const docs = join(process.cwd(), '../../docs/entrevistas')
+// From this file, so the test runs whatever folder vitest starts in.
+const docs = join(import.meta.dirname, '../../../../../docs/entrevistas')
 const json = import.meta.glob<unknown>('./*.json', { import: 'default', eager: true })
 const fileName = (path: string) => path.replace(/^.*\//, '').replace(/\.(md|json)$/, '')
 const areas = Object.fromEntries(

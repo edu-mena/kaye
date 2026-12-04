@@ -150,7 +150,13 @@ export function parseArea(markdown: string): BankGroup[] {
       if (section === 'extras') group.extrasEveryLevel = line.startsWith('### Por disciplina')
       continue
     }
-    if (!section || !line.trim()) continue
+    if (!line.trim()) continue
+    if (!section) {
+      // Prose outside a section is allowed; a question there would be lost, so it is an error.
+      if (/^\s*(\d+\.|-) \*\*/.test(line))
+        throw new Error(`${group.id}: question outside a section: ${line.trim()}`)
+      continue
+    }
 
     const numbered = /^\s*(\d+)\. \*\*(.+)\*\*\s*$/.exec(line)
     if (numbered?.[1] && numbered[2]) {
@@ -172,9 +178,12 @@ export function parseArea(markdown: string): BankGroup[] {
     const extra = /^- \*\*(.+?)\*\* \*Avalia:\* (.+?) \*Boa resposta:\* (.+)$/.exec(line)
     if (extra?.[1] && extra[2] && extra[3]) {
       finished()
-      const index = group.extras.length + 1
+      // A bullet takes the next number of its own section, after the numbered questions.
+      const inSection =
+        section === 'common' ? group.common : section === 'extras' ? group.extras : group.levels[section]
+      const last = Math.max(0, ...inSection.map((item) => Number(/(\d+)$/.exec(item.id)?.[1] ?? 0)))
       push({
-        ...question(group.id, 'extras', index, extra[1]),
+        ...question(group.id, section, last + 1, extra[1]),
         goal: extra[2].trim(),
         answer: extra[3].trim(),
       })
@@ -187,6 +196,12 @@ export function parseArea(markdown: string): BankGroup[] {
   for (const item of groups) {
     if (item.careers.length === 0) throw new Error(`${item.id}: no careers`)
     if (!item.briefing) throw new Error(`${item.id}: no briefing`)
+    // An interview tells its questions apart by id: two the same would merge into one step.
+    const ids = [...item.common, ...LEVELS.flatMap((level) => item.levels[level]), ...item.extras].map(
+      (entry) => entry.id,
+    )
+    const repeated = ids.find((id, at) => ids.indexOf(id) !== at)
+    if (repeated) throw new Error(`${item.id}: two questions with the id ${repeated}`)
   }
   return groups
 }
@@ -321,7 +336,7 @@ export function buildBankInterview(
   const general = GENERAL_QUESTIONS.filter((item) => salary || item.id !== SALARY_QUESTION)
   return [
     ...shuffle(random, general).slice(0, BANK_GENERAL_COUNT),
-    ...shuffle(random, [...group.common, ...extras]).slice(0, BANK_SHARED_COUNT),
+    ...shuffle(random, [...group.common.filter(forCareer), ...extras]).slice(0, BANK_SHARED_COUNT),
     ...shuffle(random, ofLevel).slice(0, BANK_LEVEL_COUNT),
   ].map((item) => ('answer' in item ? toQuestion(item) : item))
 }

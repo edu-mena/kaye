@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useEffectEvent, useState } from 'react'
+import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { TypedText } from '../../components/TypedText'
 import { Button } from '../../components/ui/Button'
@@ -31,6 +31,8 @@ export function Briefing({ career, companyId, onStart, onMissing, onBack }: Brie
   const bank = useQuery({
     queryKey: ['interview-bank', career.slug],
     queryFn: () => loadCareerBank(career.slug),
+    // A file that failed to load will not load a second later: fall back at once.
+    retry: false,
   })
   const { data: companies = [] } = useCompanies()
   const hiring = companies.filter((company) => company.careers.includes(career.slug))
@@ -47,71 +49,91 @@ export function Briefing({ career, companyId, onStart, onMissing, onBack }: Brie
   // Loading, or waiting for the page to fall back: the way back is always there.
   if (!bank.data) {
     return (
-      <Panel id="interview-brief" icon="message" title={t('interviews.briefTitle')}>
-        <p className="text-sm font-light text-muted">{t('interviews.briefLoading')}</p>
-        <Button variant="ghost" className="mt-4" onClick={onBack}>
-          {t('interviews.back')}
-        </Button>
-      </Panel>
+      <Focused>
+        <Panel id="interview-brief" icon="message" title={t('interviews.briefTitle')}>
+          <p className="text-sm font-light text-muted">{t('interviews.briefLoading')}</p>
+          <Button variant="ghost" className="mt-4" onClick={onBack}>
+            {t('interviews.back')}
+          </Button>
+        </Panel>
+      </Focused>
     )
   }
   const loaded = bank.data
 
   return (
-    <Panel id="interview-brief" icon="message" title={t('interviews.briefTitle')}>
-      <Speech
-        key={`${career.slug}-${company?.id ?? ''}`}
-        career={career.name}
-        company={company}
-        briefing={loaded.group.briefing}
-      />
-
-      <fieldset className="mt-6">
-        <legend className="text-base font-semibold text-night">{t('interviews.levelTitle')}</legend>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
-          {LEVELS.map((item) => (
-            <label
-              key={item}
-              className={`flex cursor-pointer flex-col gap-1 rounded-card p-4 shadow-card transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold has-[:focus-visible]:ring-offset-2 ${
-                level === item ? 'bg-blue text-white' : 'bg-surface text-night'
-              }`}
-            >
-              <input
-                type="radio"
-                name="interview-level"
-                value={item}
-                checked={level === item}
-                onChange={() => setLevel(item)}
-                className="sr-only"
-              />
-              <span className="text-sm font-semibold">{t(`interviews.level_${item}`)}</span>
-              <span className="text-sm">{loaded.titles[item]}</span>
-              <span className={`text-xs font-light ${level === item ? 'text-white/80' : 'text-muted'}`}>
-                {t(`interviews.levelHint_${item}`)}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      {hiring.length > 0 && (
-        <SelectField
-          className="mt-5"
-          label={t('interviews.companyLabel')}
-          placeholder={t('interviews.companyNone')}
-          options={hiring.map((item) => ({ value: item.id, label: item.name }))}
-          value={company?.id ?? ''}
-          onChange={(event) => setPicked(event.target.value)}
+    <Focused>
+      <Panel id="interview-brief" icon="message" title={t('interviews.briefTitle')}>
+        <Speech
+          key={`${career.slug}-${company?.id ?? ''}`}
+          career={career.name}
+          company={company}
+          briefing={loaded.group.briefing}
         />
-      )}
 
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Button onClick={() => onStart(loaded, level)}>{t('interviews.briefStart')}</Button>
-        <Button variant="ghost" onClick={onBack}>
-          {t('interviews.back')}
-        </Button>
-      </div>
-    </Panel>
+        <fieldset className="mt-6">
+          <legend className="text-base font-semibold text-night">{t('interviews.levelTitle')}</legend>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {LEVELS.map((item) => (
+              <label
+                key={item}
+                className={`flex cursor-pointer flex-col gap-1 rounded-card p-4 shadow-card transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold has-[:focus-visible]:ring-offset-2 ${
+                  level === item ? 'bg-blue text-white' : 'bg-surface text-night'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="interview-level"
+                  value={item}
+                  checked={level === item}
+                  onChange={() => setLevel(item)}
+                  className="sr-only"
+                />
+                <span className="text-sm font-semibold">{t(`interviews.level_${item}`)}</span>
+                <span className="text-sm">{loaded.titles[item]}</span>
+                <span className={`text-xs font-light ${level === item ? 'text-white/80' : 'text-muted'}`}>
+                  {t(`interviews.levelHint_${item}`)}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        {hiring.length > 0 && (
+          <SelectField
+            className="mt-5"
+            label={t('interviews.companyLabel')}
+            placeholder={t('interviews.companyNone')}
+            options={hiring.map((item) => ({ value: item.id, label: item.name }))}
+            value={company?.id ?? ''}
+            onChange={(event) => setPicked(event.target.value)}
+          />
+        )}
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button onClick={() => onStart(loaded, level)}>{t('interviews.briefStart')}</Button>
+          <Button variant="ghost" onClick={onBack}>
+            {t('interviews.back')}
+          </Button>
+        </div>
+      </Panel>
+    </Focused>
+  )
+}
+
+/**
+ * Takes the keyboard focus when the briefing opens: the card that opened it is gone, and the
+ * focus must not fall back to the top of the page.
+ */
+function Focused({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    box.current?.focus()
+  }, [])
+  return (
+    <div ref={box} tabIndex={-1} className="outline-none">
+      {children}
+    </div>
   )
 }
 

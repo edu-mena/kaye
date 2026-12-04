@@ -2858,11 +2858,11 @@ export const pt = {
     howTitle: 'Como funciona',
     info: '{{general}} perguntas gerais e {{area}} da área. Em cada uma tens {{think}} segundos para pensar e {{answer}} minutos para responder, a escrever ou a ditar com o microfone. No fim envias tudo para análise.',
     infoCareer:
-      'Na entrevista por profissão as perguntas saem da página da profissão e do teu encaixe: 4 técnicas (com 3 minutos cada), os teus objetivos pessoais e profissionais e a pretensão salarial.',
+      'Na entrevista por profissão escolhes o nível da vaga (Júnior, Pleno ou Sénior): 2 perguntas gerais, 2 da área da profissão e 3 do nível, com 3 minutos para responder a cada uma da profissão. Antes de começar, o Kayé diz-te o que preparar.',
     careersTitle: 'Por profissão',
     careersIntro:
-      'Mais completa: perguntas técnicas, objetivos e pretensão salarial, a partir da página da profissão.',
-    careerDetail: '8 perguntas: técnicas, objetivos e salário',
+      'Mais completa: perguntas da profissão e do nível da vaga, com a apresentação do Kayé antes de começar.',
+    careerDetail: '7 perguntas do nível que escolheres',
     fromPage: 'Vieste daqui',
     target: 'O teu destino',
     otherCareer: 'Outra profissão',

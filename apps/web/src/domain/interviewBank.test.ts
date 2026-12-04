@@ -84,6 +84,21 @@ describe('parseArea', () => {
     expect(() => parseArea(`${AREA}\n1. **Sem resposta no fim?**\n`)).toThrow('Sem resposta no fim?')
     const loose = AREA.replace('### Pleno\n', '### Pleno\n\nUma nota solta.\n')
     expect(() => parseArea(loose)).toThrow('line not understood: Uma nota solta.')
+    // After a rule (or before the first ###) there is no section: a question there is an error.
+    const afterRule = AREA.replace('### Sénior\n', '---\n')
+    expect(() => parseArea(afterRule)).toThrow('question outside a section: 2. **Pergunta sénior?**')
+  })
+
+  it('gives each question its own id, bullets included, and refuses two the same', () => {
+    const bullet = AREA.replace(
+      '### Pleno\n',
+      '### Pleno\n\n- **Pergunta em lista?** *Avalia:* lista. *Boa resposta:* resposta em lista.\n',
+    )
+    const [group] = parseArea(bullet)
+    expect(group?.levels.pleno.map((item) => item.id)).toEqual(['TST-01-p1', 'TST-01-p2', 'TST-01-p3'])
+    expect(() => parseArea(AREA.replace('3. **(Pediatria)', '2. **(Pediatria)'))).toThrow(
+      'two questions with the id TST-01-p2',
+    )
   })
 
   it('refuses an unknown outfit, an unknown section and a group without careers or briefing', () => {
@@ -174,6 +189,15 @@ describe('buildBankInterview', () => {
     expect(
       first?.filter((item) => item.id.startsWith('g-')).every((item) => item.answerSeconds === undefined),
     ).toBe(true)
+  })
+
+  it('keeps a tagged common question for the careers it names', () => {
+    const tagged = parseArea(AREA.replace('1. **Pergunta comum?**', '1. **(Pediatria) Pergunta comum?**'))[0]
+    if (!tagged) throw new Error('fixture')
+    for (let seed = 1; seed <= 50; seed++) {
+      const ids = buildBankInterview(tagged, 'pleno', cardio, seed, ADULT).map((item) => item.id)
+      expect(ids).not.toContain('TST-01-c1')
+    }
   })
 
   it('leaves specialty extras out of the Júnior, and is the same for the same seed', () => {
