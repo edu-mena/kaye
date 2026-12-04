@@ -162,6 +162,34 @@ export const arrange = (n: number, k: number) => (k === 0 ? 1 : factorial(n) / f
 /** Combinations: n choose k. */
 export const choose = (n: number, k: number) => (k < 0 || k > n ? 0 : arrange(n, k) / factorial(k))
 
+/** A vector with any number of whole components: (3, −4, 1). */
+export const vector = (...parts: number[]) => `(${parts.map((part) => dec(part)).join(', ')})`
+
+/** A matrix in one line, rows separated by semicolons: [2 1; −3 4]. */
+export const matrix = (rows: number[][]) =>
+  `[${rows.map((row) => row.map((cell) => dec(cell)).join(' ')).join('; ')}]`
+
+/** A rows × cols matrix of small whole numbers, from the day's variant. */
+export const fillMatrix = (c: MathCtx, rows: number, cols: number, size = 5) =>
+  Array.from({ length: rows }, () => Array.from({ length: cols }, () => c.int(-size, size)))
+
+/** The product of two matrices (columns of the first = rows of the second). */
+export const matrixProduct = (a: number[][], b: number[][]) =>
+  a.map((row) => b[0].map((_, col) => row.reduce((total, cell, at) => total + cell * b[at][col], 0)))
+
+/** The determinant of a square matrix, by expansion along the first row. */
+export const determinant = (m: number[][]): number =>
+  m.length === 1
+    ? m[0][0]
+    : m[0].reduce(
+        (total, cell, col) =>
+          total +
+          (col % 2 === 0 ? 1 : -1) *
+            cell *
+            determinant(m.slice(1).map((row) => row.filter((_, at) => at !== col))),
+        0,
+      )
+
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
 /** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
