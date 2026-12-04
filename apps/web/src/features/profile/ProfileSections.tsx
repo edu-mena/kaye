@@ -217,7 +217,7 @@ function Achievements() {
         icon="award"
         action={
           <span className="text-sm font-semibold text-gold-ink">
-            {t('common.xp', { xp: totalXp(list, user.daily) })}
+            {t('common.xp', { xp: totalXp(list, user.daily, user.ranked) })}
           </span>
         }
       />

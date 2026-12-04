@@ -19,6 +19,9 @@ export type Me = {
   email: string
   avatarUrl: string | null
   birthYear: number | null
+  /** The public name in the ranking (ADR 0033): always null for a minor. */
+  pseudonym: string | null
+  /** Under 18, or no birth year: no ranking and no pseudonym. */
   minor: boolean
   consents: string[]
 }

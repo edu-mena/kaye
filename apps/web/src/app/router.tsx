@@ -55,6 +55,7 @@ export const router = createBrowserRouter([
       { path: 'teste/resultado', lazy: page(() => import('../features/assessment/ResultPage')) },
       { path: 'teste/valencias', lazy: page(() => import('../features/assessment/StrengthsPage')) },
       { path: 'testes', lazy: page(() => import('../features/tests/TestsPage')) },
+      { path: 'ranking', lazy: page(() => import('../features/ranking/RankingPage')) },
       { path: 'treino', lazy: page(() => import('../features/psychotech/PsychotechPage')) },
       { path: 'exames-de-acesso', lazy: page(() => import('../features/accessExams/AccessExamsPage')) },
       { path: 'entrevistas', lazy: page(() => import('../features/interviews/InterviewsPage')) },

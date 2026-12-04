@@ -6,6 +6,8 @@ import { startTour } from '../../lib/tourRestart'
 import { Button } from '../../components/ui/Button'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { useInstall } from '../../lib/install'
+import { useAccount } from '../../state/accountSync'
+import { PseudonymForm } from '../ranking/PseudonymForm'
 import { stagger } from '../../lib/ui'
 import { InterestSettings } from './InterestSettings'
 import { NoticePreferences } from './NoticePreferences'
@@ -66,6 +68,9 @@ export default function SettingsPage() {
   const { t } = useTranslation()
   const [erased, setErased] = useState(false)
   const { method: installMethod } = useInstall()
+  const { status, me } = useAccount()
+  // The pseudonym is public, so adults with an account only (ADR 0033).
+  const ranked = status === 'signedIn' && me !== null && !me.minor
 
   return (
     <>
@@ -113,6 +118,13 @@ export default function SettingsPage() {
           <Group id="legal" icon="document" title={t('settings.legalTitle')} index={3}>
             <LegalLinks />
           </Group>
+          {ranked && (
+            <Group id="ranking" icon="star" title={t('ranking.title')} index={3}>
+              <div className="p-4">
+                <PseudonymForm />
+              </div>
+            </Group>
+          )}
           <Group id="notifications" icon="bell" title={t('profile.notificationsTitle')} index={4}>
             <NoticePreferences />
           </Group>

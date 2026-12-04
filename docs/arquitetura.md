@@ -571,11 +571,12 @@ Ficam no aparelho por agora e só passam a rotas quando forem precisas no servid
 
 | Grupo | Secção | Conteúdo | Telemóvel |
 |---|---|---|---|
-| Descobrir | Início | Quem tem perfil: o feed «Para ti» (sequência, desafio do dia, novidades da área, carreiras, quem contrata, onde estudar, prazos) e a jornada; sem perfil, a página de entrada ([design.md](design.md#home-para-ti-com-perfil)) | Barra de baixo |
+| Descobrir | Início | Quem tem perfil: o feed «Para ti» (sequência, desafio do dia — com conta, o da modalidade escolhida, corrigido no servidor e a contar para o ranking; sem conta, uma pergunta do catálogo —, novidades da área, carreiras, quem contrata, onde estudar, prazos) e a jornada; sem perfil, a página de entrada ([design.md](design.md#home-para-ti-com-perfil)) | Barra de baixo |
 | | Áreas (`/areas`, `/areas/:area`) | O catálogo por área do Mercado: as carreiras, os cursos, onde estudar, quem contrata, bolsas, estágios, prazos e as novidades da área | Menu |
 | | Pesquisa | Carreiras (também os ofícios), cursos, academias, bolsas, estágios, empresas, as pessoas das empresas (só nome e cargo) e as páginas da app ("plano", "exames de acesso"…) num só sítio | Barra de baixo |
 | | Carreiras | Todas as profissões e a página de cada uma (ver abaixo) | Barra de baixo |
 | | Testes (`/testes`) | Todos os testes num só sítio, com o estado de cada um: teste vocacional (`/teste`), psicotécnicos (`/treino`), simulação de entrevistas (`/entrevistas`), treino para os exames de acesso (`/exames-de-acesso`: disciplinas e datas do exame de cada curso, treino por disciplina e simulação com tempo) e exames dos Kursos. O item fica ativo também nessas páginas | Menu |
+| | Ranking (`/ranking`) | As ligas semanais de cada modalidade do desafio do dia (ADR 0033): a liga da pessoa com a sua linha marcada, quanto falta para subir e a contagem até segunda. Abaixo de 50 jogadores, "a comunidade está a nascer"; menores veem só o seu XP. O pseudónimo escolhe-se aqui ou nas Configurações (só maiores) | Menu |
 | | Cursos | O que estudar: cursos classificados por carreira, comparar, custos | Barra de baixo |
 | | Kursos (`/kursos`) | Cursos curtos grátis do Kayé, com lições, exame e certificado sem validade (ADR 0016) | Menu |
 | | Academias | Universidades e centros de formação profissional. Publicam no Kayé cursos novos e promoções | Menu |

@@ -22,6 +22,7 @@ import type {
   Subscriptions,
 } from '../data/types'
 import { NEWS_KINDS } from '../data/types'
+import { MODALITIES, type Modality } from '../data/ranking'
 import { newEntry, newId } from '../domain/cv'
 import { withCompletion, type TopicCompletion } from '../domain/dailyTopic'
 import { todayIso } from '../domain/scholarships'
@@ -174,6 +175,13 @@ export type UserData = {
   activity?: string[]
   /** The challenge of the day, by date: what was picked and whether it was right. At most MAX_DAYS days. */
   daily?: Record<string, DailyAnswer>
+  /** The modality of the daily challenge the person plays on the home (ADR 0033). */
+  challengeModality?: Modality
+  /**
+   * The points the server gave for each ranked daily challenge, by "day:modality" (the server's word,
+   * kept here so the XP adds them without asking). At most MAX_DAYS days of every modality.
+   */
+  ranked?: Record<string, number>
   /** The ids of the feed cards the person hid ("Não me interessa"), at most MAX_DISMISSED. */
   dismissed?: string[]
   /** When Novidades on the home were last seen (ISO), so the newest are marked "Novo". */
@@ -350,6 +358,7 @@ export function replaceUser(data: Partial<UserData>) {
       simulations: next.simulations.slice(0, MAX_SIMULATIONS),
       activity: capDays(next.activity),
       daily: capDaily(next.daily),
+      ranked: capRanked(next.ranked),
       dismissed: next.dismissed?.slice(-MAX_DISMISSED),
     }
   })
@@ -365,6 +374,14 @@ function capDaily(daily: Record<string, DailyAnswer> = {}): Record<string, Daily
     Object.entries(daily)
       .toSorted(([a], [b]) => a.localeCompare(b))
       .slice(-MAX_DAYS),
+  )
+}
+
+function capRanked(ranked: Record<string, number> = {}): Record<string, number> {
+  return Object.fromEntries(
+    Object.entries(ranked)
+      .toSorted(([a], [b]) => a.localeCompare(b))
+      .slice(-MAX_DAYS * MODALITIES.length),
   )
 }
 
@@ -740,6 +757,16 @@ export const userActions = {
       user.daily?.[date]
         ? user
         : withActivity({ ...user, daily: capDaily({ ...user.daily, [date]: { picked, correct } }) }),
+    ),
+
+  chooseModality: (modality: Modality) => update((user) => ({ ...user, challengeModality: modality })),
+
+  /** The points the server gave for a ranked challenge (or said it gave, on another device). */
+  recordRanked: (modality: Modality, day: string, points: number) =>
+    update((user) =>
+      user.ranked?.[`${day}:${modality}`] === points
+        ? user
+        : withActivity({ ...user, ranked: capRanked({ ...user.ranked, [`${day}:${modality}`]: points }) }),
     ),
 
   /** "Não me interessa": the card never comes back to the feed. */

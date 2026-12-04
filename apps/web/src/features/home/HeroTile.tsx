@@ -23,7 +23,7 @@ export function HeroTile() {
     careers?.find((career) => career.image)?.image
   const list = achievements(user)
   const earned = list.filter((achievement) => achievement.earned).length
-  const xp = t('home.heroXp', { xp: totalXp(list, user.daily), earned, total: list.length })
+  const xp = t('home.heroXp', { xp: totalXp(list, user.daily, user.ranked), earned, total: list.length })
 
   return (
     <section

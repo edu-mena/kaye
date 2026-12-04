@@ -64,6 +64,8 @@ describe('achievements', () => {
       'competencias',
     ])
     expect(totalXp(busy)).toBe(400)
+    // The server's points for the ranked challenges add to it (ADR 0033).
+    expect(totalXp(busy, {}, { '2026-12-04:math': 45, '2026-12-04:general': 20 })).toBe(465)
   })
 })
 

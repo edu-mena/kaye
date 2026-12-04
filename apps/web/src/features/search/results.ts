@@ -60,6 +60,7 @@ const PAGES = [
   { id: 'deadlines', to: '/prazos', icon: 'calendar' },
   { id: 'tests', to: '/testes', icon: 'target' },
   { id: 'psychotech', to: '/treino', icon: 'brain' },
+  { id: 'ranking', to: '/ranking', icon: 'star' },
   { id: 'interviews', to: '/entrevistas', icon: 'message' },
   { id: 'kursos', to: '/kursos', icon: 'book' },
   { id: 'market', to: '/mercado', icon: 'chart' },

@@ -11,6 +11,7 @@ import type { CourseTone } from '../../data/kursos/types'
 import { QUESTION_COUNT, READY_SUBJECTS } from '../../domain/accessExams'
 import { AREA_COUNT, GENERAL_COUNT, INTERVIEWS_PER_DAY } from '../../domain/interviews'
 import { EXAM_PASS, EXAM_SIZE } from '../../domain/kursos'
+import { MODALITIES } from '../../data/ranking'
 import { FULL_QUESTIONS, FULL_SECONDS, LEVELS, overall, SKILLS } from '../../domain/psychotech'
 import { useUser } from '../../state/userStore'
 import { useTestProgress } from '../../state/useTestProgress'
@@ -209,6 +210,18 @@ export default function TestsPage() {
         to: '/exames-de-acesso',
         label: accessExams.length === 0 ? t('tests.start') : t('tests.trainAgain'),
       },
+    },
+    {
+      icon: 'star',
+      tone: 'gold',
+      title: t('ranking.title'),
+      body: t('ranking.testsBody'),
+      facts: [
+        t('ranking.questionsPerDay', { count: 5 }),
+        t('ranking.modalityCount', { count: MODALITIES.length }),
+        t('ranking.weekly'),
+      ],
+      action: { to: '/ranking', label: t('ranking.seeRanking') },
     },
     {
       icon: 'message',

@@ -236,6 +236,11 @@ export async function eraseEverything() {
   userActions.eraseAll()
 }
 
+/** The server accepted a new pseudonym: the account shows it without asking who the person is again. */
+export function setMyPseudonym(pseudonym: string) {
+  if (account.me) setAccount({ ...account, me: { ...account.me, pseudonym } })
+}
+
 export function getAccount(): AccountState {
   return account
 }

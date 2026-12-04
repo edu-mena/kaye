@@ -40,7 +40,21 @@ export const DAILY_XP_CORRECT = 10
 const dailyXp = (daily: Record<string, { correct: boolean }> = {}): number =>
   Object.values(daily).reduce((sum, day) => sum + DAILY_XP + (day.correct ? DAILY_XP_CORRECT : 0), 0)
 
-/** The points of the achievements earned, plus those of the daily challenges answered (`daily`). */
-export function totalXp(list: Achievement[], daily?: Record<string, { correct: boolean }>): number {
-  return list.reduce((sum, achievement) => sum + (achievement.earned ? achievement.xp : 0), dailyXp(daily))
+/** The points the server gave for the ranked daily challenges (ADR 0033). */
+const rankedXp = (ranked: Record<string, number> = {}): number =>
+  Object.values(ranked).reduce((sum, points) => sum + points, 0)
+
+/**
+ * The points of the achievements earned, plus those of the daily challenges answered (`daily`) and the
+ * server's points for the ranked ones (`ranked`).
+ */
+export function totalXp(
+  list: Achievement[],
+  daily?: Record<string, { correct: boolean }>,
+  ranked?: Record<string, number>,
+): number {
+  return list.reduce(
+    (sum, achievement) => sum + (achievement.earned ? achievement.xp : 0),
+    dailyXp(daily) + rankedXp(ranked),
+  )
 }

@@ -5,10 +5,26 @@ const BASE_URL = import.meta.env.VITE_API_URL ?? '/api/v1'
 
 export class ApiError extends Error {
   readonly status: number
+  /** The `code` the API sends with a refusal (`already_attempted`, `taken`…), when there is one. */
+  readonly code: string | null
+  /** The rest of the refusal's body, for the details a screen shows (a date, a limit). */
+  readonly body: Record<string, unknown>
 
-  constructor(status: number, message: string) {
+  constructor(status: number, message: string, body: Record<string, unknown> = {}) {
     super(message)
     this.status = status
+    this.body = body
+    this.code = typeof body.code === 'string' ? body.code : null
+  }
+}
+
+/** The JSON body of a refused request, or nothing when it has none. */
+async function errorBody(response: Response): Promise<Record<string, unknown>> {
+  try {
+    const body: unknown = await response.json()
+    return typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {}
+  } catch {
+    return {}
   }
 }
 
@@ -38,7 +54,11 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`${BASE_URL}${path}`, { credentials: 'same-origin', ...init, headers })
 
   if (!response.ok) {
-    throw new ApiError(response.status, `${init.method ?? 'GET'} ${path} failed with ${response.status}`)
+    throw new ApiError(
+      response.status,
+      `${init.method ?? 'GET'} ${path} failed with ${response.status}`,
+      await errorBody(response),
+    )
   }
 
   if (response.status === 204) return undefined as T
