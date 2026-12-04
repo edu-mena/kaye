@@ -22,7 +22,7 @@ final class NewsFeed
     {
         $previous = libxml_use_internal_errors(true);
         try {
-            $document = simplexml_load_string($xml, SimpleXMLElement::class, LIBXML_NONET | LIBXML_NOCDATA);
+            $document = simplexml_load_string(self::numericEntities($xml), SimpleXMLElement::class, LIBXML_NONET | LIBXML_NOCDATA);
         } finally {
             libxml_clear_errors();
             libxml_use_internal_errors($previous);
@@ -34,6 +34,22 @@ final class NewsFeed
         $entries = $type === 'rss' ? self::rss($document) : self::sitemap($document);
 
         return array_slice($entries, 0, $limit);
+    }
+
+    /**
+     * Some feeds (Novo Jornal) put HTML entities such as `&ndash;` in their XML, which XML does not know: the whole
+     * feed would fail. Each becomes its numeric reference, which XML reads in any encoding.
+     */
+    public static function numericEntities(string $xml): string
+    {
+        return (string) preg_replace_callback('/&([a-zA-Z][a-zA-Z0-9]*);/', static function (array $match): string {
+            if (in_array($match[1], ['amp', 'lt', 'gt', 'quot', 'apos'], true)) {
+                return $match[0];
+            }
+            $character = html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+            return $character === $match[0] ? '' : '&#'.mb_ord($character, 'UTF-8').';';
+        }, $xml);
     }
 
     /**

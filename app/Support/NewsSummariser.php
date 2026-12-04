@@ -108,9 +108,12 @@ TXT;
         if ($paragraphs === []) {
             return null;
         }
-        $lead = self::sentences($paragraphs[0]);
-        $first = Str::limit($lead[0] ?? '', 200, '…', preserveWords: true);
-        $body = [Str::limit(implode(' ', array_slice($lead, 0, 3)), 350, '…', preserveWords: true)];
+        $lead = self::sentences(self::withoutDateline($paragraphs[0]));
+        $opening = $lead[0] ?? '';
+        $first = Str::limit($opening, 200, '…', preserveWords: true);
+        // The body goes on from the summary: it repeats the opening sentence only when the summary had to cut it.
+        $rest = array_slice($lead, $first === $opening ? 1 : 0, $first === $opening ? 2 : 3);
+        $body = $rest === [] ? [] : [Str::limit(implode(' ', $rest), 350, '…', preserveWords: true)];
 
         $facts = [];
         foreach (array_slice($paragraphs, 1) as $paragraph) {
@@ -122,7 +125,15 @@ TXT;
         }
         array_push($body, ...$facts);
 
-        return $first === '' ? null : ['summary' => $first, 'body' => $body];
+        return $first === '' ? null : ['summary' => $first, 'body' => $body === [] ? [$opening] : $body];
+    }
+
+    /**
+     * Without the agency line a piece may open with ("Luanda, 20 Nov (Lusa) – ", "Luanda – ").
+     */
+    private static function withoutDateline(string $paragraph): string
+    {
+        return (string) preg_replace('/^\p{Lu}\p{L}+(?:[ -]\p{Lu}\p{L}+){0,2}(,\s*\d{1,2}\s+\p{L}{3,9}\.?(\s+\d{4})?)?\s*(\([^)]{2,20}\))?\s*[–—-]\s+/u', '', $paragraph);
     }
 
     /**
