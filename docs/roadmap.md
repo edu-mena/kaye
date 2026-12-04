@@ -265,7 +265,8 @@ Perguntas de nicho por grupo de carreiras e por nível (Júnior, Pleno, Sénior)
 
 - [x] Mapa das 256 carreiras em 107 grupos, títulos por nível e roupa do entrevistador
 - [x] Perguntas da Tecnologia (TEC-01 a TEC-16, 560 perguntas)
-- [ ] Perguntas da Saúde, Gestão, Direito e Público, Ciências sociais e Humanidades, Comunicação e Artes, Ciências, Educação, Engenharia, Petróleo e Minas, Agro e Ambiente, Logística, Hotelaria
+- [x] Perguntas da Saúde (SAU-01 a SAU-17, 595 perguntas mais as de cada especialidade)
+- [ ] Perguntas da Gestão, Direito e Público, Ciências sociais e Humanidades, Comunicação e Artes, Ciências, Educação, Engenharia, Petróleo e Minas, Agro e Ambiente, Logística, Hotelaria
 - [ ] ADR e dados: banco por grupo e nível em `apps/web/src/data/demo/`, com testes (todas as carreiras têm grupo, pelo menos 15 perguntas por nível); as perguntas feitas por modelo ficam como plano B
 - [ ] Simulador: escolher o nível e juntar as perguntas gerais às do grupo
 - [ ] Entrevistador 2D em SVG (roupa por grupo, efeito de escrita com "mostrar tudo" e sem animação para quem a desliga) e apresentação do Kayé (empresa, setor, tipos de pergunta)

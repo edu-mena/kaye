@@ -61,23 +61,23 @@ As 256 carreiras do catálogo, em 107 grupos. A coluna "Estado" diz se as pergun
 | Tecnologia | TEC-14 Análise de Sistemas e Produto | analista-de-sistemas, product-manager | Analista de Negócio Júnior / Analista ou Product Manager / Product Manager Sénior | casual | Escrito |
 | Tecnologia | TEC-15 Projetos de TI e Agilidade | gestor-de-projetos-de-ti, scrum-master | Assistente de Projeto de TI / Gestor de Projeto ou Scrum Master / Gestor de Programa ou Agile Coach | casual | Escrito |
 | Tecnologia | TEC-16 Gestão de TI | gestor-de-ti | Coordenador de TI / Gestor de TI / Director de Sistemas de Informação | fato | Escrito |
-| Saúde | SAU-01 Medicina clínica | medico-clinica-geral, medico-internista, medico-cardiologista, medico-neurologista, medico-dermatologista, medico-psiquiatra | Médico interno / Médico especialista / Chefe de serviço | bata | Por escrever |
-| Saúde | SAU-02 Pediatria | medico-pediatra | Interno de Pediatria / Pediatra / Chefe de serviço de Pediatria | bata | Por escrever |
-| Saúde | SAU-03 Saúde materna | medico-ginecologista-obstetra, parteira | Parteira ou Interno de GO / Parteira ou Obstetra / Parteira-chefe ou Chefe de serviço | bata | Por escrever |
-| Saúde | SAU-04 Cirurgia | cirurgiao-geral, medico-ortopedista, medico-urologista, medico-otorrinolaringologista, medico-oftalmologista | Interno de especialidade cirúrgica / Cirurgião especialista / Chefe de serviço de Cirurgia | bata | Por escrever |
-| Saúde | SAU-05 Anestesia e Cuidados Intensivos | medico-anestesista, medico-intensivista | Interno / Anestesista ou Intensivista / Director de UCI ou Bloco | bata | Por escrever |
-| Saúde | SAU-06 Imagiologia | medico-radiologista, tecnico-radiologia | Técnico de Radiologia ou Interno / Técnico ou Radiologista / Coordenador de Imagiologia | bata | Por escrever |
-| Saúde | SAU-07 Saúde pública | medico-saude-publica, tecnico-saude-publica, tecnico-saude-ambiental | Técnico de Saúde Pública / Técnico ou Médico de Saúde Pública / Coordenador de Programa | farda-saude | Por escrever |
-| Saúde | SAU-08 Enfermagem | enfermeiro, tecnico-medio-enfermagem | Enfermeiro recém-formado / Enfermeiro / Enfermeiro-chefe | farda-saude | Por escrever |
-| Saúde | SAU-09 Enfermagem de cuidados críticos e bloco | enfermeiro-cuidados-intensivos, instrumentista-cirurgico | Enfermeiro de UCI ou Instrumentista júnior / Enfermeiro especializado / Enfermeiro-chefe de UCI ou Bloco | farda-saude | Por escrever |
-| Saúde | SAU-10 Laboratório clínico | tecnico-analises-clinicas, tecnico-anatomia-patologica | Técnico de Laboratório / Técnico Especialista / Responsável de Laboratório | bata | Por escrever |
-| Saúde | SAU-11 Cardiopneumologia | cardiopneumologista | Cardiopneumologista júnior / Cardiopneumologista / Coordenador de Exames | farda-saude | Por escrever |
-| Saúde | SAU-12 Electromedicina | tecnico-electromedicina | Técnico de Electromedicina / Técnico Especialista / Responsável de Equipamentos Médicos | casual | Por escrever |
-| Saúde | SAU-13 Farmácia | farmaceutico, tecnico-farmacia | Técnico de Farmácia ou Farmacêutico júnior / Farmacêutico / Director Técnico | bata | Por escrever |
-| Saúde | SAU-14 Informação médica | delegado-informacao-medica | Delegado de Informação Médica / Delegado Sénior / Gestor de Produto ou de Zona | fato | Por escrever |
-| Saúde | SAU-15 Reabilitação | fisioterapeuta, ortoprotesico, ortoptista | Terapeuta júnior / Terapeuta / Coordenador de Reabilitação | farda-saude | Por escrever |
-| Saúde | SAU-16 Nutrição | nutricionista | Nutricionista júnior / Nutricionista / Coordenador de Nutrição | bata | Por escrever |
-| Saúde | SAU-17 Saúde oral | medico-dentista, tecnico-estomatologia | Técnico ou Dentista júnior / Médico Dentista / Director Clínico | bata | Por escrever |
+| [Saúde](saude.md) | SAU-01 Medicina clínica | medico-clinica-geral, medico-internista, medico-cardiologista, medico-neurologista, medico-dermatologista, medico-psiquiatra | Médico interno / Médico especialista / Chefe de serviço | bata | Escrito |
+| Saúde | SAU-02 Pediatria | medico-pediatra | Interno de Pediatria / Pediatra / Chefe de serviço de Pediatria | bata | Escrito |
+| Saúde | SAU-03 Saúde materna | medico-ginecologista-obstetra, parteira | Parteira ou Interno de GO / Parteira ou Obstetra / Parteira-chefe ou Chefe de serviço | bata | Escrito |
+| Saúde | SAU-04 Cirurgia | cirurgiao-geral, medico-ortopedista, medico-urologista, medico-otorrinolaringologista, medico-oftalmologista | Interno de especialidade cirúrgica / Cirurgião especialista / Chefe de serviço de Cirurgia | bata | Escrito |
+| Saúde | SAU-05 Anestesia e Cuidados Intensivos | medico-anestesista, medico-intensivista | Interno / Anestesista ou Intensivista / Director de UCI ou Bloco | bata | Escrito |
+| Saúde | SAU-06 Imagiologia | medico-radiologista, tecnico-radiologia | Técnico de Radiologia ou Interno / Técnico ou Radiologista / Coordenador de Imagiologia | bata | Escrito |
+| Saúde | SAU-07 Saúde pública | medico-saude-publica, tecnico-saude-publica, tecnico-saude-ambiental | Técnico de Saúde Pública / Técnico ou Médico de Saúde Pública / Coordenador de Programa | farda-saude | Escrito |
+| Saúde | SAU-08 Enfermagem | enfermeiro, tecnico-medio-enfermagem | Enfermeiro recém-formado / Enfermeiro / Enfermeiro-chefe | farda-saude | Escrito |
+| Saúde | SAU-09 Enfermagem de cuidados críticos e bloco | enfermeiro-cuidados-intensivos, instrumentista-cirurgico | Enfermeiro de UCI ou Instrumentista júnior / Enfermeiro especializado / Enfermeiro-chefe de UCI ou Bloco | farda-saude | Escrito |
+| Saúde | SAU-10 Laboratório clínico | tecnico-analises-clinicas, tecnico-anatomia-patologica | Técnico de Laboratório / Técnico Especialista / Responsável de Laboratório | bata | Escrito |
+| Saúde | SAU-11 Cardiopneumologia | cardiopneumologista | Cardiopneumologista júnior / Cardiopneumologista / Coordenador de Exames | farda-saude | Escrito |
+| Saúde | SAU-12 Electromedicina | tecnico-electromedicina | Técnico de Electromedicina / Técnico Especialista / Responsável de Equipamentos Médicos | casual | Escrito |
+| Saúde | SAU-13 Farmácia | farmaceutico, tecnico-farmacia | Técnico de Farmácia ou Farmacêutico júnior / Farmacêutico / Director Técnico | bata | Escrito |
+| Saúde | SAU-14 Informação médica | delegado-informacao-medica | Delegado de Informação Médica / Delegado Sénior / Gestor de Produto ou de Zona | fato | Escrito |
+| Saúde | SAU-15 Reabilitação | fisioterapeuta, ortoprotesico, ortoptista | Terapeuta júnior / Terapeuta / Coordenador de Reabilitação | farda-saude | Escrito |
+| Saúde | SAU-16 Nutrição | nutricionista | Nutricionista júnior / Nutricionista / Coordenador de Nutrição | bata | Escrito |
+| Saúde | SAU-17 Saúde oral | medico-dentista, tecnico-estomatologia | Técnico ou Dentista júnior / Médico Dentista / Director Clínico | bata | Escrito |
 | Ciências sociais | SOC-01 Psicologia | psicologo-clinico, psicologo-escolar, psicologo-forense | Psicólogo júnior / Psicólogo / Psicólogo coordenador | casual | Por escrever |
 | Gestão | GES-01 Contabilidade e Fiscalidade | contabilista, tecnico-de-contabilidade, tecnico-de-impostos | Técnico de Contabilidade / Contabilista / Contabilista-chefe ou Director Fiscal | fato | Por escrever |
 | Gestão | GES-02 Auditoria e Compliance | auditor, auditor-interno, tecnico-de-compliance | Auditor Assistente / Auditor Sénior (na prática, Pleno) / Gerente de Auditoria ou Compliance Officer | fato | Por escrever |
