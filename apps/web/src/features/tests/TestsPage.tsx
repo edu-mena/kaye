@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon, type IconName } from '../../components/icons'
 import { PhotoImg } from '../../components/PhotoImg'
-import { FormulaScene, InterviewScene, PuzzleScene } from '../../components/StudyScenes'
+import { FormulaScene, InterviewScene, PuzzleScene, VocationalScene } from '../../components/StudyScenes'
 import { ButtonLink } from '../../components/ui/Button'
 import { Chip } from '../../components/ui/Chip'
 import { PageHeader } from '../../components/ui/PageHeader'
@@ -50,20 +50,19 @@ type TestCardProps = Visual & {
 const LAYOUT: Layout[] = ['hero', 'card', 'card', 'card', 'card', 'card', 'wide', 'banner']
 
 const ARTICLE: Record<Layout, string> = {
-  hero: 'min-h-[22rem] bg-coal text-white shadow-lift sm:col-span-2 sm:min-h-[24rem]',
+  hero: 'bg-coal text-white shadow-lift sm:col-span-2 sm:min-h-[24rem] sm:flex-row-reverse',
   card: 'border border-line bg-surface shadow-card',
   wide: 'border border-line bg-surface shadow-card lg:col-span-2 lg:flex-row',
   banner: 'border border-line bg-surface shadow-card sm:col-span-2 sm:flex-row lg:col-span-3',
 }
 
-const PHOTO_BOX: Record<Exclude<Layout, 'hero'>, string> = {
+/** The picture: on top on a phone; in the big card, beside the text from a tablet up. */
+const PHOTO_BOX: Record<Layout, string> = {
+  hero: 'aspect-video sm:aspect-auto sm:w-1/2',
   card: 'aspect-video',
   wide: 'aspect-video lg:aspect-auto lg:w-1/2',
   banner: 'aspect-video sm:aspect-auto sm:w-2/5',
 }
-
-/** A drawn picture in the big card: on top on a phone, beside the text from a tablet up. */
-const SIDE_BOX = 'aspect-video sm:aspect-auto sm:w-1/2'
 
 /** Below the photo, the icon sits on its edge; next to the photo (wide and band, on larger screens), above the title. */
 const BADGE: Record<Exclude<Layout, 'hero'>, string> = {
@@ -73,7 +72,7 @@ const BADGE: Record<Exclude<Layout, 'hero'>, string> = {
 }
 
 const CONTENT: Record<Layout, string> = {
-  hero: 'justify-end sm:max-w-md',
+  hero: 'justify-end',
   card: 'pt-9 sm:pt-9',
   wide: 'pt-9 sm:pt-9 lg:pt-6',
   banner: 'pt-9 sm:pt-6',
@@ -120,35 +119,19 @@ function TestCard({
     <PhotoImg
       photo={photo}
       sizes={SIZES[layout]}
-      priority={hero}
       className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
     />
   ) : (
     scene
   )
-  // The big card covers itself with a photo; a drawn picture sits beside the text instead.
-  const cover = hero && photo !== undefined
 
   return (
     <article
       data-tour={tour}
       data-layout={layout}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-card ${ARTICLE[layout]} ${
-        hero && !cover ? 'sm:flex-row-reverse' : ''
-      }`}
+      className={`group relative flex h-full flex-col overflow-hidden rounded-card ${ARTICLE[layout]}`}
     >
-      {cover ? (
-        <div className="absolute inset-0" aria-hidden="true">
-          {image}
-          <div className="absolute inset-0 bg-linear-to-t from-coal via-coal/75 to-coal/10 sm:bg-linear-to-r sm:from-coal/95 sm:via-coal/70 sm:to-coal/5" />
-        </div>
-      ) : (
-        <div
-          className={`relative shrink-0 overflow-hidden bg-ash-100 ${hero ? SIDE_BOX : PHOTO_BOX[layout]}`}
-        >
-          {image}
-        </div>
-      )}
+      <div className={`relative shrink-0 overflow-hidden bg-ash-100 ${PHOTO_BOX[layout]}`}>{image}</div>
       <div className={`relative flex flex-1 flex-col items-start p-5 sm:p-6 ${CONTENT[layout]}`}>
         {hero ? (
           <div className="flex items-end gap-4">
@@ -237,7 +220,7 @@ export default function TestsPage() {
   const vocational: TestCardProps = {
     icon: 'compass',
     tone: 'blue',
-    photo: TEST_PHOTOS.vocational,
+    scene: <VocationalScene />,
     title: t('tests.vocationalTitle'),
     body: t('tests.vocationalBody'),
     facts:

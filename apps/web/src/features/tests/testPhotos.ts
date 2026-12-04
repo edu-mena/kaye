@@ -7,7 +7,7 @@ import type { Photo } from '../../data/types'
 // From Wikimedia Commons under free licences, like the career photos (data/demo/images.ts): cropped to 16:10 and
 // saved at 400, 800 and 1600 px as assets/tests/<slug>-<width>.webp. Kept apart from images.ts so this page does
 // not load the whole catalogue of photos. Simulações reuses a career photo: it is a day in a profession.
-// Psicotécnicos, Preparação and Entrevistas show drawn pictures instead (components/StudyScenes.tsx).
+// The career test, Psicotécnicos, Preparação and Entrevistas show drawn pictures instead (components/StudyScenes.tsx).
 const FILES = import.meta.glob<string>('../../assets/tests/*.webp', { eager: true, import: 'default' })
 
 function photo(slug: string, alt: string, credit: Photo['credit']): Photo {
@@ -19,11 +19,6 @@ function photo(slug: string, alt: string, credit: Photo['credit']): Photo {
 }
 
 export const TEST_PHOTOS = {
-  vocational: photo('vocational', 'Estudantes a pensar, sentados à mesa da escola', {
-    author: 'Helen Amirian',
-    license: 'CC BY-SA 4.0',
-    url: 'https://commons.wikimedia.org/wiki/File:KTTC_Students.jpg',
-  }),
   accessExams: photo('access-exams', 'Estudantes a fazer um exame numa universidade de Lagos', {
     author: 'Addjimedu',
     license: 'CC0',

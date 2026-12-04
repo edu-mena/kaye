@@ -19,7 +19,7 @@ function title(card: HTMLElement) {
 describe('TestsPage', () => {
   afterEach(() => setDataSaver('off'))
 
-  it('lays the tests out as a bento grid, each card with its photo, the career test first', async () => {
+  it('lays the tests out as a bento grid, each card with its picture, the career test first', async () => {
     seedUser()
     renderWithApp(<TestsPage />)
 
@@ -33,7 +33,7 @@ describe('TestsPage', () => {
     // A photo, or a drawn picture where a photo would be vague.
     expect(
       cards().map((card) => card.querySelector('[data-scene]')?.getAttribute('data-scene') ?? 'photo'),
-    ).toEqual(['photo', 'puzzle', 'photo', 'formulas', 'photo', 'interview', 'photo', 'photo'])
+    ).toEqual(['vocational', 'puzzle', 'photo', 'formulas', 'photo', 'interview', 'photo', 'photo'])
     for (const card of cards().filter((each) => !each.querySelector('[data-scene]'))) {
       const photo = card.querySelector('img')
       // Decorative: the title next to it says what it is.
@@ -43,8 +43,7 @@ describe('TestsPage', () => {
     for (const scene of document.querySelectorAll('[data-scene]')) {
       expect(scene).toHaveAttribute('aria-hidden', 'true')
     }
-    // Only the big card's photo loads first; the others wait until they are near the screen.
-    expect(hero?.querySelector('img')).toHaveAttribute('loading', 'eager')
+    // The photos wait until they are near the screen.
     expect(cards()[2]?.querySelector('img')).toHaveAttribute('loading', 'lazy')
   })
 
@@ -64,16 +63,15 @@ describe('TestsPage', () => {
     expect(first?.querySelector('img')).toBeNull()
   })
 
-  it('in data saver mode, keeps the big photo and the drawings, and lets the other photos load on a tap', async () => {
+  it('in data saver mode, keeps the drawings and lets the photos load on a tap', async () => {
     setDataSaver('on')
     seedUser()
     renderWithApp(<TestsPage />)
 
     await screen.findByText('Começa por aqui')
-    expect(cards()[0]?.querySelector('img')).toBeInTheDocument()
     // Four photos wait (the drawn pictures cost no data and stay).
     expect(screen.getAllByRole('button', { name: /foto/i })).toHaveLength(4)
-    expect(document.querySelectorAll('[data-scene]')).toHaveLength(3)
+    expect(document.querySelectorAll('[data-scene]')).toHaveLength(4)
   })
 })
 
