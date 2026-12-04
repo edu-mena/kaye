@@ -3186,6 +3186,12 @@ export const fr: Messages = {
     topic_gramatica: 'Grammaire',
     topic_ortografia: 'Orthographe',
     topic_vocabulario: 'Vocabulaire',
+    topic_cinematica: 'Cinématique',
+    topic_dinamica: 'Dynamique',
+    topic_energia: 'Travail et énergie',
+    topic_termodinamica: 'Chaleur et thermodynamique',
+    topic_eletricidade: 'Électricité et magnétisme',
+    topic_ondas: 'Ondes et optique',
   },
   tests: {
     accessTitle: 'Examens d’accès',

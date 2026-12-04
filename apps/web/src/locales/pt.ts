@@ -3129,6 +3129,12 @@ export const pt = {
     topic_gramatica: 'Gramática',
     topic_ortografia: 'Ortografia',
     topic_vocabulario: 'Vocabulário',
+    topic_cinematica: 'Cinemática',
+    topic_dinamica: 'Dinâmica',
+    topic_energia: 'Trabalho e energia',
+    topic_termodinamica: 'Calor e termodinâmica',
+    topic_eletricidade: 'Eletricidade e magnetismo',
+    topic_ondas: 'Ondas e ótica',
   },
   tests: {
     accessTitle: 'Exames de acesso',
