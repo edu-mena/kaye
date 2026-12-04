@@ -19,31 +19,6 @@ export type ExerciseBlock = { type: 'exercise'; id: string; instruction: string 
   | { kind: 'order'; items: OrderItem[] }
 )
 
-/** A point of a diagram, in its own units: x to the right, y down (as in SVG). */
-type Point = [x: number, y: number]
-
-/** `accent` marks what the figure is about (a force, a velocity); `faint` the help lines. */
-export type ShapeTone = 'ink' | 'accent' | 'alt' | 'faint'
-
-/** One piece of a diagram. Drawn from data, so no markup in the content ever reaches the page. */
-export type Shape = { tone?: ShapeTone } & (
-  | { kind: 'line'; from: Point; to: Point; dashed?: boolean; /** A head at `to`. */ arrow?: boolean }
-  | { kind: 'path'; points: Point[]; closed?: boolean; dashed?: boolean }
-  | { kind: 'rect'; at: Point; size: [width: number, height: number]; filled?: boolean }
-  | { kind: 'circle'; at: Point; r: number; filled?: boolean }
-  | { kind: 'text'; at: Point; text: string; anchor?: 'start' | 'middle' | 'end' }
-)
-
-/** A figure (a physics diagram): `alt` says in words what it shows, for whoever cannot see it. */
-export type DiagramBlock = {
-  type: 'diagram'
-  caption: string
-  alt: string
-  width: number
-  height: number
-  shapes: Shape[]
-}
-
 export type Block =
   | { type: 'text'; title?: string; body: string[] }
   | { type: 'rule'; title: string; body: string }
@@ -54,7 +29,6 @@ export type Block =
   | { type: 'case'; title: string; body: string[] }
   /** A code listing, shown as written (no colours, never run in the browser). */
   | { type: 'code'; caption?: string; language: string; code: string }
-  | DiagramBlock
   | ExerciseBlock
   /** An exercise from the engine: make gets the day's seed (domain/exercises), so the numbers change. */
   | { type: 'practice'; id: string; make: (seed: string) => Exercise }
