@@ -31,29 +31,33 @@ describe('AccessExamsPage', () => {
     expect(screen.getByText(/Escolhe um curso e uma instituição/)).toBeInTheDocument()
   })
 
-  it('trains a subject with a correction at each answer, then shows and keeps the result', SLOW, async () => {
-    renderWithApp(<AccessExamsPage />, { route: '/exames-de-acesso' })
-    const maths = await screen.findByRole('article', { name: 'Matemática' })
-    await userEvent.click(within(maths).getByRole('button', { name: 'Treino' }))
+  it(
+    'plays a round of a subject with a correction at each answer, then shows and keeps the result',
+    SLOW,
+    async () => {
+      renderWithApp(<AccessExamsPage />, { route: '/exames-de-acesso' })
+      const maths = await screen.findByRole('article', { name: 'Matemática' })
+      await userEvent.click(within(maths).getByRole('button', { name: 'Ronda' }))
 
-    for (let question = 1; question <= 10; question++) {
-      expect(screen.getAllByText(`Pergunta ${question} de 10`).length).toBeGreaterThan(0)
-      await answerFirst()
-      expect(screen.getByText(/^(Certo!|Errado\. A certa é: )/)).toBeInTheDocument()
-      await userEvent.click(
-        screen.getByRole('button', { name: question === 10 ? /Ver o resultado/ : /Seguinte/ }),
-      )
-    }
+      for (let question = 1; question <= 8; question++) {
+        expect(screen.getAllByText(`Pergunta ${question} de 8`).length).toBeGreaterThan(0)
+        await answerFirst()
+        expect(screen.getByText(/^(Certo!|Errado\. A certa é: )/)).toBeInTheDocument()
+        await userEvent.click(
+          screen.getByRole('button', { name: question === 8 ? /Ver o resultado/ : /Seguinte/ }),
+        )
+      }
 
-    expect(await screen.findByText(/de 10 certas/)).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Temas a rever' })).toBeInTheDocument()
-    expect(getUser().accessExams).toHaveLength(1)
-    expect(getUser().accessExams[0]).toMatchObject({ subject: 'matematica', mode: 'practice' })
+      expect(await screen.findByText(/de 8 certas/)).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Temas a rever' })).toBeInTheDocument()
+      expect(getUser().accessExams).toHaveLength(1)
+      expect(getUser().accessExams[0]).toMatchObject({ subject: 'matematica', mode: 'practice' })
 
-    await userEvent.click(screen.getByRole('button', { name: 'Outras disciplinas' }))
-    const again = await screen.findByRole('article', { name: 'Matemática' })
-    expect(within(again).getByText(/sessões/)).toBeInTheDocument()
-  })
+      await userEvent.click(screen.getByRole('button', { name: 'Outras disciplinas' }))
+      const again = await screen.findByRole('article', { name: 'Matemática' })
+      expect(within(again).getByText(/sessões/)).toBeInTheDocument()
+    },
+  )
 
   it('times the simulation, corrects at the end and can be left', SLOW, async () => {
     renderWithApp(<AccessExamsPage />, { route: '/exames-de-acesso' })

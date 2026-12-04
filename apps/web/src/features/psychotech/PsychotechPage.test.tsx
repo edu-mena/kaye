@@ -54,7 +54,8 @@ beforeEach(() => {
 describe('PsychotechPage', () => {
   it('runs the full simulation against the clock and keeps only the scores', SLOW, async () => {
     renderWithApp(<PsychotechPage />, { route: '/treino' })
-    expect(await screen.findByText(/24 perguntas de todas as competências, 18 minutos/)).toBeInTheDocument()
+    await userEvent.click(await screen.findByRole('button', { name: 'Simulação completa' }))
+    expect(screen.getByText(/24 perguntas de todas as competências, 18 minutos/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Começar' }))
 
     expect(within(panel()).getAllByRole('timer')[0]).toBeInTheDocument()
@@ -98,7 +99,8 @@ describe('PsychotechPage', () => {
 
   it('trains the weakest skill again from the result, and shows the history', SLOW, async () => {
     renderWithApp(<PsychotechPage />, { route: '/treino' })
-    await userEvent.click(await screen.findByRole('button', { name: 'Fácil' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Simulação completa' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Fácil' }))
     await userEvent.click(screen.getByRole('button', { name: 'Começar' }))
     await answerAll(24)
     await screen.findByRole('heading', { name: /resultado/i })

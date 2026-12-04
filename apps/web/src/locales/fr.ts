@@ -2764,6 +2764,7 @@ export const fr: Messages = {
     modeLabel: 'Quoi entraîner',
     levelLabel: 'Niveau',
     mode_full: 'Simulation complète',
+    mode_round: 'Manche',
     skill_numerical: 'Numérique',
     skill_logical: 'Logique',
     skill_abstract: 'Abstrait',
@@ -2779,6 +2780,8 @@ export const fr: Messages = {
     level_hard: 'Difficile',
     fullInfo: '{{count}} questions de toutes les compétences, {{minutes}} minutes au total.',
     practiceInfo: '{{count}} questions, sans limite de temps globale.',
+    roundInfo:
+      '{{count}} questions de plusieurs compétences, 5 à 7 minutes, corrigées à chaque réponse. Les erreurs à revoir passent en premier.',
     attentionInfo: 'Chaque question d’attention dispose de {{seconds}} secondes.',
     start: 'Commencer',
     note: 'C’est un entraînement, pas un test de QI ni un diagnostic : le résultat montre seulement quoi pratiquer. Nous gardons seulement les scores, sur cet appareil.',
@@ -2818,6 +2821,7 @@ export const fr: Messages = {
     noTips: 'Tu as au moins 60 % dans toutes les compétences. Essaie le niveau suivant.',
     again: 'S’entraîner à nouveau',
     trainSkill: 'S’entraîner : {{skill}}',
+    moreRound: 'Encore une manche ?',
     hint: 'Beaucoup de concours et de bourses ont des épreuves psychotechniques : entraîne-toi ici.',
     tip_numerical_1:
       'Cherche la différence entre termes consécutifs ; si elle n’est pas constante, regarde la différence des différences.',
@@ -3007,6 +3011,7 @@ export const fr: Messages = {
     wrong: 'Pas cette fois. Lis la résolution au calme : la suivante compte.',
     earned_one: 'Tu as gagné {{count}} point dans cet entraînement.',
     earned_other: 'Tu as gagné {{count}} points dans cet entraînement.',
+    reviewBadge: 'Erreur à revoir : la réussir maintenant donne un bonus',
   },
   interviews: {
     briefTitle: 'Avant de commencer',
@@ -3133,9 +3138,10 @@ export const fr: Messages = {
     notYet: 'Tu ne t’es pas encore entraîné dans cette matière.',
     progress: '{{value}} % de bonnes réponses · {{count}} séances',
     weakest: 'À revoir : {{topic}}',
-    practice: 'Entraînement',
+    practice: 'Manche',
     simulation: 'Examen blanc',
-    practiceInfo: '{{count}} questions, sans chrono, corrigées à chaque réponse.',
+    practiceInfo:
+      '{{count}} questions, 5 à 7 minutes, corrigées à chaque réponse. Les erreurs à revoir passent en premier.',
     simulationInfo:
       '{{count}} questions en {{minutes}} minutes, comme à l’examen. La correction vient à la fin.',
     note: 'Questions originales de Kayé, au niveau des programmes officiels du secondaire (INIDE/MED). Ce ne sont pas des questions d’examens passés. Les questions sont en portugais, la langue de l’examen.',
@@ -3160,6 +3166,7 @@ export const fr: Messages = {
     noAnswer: 'Sans réponse',
     rightAnswer: 'Bonne réponse : {{answer}}',
     again: 'Recommencer',
+    moreRound: 'Encore une manche ?',
     back: 'Autres matières',
     prepare: 'Prépare-toi pour l’examen',
     subject_matematica: 'Mathématiques',
