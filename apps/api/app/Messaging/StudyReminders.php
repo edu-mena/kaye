@@ -45,8 +45,7 @@ final class StudyReminders
         }
         $today = $now->toDateString();
 
-        $chosen = array_values(User::query()->where('study_hour', $now->hour)->orderBy('id')->pluck('id')
-            ->map(fn (mixed $id): int => (int) $id)->all());
+        $chosen = self::ids(User::query()->where('study_hour', $now->hour)->orderBy('id')->pluck('id')->all());
         $users = ReminderMessage::receiving(array_values(array_diff($chosen, $this->studied($chosen, $today))));
         if ($users === []) {
             return 0;
@@ -84,7 +83,18 @@ final class StudyReminders
             }
         }
 
-        return array_values(array_unique(array_map(fn (mixed $id): int => (int) $id, $studied)));
+        return array_values(array_unique(self::ids($studied)));
+    }
+
+    /**
+     * The ids the database gave, as integers.
+     *
+     * @param  array<mixed>  $values
+     * @return list<int>
+     */
+    private static function ids(array $values): array
+    {
+        return array_values(array_map(intval(...), array_filter($values, is_numeric(...))));
     }
 
     /**

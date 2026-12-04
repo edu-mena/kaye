@@ -70,7 +70,9 @@ class StudyRemindersTest extends TestCase
         $challenge = $this->studying(8);
         PointEvent::factory()->for($challenge)->create();
         $prep = $this->studying(8);
-        PrepCompletion::factory()->for($prep)->create(['completed_on' => self::TODAY]);
+        PrepCompletion::query()->create([
+            'user_id' => $prep->id, 'subject' => 'matematica-engenharia', 'topic' => 't01', 'completed_on' => self::TODAY, 'score' => 0.8,
+        ]);
         $waiting = $this->studying(8);
         $this->active($waiting, ['2026-12-06']);
         $this->studying(9);
