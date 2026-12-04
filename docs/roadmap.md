@@ -259,6 +259,17 @@ Sem commit até ao fim: tudo na branch `feat/web-home-for-you`, num só PR depoi
 - [ ] Fluxo com o encarregado de educação para menores usarem o Plus (hoje ficam fora, com tudo aberto)
 - [ ] Rever os Termos e a política de privacidade, e a landing (`home.freeBadge`: passa a dizer que *explorar* é grátis), antes de ligar `VITE_PLUS_ENABLED`
 
+## Entrevistas por carreira e nível (4 de dezembro de 2026)
+
+Perguntas de nicho por grupo de carreiras e por nível (Júnior, Pleno, Sénior), com um entrevistador 2D e a apresentação do Kayé antes de começar. O banco escreve-se primeiro em [entrevistas/](entrevistas/README.md), uma área por sessão.
+
+- [x] Mapa das 256 carreiras em 107 grupos, títulos por nível e roupa do entrevistador
+- [x] Perguntas da Tecnologia (TEC-01 a TEC-16, 560 perguntas)
+- [ ] Perguntas da Saúde, Gestão, Direito e Público, Ciências sociais e Humanidades, Comunicação e Artes, Ciências, Educação, Engenharia, Petróleo e Minas, Agro e Ambiente, Logística, Hotelaria
+- [ ] ADR e dados: banco por grupo e nível em `apps/web/src/data/demo/`, com testes (todas as carreiras têm grupo, pelo menos 15 perguntas por nível); as perguntas feitas por modelo ficam como plano B
+- [ ] Simulador: escolher o nível e juntar as perguntas gerais às do grupo
+- [ ] Entrevistador 2D em SVG (roupa por grupo, efeito de escrita com "mostrar tudo" e sem animação para quem a desliga) e apresentação do Kayé (empresa, setor, tipos de pergunta)
+
 ## Fase 3 — Monetização
 
 O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md): Kayé Plus a 1.999 Kz/mês, atrás de uma flag, ainda sem cobrar.
