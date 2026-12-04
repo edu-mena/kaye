@@ -72,7 +72,32 @@ export const MODULES: PrepModule[] = [
       { prompt: 'Quanto é (x − 3)²?', options: ['x² − 9', 'x² − 6x + 9', 'x² + 9'], answer: 1 },
     ],
   },
-  { id: 'm03', title: 'Funções', topics: [] },
+  {
+    id: 'm03',
+    title: 'Funções',
+    topics: [
+      { id: 't17', title: 'O que é uma função', summary: 'Domínio, imagem e o valor de f(x).' },
+      { id: 't18', title: 'Domínio de uma função', summary: 'Onde a função existe: denominadores e raízes.' },
+      { id: 't19', title: 'Função afim', summary: 'Declive, ordenada na origem e zero.' },
+      {
+        id: 't20',
+        title: 'A reta por dois pontos',
+        summary: 'Declive, equação da reta, paralelas e perpendiculares.',
+      },
+      { id: 't21', title: 'Transformações de gráficos', summary: 'Deslocar, refletir e esticar um gráfico.' },
+      { id: 't22', title: 'Composição de funções', summary: 'f(g(x)): uma função dentro de outra.' },
+      { id: 't23', title: 'Função inversa', summary: 'Desfazer o que a função faz.' },
+      {
+        id: 't24',
+        title: 'Zeros, sinal e monotonia',
+        summary: 'Onde a função se anula, é positiva e cresce.',
+      },
+    ],
+    diagnostic: [
+      { prompt: 'Se f(x) = 3x − 2, quanto é f(4)?', options: ['10', '14', '12'], answer: 0 },
+      { prompt: 'Qual é o domínio de f(x) = √(x − 1)?', options: [']1, +∞[', '[1, +∞[', 'ℝ'], answer: 1 },
+    ],
+  },
   { id: 'm04', title: 'Funções quadráticas e polinomiais', topics: [] },
   { id: 'm05', title: 'Exponenciais e logaritmos', topics: [] },
   { id: 'm06', title: 'Trigonometria', topics: [] },
