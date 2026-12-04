@@ -35,5 +35,12 @@ export const MATH_ENGINEERING: Subject = {
       url: 'https://openstax.org/details/books/algebra-and-trigonometry-2e',
       use: 'Ordem dos temas de trigonometria; explicações e exercícios escritos de raiz.',
     },
+    {
+      title: 'Precalculus 2e',
+      author: 'OpenStax (Abramson)',
+      license: 'CC BY 4.0',
+      url: 'https://openstax.org/details/books/precalculus-2e',
+      use: 'Ordem dos temas de limites e continuidade; explicações e exercícios escritos de raiz.',
+    },
   ],
 }

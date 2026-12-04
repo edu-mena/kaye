@@ -143,6 +143,12 @@ export function radians(degrees: number): string {
 export const point = (x: number, y: number) =>
   Number.isInteger(x) && Number.isInteger(y) ? `(${dec(x)}, ${dec(y)})` : `(${dec(x)}; ${dec(y)})`
 
+/** A limit written in one line: lim("2⁺", "f(x)") → "lim (x → 2⁺) f(x)". */
+export const lim = (to: string, expr: string) => `lim (x → ${to}) ${expr}`
+
+/** A factor in a product: "(−3)" when negative, "3" otherwise. */
+export const factor = (value: number) => (value < 0 ? `(${dec(value)})` : dec(value))
+
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
 /** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
