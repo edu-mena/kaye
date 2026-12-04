@@ -270,7 +270,8 @@ Perguntas de nicho por grupo de carreiras e por nível (Júnior, Pleno, Sénior)
 - [x] Perguntas do Direito e Público (DIR-01 a DIR-05 e PUB-01 a PUB-03, 280 perguntas)
 - [x] Perguntas das Ciências sociais e Humanidades (SOC-01 a SOC-03 e HUM-01, 140 perguntas)
 - [x] Perguntas da Comunicação e Artes (COM-01 a COM-04 e ART-01 a ART-03, 245 perguntas)
-- [ ] Perguntas de Ciências, Educação, Engenharia, Petróleo e Minas, Agro e Ambiente, Logística, Hotelaria
+- [x] Perguntas das Ciências (CIE-01 a CIE-05, 175 perguntas)
+- [ ] Perguntas de Educação, Engenharia, Petróleo e Minas, Agro e Ambiente, Logística, Hotelaria
 - [ ] ADR e dados: banco por grupo e nível em `apps/web/src/data/demo/`, com testes (todas as carreiras têm grupo, pelo menos 15 perguntas por nível); as perguntas feitas por modelo ficam como plano B
 - [ ] Simulador: escolher o nível e juntar as perguntas gerais às do grupo
 - [ ] Entrevistador 2D em SVG (roupa por grupo, efeito de escrita com "mostrar tudo" e sem animação para quem a desliga) e apresentação do Kayé (empresa, setor, tipos de pergunta)
