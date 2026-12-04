@@ -3192,6 +3192,12 @@ export const fr: Messages = {
     topic_termodinamica: 'Chaleur et thermodynamique',
     topic_eletricidade: 'Électricité et magnétisme',
     topic_ondas: 'Ondes et optique',
+    topic_estrutura: 'Structure atomique et tableau périodique',
+    topic_ligacoes: 'Liaisons chimiques',
+    topic_estequiometria: 'Mole et stœchiométrie',
+    topic_solucoes: 'Solutions',
+    topic_reacoes: 'Réactions chimiques',
+    topic_organica: 'Chimie organique',
   },
   tests: {
     accessTitle: 'Examens d’accès',

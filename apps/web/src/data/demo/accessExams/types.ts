@@ -17,7 +17,7 @@ export const EXAM_TOPICS = {
   matematica: ['algebra', 'funcoes', 'equacoes', 'geometria', 'trigonometria', 'estatistica'],
   portugues: ['interpretacao', 'gramatica', 'ortografia', 'vocabulario'],
   fisica: ['cinematica', 'dinamica', 'energia', 'termodinamica', 'eletricidade', 'ondas'],
-  quimica: [],
+  quimica: ['estrutura', 'ligacoes', 'estequiometria', 'solucoes', 'reacoes', 'organica'],
   biologia: [],
   historia: [],
   geografia: [],

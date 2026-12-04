@@ -427,18 +427,18 @@
   "access-exam-questions": {
     "pt": {
       "file": "access-exam-questions.pt.json",
-      "records": 580,
-      "sha256": "f07416b3b228edeb32fcf230743b80e8df0970e3ba7a9445caec854bf09149df"
+      "records": 700,
+      "sha256": "19bae949b61b38a867abf2104be9f678fbc7680ba6a8934126aa54a59d706652"
     },
     "en": {
       "file": "access-exam-questions.en.json",
-      "records": 580,
-      "sha256": "f07416b3b228edeb32fcf230743b80e8df0970e3ba7a9445caec854bf09149df"
+      "records": 700,
+      "sha256": "19bae949b61b38a867abf2104be9f678fbc7680ba6a8934126aa54a59d706652"
     },
     "fr": {
       "file": "access-exam-questions.fr.json",
-      "records": 580,
-      "sha256": "f07416b3b228edeb32fcf230743b80e8df0970e3ba7a9445caec854bf09149df"
+      "records": 700,
+      "sha256": "19bae949b61b38a867abf2104be9f678fbc7680ba6a8934126aa54a59d706652"
     }
   },
   "interview-questions": {

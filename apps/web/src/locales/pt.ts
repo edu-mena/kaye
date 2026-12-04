@@ -3135,6 +3135,12 @@ export const pt = {
     topic_termodinamica: 'Calor e termodinâmica',
     topic_eletricidade: 'Eletricidade e magnetismo',
     topic_ondas: 'Ondas e ótica',
+    topic_estrutura: 'Estrutura atómica e tabela periódica',
+    topic_ligacoes: 'Ligações químicas',
+    topic_estequiometria: 'Mole e estequiometria',
+    topic_solucoes: 'Soluções',
+    topic_reacoes: 'Reações químicas',
+    topic_organica: 'Química orgânica',
   },
   tests: {
     accessTitle: 'Exames de acesso',
