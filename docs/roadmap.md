@@ -276,10 +276,10 @@ Perguntas de nicho por grupo de carreiras e por nível (Júnior, Pleno, Sénior)
 - [x] Perguntas do Petróleo e Minas (OIL-01 a OIL-05, 175 perguntas)
 - [x] Perguntas do Agro e Ambiente (AGR-01 a AGR-04, 140 perguntas)
 - [x] Perguntas da Logística (LOG-01 a LOG-05, 175 perguntas)
-- [x] Perguntas da Hotelaria (HOT-01 a HOT-04, 140 perguntas). Banco completo a 4/12/2026: 107 grupos, 3745 perguntas, mais 38 por especialidade e disciplina
-- [ ] ADR e dados: banco por grupo e nível em `apps/web/src/data/demo/`, com testes (todas as carreiras têm grupo, pelo menos 15 perguntas por nível); as perguntas feitas por modelo ficam como plano B
-- [ ] Simulador: escolher o nível e juntar as perguntas gerais às do grupo
-- [ ] Entrevistador 2D em SVG (roupa por grupo, efeito de escrita com "mostrar tudo" e sem animação para quem a desliga) e apresentação do Kayé (empresa, setor, tipos de pergunta)
+- [x] Perguntas da Hotelaria (HOT-01 a HOT-04, 140 perguntas). Banco completo a 4/12/2026: 107 grupos, 3854 perguntas (109 acrescentadas para cada carreira ter 15 por nível), mais 38 por especialidade e disciplina
+- [x] Dados: o banco passa dos docs para `apps/web/src/data/interviews` com `npm run interviews:build`, com testes (todas as carreiras têm grupo, pelo menos 15 perguntas por nível em cada carreira); sem ADR, por decisão do Eduardo (4/12/2026). As perguntas feitas a partir da página da profissão ficam como plano B
+- [x] Simulador: a apresentação do Kayé, a escolha do nível e da empresa, 7 perguntas (2 gerais, 2 do grupo, 3 do nível); botão "Treinar uma entrevista para esta empresa" na página da empresa (4/12/2026)
+- [x] Entrevistador 2D em SVG com 11 roupas e boca a mexer, pergunta escrita letra a letra com "Mostrar tudo" e sem animação para quem a desliga (4/12/2026)
 
 ## Fase 3 — Monetização
 

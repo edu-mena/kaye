@@ -2,7 +2,15 @@
 
 Banco de perguntas do simulador de entrevistas, por **grupo de carreiras** e por **nível**. É a fonte de que sai o código (`apps/web/src/data/demo/interviews*`); primeiro escreve-se e revê-se aqui, depois passa-se para os dados.
 
-**Estado (4/12/2026):** completo. 107 grupos, 3745 perguntas (15 por nível em cada grupo), mais 38 perguntas por especialidade (Medicina clínica, Cirurgia) e por disciplina (Ensino secundário). Ficheiros por área: [Tecnologia](tecnologia.md), [Saúde](saude.md), [Gestão](gestao.md), [Direito e Público](direito-e-publico.md), [Ciências sociais e Humanidades](ciencias-sociais-e-humanidades.md), [Comunicação e Artes](comunicacao-e-artes.md), [Ciências](ciencias.md), [Educação](educacao.md), [Engenharia](engenharia.md), [Petróleo e Minas](petroleo-e-minas.md), [Agro e Ambiente](agro-e-ambiente.md), [Logística](logistica.md), [Hotelaria](hotelaria.md).
+**Estado (4/12/2026):** completo. 107 grupos, 3854 perguntas (pelo menos 15 por nível em cada carreira), mais 38 perguntas por especialidade (Medicina clínica, Cirurgia) e por disciplina (Ensino secundário). Ficheiros por área: [Tecnologia](tecnologia.md), [Saúde](saude.md), [Gestão](gestao.md), [Direito e Público](direito-e-publico.md), [Ciências sociais e Humanidades](ciencias-sociais-e-humanidades.md), [Comunicação e Artes](comunicacao-e-artes.md), [Ciências](ciencias.md), [Educação](educacao.md), [Engenharia](engenharia.md), [Petróleo e Minas](petroleo-e-minas.md), [Agro e Ambiente](agro-e-ambiente.md), [Logística](logistica.md), [Hotelaria](hotelaria.md).
+
+## Na app
+
+O simulador (`/entrevistas`) lê este banco. Depois de editar estes ficheiros, corre `npm run interviews:build` em `apps/web`: gera `src/data/interviews` (o índice e um JSON por área). O teste `src/data/interviews/bank.test.ts` falha enquanto o JSON e o Markdown forem diferentes, e também se alguma carreira do catálogo não tiver grupo ou tiver menos de 15 perguntas num nível.
+
+Ao escolher uma profissão, o Kayé apresenta a entrevista (a profissão, a empresa se a pessoa veio de uma, a frase "Apresentação do Kayé" do grupo e dicas) e a pessoa escolhe o nível. A entrevista tem 7 perguntas: 2 gerais, 2 das comuns do grupo (com as de especialidade ou disciplina da carreira) e 3 do nível. O entrevistador veste a roupa do grupo e escreve a pergunta letra a letra ("Mostrar tudo" salta; quem pede menos movimento ao sistema vê tudo de uma vez).
+
+Uma pergunta com etiqueta, como "(Cardiologia)" ou "(Mobile)", só sai às carreiras cujo nome a diz; as que nenhum nome diz ("UCI", "Bloco", "Porto", "Comandante", "Pastelaria", "Línguas estrangeiras") têm a lista em `src/domain/interviewBank.ts`.
 
 ## Regras
 

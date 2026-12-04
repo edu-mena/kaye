@@ -218,6 +218,9 @@ Nas entrevistas destas áreas pesam: casos práticos ("o que farias neste caso?"
 15. **Como orientas magistrados mais novos?**
     *Avalia:* formação.
     *Boa resposta:* Disponibilidade, discussão de casos sem interferir na independência, partilha de modelos.
+16. **Como geres a tua agenda de diligências e audiências?**
+    *Avalia:* gestão processual.
+    *Boa resposta:* Prioridades legais (presos, menores), marcações realistas, evitar adiamentos, preparação antecipada.
 
 ### Sénior
 
@@ -929,6 +932,9 @@ Nas entrevistas destas áreas pesam: casos práticos ("o que farias neste caso?"
 15. **Porque queres esta carreira?**
     *Avalia:* motivação.
     *Boa resposta:* Servir e proteger, sentido de justiça, consciência do risco, da disciplina e dos horários.
+16. **Como redigis um auto de ocorrência?**
+    *Avalia:* escrita policial.
+    *Boa resposta:* Factos objectivos, data, hora, local, intervenientes, testemunhas, o que foi feito, assinatura; sem opiniões.
 
 ### Pleno
 
@@ -962,6 +968,9 @@ Nas entrevistas destas áreas pesam: casos práticos ("o que farias neste caso?"
 15. **Como orientas agentes novos?**
     *Avalia:* liderança.
     *Boa resposta:* Exemplo, acompanhamento no terreno, correcção imediata de condutas.
+16. **Como trabalhas com o Ministério Público num processo?**
+    *Avalia:* articulação.
+    *Boa resposta:* Cumprir as diligências delegadas, informar com rigor, respeitar prazos, legalidade em cada acto.
 
 ### Sénior
 

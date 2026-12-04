@@ -309,6 +309,9 @@ O sector é dos mais exigentes em **segurança** e as entrevistas mostram isso: 
 15. **Porque escolheste as geociências ou minas?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto pela Terra e pelo campo, potencial mineiro de Angola, experiência concreta.
+16. **Como registas e guardas amostras de campo?**
+    *Avalia:* amostragem.
+    *Boa resposta:* Saco ou caixa identificados, coordenadas, descrição, fotografia, cadeia de custódia, armazenamento organizado.
 
 ### Pleno
 
@@ -433,6 +436,24 @@ O sector é dos mais exigentes em **segurança** e as entrevistas mostram isso: 
 15. **Porque queres trabalhar no sector?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto pelo ofício, bons salários e carreira, consciência dos riscos e da rotação.
+16. **Como te preparas para a primeira rotação offshore?**
+    *Avalia:* preparação.
+    *Boa resposta:* Certificações em dia, exame médico, documentos, roupa e EPI, conhecer as regras da instalação, mentalidade de segurança.
+17. **O que fazes ao ouvir o alarme geral?**
+    *Avalia:* emergência.
+    *Boa resposta:* Parar o trabalho em segurança, ir para o ponto de reunião pelo caminho previsto, apresentar-se ao responsável, seguir instruções.
+18. **Como respeitas a autorização de trabalho no dia a dia?**
+    *Avalia:* procedimentos.
+    *Boa resposta:* Ler, perceber e assinar, trabalhar só dentro do âmbito, parar se as condições mudarem, fechar a autorização no fim.
+19. **Como manténs a tua área de trabalho limpa?**
+    *Avalia:* arrumação.
+    *Boa resposta:* Ferramentas e materiais arrumados, derrames limpos, resíduos separados, passagens livres.
+20. **Como lidas com a fadiga num turno longo?**
+    *Avalia:* factores humanos.
+    *Boa resposta:* Descanso entre turnos, hidratação, pausas, avisar o supervisor se não estiver em condições.
+21. **Como comunicas um problema ao supervisor?**
+    *Avalia:* comunicação.
+    *Boa resposta:* De imediato, factos claros, o que já fez, pedir instruções.
 
 ### Pleno
 
@@ -466,6 +487,15 @@ O sector é dos mais exigentes em **segurança** e as entrevistas mostram isso: 
 15. **Como preparas a tua progressão para supervisor?**
     *Avalia:* carreira.
     *Boa resposta:* Certificações, liderança, conhecimento dos procedimentos, exemplo.
+16. **Como verificas o trabalho feito antes de o dar por concluído?**
+    *Avalia:* qualidade.
+    *Boa resposta:* Comparar com o procedimento, testes, limpeza, registo, entrega formal à operação.
+17. **Como lidas com equipamento que chega sem certificação?**
+    *Avalia:* conformidade.
+    *Boa resposta:* Não usar, isolar e etiquetar, informar, pedir certificado ou substituição.
+18. **Como partilhas lições de um incidente com a equipa?**
+    *Avalia:* aprendizagem.
+    *Boa resposta:* Reunião curta, o que aconteceu, causas, o que muda, sem culpar.
 
 ### Sénior (Supervisor)
 

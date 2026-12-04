@@ -61,6 +61,12 @@ Nas entrevistas de ensino pede-se quase sempre uma **aula simulada** de 10 a 20 
 15. **Porque queres ensinar crianças?**
     *Avalia:* vocação.
     *Boa resposta:* Gosto por crianças e por ver aprender, experiência concreta (catequese, explicações), consciência das dificuldades.
+16. **Como organizas a rotina diária da turma?**
+    *Avalia:* organização.
+    *Boa resposta:* Entrada e acolhimento, momentos fixos de leitura e matemática, pausas, arrumação, rotinas visuais que as crianças conhecem.
+17. **Como comunicas um problema de comportamento aos pais?**
+    *Avalia:* relação escola-família.
+    *Boa resposta:* Em privado, começar pelo que a criança faz bem, factos concretos, propor um plano conjunto, voltar a falar.
 
 ### Pleno
 
@@ -458,6 +464,15 @@ Nas entrevistas de ensino pede-se quase sempre uma **aula simulada** de 10 a 20 
 15. **Porque queres ensinar ou formar?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto por partilhar conhecimento, experiência na área, impacto na empregabilidade.
+16. **Como verificas se os formandos aprenderam no fim da sessão?**
+    *Avalia:* avaliação.
+    *Boa resposta:* Perguntas rápidas, exercício prático curto, pedir que expliquem por palavras suas, notar quem precisa de apoio.
+17. **Como geres o tempo de uma sessão?**
+    *Avalia:* planificação.
+    *Boa resposta:* Plano com tempos, prioridade ao essencial, ajustar ao ritmo do grupo, terminar a horas.
+18. **Como lidas com uma pergunta a que não sabes responder?**
+    *Avalia:* honestidade.
+    *Boa resposta:* Admitir, dizer que vais confirmar, voltar com a resposta, transformar em pesquisa com o grupo.
 
 ### Pleno
 
@@ -491,6 +506,18 @@ Nas entrevistas de ensino pede-se quase sempre uma **aula simulada** de 10 a 20 
 15. **Como supervisionas assistentes ou formadores júnior?**
     *Avalia:* liderança.
     *Boa resposta:* Acompanhar sessões e dar feedback concreto, partilhar materiais e planos, rever as avaliações que fazem, dar sessões mais difíceis aos poucos.
+16. **Como tornas uma formação mais prática?**
+    *Avalia:* metodologias activas.
+    *Boa resposta:* Casos reais, simulações, projectos, trabalho em grupo, demonstração e prática supervisionada.
+17. **Como acompanhas formandos com risco de desistir?**
+    *Avalia:* retenção.
+    *Boa resposta:* Faltas e notas como sinais, conversa, apoio, flexibilidade, ligação ao objectivo profissional.
+18. **Como recolhes e usas o feedback dos formandos?**
+    *Avalia:* melhoria.
+    *Boa resposta:* Questionários e conversas, analisar o que se repete, mudar o curso, dizer aos formandos o que mudou.
+19. **Como avalias competências comportamentais (trabalho em equipa, pontualidade)?**
+    *Avalia:* avaliação de competências.
+    *Boa resposta:* Critérios observáveis, registos ao longo do curso, auto e heteroavaliação, feedback.
 
 ### Sénior
 
@@ -582,6 +609,9 @@ Nas entrevistas de ensino pede-se quase sempre uma **aula simulada** de 10 a 20 
 15. **Porque escolheste o desporto?**
     *Avalia:* motivação.
     *Boa resposta:* Experiência como atleta, gosto por ensinar, impacto na saúde e na vida dos jovens.
+16. **Como organizas o material e o espaço antes do treino ou da aula?**
+    *Avalia:* organização.
+    *Boa resposta:* Verificar o terreno (buracos, vidros), material contado e em bom estado, água, kit de primeiros socorros.
 
 ### Pleno
 

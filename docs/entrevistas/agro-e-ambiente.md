@@ -309,6 +309,9 @@ Nestas áreas pedem-se casos de campo (uma praga, um animal doente, uma queimada
 15. **Porque escolheste esta área?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto pelos animais e pela produção, importância da pecuária para o país, experiência concreta.
+16. **Como fazes o maneio de um animal para o examinar sem stress nem perigo?**
+    *Avalia:* contenção.
+    *Boa resposta:* Aproximação calma, curral ou tronco de contenção, ajuda de outra pessoa, nunca pôr-se atrás de um animal nervoso, evitar gritos e pancadas.
 
 ### Pleno
 

@@ -466,6 +466,9 @@ Nestas áreas quase sempre pedem **portefólio ou prova prática**: escrever uma
 15. **Como orientas colegas novos?**
     *Avalia:* liderança.
     *Boa resposta:* Revisão comentada dos primeiros trabalhos, partilha de glossários e recursos, explicar o porquê das correcções, aumentar a dificuldade aos poucos.
+16. **Como geres vários clientes e prazos ao mesmo tempo?**
+    *Avalia:* organização.
+    *Boa resposta:* Agenda com prazos reais, estimar o tempo antes de aceitar, avisar cedo de atrasos, recusar quando não cabe.
 
 ### Sénior
 
@@ -499,6 +502,9 @@ Nestas áreas quase sempre pedem **portefólio ou prova prática**: escrever uma
 15. **Conta um projecto difícil que conduziste.**
     *Avalia:* experiência.
     *Boa resposta:* Ex.: tradução de um contrato ou manual grande com prazo curto; os termos difíceis, a organização da equipa e do glossário, o resultado e o que aprendeu.
+16. **Como formas uma equipa para um projecto multilíngue grande?**
+    *Avalia:* liderança.
+    *Boa resposta:* Escolher por especialidade e língua, guia de estilo e glossário comuns, revisão cruzada, gestor de projecto, feedback.
 
 ---
 
@@ -557,6 +563,12 @@ Nestas áreas quase sempre pedem **portefólio ou prova prática**: escrever uma
 15. **Porque escolheste esta arte?**
     *Avalia:* motivação.
     *Boa resposta:* Paixão, experiência marcante, consciência da instabilidade da profissão.
+16. **Como te organizas para ensaiar e estudar todos os dias?**
+    *Avalia:* disciplina.
+    *Boa resposta:* Horário fixo, objectivos por sessão, gravar e ouvir ou ver, descanso, combinar com o trabalho ou os estudos.
+17. **Como lidas com a rejeição numa audição?**
+    *Avalia:* resiliência.
+    *Boa resposta:* Não levar para o pessoal, pedir feedback quando possível, continuar a preparar, lembrar que muitos factores não dependem de ti.
 
 ### Pleno
 
@@ -590,6 +602,9 @@ Nestas áreas quase sempre pedem **portefólio ou prova prática**: escrever uma
 15. **Como escolhes os projectos?**
     *Avalia:* critério.
     *Boa resposta:* Qualidade do projecto, o que vai aprender, a equipa, coerência com a carreira e pagamento justo; saber dizer não.
+16. **Como trabalhas com um produtor ou encenador exigente?**
+    *Avalia:* colaboração.
+    *Boa resposta:* Pontualidade, preparação, ouvir as indicações, propor com respeito, cumprir o combinado.
 
 ### Sénior
 
@@ -681,6 +696,15 @@ Nestas áreas quase sempre pedem **portefólio ou prova prática**: escrever uma
 15. **Porque queres trabalhar em cultura ou desporto?**
     *Avalia:* motivação.
     *Boa resposta:* Paixão e impacto social, experiência concreta, consciência dos recursos limitados.
+16. **Como apoias a montagem de uma exposição ou evento?**
+    *Avalia:* produção.
+    *Boa resposta:* Lista de tarefas, cuidado com obras e equipamentos, horários, segurança, comunicação com a equipa.
+17. **Como lidas com o público num evento?**
+    *Avalia:* atendimento.
+    *Boa resposta:* Simpatia, informação clara, orientação de filas e lugares, calma em situações tensas, pedir apoio à segurança.
+18. **Como registas as despesas de um projecto?**
+    *Avalia:* controlo.
+    *Boa resposta:* Recibos de tudo, folha de despesas por rubrica, aprovações, prestação de contas no fim.
 
 ### Pleno
 
@@ -714,6 +738,12 @@ Nestas áreas quase sempre pedem **portefólio ou prova prática**: escrever uma
 15. **Como orientas produtores mais novos?**
     *Avalia:* formação.
     *Boa resposta:* Acompanhamento, listas de verificação, autonomia gradual.
+16. **Como escolhes parceiros para um projecto cultural ou desportivo?**
+    *Avalia:* parcerias.
+    *Boa resposta:* Objectivos comuns, reputação, capacidade, contrapartidas claras, acordo escrito.
+17. **Como usas dados de público para decidir?**
+    *Avalia:* gestão.
+    *Boa resposta:* Bilheteira, inquéritos, redes sociais; o que resulta, horários, preços, programação ajustada.
 
 ### Sénior
 
@@ -747,6 +777,12 @@ Nestas áreas quase sempre pedem **portefólio ou prova prática**: escrever uma
 15. **Conta um projecto de que te orgulhas.**
     *Avalia:* experiência.
     *Boa resposta:* Ex.: festival de bairro que cresceu e ficou anual; a ideia, os obstáculos (financiamento, licenças), o resultado e o que ficou para a comunidade.
+16. **Como lidas com cortes de financiamento?**
+    *Avalia:* resiliência organizacional.
+    *Boa resposta:* Prioridades, novas fontes, parcerias, reduzir custos sem perder o essencial, comunicação com equipa e públicos.
+17. **Como se mede o impacto social de um projecto cultural ou desportivo?**
+    *Avalia:* impacto.
+    *Boa resposta:* Participação, inclusão de jovens e mulheres, competências ganhas, coesão comunitária, testemunhos, indicadores simples.
 
 ---
 
@@ -805,6 +841,9 @@ Nestas áreas quase sempre pedem **portefólio ou prova prática**: escrever uma
 15. **Porque escolheste a moda?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto por criar e vestir pessoas, experiência concreta, ambição.
+16. **Como passas a ferro e acabas uma peça para entregar?**
+    *Avalia:* acabamento.
+    *Boa resposta:* Temperatura certa para o tecido, pano de protecção, costuras abertas e vincos, linhas cortadas, peça dobrada ou em cabide.
 
 ### Pleno
 

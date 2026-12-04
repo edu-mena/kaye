@@ -11,7 +11,8 @@ export type InterviewQuestion = {
   goal: string
   /** A short model answer for someone looking for a first job. */
   model: string
-  mistakes: string[]
+  /** The usual mistakes; the bank by group (docs/entrevistas) puts them in the model answer. */
+  mistakes?: string[]
   /** Profession interviews label their questions; the general and area ones have no label. */
   kind?: 'motivation' | 'technical' | 'goals' | 'salary'
   /** More time for technical questions; otherwise ANSWER_SECONDS. */

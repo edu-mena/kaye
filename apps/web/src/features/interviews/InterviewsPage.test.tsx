@@ -7,6 +7,15 @@ import { renderWithApp } from '../../test/render'
 import { seedUser } from '../../test/user'
 import InterviewsPage from './InterviewsPage'
 
+// The bank of questions can be swapped for "nothing for this career", to test the old interview.
+const bank = vi.hoisted(() => ({ missing: false }))
+vi.mock('../../data/interviews/bank', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../data/interviews/bank')>()
+  return {
+    loadCareerBank: (slug: string) => (bank.missing ? Promise.resolve(null) : actual.loadCareerBank(slug)),
+  }
+})
+
 const SLOW = { timeout: 30000 }
 const CYBER = 'analista-de-ciberseguranca'
 const year = new Date().getFullYear()
@@ -57,6 +66,7 @@ beforeEach(() => {
 
 afterEach(() => {
   FakeRecognition.last = null
+  bank.missing = false
 })
 
 describe('InterviewsPage', () => {
@@ -95,25 +105,72 @@ describe('InterviewsPage', () => {
     expect(screen.getByText('Hoje ainda podes fazer 1 entrevista.')).toBeInTheDocument()
   })
 
-  it('builds the interview of a profession, with its kinds of question', SLOW, async () => {
-    const fetchMock = inbox()
-    seedUser({ targetCareer: CYBER })
-    renderWithApp(<InterviewsPage />, { route: '/entrevistas' })
+  it(
+    'introduces the interview of a profession and asks the questions of the level picked',
+    SLOW,
+    async () => {
+      const fetchMock = inbox()
+      seedUser({ targetCareer: CYBER })
+      renderWithApp(<InterviewsPage />, { route: '/entrevistas' })
+      const careers = await screen.findByRole('region', { name: 'Por profissão' })
+      const card = await within(careers).findByRole('button', { name: /Analista de Cibersegurança/ })
+      expect(card).toHaveTextContent('O teu destino')
+      await userEvent.click(card)
+
+      // The guide introduces it: the career, what to prepare for and the three levels with their titles.
+      const brief = await screen.findByRole('region', { name: 'Antes de começar' })
+      expect(
+        await within(brief).findByText(/Vamos treinar uma entrevista para Analista de Cibersegurança/),
+      ).toBeInTheDocument()
+      expect(within(brief).getByText(/ameaças comuns, análise de alertas/)).toBeInTheDocument()
+      expect(within(brief).getByRole('radio', { name: /Júnior.*Analista SOC Júnior/ })).toBeChecked()
+      await userEvent.click(within(brief).getByRole('radio', { name: /Sénior/ }))
+      await userEvent.click(within(brief).getByRole('button', { name: 'Começar a entrevista' }))
+
+      expect(await screen.findByRole('region', { name: 'Pergunta 1 de 7' })).toBeInTheDocument()
+      expect(document.querySelector('[data-outfit="casual"]')).toBeInTheDocument()
+      await answerAll()
+      // After sending, the model answers are the bank's: the senior questions of the group are there.
+      await userEvent.type(await screen.findByLabelText(/Email ou WhatsApp/), 'joana@exemplo.ao')
+      await userEvent.click(screen.getByLabelText(/Aceito enviar à equipa do Kayé/))
+      await userEvent.click(screen.getByRole('button', { name: 'Enviar respostas' }))
+
+      await screen.findByRole('heading', { name: 'Entrevista enviada' })
+      const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)) as {
+        career: unknown
+        answers: { questionId: string }[]
+      }
+      expect(body.career).toEqual({ slug: CYBER, name: 'Analista de Cibersegurança · Sénior' })
+      const ids = body.answers.map((answer) => answer.questionId)
+      expect(ids.filter((id) => /^TEC-10-s\d+$/.test(id))).toHaveLength(3)
+      expect(ids.some((id) => /^TEC-10-[jp]\d+$/.test(id))).toBe(false)
+      expect(getUser().interviews[0]).toMatchObject({ career: 'Analista de Cibersegurança · Sénior' })
+    },
+  )
+
+  it('comes from a company: its careers first, and the guide sets the interview there', SLOW, async () => {
+    renderWithApp(<InterviewsPage />, { route: '/entrevistas?empresa=unitel' })
     const careers = await screen.findByRole('region', { name: 'Por profissão' })
-    const card = await within(careers).findByRole('button', { name: /Analista de Cibersegurança/ })
-    expect(card).toHaveTextContent('O teu destino')
-    await userEvent.click(card)
+    const cards = await within(careers).findAllByRole('button', { name: /Na Unitel/ })
+    expect(cards.length).toBeGreaterThan(0)
+    await userEvent.click(cards[0] as HTMLElement)
 
+    const brief = await screen.findByRole('region', { name: 'Antes de começar' })
+    expect(await within(brief).findByRole('combobox', { name: 'Empresa (opcional)' })).toHaveValue('unitel')
+    expect(within(brief).getByText(/Imagina que é na Unitel \(Telecomunicações\)/)).toBeInTheDocument()
+    await userEvent.selectOptions(within(brief).getByRole('combobox', { name: 'Empresa (opcional)' }), '')
+    expect(within(brief).queryByText(/Imagina que é na Unitel/)).not.toBeInTheDocument()
+
+    await userEvent.click(within(brief).getByRole('button', { name: 'Voltar às entrevistas' }))
+    expect(await screen.findByRole('heading', { name: 'Como funciona' })).toBeInTheDocument()
+  })
+
+  it('falls back to the questions built from the career page when the bank has none', SLOW, async () => {
+    bank.missing = true
+    renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
+    const careers = await screen.findByRole('region', { name: 'Por profissão' })
+    await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
     expect(await screen.findByRole('region', { name: 'Pergunta 1 de 8' })).toBeInTheDocument()
-    await answerAll()
-    await userEvent.type(await screen.findByLabelText(/Email ou WhatsApp/), 'joana@exemplo.ao')
-    await userEvent.click(screen.getByLabelText(/Aceito enviar à equipa do Kayé/))
-    await userEvent.click(screen.getByRole('button', { name: 'Enviar respostas' }))
-
-    await screen.findByRole('heading', { name: 'Entrevista enviada' })
-    const body = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body)) as Record<string, unknown>
-    expect(body).toMatchObject({ career: { slug: CYBER } })
-    expect(getUser().interviews[0]).toMatchObject({ career: 'Analista de Cibersegurança' })
   })
 
   it('leaves the salary question out for a minor, who also confirms the guardian', SLOW, async () => {
@@ -130,6 +187,7 @@ describe('InterviewsPage', () => {
     renderWithApp(<InterviewsPage />, { route: `/entrevistas?carreira=${CYBER}` })
     const careers = await screen.findByRole('region', { name: 'Por profissão' })
     await userEvent.click(await within(careers).findByRole('button', { name: /Vieste daqui/ }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Começar a entrevista' }))
 
     const kinds: string[] = []
     for (;;) {

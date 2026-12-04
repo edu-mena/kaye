@@ -9,10 +9,12 @@ import { CheckboxField, SelectField, TextField } from '../../components/ui/Field
 import { PageHeader } from '../../components/ui/PageHeader'
 import { Panel } from '../../components/ui/Panel'
 import { AREA_QUESTIONS, type InterviewQuestion } from '../../data/demo/interviews'
-import { useCareers } from '../../data/queries'
+import type { CareerBank } from '../../data/interviews/bank'
+import { useCareers, useCompanies } from '../../data/queries'
 import { getCareer, sendInterview } from '../../data/source'
-import { GROUP_AREAS, MARKET_AREAS, type MarketArea } from '../../data/types'
+import { type CareerSummary, GROUP_AREAS, MARKET_AREAS, type MarketArea } from '../../data/types'
 import { buildCareerInterview } from '../../domain/careerInterview'
+import { buildBankInterview, type Level, type Outfit } from '../../domain/interviewBank'
 import { isMinor } from '../../domain/education'
 import {
   ANSWER_SECONDS,
@@ -30,6 +32,7 @@ import { usePlus } from '../../lib/plan'
 import { userActions, useUser } from '../../state/userStore'
 import { PlusGate } from '../plus/PlusGate'
 import { AREA_ICONS } from '../../components/areaIcons'
+import { Briefing } from './Briefing'
 import { InterviewRunner } from './InterviewRunner'
 import { useShowsSalaries } from '../../state/useShowsSalaries'
 
@@ -39,9 +42,12 @@ type Session = {
   career?: { slug: string; name: string }
   questions: InterviewQuestion[]
   startedAt: string
+  /** How the interviewer is dressed, from the career's group. */
+  outfit?: Outfit
 }
 type Stage =
   | { name: 'setup' }
+  | { name: 'brief'; career: CareerSummary }
   | { name: 'running'; session: Session }
   | { name: 'send'; session: Session; answers: InterviewAnswer[] }
   | { name: 'sent'; session: Session }
@@ -54,6 +60,7 @@ const isArea = (value: string | null): value is MarketArea => MARKET_AREAS.inclu
  */
 export default function InterviewsPage() {
   const { t } = useTranslation()
+  const [params] = useSearchParams()
   const [stage, setStage] = useState<Stage>({ name: 'setup' })
   const { skills } = useUser()
   const showsSalaries = useShowsSalaries()
@@ -76,6 +83,19 @@ export default function InterviewsPage() {
     })
   }
 
+  /** The interview of the bank (docs/entrevistas) for the career and level picked. */
+  const startBank = (career: CareerSummary, bank: CareerBank, level: Level) =>
+    setStage({
+      name: 'running',
+      session: {
+        area: GROUP_AREAS[career.group],
+        career: { slug: career.slug, name: `${career.name} · ${t(`interviews.level_${level}`)}` },
+        questions: buildBankInterview(bank.group, level, career, Date.now()),
+        startedAt: new Date().toISOString(),
+        outfit: bank.group.outfit,
+      },
+    })
+
   const start = (area: MarketArea) =>
     setStage({
       name: 'running',
@@ -92,9 +112,18 @@ export default function InterviewsPage() {
           subtitle={t('interviews.subtitle')}
         />
       )}
-      {stage.name === 'running' ? (
+      {stage.name === 'brief' ? (
+        <Briefing
+          career={stage.career}
+          companyId={params.get('empresa')}
+          onStart={(bank, level) => startBank(stage.career, bank, level)}
+          onMissing={() => void startCareer(stage.career.slug)}
+          onBack={() => setStage({ name: 'setup' })}
+        />
+      ) : stage.name === 'running' ? (
         <InterviewRunner
           questions={stage.session.questions}
+          outfit={stage.session.outfit}
           onFinish={(answers) => setStage({ name: 'send', session: stage.session, answers })}
           onQuit={() => setStage({ name: 'setup' })}
         />
@@ -110,7 +139,7 @@ export default function InterviewsPage() {
       ) : stage.name === 'sent' ? (
         <Sent session={stage.session} onBack={() => setStage({ name: 'setup' })} />
       ) : (
-        <Setup onStart={start} onStartCareer={(slug) => void startCareer(slug)} />
+        <Setup onStart={start} onStartCareer={(career) => setStage({ name: 'brief', career })} />
       )}
     </>
   )
@@ -167,23 +196,36 @@ function CardGrid({ id, title, intro, children }: CardGridProps) {
 
 const MAX_CAREER_CARDS = 6
 
-/** "Por profissão": the linked career, the destination and the saved ones, then any other from a list. */
-function CareerInterviews({ disabled, onStart }: { disabled: boolean; onStart: (slug: string) => void }) {
+type CareerInterviewsProps = { disabled: boolean; onStart: (career: CareerSummary) => void }
+
+/**
+ * "Por profissão": the linked career, the company's ones, the destination and the saved ones,
+ * then any other of the catalogue from a list.
+ */
+function CareerInterviews({ disabled, onStart }: CareerInterviewsProps) {
   const { t } = useTranslation()
   const [params] = useSearchParams()
   const { targetCareer, savedCareers } = useUser()
   const { data: careers = [] } = useCareers()
+  const { data: companies = [] } = useCompanies()
   const [picked, setPicked] = useState('')
-  const detailed = careers
-    .filter((career) => career.detailed)
-    .toSorted((a, b) => a.name.localeCompare(b.name))
-  const bySlug = new Map(detailed.map((career) => [career.slug, career]))
+  const sorted = careers.toSorted((a, b) => a.name.localeCompare(b.name))
+  const bySlug = new Map(sorted.map((career) => [career.slug, career]))
   const linked = params.get('carreira')
-  const slugs = [...new Set([linked, targetCareer, ...savedCareers])].filter((slug): slug is string =>
-    Boolean(slug && bySlug.has(slug)),
+  const company = companies.find((item) => item.id === params.get('empresa'))
+  const fromCompany = new Set(company?.careers ?? [])
+  const slugs = [...new Set([linked, ...fromCompany, targetCareer, ...savedCareers])].filter(
+    (slug): slug is string => Boolean(slug && bySlug.has(slug)),
   )
   const chipOf = (slug: string) =>
-    slug === linked ? t('interviews.fromPage') : slug === targetCareer ? t('interviews.target') : null
+    slug === linked
+      ? t('interviews.fromPage')
+      : company && fromCompany.has(slug)
+        ? t('interviews.atCompany', { company: company.name })
+        : slug === targetCareer
+          ? t('interviews.target')
+          : null
+  const pickedCareer = bySlug.get(picked)
 
   return (
     <CardGrid
@@ -202,7 +244,7 @@ function CareerInterviews({ disabled, onStart }: { disabled: boolean; onStart: (
                   detail={t('interviews.careerDetail')}
                   chip={chipOf(slug)}
                   disabled={disabled}
-                  onClick={() => onStart(slug)}
+                  onClick={() => onStart(career)}
                 />
               </li>,
             ]
@@ -212,11 +254,15 @@ function CareerInterviews({ disabled, onStart }: { disabled: boolean; onStart: (
         <SelectField
           label={t('interviews.otherCareer')}
           placeholder={t('interviews.pickCareer')}
-          options={detailed.map((career) => ({ value: career.slug, label: career.name }))}
+          options={sorted.map((career) => ({ value: career.slug, label: career.name }))}
           value={picked}
           onChange={(event) => setPicked(event.target.value)}
         />
-        <Button className="mt-auto self-start" disabled={disabled || !picked} onClick={() => onStart(picked)}>
+        <Button
+          className="mt-auto self-start"
+          disabled={disabled || !pickedCareer}
+          onClick={() => pickedCareer && onStart(pickedCareer)}
+        >
           {t('interviews.start')}
         </Button>
       </li>
@@ -224,7 +270,7 @@ function CareerInterviews({ disabled, onStart }: { disabled: boolean; onStart: (
   )
 }
 
-type SetupProps = { onStart: (area: MarketArea) => void; onStartCareer: (slug: string) => void }
+type SetupProps = { onStart: (area: MarketArea) => void; onStartCareer: (career: CareerSummary) => void }
 
 function Setup({ onStart, onStartCareer }: SetupProps) {
   const { t, i18n } = useTranslation()
@@ -436,14 +482,16 @@ function Sent({ session, onBack }: { session: Session; onBack: () => void }) {
                     <span className="font-normal text-night">{t('interviews.goal')}</span> {question.goal}
                   </p>
                   <p className="border-l-2 border-blue pl-3">{question.model}</p>
-                  <div>
-                    <p className="font-normal text-night">{t('interviews.mistakes')}</p>
-                    <ul className="mt-1 list-disc space-y-1 pl-5">
-                      {question.mistakes.map((mistake) => (
-                        <li key={mistake}>{mistake}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  {question.mistakes && question.mistakes.length > 0 && (
+                    <div>
+                      <p className="font-normal text-night">{t('interviews.mistakes')}</p>
+                      <ul className="mt-1 list-disc space-y-1 pl-5">
+                        {question.mistakes.map((mistake) => (
+                          <li key={mistake}>{mistake}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </details>
             </li>

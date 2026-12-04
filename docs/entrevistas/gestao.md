@@ -433,6 +433,9 @@ Nas entrevistas de gestão em Angola aparecem muito: Excel, casos práticos com 
 15. **Porque te interessa esta área?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto por matemática aplicada a decisões, um projecto ou leitura, plano de certificação (CFA, FRM, actuário).
+16. **Como apresentas uma análise de risco num gráfico simples?**
+    *Avalia:* comunicação.
+    *Boa resposta:* Distribuição ou cenários, destaque do pior caso plausível, eixos claros, mensagem num título.
 
 ### Pleno
 
@@ -466,6 +469,12 @@ Nas entrevistas de gestão em Angola aparecem muito: Excel, casos práticos com 
 15. **Como monitorizas limites de risco?**
     *Avalia:* controlo.
     *Boa resposta:* Limites aprovados, relatórios diários, alertas, escalamento de excessos.
+16. **Como escolhes os pressupostos de um cenário de esforço?**
+    *Avalia:* cenários.
+    *Boa resposta:* Eventos históricos e plausíveis, variáveis relevantes para a carteira, severidade e duração justificadas.
+17. **Como documentas um modelo para que outros o revejam?**
+    *Avalia:* governação.
+    *Boa resposta:* Objectivo, dados, método, pressupostos, limitações, testes, versões.
 
 ### Sénior
 
@@ -499,6 +508,9 @@ Nas entrevistas de gestão em Angola aparecem muito: Excel, casos práticos com 
 15. **Conta uma análise tua que evitou uma perda ou gerou valor.**
     *Avalia:* impacto.
     *Boa resposta:* Ex.: teste de esforço que mostrou exposição excessiva a dívida em dólares e levou a reduzir a posição antes da desvalorização; números do impacto evitado.
+16. **Como te preparas para uma inspecção do regulador?**
+    *Avalia:* regulação.
+    *Boa resposta:* Documentação completa, modelos validados, respostas preparadas, correcção prévia de pontos fracos.
 
 ---
 
@@ -681,6 +693,12 @@ Nas entrevistas de gestão em Angola aparecem muito: Excel, casos práticos com 
 15. **Porque queres trabalhar num banco?**
     *Avalia:* motivação.
     *Boa resposta:* Interesse por finanças e pessoas, estabilidade e carreira, razão concreta.
+16. **Como abres uma conta a um cliente novo?**
+    *Avalia:* procedimento.
+    *Boa resposta:* Identificação, NIF, comprovativo de morada e rendimento, perfil de risco, explicar produtos e custos, assinaturas.
+17. **Como explicas as comissões e custos de uma conta?**
+    *Avalia:* transparência.
+    *Boa resposta:* Preçário do banco, linguagem simples, exemplos, responder às dúvidas.
 
 ### Pleno
 
@@ -1334,6 +1352,9 @@ Nas entrevistas de gestão em Angola aparecem muito: Excel, casos práticos com 
 15. **Como lidas com uma denúncia de assédio?**
     *Avalia:* protecção.
     *Boa resposta:* Levar a sério, proteger a vítima, investigação imparcial, confidencialidade, medidas.
+16. **Como trabalhas com chefias que fazem más avaliações de desempenho?**
+    *Avalia:* qualidade da avaliação.
+    *Boa resposta:* Formação, guias, calibração entre chefias, exemplos de feedback bom.
 
 ### Sénior
 
@@ -1425,6 +1446,12 @@ Nas entrevistas de gestão em Angola aparecem muito: Excel, casos práticos com 
 15. **Porque queres trabalhar em vendas?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto por pessoas e por resultados medidos, razão concreta.
+16. **Como fazes o seguimento de uma proposta enviada?**
+    *Avalia:* persistência.
+    *Boa resposta:* Contacto combinado, perguntar se há dúvidas, novos argumentos, registar.
+17. **Como fazes uma apresentação de produto a um grupo?**
+    *Avalia:* apresentação.
+    *Boa resposta:* Conhecer o público, mensagem curta, demonstração, perguntas, próximo passo claro.
 
 ### Pleno
 
@@ -1458,6 +1485,12 @@ Nas entrevistas de gestão em Angola aparecem muito: Excel, casos práticos com 
 15. **Como ajudas colegas novos?**
     *Avalia:* colaboração.
     *Boa resposta:* Levar a visitas, partilhar guiões e erros, feedback.
+16. **Como lidas com um cliente que atrasa pagamentos?**
+    *Avalia:* crédito comercial.
+    *Boa resposta:* Lembrete rápido, conversa, plano de pagamento, suspender fornecimentos segundo a política, envolver cobranças.
+17. **Como aumentas o valor médio de cada venda?**
+    *Avalia:* venda.
+    *Boa resposta:* Produtos complementares, pacotes, versões superiores com valor real, sem empurrar.
 
 ### Sénior
 

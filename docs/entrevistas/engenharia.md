@@ -309,6 +309,21 @@ Nas entrevistas de engenharia e dos ofícios pesam: **segurança primeiro** (EPI
 15. **Porque escolheste este ofício?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto por trabalhar com as mãos e ver o resultado, procura de profissionais bons, vontade de crescer até encarregado ou ter o próprio negócio.
+16. **Como chegas preparado para o primeiro dia numa obra nova?**
+    *Avalia:* atitude.
+    *Boa resposta:* Pontualidade, EPI próprio, ferramentas básicas, apresentar-se ao encarregado, perceber as regras de segurança do estaleiro.
+17. **Como usas a fita métrica, o nível e o esquadro sem erros?**
+    *Avalia:* medição.
+    *Boa resposta:* Medir duas vezes, ler na escala certa, nível de bolha verificado, esquadro para confirmar ângulos, marcar com lápis fino.
+18. **Como manténs o local de trabalho arrumado e seguro?**
+    *Avalia:* organização.
+    *Boa resposta:* Limpar restos, ferramentas guardadas, cabos fora do caminho, materiais empilhados com segurança.
+19. **O que fazes se te magoares ou vires alguém magoado?**
+    *Avalia:* primeiros socorros.
+    *Boa resposta:* Parar, avisar o encarregado, primeiros socorros básicos, ir ao posto de saúde, registar o acidente.
+20. **Como aprendes com um oficial mais experiente?**
+    *Avalia:* aprendizagem.
+    *Boa resposta:* Observar, perguntar, fazer com supervisão, aceitar correcções, praticar.
 
 ### Pleno
 
@@ -342,6 +357,21 @@ Nas entrevistas de engenharia e dos ofícios pesam: **segurança primeiro** (EPI
 15. **Como lidas com um cliente que não paga?**
     *Avalia:* gestão.
     *Boa resposta:* Acordo escrito antes, sinal, pagamentos por fases, conversa, não abandonar o trabalho sem avisar.
+16. **Como lês uma planta ou um pormenor para executar o trabalho?**
+    *Avalia:* leitura de desenho.
+    *Boa resposta:* Escala, cotas, legendas, cortes; confirmar dúvidas com o encarregado antes de cortar ou assentar.
+17. **Como garantes que o teu trabalho fica dentro do prazo?**
+    *Avalia:* produtividade.
+    *Boa resposta:* Material preparado antes, sequência lógica, evitar refazer, avisar cedo de problemas.
+18. **Como trabalhas ao lado de outros ofícios sem estragar o trabalho deles?**
+    *Avalia:* coordenação.
+    *Boa resposta:* Combinar a sequência, proteger o que já está feito, comunicar, limpar depois.
+19. **Como escolhes material de qualidade?**
+    *Avalia:* materiais.
+    *Boa resposta:* Verificar marcas e normas, estado do material, guardar ao abrigo do sol e da chuva, recusar material defeituoso.
+20. **Como lidas com um cliente que quer mudar o trabalho a meio?**
+    *Avalia:* gestão do cliente.
+    *Boa resposta:* Explicar o impacto no custo e no prazo, acordo por escrito, só depois avançar.
 
 ### Sénior (Encarregado ou Mestre)
 
@@ -433,6 +463,9 @@ Nas entrevistas de engenharia e dos ofícios pesam: **segurança primeiro** (EPI
 15. **Porque escolheste a arquitectura?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto por espaços e pessoas, experiência concreta, consciência do trabalho técnico e das horas.
+16. **Como fazes uma maqueta ou modelo 3D simples?**
+    *Avalia:* representação.
+    *Boa resposta:* Escala, materiais simples ou SketchUp, foco no volume e na luz, rápida para discutir ideias.
 
 ### Pleno
 
@@ -466,6 +499,9 @@ Nas entrevistas de engenharia e dos ofícios pesam: **segurança primeiro** (EPI
 15. **Como orientas desenhadores e estagiários?**
     *Avalia:* liderança.
     *Boa resposta:* Tarefas claras, revisão, explicar as razões das correcções.
+16. **Como escolhes materiais para um projecto?**
+    *Avalia:* materiais.
+    *Boa resposta:* Clima, custo, disponibilidade local, manutenção, durabilidade, aparência.
 
 ### Sénior
 
@@ -499,6 +535,9 @@ Nas entrevistas de engenharia e dos ofícios pesam: **segurança primeiro** (EPI
 15. **Conta o projecto de que mais te orgulhas.**
     *Avalia:* experiência.
     *Boa resposta:* Contexto, ideia, dificuldades, resultado construído e uso.
+16. **Como lidas com o cliente que quer algo ilegal ou inseguro?**
+    *Avalia:* ética profissional.
+    *Boa resposta:* Explicar as regras e os riscos, propor alternativa legal, recusar assinar o que viola a lei.
 
 ---
 

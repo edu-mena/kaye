@@ -405,6 +405,9 @@ function Roles({ company, careers }: { company: Company; careers: CareerSummary[
           </li>
         ))}
       </ul>
+      <ButtonLink to={`/entrevistas?empresa=${company.id}`} variant="secondary" className="mt-4">
+        {t('company.trainInterview')}
+      </ButtonLink>
     </div>
   )
 }

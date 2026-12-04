@@ -61,6 +61,12 @@ Nestas áreas as entrevistas pedem casos com pessoas reais (uma criança em risc
 15. **Porque escolheste a psicologia?**
     *Avalia:* motivação.
     *Boa resposta:* Interesse genuíno pelo comportamento humano, uma experiência concreta, área preferida, consciência do peso emocional.
+16. **Como preparas o espaço e o primeiro contacto com alguém que vem pela primeira vez?**
+    *Avalia:* acolhimento.
+    *Boa resposta:* Sala reservada e confortável, sem interrupções, apresentar-se, explicar o que é a consulta ou avaliação e a confidencialidade, ouvir.
+17. **Como registas as sessões de forma ética?**
+    *Avalia:* registo.
+    *Boa resposta:* Factos e observações, linguagem objectiva, guardado em segurança, só acessível a quem deve, sem pormenores desnecessários.
 
 ### Pleno
 
@@ -94,6 +100,12 @@ Nestas áreas as entrevistas pedem casos com pessoas reais (uma criança em risc
 15. **Como supervisionas estagiários?**
     *Avalia:* formação.
     *Boa resposta:* Discussão de casos, gravações com consentimento, ética, feedback.
+16. **Como trabalhas com famílias que não acreditam na psicologia?**
+    *Avalia:* aliança.
+    *Boa resposta:* Ouvir as suas explicações, linguagem simples, objectivos práticos que eles valorizam, respeito, mostrar pequenos progressos.
+17. **Como evitas o esgotamento com casos muito pesados?**
+    *Avalia:* auto-cuidado profissional.
+    *Boa resposta:* Supervisão regular, limites de casos, pausas, terapia pessoal quando necessário, apoio da equipa.
 
 ### Sénior
 
@@ -127,6 +139,9 @@ Nestas áreas as entrevistas pedem casos com pessoas reais (uma criança em risc
 15. **Conta um caso ou projecto de que te orgulhas.**
     *Avalia:* experiência.
     *Boa resposta:* Sem identificar ninguém: o problema, a intervenção, o resultado e o que aprendeu.
+16. **Como desenhas um programa de prevenção em saúde mental para jovens?**
+    *Avalia:* prevenção.
+    *Boa resposta:* Diagnóstico, escolas e comunidades, competências socioemocionais, linhas de ajuda, formação de professores, avaliação.
 
 ---
 
@@ -218,6 +233,12 @@ Nestas áreas as entrevistas pedem casos com pessoas reais (uma criança em risc
 15. **Como orientas técnicos novos?**
     *Avalia:* liderança.
     *Boa resposta:* Acompanhar visitas, rever registos, supervisão, ética.
+16. **Como trabalhas um caso com várias entidades envolvidas?**
+    *Avalia:* gestão de caso.
+    *Boa resposta:* Um gestor de caso, reunião com todos, plano comum com responsáveis, partilha de informação com consentimento, revisão.
+17. **Como lidas com uma família que recusa a tua intervenção?**
+    *Avalia:* resistência.
+    *Boa resposta:* Respeitar a autonomia, perceber o medo, oferecer apoio prático, manter a porta aberta; se houver risco para crianças, agir segundo a lei.
 
 ### Sénior
 
@@ -309,6 +330,9 @@ Nestas áreas as entrevistas pedem casos com pessoas reais (uma criança em risc
 15. **Porque escolheste as ciências sociais?**
     *Avalia:* motivação.
     *Boa resposta:* Curiosidade pela sociedade angolana, um tema concreto que quer estudar, uso prático da pesquisa.
+16. **Como guardas os dados de uma pesquisa com segurança?**
+    *Avalia:* protecção de dados.
+    *Boa resposta:* Anonimizar, códigos em vez de nomes, ficheiros protegidos, cópias, apagar o que não é preciso, cumprir o consentimento.
 
 ### Pleno
 
@@ -342,6 +366,9 @@ Nestas áreas as entrevistas pedem casos com pessoas reais (uma criança em risc
 15. **Como orientas assistentes de investigação?**
     *Avalia:* liderança.
     *Boa resposta:* Tarefas claras, formação em métodos e ética, revisão do trabalho.
+16. **Como devolves os resultados à comunidade estudada?**
+    *Avalia:* ética de restituição.
+    *Boa resposta:* Sessões em linguagem simples, materiais curtos, ouvir a reacção, usar os resultados para benefício local.
 
 ### Sénior
 

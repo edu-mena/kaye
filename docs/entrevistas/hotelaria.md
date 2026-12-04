@@ -309,6 +309,9 @@ Na hotelaria, no turismo, na cozinha e na beleza a entrevista mede muito a **ati
 15. **Porque queres trabalhar na cozinha?**
     *Avalia:* motivação.
     *Boa resposta:* Paixão por cozinhar, experiência (casa, cursos, restaurantes), consciência das horas e do calor.
+16. **Como lavas e higienizas o teu posto no fim do turno?**
+    *Avalia:* higiene.
+    *Boa resposta:* Retirar restos, lavar com detergente, desinfectar, secar, utensílios no lugar, lixo separado.
 
 ### Pleno
 
@@ -342,6 +345,9 @@ Na hotelaria, no turismo, na cozinha e na beleza a entrevista mede muito a **ati
 15. **Como acompanhas tendências?**
     *Avalia:* actualização.
     *Boa resposta:* Livros, redes, estágios, provar, adaptar à realidade local.
+16. **Como reages quando falta um ingrediente a meio do serviço?**
+    *Avalia:* resolução.
+    *Boa resposta:* Avisar a sala logo, alternativa com o chefe, retirar o prato do menu se necessário, rever o pedido de compras.
 
 ### Sénior
 
@@ -433,6 +439,12 @@ Na hotelaria, no turismo, na cozinha e na beleza a entrevista mede muito a **ati
 15. **Porque escolheste a beleza?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto por fazer as pessoas sentirem-se bem, criatividade, experiência concreta.
+16. **Como fazes um diagnóstico rápido antes de qualquer serviço?**
+    *Avalia:* consulta.
+    *Boa resposta:* Ver o cabelo, o couro cabeludo ou a pele, perguntar sobre alergias, químicos anteriores e medicação, explicar o que é possível.
+17. **Como cuidas da tua postura e saúde no trabalho?**
+    *Avalia:* saúde.
+    *Boa resposta:* Cadeira e altura certas, pausas, luvas com químicos, ventilação, mãos cuidadas.
 
 ### Pleno
 
@@ -466,6 +478,9 @@ Na hotelaria, no turismo, na cozinha e na beleza a entrevista mede muito a **ati
 15. **Como trabalhas noivas e eventos?**
     *Avalia:* serviços especiais.
     *Boa resposta:* Prova antes, horários com margem, kit completo, calma no dia.
+16. **Como fazes um orçamento para um serviço longo (tranças, extensões, noiva)?**
+    *Avalia:* orçamento.
+    *Boa resposta:* Material, horas, dificuldade, sinal, preço claro antes de começar.
 
 ### Sénior
 

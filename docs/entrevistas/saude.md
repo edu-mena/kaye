@@ -353,6 +353,9 @@ Nas entrevistas de saúde em Angola pesam muito os casos clínicos com as doenç
 15. **(Ginecologia) Como fazes o rastreio do cancro do colo do útero?**
     *Avalia:* prevenção.
     *Boa resposta:* VIA ou teste de HPV, tratamento das lesões (crioterapia, termocoagulação), vacina HPV, seguimento.
+16. **Como lidas com uma família que exige alta antes do tempo?**
+    *Avalia:* comunicação clínica.
+    *Boa resposta:* Explicar os riscos para a mãe e o bebé, ouvir as razões, procurar solução, registar.
 
 ### Sénior
 
@@ -736,6 +739,9 @@ Nas entrevistas de saúde em Angola pesam muito os casos clínicos com as doenç
 15. **Como geres a lista de espera de exames?**
     *Avalia:* organização.
     *Boa resposta:* Prioridade clínica, marcações, horários alargados.
+16. **Como reduzes a repetição de exames?**
+    *Avalia:* qualidade.
+    *Boa resposta:* Posicionamento correcto, instruções ao doente, verificação da imagem antes de o deixar sair, formação.
 
 ### Sénior
 
@@ -1075,6 +1081,12 @@ Nas entrevistas de saúde em Angola pesam muito os casos clínicos com as doenç
 15. **Porque queres trabalhar em cuidados críticos ou no bloco?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto pelo doente grave e pela técnica, um estágio que o confirmou, consciência do ritmo, da pressão e do peso emocional, e vontade de se especializar.
+16. **Como verificas o carro de emergência?**
+    *Avalia:* preparação.
+    *Boa resposta:* Lista de verificação, prazos dos medicamentos, desfibrilhador testado, selagem, registo.
+17. **Como manténs a calma num momento crítico?**
+    *Avalia:* gestão emocional.
+    *Boa resposta:* Respiração, foco na tarefa, seguir o algoritmo, comunicação clara, pedir ajuda.
 
 ### Pleno
 
@@ -1108,6 +1120,12 @@ Nas entrevistas de saúde em Angola pesam muito os casos clínicos com as doenç
 15. **Como participas na esterilização e no circuito de material?**
     *Avalia:* processos.
     *Boa resposta:* Limpeza, embalagem, esterilização, rastreabilidade.
+16. **Como fazes um debriefing depois de uma situação difícil?**
+    *Avalia:* aprendizagem.
+    *Boa resposta:* Logo depois, curto, o que correu bem e mal, sem culpas, acções, apoio emocional.
+17. **Como garantes a segurança do doente na transferência entre serviços?**
+    *Avalia:* continuidade.
+    *Boa resposta:* Passagem estruturada (SBAR), monitorização, equipamento, documentos.
 
 ### Sénior
 
@@ -1199,6 +1217,9 @@ Nas entrevistas de saúde em Angola pesam muito os casos clínicos com as doenç
 15. **Porque escolheste o laboratório?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto pelo rigor e pelo diagnóstico, razão concreta.
+16. **O que fazes se te picares com uma agulha usada?**
+    *Avalia:* acidente de trabalho.
+    *Boa resposta:* Lavar com água e sabão, não espremer, avisar logo, avaliação e profilaxia pós-exposição quando indicado, registo.
 
 ### Pleno
 
@@ -1232,6 +1253,9 @@ Nas entrevistas de saúde em Angola pesam muito os casos clínicos com as doenç
 15. **Como lidas com um resultado que não bate com a clínica?**
     *Avalia:* juízo.
     *Boa resposta:* Verificar amostra e processo, repetir, falar com o médico.
+16. **Como organizas o trabalho em dias de muitas amostras?**
+    *Avalia:* organização.
+    *Boa resposta:* Prioridades (urgentes primeiro), lotes, distribuição pela equipa, controlo de qualidade sempre.
 
 ### Sénior
 
@@ -1819,6 +1843,21 @@ Nas entrevistas de saúde em Angola pesam muito os casos clínicos com as doenç
 15. **Porque escolheste a reabilitação?**
     *Avalia:* motivação.
     *Boa resposta:* Razão concreta, paciência para resultados lentos.
+16. **Como explicas ao doente um exercício para fazer em casa?**
+    *Avalia:* educação.
+    *Boa resposta:* Demonstrar, fazer com ele, folha com desenhos, quantidades e frequência, sinais para parar.
+17. **Como garantes a higiene entre doentes?**
+    *Avalia:* controlo de infecção.
+    *Boa resposta:* Mãos, marquesas e equipamento desinfectados, lençóis ou papel limpos.
+18. **Como registas uma sessão?**
+    *Avalia:* registo.
+    *Boa resposta:* Data, o que se fez, resposta do doente, medições, plano seguinte.
+19. **Como lidas com um doente com dor que não quer fazer o exercício?**
+    *Avalia:* motivação.
+    *Boa resposta:* Perceber a dor, adaptar, explicar o benefício, objectivos pequenos.
+20. **Que sinais de alarme te fazem parar e chamar o médico?**
+    *Avalia:* segurança.
+    *Boa resposta:* Dor no peito, falta de ar, tonturas, inchaço súbito, febre, perda de força nova.
 
 ### Pleno
 
@@ -1852,6 +1891,12 @@ Nas entrevistas de saúde em Angola pesam muito os casos clínicos com as doenç
 15. **Como usas a evidência científica na prática?**
     *Avalia:* prática baseada em evidência.
     *Boa resposta:* Guidelines, revisões, adaptar ao doente.
+16. **Como trabalhas com a família na reabilitação?**
+    *Avalia:* envolvimento.
+    *Boa resposta:* Ensinar a ajudar sem fazer por ele, adaptar a casa, apoio emocional, objectivos partilhados.
+17. **Como adaptas o tratamento com poucos equipamentos?**
+    *Avalia:* adaptação.
+    *Boa resposta:* Exercícios com peso do corpo, materiais simples (garrafas, toalhas, escadas), criatividade.
 
 ### Sénior
 

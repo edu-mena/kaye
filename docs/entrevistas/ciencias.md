@@ -185,6 +185,12 @@ Nas ciências as entrevistas pedem método (como desenhas uma experiência ou um
 15. **Porque escolheste o laboratório?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto por experimentar e medir, rigor, área que lhe interessa (indústria, saúde, ambiente, petróleo).
+16. **Como etiquetas e guardas uma solução que preparaste?**
+    *Avalia:* organização do laboratório.
+    *Boa resposta:* Nome e concentração, data, quem preparou, prazo, perigos; frasco adequado, local certo (frio, escuro, armário de ácidos ou de inflamáveis).
+17. **O que fazes se um colega trabalha sem óculos nem luvas?**
+    *Avalia:* cultura de segurança.
+    *Boa resposta:* Avisar com respeito na hora, explicar o risco, dar o exemplo, informar o responsável se repetir.
 
 ### Pleno
 
@@ -218,6 +224,9 @@ Nas ciências as entrevistas pedem método (como desenhas uma experiência ou um
 15. **Como lidas com um cliente que contesta um resultado?**
     *Avalia:* relação.
     *Boa resposta:* Rever registos, repetir com amostra de reserva, explicar com transparência.
+16. **Como escolhes o método analítico para um pedido novo?**
+    *Avalia:* juízo técnico.
+    *Boa resposta:* Parâmetro e matriz, limites exigidos, métodos normalizados, equipamento disponível, custo e prazo, validação.
 
 ### Sénior
 
@@ -309,6 +318,12 @@ Nas ciências as entrevistas pedem método (como desenhas uma experiência ou um
 15. **Porque escolheste esta área?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto pelo raciocínio, aplicação que o atrai (ensino, dados, investigação, indústria).
+16. **Como verificas se um resultado numérico faz sentido?**
+    *Avalia:* sentido crítico.
+    *Boa resposta:* Ordem de grandeza, unidades, casos simples, comparar com uma estimativa rápida, refazer por outro caminho.
+17. **Como explicas a um colega de outra área um conceito da tua disciplina?**
+    *Avalia:* comunicação.
+    *Boa resposta:* Exemplo do dia a dia, sem fórmulas no início, desenho, confirmar que percebeu.
 
 ### Pleno
 
@@ -342,6 +357,9 @@ Nas ciências as entrevistas pedem método (como desenhas uma experiência ou um
 15. **Como orientas estudantes ou assistentes?**
     *Avalia:* liderança.
     *Boa resposta:* Problemas de dificuldade crescente, revisão, discussão regular.
+16. **Como organizas um projecto de análise de dados do início ao fim?**
+    *Avalia:* método.
+    *Boa resposta:* Pergunta clara, dados e qualidade, exploração, modelo, validação, relatório, código guardado e reprodutível.
 
 ### Sénior
 
@@ -433,6 +451,9 @@ Nas ciências as entrevistas pedem método (como desenhas uma experiência ou um
 15. **Porque escolheste esta área?**
     *Avalia:* motivação.
     *Boa resposta:* Fascínio pelo mar ou pelo céu, impacto em pessoas (avisos, pescas), experiência concreta.
+16. **Como transmites uma observação ou um aviso a tempo?**
+    *Avalia:* operação.
+    *Boa resposta:* Horários fixos, formatos normalizados, verificação antes de enviar, canal de reserva se a rede falhar.
 
 ### Pleno
 
@@ -466,6 +487,9 @@ Nas ciências as entrevistas pedem método (como desenhas uma experiência ou um
 15. **Como orientas técnicos de observação?**
     *Avalia:* liderança.
     *Boa resposta:* Formação prática nos instrumentos, procedimentos escritos, visitas às estações, verificação dos registos e feedback rápido sobre erros.
+16. **Como lidas com falhas de dados numa série importante?**
+    *Avalia:* qualidade.
+    *Boa resposta:* Assinalar, não inventar, preencher com métodos aceites e documentados, comparar com estações vizinhas ou satélite.
 
 ### Sénior
 

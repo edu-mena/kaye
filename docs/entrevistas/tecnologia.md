@@ -61,6 +61,9 @@ As perguntas técnicas aceitam respostas com as ferramentas que a pessoa usou: o
 15. **(Mobile) Qual é a diferença entre uma app nativa, uma híbrida (Flutter, React Native) e uma PWA?**
     *Avalia:* panorama das tecnologias mobile.
     *Boa resposta:* Nativa: Kotlin/Swift, máximo acesso e desempenho; híbrida: um código para as duas plataformas; PWA: site que se instala, sem loja, com limites (notificações no iPhone, acesso ao hardware).
+16. **Como pedes ajuda quando estás bloqueado numa tarefa?**
+    *Avalia:* autonomia e colaboração.
+    *Boa resposta:* Tentar primeiro com tempo limitado, preparar o que já tentou e o erro, perguntar a pessoa certa, aprender com a resposta.
 
 ### Pleno
 
@@ -94,6 +97,9 @@ As perguntas técnicas aceitam respostas com as ferramentas que a pessoa usou: o
 15. **Como escolhes uma biblioteca nova para o projecto?**
     *Avalia:* juízo técnico.
     *Boa resposta:* Manutenção activa, tamanho, licença, segurança, se resolve mesmo o problema, custo de a tirar depois; às vezes escrever 30 linhas é melhor.
+16. **Como medes o desempenho de uma app em produção?**
+    *Avalia:* métricas.
+    *Boa resposta:* Core Web Vitals ou métricas de arranque, erros, tempo de resposta da API, dados de utilizadores reais.
 
 ### Sénior
 
@@ -218,6 +224,9 @@ As perguntas técnicas aceitam respostas com as ferramentas que a pessoa usou: o
 15. **(Full-stack) Onde pões uma regra que o frontend e o backend precisam?**
     *Avalia:* visão ponta a ponta.
     *Boa resposta:* O servidor é a fonte da verdade e valida sempre; o frontend repete só para ajudar o utilizador; tipos ou esquemas partilhados para não divergir.
+16. **Como documentas uma API para outros programadores?**
+    *Avalia:* documentação.
+    *Boa resposta:* OpenAPI com exemplos, erros possíveis, autenticação, versões, mantida junto ao código.
 
 ### Sénior
 

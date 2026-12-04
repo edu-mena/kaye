@@ -218,6 +218,9 @@ Nas entrevistas de logística e transportes pesam: organização e controlo (sto
 15. **Como orientas motoristas novos?**
     *Avalia:* liderança.
     *Boa resposta:* Primeiras viagens com um motorista experiente, regras de segurança e de descanso, rotas e pontos perigosos, procedimentos de entrega e de acidente.
+16. **Como reduzes atrasos nas entregas?**
+    *Avalia:* pontualidade.
+    *Boa resposta:* Rotas planeadas, saídas cedo, comunicação com clientes, analisar atrasos e as causas.
 
 ### Sénior
 
@@ -251,6 +254,9 @@ Nas entrevistas de logística e transportes pesam: organização e controlo (sto
 15. **Conta uma melhoria em transportes que lideraste.**
     *Avalia:* experiência.
     *Boa resposta:* Ex.: redução de acidentes ou de custo por quilómetro com telemetria e formação; números.
+16. **Como negoceias com transportadores externos?**
+    *Avalia:* negociação.
+    *Boa resposta:* Volumes, rotas, preços por quilómetro ou por viagem, prazos, seguros, penalidades e bónus.
 
 ---
 
@@ -309,6 +315,12 @@ Nas entrevistas de logística e transportes pesam: organização e controlo (sto
 15. **Porque escolheste o sector marítimo-portuário?**
     *Avalia:* motivação.
     *Boa resposta:* Gosto pelo mar e pelo comércio, importância dos portos para Angola.
+16. **Como comunicas por rádio de forma clara?**
+    *Avalia:* comunicações.
+    *Boa resposta:* Mensagens curtas, identificação, repetir instruções importantes, inglês marítimo quando necessário.
+17. **Que EPI usas no porto ou a bordo?**
+    *Avalia:* segurança.
+    *Boa resposta:* Capacete, colete reflector ou salva-vidas, botas, luvas, protecção auditiva, conforme a zona.
 
 ### Pleno
 
@@ -342,6 +354,15 @@ Nas entrevistas de logística e transportes pesam: organização e controlo (sto
 15. **Como investigas um incidente?**
     *Avalia:* investigação.
     *Boa resposta:* Recolher factos e testemunhos, linha do tempo, causas técnicas e humanas sem procurar culpados, acções correctivas, partilhar as lições com outras equipas e navios.
+16. **Como planeias uma operação de carga ou descarga?**
+    *Avalia:* planeamento.
+    *Boa resposta:* Plano de estiva, equipamentos e equipas, sequência, segurança, documentos, comunicação com o navio e o terminal.
+17. **Como lidas com um atraso que afecta o navio e o cliente?**
+    *Avalia:* gestão de atrasos.
+    *Boa resposta:* Informar cedo, alternativas, prioridades, registo das causas.
+18. **Como garantes que as normas ambientais são cumpridas na operação?**
+    *Avalia:* ambiente.
+    *Boa resposta:* Resíduos, águas de lastro, combustível, poeiras; procedimentos e registos.
 
 ### Sénior
 
@@ -375,6 +396,9 @@ Nas entrevistas de logística e transportes pesam: organização e controlo (sto
 15. **Conta uma operação ou melhoria de que te orgulhas.**
     *Avalia:* experiência.
     *Boa resposta:* Ex.: produtividade do terminal aumentada com melhor planeamento do pátio, ou uma emergência a bordo bem gerida; a situação, as decisões e o resultado.
+16. **Como avalias e reduzes os riscos de uma operação nova?**
+    *Avalia:* gestão de risco.
+    *Boa resposta:* Análise de riscos com a equipa, procedimentos, formação, ensaio, supervisão no arranque.
 
 ---
 

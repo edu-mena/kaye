@@ -22,6 +22,11 @@ describe('CompanyPage', () => {
     open('bai?secao=profissoes')
     expect(await screen.findByText(/^Segundo uma fonte pública\./)).toBeInTheDocument()
     expect(await screen.findByRole('article', { name: 'Gestor de Clientes Bancário' })).toBeInTheDocument()
+    // From the posts, an interview set at this company.
+    expect(screen.getByRole('link', { name: 'Treinar uma entrevista para esta empresa' })).toHaveAttribute(
+      'href',
+      '/entrevistas?empresa=bai',
+    )
 
     open('sonangol?secao=profissoes')
     expect(
