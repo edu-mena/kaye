@@ -153,6 +153,15 @@ export const lim = (to: string, expr: string) => `lim (x → ${to}) ${expr}`
 /** A factor in a product: "(−3)" when negative, "3" otherwise. */
 export const factor = (value: number) => (value < 0 ? `(${dec(value)})` : dec(value))
 
+/** n! (n ≥ 0). */
+export const factorial = (n: number): number => (n <= 1 ? 1 : n * factorial(n - 1))
+
+/** Arrangements without repetition: n × (n − 1) × … (k factors). */
+export const arrange = (n: number, k: number) => (k === 0 ? 1 : factorial(n) / factorial(n - k))
+
+/** Combinations: n choose k. */
+export const choose = (n: number, k: number) => (k < 0 || k > n ? 0 : arrange(n, k) / factorial(k))
+
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
 /** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
