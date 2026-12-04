@@ -147,7 +147,44 @@ export const MODULES: PrepModule[] = [
       },
     ],
   },
-  { id: 'm05', title: 'Trabalho, energia e potência', topics: [] },
+  {
+    id: 'm05',
+    title: 'Trabalho, energia e potência',
+    topics: [
+      { id: 't33', title: 'Trabalho de uma força', summary: 'W = F d cos θ, o sinal e o trabalho do peso.' },
+      {
+        id: 't34',
+        title: 'Energia cinética',
+        summary: '½ m v², o teorema do trabalho-energia e a travagem.',
+      },
+      {
+        id: 't35',
+        title: 'Energia potencial gravítica',
+        summary: 'm g h, a referência e o caminho que não conta.',
+      },
+      {
+        id: 't36',
+        title: 'Conservação da energia mecânica',
+        summary: 'v = √(2gh), escorregas e montanhas-russas.',
+      },
+      { id: 't37', title: 'Energia e atrito', summary: 'A energia dissipada, f d e o calor.' },
+      { id: 't38', title: 'Molas e energia elástica', summary: 'A lei de Hooke e ½ k x².' },
+      { id: 't39', title: 'Potência', summary: 'P = W/t, P = F v, kW e cavalos.' },
+      { id: 't40', title: 'Rendimento e consumo elétrico', summary: 'η, o kWh e a conta da luz.' },
+    ],
+    diagnostic: [
+      {
+        prompt: 'Qual é a energia cinética de um corpo de 2 kg a 10 m/s?',
+        options: ['100 J', '20 J', '200 J'],
+        answer: 0,
+      },
+      {
+        prompt: 'Um aparelho de 500 W fica ligado 4 h. Quanta energia gasta?',
+        options: ['2000 kWh', '2 kWh', '125 kWh'],
+        answer: 1,
+      },
+    ],
+  },
   { id: 'm06', title: 'Quantidade de movimento e colisões', topics: [] },
   { id: 'm07', title: 'Rotação, gravitação e equilíbrio', topics: [] },
   { id: 'm08', title: 'Fluidos', topics: [] },
