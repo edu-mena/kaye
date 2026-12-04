@@ -1,21 +1,11 @@
-import { dec, poly } from '../kit'
+import { dec, poly, ray, type Op } from '../kit'
 import { topic } from './topic'
 
 // Topic 15: linear inequalities. Theme from College Algebra 2e (CC BY 4.0), section 2.7; written from scratch.
 
-type Op = '<' | '≤' | '>' | '≥'
-
 const OPS: readonly Op[] = ['<', '≤', '>', '≥']
 const FLIP: Record<Op, Op> = { '<': '>', '≤': '≥', '>': '<', '≥': '≤' }
 const STRICT: Record<Op, Op> = { '<': '≤', '≤': '<', '>': '≥', '≥': '>' }
-
-/** The set x op r, as an interval. */
-function ray(op: Op, r: number): string {
-  if (op === '<') return `]−∞, ${dec(r)}[`
-  if (op === '≤') return `]−∞, ${dec(r)}]`
-  if (op === '>') return `]${dec(r)}, +∞[`
-  return `[${dec(r)}, +∞[`
-}
 
 export default topic({
   id: 't15',

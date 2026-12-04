@@ -55,6 +55,16 @@ export const poly = (coefs: number[], variable = 'x') =>
     }),
   )
 
+export type Op = '<' | '≤' | '>' | '≥'
+
+/** The set "x op r" as an interval: ray('≤', 3) → "]−∞, 3]". */
+export function ray(op: Op, r: number): string {
+  if (op === '<') return `]−∞, ${dec(r)}[`
+  if (op === '≤') return `]−∞, ${dec(r)}]`
+  if (op === '>') return `]${dec(r)}, +∞[`
+  return `[${dec(r)}, +∞[`
+}
+
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
 /** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
