@@ -6,6 +6,7 @@ export const fr: Messages = {
   },
   nav: {
     ranking: 'Classement',
+    prep: 'Préparation',
     plus: 'Kayé Plus',
     mentors: 'Mentors',
     simulations: 'Simulations',
@@ -4052,6 +4053,51 @@ export const fr: Messages = {
     modalityCount_one: '{{count}} modalité',
     modalityCount_other: '{{count}} modalités',
     weekly: 'Ligues hebdomadaires',
+  },
+  prep: {
+    title: 'Préparation',
+    subtitle:
+      "Pour l'examen d'accès et les tests de recrutement : quoi étudier, dans quel ordre, un sujet à la fois.",
+    slogan: 'Progresse de 1 % par jour',
+    sloganBody_one:
+      'Le minimum de chaque jour est une manche de {{count}} minute. Elle compte déjà comme jour fait dans ta série.',
+    sloganBody_other:
+      'Le minimum de chaque jour est une manche de {{count}} minutes. Elle compte déjà comme jour fait dans ta série.',
+    track_engenharia: 'Ingénierie',
+    track_direito: 'Droit',
+    'track_economia-gestao': 'Économie et Gestion',
+    track_trabalho: 'Pour le travail',
+    topicsCount_one: '{{count}} sujet',
+    topicsCount_other: '{{count}} sujets',
+    mastery: 'Maîtrise : {{value}} %',
+    open: 'Ouvrir la Préparation',
+    map: 'Carte de la matière',
+    mapBody: 'La maîtrise de chaque module est la moyenne des meilleures notes de ses sujets.',
+    moduleN: 'Module {{n}}',
+    next: 'Ensuite',
+    limitFree: 'En version gratuite, 1 sujet par jour dans la Préparation. Avec Kayé Plus, sans limite.',
+    limitMinor: '1 sujet par jour dans la Préparation.',
+    topicReview: 'Révision du sujet',
+    round: 'Manche de 3 minutes',
+    roundStart: "Faire la manche d'aujourd'hui",
+    roundDone: "Manche d'aujourd'hui faite",
+    roundIntro_one: '{{count}} exercice des sujets déjà étudiés. Vérifie chacun : à la fin, le jour compte.',
+    roundIntro_other:
+      '{{count}} exercices des sujets déjà étudiés. Vérifie chacun : à la fin, le jour compte.',
+    roundFirst: "Tu n'as encore étudié aucun sujet : la manche utilise le premier.",
+    roundAnswered: '{{done}} sur {{total}} vérifiés',
+    roundTime: 'Temps : {{time}}',
+    roundFinish: 'Terminer la manche',
+    roundFinished: 'Jour fait. Demain, encore 1 %.',
+    backToSubject: 'Retour à la matière',
+    credits: 'Sources',
+    creditsBody:
+      'Uniquement des sources libres (CC BY, CC BY-SA, domaine public), utilisées comme thèmes ; le texte et les exercices sont de Kayé.',
+    testsBody:
+      "Un parcours ordonné vers l'examen d'accès : matières, modules et sujets, avec ta maîtrise de chacun.",
+    accessTitle: 'Étudier dans l’ordre',
+    accessBody:
+      'Au-delà des questions isolées, la Préparation dit quoi étudier et dans quel ordre, un sujet à la fois.',
   },
   achievement: {
     licao: 'Première leçon',

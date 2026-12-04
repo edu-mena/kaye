@@ -115,6 +115,8 @@ Testes só para: não envia a quem já estudou, não envia duas vezes, respeita 
 
 ## Prompts 11+ — Matemática para Engenharia (um módulo por prompt)
 
+Onde fica (feito no prompt 8): `apps/web/src/data/prep/matematica-engenharia/`. Os títulos dos tópicos vão em `modules.ts`, cada tópico num ficheiro `tNN.ts` escrito com `topic()` (o kit `data/prep/kit.ts`), e os números continuam pela cadeira toda: o módulo 1 é t01–t08, o módulo 2 começa em t09. Um módulo só aparece quando tem um tópico escrito. O teste de integridade é `bank.test.ts`, na mesma pasta.
+
 Módulos propostos (cerca de 8 tópicos cada): 1 Números e cálculo · 2 Expressões, equações e inequações · 3 Funções · 4 Funções quadráticas e polinomiais · 5 Exponenciais e logaritmos · 6 Trigonometria · 7 Geometria plana e analítica · 8 Sucessões e progressões · 9 Limites e continuidade · 10 Derivadas · 11 Combinatória e probabilidades · 12 Vetores e matrizes.
 
 ```

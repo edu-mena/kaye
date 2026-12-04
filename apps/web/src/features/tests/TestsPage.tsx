@@ -11,6 +11,7 @@ import type { CourseTone } from '../../data/kursos/types'
 import { QUESTION_COUNT, READY_SUBJECTS } from '../../domain/accessExams'
 import { AREA_COUNT, GENERAL_COUNT, INTERVIEWS_PER_DAY } from '../../domain/interviews'
 import { EXAM_PASS, EXAM_SIZE } from '../../domain/kursos'
+import { tracksWithContent } from '../../data/prep'
 import { MODALITIES } from '../../data/ranking'
 import { FULL_QUESTIONS, FULL_SECONDS, LEVELS, overall, SKILLS } from '../../domain/psychotech'
 import { useUser } from '../../state/userStore'
@@ -210,6 +211,17 @@ export default function TestsPage() {
         to: '/exames-de-acesso',
         label: accessExams.length === 0 ? t('tests.start') : t('tests.trainAgain'),
       },
+    },
+    {
+      icon: 'target',
+      tone: 'night',
+      title: t('prep.title'),
+      body: t('prep.testsBody'),
+      facts: [
+        t('prep.slogan'),
+        ...tracksWithContent().flatMap((entry) => entry.subjects.map((subject) => subject.title)),
+      ],
+      action: { to: '/preparacao', label: t('prep.open') },
     },
     {
       icon: 'star',

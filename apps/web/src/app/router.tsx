@@ -57,6 +57,11 @@ export const router = createBrowserRouter([
       { path: 'testes', lazy: page(() => import('../features/tests/TestsPage')) },
       { path: 'ranking', lazy: page(() => import('../features/ranking/RankingPage')) },
       { path: 'treino', lazy: page(() => import('../features/psychotech/PsychotechPage')) },
+      // Preparação (ADR 0033): tracks > subjects > modules > topics, and the round of 3 minutes.
+      { path: 'preparacao', lazy: page(() => import('../features/prep/PrepPage')) },
+      { path: 'preparacao/:cadeira', lazy: page(() => import('../features/prep/SubjectPage')) },
+      { path: 'preparacao/:cadeira/ronda', lazy: page(() => import('../features/prep/RoundPage')) },
+      { path: 'preparacao/:cadeira/:topico', lazy: page(() => import('../features/prep/TopicPage')) },
       { path: 'exames-de-acesso', lazy: page(() => import('../features/accessExams/AccessExamsPage')) },
       { path: 'entrevistas', lazy: page(() => import('../features/interviews/InterviewsPage')) },
       {

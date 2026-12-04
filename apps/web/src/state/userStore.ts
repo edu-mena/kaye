@@ -108,6 +108,18 @@ export type KursoProgress = {
 
 export const EMPTY_KURSO: KursoProgress = { done: [], scores: {}, position: null, seconds: 0, exam: [] }
 
+/** Progress in one subject of the Preparação (ADR 0033), kept in the account's copy like the rest. */
+export type PrepProgress = {
+  /** Best grade of each topic's review, 0 to 1: the mastery map. */
+  scores: Record<string, number>
+  /** Topics finished, with the local day: one a day on the free account, apart from the Kursos'. */
+  doneOn: TopicCompletion[]
+  /** The local days a round of 3 minutes was done ("Melhora 1% por dia"), at most MAX_DAYS. */
+  rounds: string[]
+}
+
+export const EMPTY_PREP: PrepProgress = { scores: {}, doneOn: [], rounds: [] }
+
 /**
  * "O meu plano": the career and path the person follows, and the steps they ticked (domain/plan.ts).
  * `reminders`: the weekly reminder when no step was ticked in 7 days (the server's kaye:plan-reminders); a plan
@@ -178,6 +190,8 @@ export type UserData = {
   subscriptions: Subscriptions | null
   /** Kursos progress, by course id. */
   kursos: Record<string, KursoProgress>
+  /** Preparação progress, by subject id. Optional: older copies lack it. */
+  prep?: Record<string, PrepProgress>
   /** Part 2 of the career test: languages, skills, experience, how and where they want to work. */
   strengths: Strengths
   plan: Plan | null
@@ -406,6 +420,15 @@ function withActivity(user: UserData): UserData {
   return user.activity?.includes(today)
     ? user
     : { ...user, activity: capDays([...(user.activity ?? []), today]) }
+}
+
+/** The user with one subject of the Preparação changed. */
+function withPrep(
+  user: UserData,
+  subject: string,
+  change: (progress: PrepProgress) => PrepProgress,
+): UserData {
+  return { ...user, prep: { ...user.prep, [subject]: change({ ...EMPTY_PREP, ...user.prep?.[subject] }) } }
 }
 
 /** Reloads from storage (tests, and after "apagar os meus dados"). */
@@ -718,6 +741,50 @@ export const userActions = {
         return doneOn.length === (progress.doneOn?.length ?? 0) ? progress : { ...progress, doneOn }
       })
   },
+
+  /** A topic of the Preparação finished with the grade of its review (the best grade stays). */
+  completePrepTopic: (subject: string, topic: string, score: number) =>
+    update((user) =>
+      withActivity(
+        withPrep(user, subject, (progress) => ({
+          ...progress,
+          scores: { ...progress.scores, [topic]: Math.max(score, progress.scores[topic] ?? 0) },
+          doneOn: withCompletion(progress.doneOn, topic, todayIso()),
+        })),
+      ),
+    ),
+
+  /** Topics of the Preparação finished on the account (maybe on another device) join this device's. */
+  mergePrepCompletions: (
+    done: { subject: string; topic: string; completedOn: string; score: number | null }[],
+  ) =>
+    update((user) =>
+      done.reduce(
+        (next, entry) =>
+          withPrep(next, entry.subject, (progress) => ({
+            ...progress,
+            scores:
+              entry.score === null || (progress.scores[entry.topic] ?? -1) >= entry.score
+                ? progress.scores
+                : { ...progress.scores, [entry.topic]: entry.score },
+            doneOn: withCompletion(progress.doneOn, entry.topic, entry.completedOn),
+          })),
+        user,
+      ),
+    ),
+
+  /** The round of 3 minutes is done: today counts in the streak. */
+  finishPrepRound: (subject: string) =>
+    update((user) =>
+      withActivity(
+        withPrep(user, subject, (progress) => ({
+          ...progress,
+          rounds: progress.rounds.includes(todayIso())
+            ? progress.rounds
+            : capDays([...progress.rounds, todayIso()]),
+        })),
+      ),
+    ),
 
   openKursoStep: (course: string, step: string) =>
     updateKurso(course, (progress) =>

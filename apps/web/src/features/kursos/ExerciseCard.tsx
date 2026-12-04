@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../../components/icons'
 import { Button } from '../../components/ui/Button'
@@ -6,6 +6,7 @@ import { parseNumber } from '../../domain/exercises/build'
 import type { EntryLine, Exercise, Verdict } from '../../domain/exercises/types'
 import { ChoiceOptions } from './ChoiceOptions'
 import { useDailySeed } from './shared'
+import { VerdictReport } from './verdictReport'
 
 // The exercises of the engine (domain/exercises) in the reader. Every control has a label and works with the keyboard,
 // and right or wrong is always said in words and an icon, never by colour alone.
@@ -58,6 +59,10 @@ function Frame({
   children: ReactNode
 }) {
   const { t } = useTranslation()
+  const report = useContext(VerdictReport)
+  useEffect(() => {
+    if (verdict) report?.(verdict)
+  }, [verdict, report])
   return (
     <section className="my-8 rounded-card border border-line bg-surface px-5 py-5 shadow-card">
       <p className="mb-4 flex items-center gap-2 font-semibold text-night">

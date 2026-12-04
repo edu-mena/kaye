@@ -881,6 +881,10 @@ Os Kursos na conta ([ADR 0025](decisoes/0025-kursos-diarios-e-fim-do-tudo-gratis
 
 `kurso_question_stats` (**sem ligação à pessoa**, só contadores; ficam quando a conta é apagada): `course`, `question_id`, `answered`, `correct`, único por `course`+`question_id`. Alimenta «Perguntas mais falhadas» no painel (mínimo de 20 respostas).
 
+#### `prep_completions`
+
+A Preparação na conta ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)), como os Kursos mas com a contagem à parte: um tópico da Preparação não gasta o tópico do dia dos Kursos. `prep_completions` (apagada com a conta, sai na exportação como `prepCompletions`): `user_id` (fk), `subject` (a cadeira, por agora só `matematica-engenharia`, `PrepAccountController::SUBJECTS`), `topic` (`t01`, numerado por toda a cadeira), `completed_on` (o dia local do aparelho, validado a ±1 dia e nunca antes do último), `score` (0 a 1, pode ser vazio), timestamps, único por `user_id`+`subject`+`topic`. Com o Plus cobrado (`PLUS_CHARGING`), sem a permissão `kursos.unlimited` só se conclui um tópico por dia (409 `daily_limit`); com ele desligado, tudo aberto.
+
 #### `area_memberships` e `area_counters`
 
 As comunidades por área ([ADR 0025](decisoes/0025-kursos-diarios-e-fim-do-tudo-gratis.md)). `area_memberships` (apagada com a conta): `user_id` (fk), `area` (o slug da área do mercado), `level` (`student`, `aspirant`, `graduate`, `professional`; autodeclarado, nunca verificado; menores e quem não tem ano de nascimento ficam sempre `student`), `pioneer_number` (pode ser vazio; só se atribui a maiores, depois do primeiro tópico concluído num Kurso da área), único por `user_id`+`area` e por `area`+`pioneer_number`. `area_counters` (`area`, `last_number`) guarda o último número dado em cada área e **não** se apaga com a conta, por isso um número nunca se repete. A contagem pública (`GET /areas/{area}/community`) só conta quem deu o consentimento próprio `community_count` e só aparece a partir de 50 pessoas.
