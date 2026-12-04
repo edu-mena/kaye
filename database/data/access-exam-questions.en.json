@@ -224,6 +224,134 @@
     "position": 20
   },
   {
+    "id": "mat-algebra-22",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "easy",
+    "text": "Calcula 5⁰ + 1⁵.",
+    "options": [
+      "2",
+      "1",
+      "6",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Qualquer número (diferente de 0) elevado a 0 dá 1, e 1⁵ = 1. Logo 1 + 1 = 2.",
+    "position": 126
+  },
+  {
+    "id": "mat-algebra-23",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "easy",
+    "text": "Simplifica 4(x − 2) − 2x.",
+    "options": [
+      "2x − 8",
+      "2x − 2",
+      "6x − 8",
+      "2x + 8"
+    ],
+    "answer": 0,
+    "explanation": "Primeiro a propriedade distributiva: 4x − 8 − 2x. Depois juntam-se os termos em x: 2x − 8.",
+    "position": 127
+  },
+  {
+    "id": "mat-algebra-24",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "easy",
+    "text": "Calcula (−2)³.",
+    "options": [
+      "−8",
+      "8",
+      "−6",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "(−2) × (−2) × (−2) = 4 × (−2) = −8. Um número negativo elevado a um expoente ímpar dá negativo.",
+    "position": 128
+  },
+  {
+    "id": "mat-algebra-25",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "easy",
+    "text": "Escreve 0,00045 em notação científica.",
+    "options": [
+      "4,5 × 10⁻⁴",
+      "4,5 × 10⁻³",
+      "45 × 10⁻⁵",
+      "4,5 × 10⁴"
+    ],
+    "answer": 0,
+    "explanation": "A vírgula anda 4 casas para a direita até ficar 4,5, por isso o expoente é −4. 45 × 10⁻⁵ tem o valor certo, mas a mantissa tem de estar entre 1 e 10.",
+    "position": 129
+  },
+  {
+    "id": "mat-algebra-26",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "easy",
+    "text": "Calcula 2/3 × 9/4.",
+    "options": [
+      "3/2",
+      "18/7",
+      "11/7",
+      "6/12"
+    ],
+    "answer": 0,
+    "explanation": "Multiplicam-se os numeradores e os denominadores: 18/12, que simplificado dá 3/2.",
+    "position": 130
+  },
+  {
+    "id": "mat-algebra-27",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "medium",
+    "text": "Escreve 4x² − 9 como produto de dois binómios.",
+    "options": [
+      "(2x − 3)(2x + 3)",
+      "(4x − 3)(x + 3)",
+      "(2x − 3)²",
+      "(2x − 9)(2x + 1)"
+    ],
+    "answer": 0,
+    "explanation": "4x² = (2x)² e 9 = 3². É uma diferença de quadrados: a² − b² = (a − b)(a + b), logo (2x − 3)(2x + 3).",
+    "position": 131
+  },
+  {
+    "id": "mat-algebra-28",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "medium",
+    "text": "Fatoriza 6x² + 9x, pondo em evidência o maior fator comum.",
+    "options": [
+      "3x(2x + 3)",
+      "x(6x + 3)",
+      "3x(2x + 9)",
+      "9x(x + 1)"
+    ],
+    "answer": 0,
+    "explanation": "O maior divisor comum de 6 e 9 é 3, e os dois termos têm x. Logo 6x² + 9x = 3x(2x + 3).",
+    "position": 132
+  },
+  {
+    "id": "mat-algebra-29",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "medium",
+    "text": "Calcula 27^(1/3) + 16^(1/2).",
+    "options": [
+      "7",
+      "13",
+      "9",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "O expoente 1/3 é a raiz cúbica e 1/2 a raiz quadrada: ∛27 = 3 e √16 = 4. Soma: 7.",
+    "position": 133
+  },
+  {
     "id": "mat-algebra-3",
     "subject": "matematica",
     "topic": "algebra",
@@ -238,6 +366,150 @@
     "answer": 0,
     "explanation": "Quadrado de uma soma: (a + b)² = a² + 2ab + b², logo x² + 2·3·x + 9 = x² + 6x + 9.",
     "position": 2
+  },
+  {
+    "id": "mat-algebra-30",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "medium",
+    "text": "Calcula log₃ 9 + log₂ 8.",
+    "options": [
+      "5",
+      "6",
+      "17",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "log₃ 9 = 2 porque 3² = 9, e log₂ 8 = 3 porque 2³ = 8. Soma: 5.",
+    "position": 134
+  },
+  {
+    "id": "mat-algebra-31",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "medium",
+    "text": "Simplifica (x² + 2x)/x, com x ≠ 0.",
+    "options": [
+      "x + 2",
+      "x² + 2",
+      "3x",
+      "2x + 1"
+    ],
+    "answer": 0,
+    "explanation": "Põe-se x em evidência no numerador: x(x + 2)/x = x + 2.",
+    "position": 135
+  },
+  {
+    "id": "mat-algebra-32",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "medium",
+    "text": "Um salário de 150 000 Kz desce 10% e depois sobe 10%. Qual é o valor final?",
+    "options": [
+      "148 500 Kz",
+      "150 000 Kz",
+      "151 500 Kz",
+      "135 000 Kz"
+    ],
+    "answer": 0,
+    "explanation": "Depois da descida: 150 000 × 0,9 = 135 000 Kz. Depois da subida: 135 000 × 1,1 = 148 500 Kz. Os 10% da subida aplicam-se a um valor mais pequeno.",
+    "position": 136
+  },
+  {
+    "id": "mat-algebra-33",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "medium",
+    "text": "Simplifica √12 + √27.",
+    "options": [
+      "5√3",
+      "√39",
+      "13√3",
+      "6√3"
+    ],
+    "answer": 0,
+    "explanation": "√12 = √(4 × 3) = 2√3 e √27 = √(9 × 3) = 3√3. Somando radicais semelhantes: 5√3.",
+    "position": 137
+  },
+  {
+    "id": "mat-algebra-34",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "hard",
+    "text": "Simplifica (x³ − 8)/(x − 2), com x ≠ 2.",
+    "options": [
+      "x² + 2x + 4",
+      "x² − 2x + 4",
+      "x² + 4",
+      "x² + 2x − 4"
+    ],
+    "answer": 0,
+    "explanation": "Diferença de cubos: a³ − b³ = (a − b)(a² + ab + b²). Com a = x e b = 2: x³ − 8 = (x − 2)(x² + 2x + 4). Dividindo por (x − 2), fica x² + 2x + 4.",
+    "position": 138
+  },
+  {
+    "id": "mat-algebra-35",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "hard",
+    "text": "Se a + b = 7 e ab = 10, quanto vale a² + b²?",
+    "options": [
+      "29",
+      "49",
+      "39",
+      "69"
+    ],
+    "answer": 0,
+    "explanation": "(a + b)² = a² + 2ab + b², logo a² + b² = (a + b)² − 2ab = 49 − 20 = 29.",
+    "position": 139
+  },
+  {
+    "id": "mat-algebra-36",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "hard",
+    "text": "Escreve 2/(√5 − 1) sem raiz no denominador.",
+    "options": [
+      "(√5 + 1)/2",
+      "√5 + 1",
+      "(√5 − 1)/2",
+      "2√5 + 2"
+    ],
+    "answer": 0,
+    "explanation": "Multiplica-se pelo conjugado, √5 + 1: 2(√5 + 1)/((√5)² − 1²) = 2(√5 + 1)/4 = (√5 + 1)/2.",
+    "position": 140
+  },
+  {
+    "id": "mat-algebra-37",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "hard",
+    "text": "Se log a = 2 e log b = 3 (base 10), quanto vale log(a²/b)?",
+    "options": [
+      "1",
+      "4/3",
+      "7",
+      "−1"
+    ],
+    "answer": 0,
+    "explanation": "Propriedades dos logaritmos: log(a²/b) = 2 log a − log b = 2 × 2 − 3 = 1.",
+    "position": 141
+  },
+  {
+    "id": "mat-algebra-38",
+    "subject": "matematica",
+    "topic": "algebra",
+    "level": "hard",
+    "text": "Um capital de 100 000 Kz é aplicado a juros compostos de 10% ao ano. Quanto vale ao fim de 2 anos?",
+    "options": [
+      "121 000 Kz",
+      "120 000 Kz",
+      "110 000 Kz",
+      "122 000 Kz"
+    ],
+    "answer": 0,
+    "explanation": "Nos juros compostos o juro de cada ano soma-se ao capital: 100 000 × 1,1² = 100 000 × 1,21 = 121 000 Kz. 120 000 Kz seria com juros simples.",
+    "position": 142
   },
   {
     "id": "mat-algebra-4",
@@ -560,6 +832,134 @@
     "position": 62
   },
   {
+    "id": "mat-equacoes-22",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "easy",
+    "text": "Resolve 7 − x = 2.",
+    "options": [
+      "x = 5",
+      "x = −5",
+      "x = 9",
+      "x = 7/2"
+    ],
+    "answer": 0,
+    "explanation": "−x = 2 − 7 = −5, logo x = 5.",
+    "position": 160
+  },
+  {
+    "id": "mat-equacoes-23",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "easy",
+    "text": "Resolve 4x + 1 = 2x + 9.",
+    "options": [
+      "x = 4",
+      "x = 5",
+      "x = 8",
+      "x = 3"
+    ],
+    "answer": 0,
+    "explanation": "Passam os termos em x para um lado e os números para o outro: 4x − 2x = 9 − 1, ou seja 2x = 8, logo x = 4.",
+    "position": 161
+  },
+  {
+    "id": "mat-equacoes-24",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "easy",
+    "text": "Resolve 3x² = 27.",
+    "options": [
+      "x = −3 ou x = 3",
+      "x = 3",
+      "x = 9",
+      "x = −9 ou x = 9"
+    ],
+    "answer": 0,
+    "explanation": "Dividindo por 3: x² = 9. Há dois números cujo quadrado é 9: 3 e −3.",
+    "position": 162
+  },
+  {
+    "id": "mat-equacoes-25",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "easy",
+    "text": "Resolve x + 5 < 2.",
+    "options": [
+      "x < −3",
+      "x < 3",
+      "x > −3",
+      "x < 7"
+    ],
+    "answer": 0,
+    "explanation": "x < 2 − 5, logo x < −3.",
+    "position": 163
+  },
+  {
+    "id": "mat-equacoes-26",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "easy",
+    "text": "O triplo de um número menos 4 é 20. Qual é o número?",
+    "options": [
+      "8",
+      "16/3",
+      "24",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Em equação: 3x − 4 = 20, logo 3x = 24 e x = 8.",
+    "position": 164
+  },
+  {
+    "id": "mat-equacoes-27",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "medium",
+    "text": "Resolve x² + 3x = 0.",
+    "options": [
+      "x = 0 ou x = −3",
+      "x = 0 ou x = 3",
+      "x = −3",
+      "x = 3"
+    ],
+    "answer": 0,
+    "explanation": "Põe-se x em evidência: x(x + 3) = 0. Um produto é zero quando um dos fatores é zero: x = 0 ou x = −3. Não se divide por x, porque se perde a solução 0.",
+    "position": 165
+  },
+  {
+    "id": "mat-equacoes-28",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "medium",
+    "text": "Resolve 2x² − 3x − 2 = 0.",
+    "options": [
+      "x = 2 ou x = −1/2",
+      "x = −2 ou x = 1/2",
+      "x = 1 ou x = −2",
+      "x = 2 ou x = 1/2"
+    ],
+    "answer": 0,
+    "explanation": "Δ = (−3)² − 4 × 2 × (−2) = 9 + 16 = 25. x = (3 ± 5)/4, ou seja x = 2 ou x = −1/2.",
+    "position": 166
+  },
+  {
+    "id": "mat-equacoes-29",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "medium",
+    "text": "Resolve o sistema x + 2y = 8 e 3x − y = 3.",
+    "options": [
+      "x = 2, y = 3",
+      "x = 3, y = 2",
+      "x = 4, y = 2",
+      "x = 1, y = 0"
+    ],
+    "answer": 0,
+    "explanation": "Da segunda: y = 3x − 3. Substituindo na primeira: x + 6x − 6 = 8, logo 7x = 14, x = 2 e y = 3.",
+    "position": 167
+  },
+  {
     "id": "mat-equacoes-3",
     "subject": "matematica",
     "topic": "equacoes",
@@ -574,6 +974,150 @@
     "answer": 0,
     "explanation": "2x + 6 = 14 ⇔ 2x = 8 ⇔ x = 4.",
     "position": 44
+  },
+  {
+    "id": "mat-equacoes-30",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "medium",
+    "text": "Resolve 5^(2x) = 125.",
+    "options": [
+      "x = 3/2",
+      "x = 3",
+      "x = 2/3",
+      "x = 25"
+    ],
+    "answer": 0,
+    "explanation": "125 = 5³, logo 5^(2x) = 5³. Com a mesma base, igualam-se os expoentes: 2x = 3, x = 3/2.",
+    "position": 168
+  },
+  {
+    "id": "mat-equacoes-31",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "medium",
+    "text": "Resolve log₂ x = 5.",
+    "options": [
+      "x = 32",
+      "x = 10",
+      "x = 25",
+      "x = 5/2"
+    ],
+    "answer": 0,
+    "explanation": "Pela definição de logaritmo, log₂ x = 5 quer dizer x = 2⁵ = 32.",
+    "position": 169
+  },
+  {
+    "id": "mat-equacoes-32",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "medium",
+    "text": "Resolve 3(x − 1) ≥ x + 5.",
+    "options": [
+      "x ≥ 4",
+      "x ≤ 4",
+      "x ≥ 1",
+      "x ≥ 8"
+    ],
+    "answer": 0,
+    "explanation": "3x − 3 ≥ x + 5 ⇔ 2x ≥ 8 ⇔ x ≥ 4. Dividiu-se por um número positivo, por isso o sinal mantém-se.",
+    "position": 170
+  },
+  {
+    "id": "mat-equacoes-33",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "medium",
+    "text": "Um bilhete de adulto custa o dobro do de criança. 2 adultos e 3 crianças pagam 3500 Kz. Quanto custa o bilhete de criança?",
+    "options": [
+      "500 Kz",
+      "700 Kz",
+      "1000 Kz",
+      "350 Kz"
+    ],
+    "answer": 0,
+    "explanation": "Se a criança paga c, o adulto paga 2c: 2 × 2c + 3c = 7c = 3500, logo c = 500 Kz.",
+    "position": 171
+  },
+  {
+    "id": "mat-equacoes-34",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "hard",
+    "text": "Resolve |2x − 3| < 5.",
+    "options": [
+      "−1 < x < 4",
+      "x < 4",
+      "x < −1 ou x > 4",
+      "1 < x < 4"
+    ],
+    "answer": 0,
+    "explanation": "|a| < 5 quer dizer −5 < a < 5. Então −5 < 2x − 3 < 5 ⇔ −2 < 2x < 8 ⇔ −1 < x < 4.",
+    "position": 172
+  },
+  {
+    "id": "mat-equacoes-35",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "hard",
+    "text": "Qual é o conjunto das soluções de x⁴ − 5x² + 4 = 0?",
+    "options": [
+      "{−2, −1, 1, 2}",
+      "{1, 4}",
+      "{−1, 1}",
+      "{−4, −1, 1, 4}"
+    ],
+    "answer": 0,
+    "explanation": "É uma equação biquadrada: com y = x² fica y² − 5y + 4 = 0, que dá y = 1 ou y = 4. Então x² = 1 ou x² = 4: x = ±1 ou x = ±2.",
+    "position": 173
+  },
+  {
+    "id": "mat-equacoes-36",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "hard",
+    "text": "Resolve 4ˣ − 3 × 2ˣ − 4 = 0.",
+    "options": [
+      "x = 2",
+      "x = 2 ou x = −1",
+      "x = 4",
+      "x = 1"
+    ],
+    "answer": 0,
+    "explanation": "4ˣ = (2ˣ)². Com y = 2ˣ: y² − 3y − 4 = 0, que dá y = 4 ou y = −1. 2ˣ nunca é negativo, por isso só 2ˣ = 4, x = 2.",
+    "position": 174
+  },
+  {
+    "id": "mat-equacoes-37",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "hard",
+    "text": "Para que valores de k a equação x² − 6x + k = 0 tem duas soluções reais diferentes?",
+    "options": [
+      "k < 9",
+      "k > 9",
+      "k = 9",
+      "k < 36"
+    ],
+    "answer": 0,
+    "explanation": "Duas soluções reais diferentes exigem Δ > 0: 36 − 4k > 0 ⇔ k < 9. Com k = 9 há uma só solução.",
+    "position": 175
+  },
+  {
+    "id": "mat-equacoes-38",
+    "subject": "matematica",
+    "topic": "equacoes",
+    "level": "hard",
+    "text": "Resolve log(x + 2) + log(x − 1) = 1 (logaritmos de base 10).",
+    "options": [
+      "x = 3",
+      "x = 3 ou x = −4",
+      "x = −4",
+      "x = 4"
+    ],
+    "answer": 0,
+    "explanation": "log((x + 2)(x − 1)) = 1, logo (x + 2)(x − 1) = 10, ou seja x² + x − 12 = 0: x = 3 ou x = −4. Com x = −4 os logaritmos não existem (argumentos negativos), por isso só x = 3.",
+    "position": 176
   },
   {
     "id": "mat-equacoes-4",
@@ -896,6 +1440,134 @@
     "position": 125
   },
   {
+    "id": "mat-estatistica-22",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "easy",
+    "text": "As idades de 5 amigos são 17, 18, 18, 20 e 22. Qual é a média?",
+    "options": [
+      "19",
+      "18",
+      "20",
+      "18,5"
+    ],
+    "answer": 0,
+    "explanation": "Soma: 17 + 18 + 18 + 20 + 22 = 95. Média: 95 / 5 = 19.",
+    "position": 210
+  },
+  {
+    "id": "mat-estatistica-23",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "easy",
+    "text": "Num baralho de 52 cartas há 4 ases. Tirando uma carta ao acaso, qual é a probabilidade de ser um ás?",
+    "options": [
+      "1/13",
+      "1/52",
+      "4/13",
+      "1/4"
+    ],
+    "answer": 0,
+    "explanation": "Casos favoráveis sobre casos possíveis: 4/52 = 1/13.",
+    "position": 211
+  },
+  {
+    "id": "mat-estatistica-24",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "easy",
+    "text": "Uma roleta tem 8 setores iguais e 3 são verdes. Qual é a probabilidade de parar num verde?",
+    "options": [
+      "3/8",
+      "3/5",
+      "5/8",
+      "1/3"
+    ],
+    "answer": 0,
+    "explanation": "Há 8 setores possíveis e 3 favoráveis: 3/8. 3/5 compara os verdes com os outros, não com o total.",
+    "position": 212
+  },
+  {
+    "id": "mat-estatistica-25",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "easy",
+    "text": "Quanto é 5! (fatorial de 5)?",
+    "options": [
+      "120",
+      "25",
+      "60",
+      "15"
+    ],
+    "answer": 0,
+    "explanation": "5! = 5 × 4 × 3 × 2 × 1 = 120.",
+    "position": 213
+  },
+  {
+    "id": "mat-estatistica-26",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "medium",
+    "text": "Qual é a mediana de 10, 4, 7, 12, 3, 8?",
+    "options": [
+      "7,5",
+      "7",
+      "8",
+      "15"
+    ],
+    "answer": 0,
+    "explanation": "Ordenados: 3, 4, 7, 8, 10, 12. Com um número par de dados, a mediana é a média dos dois do meio: (7 + 8)/2 = 7,5.",
+    "position": 214
+  },
+  {
+    "id": "mat-estatistica-27",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "medium",
+    "text": "Num grupo de 6 pessoas, de quantas maneiras se escolhe um presidente e um secretário?",
+    "options": [
+      "30",
+      "15",
+      "36",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "A ordem conta (presidente não é o mesmo que secretário): 6 hipóteses para presidente e 5 para secretário, 6 × 5 = 30.",
+    "position": 215
+  },
+  {
+    "id": "mat-estatistica-28",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "medium",
+    "text": "Quantos números de 3 algarismos diferentes se podem formar com os algarismos 1, 2, 3, 4 e 5?",
+    "options": [
+      "60",
+      "125",
+      "10",
+      "15"
+    ],
+    "answer": 0,
+    "explanation": "5 hipóteses para o primeiro, 4 para o segundo e 3 para o terceiro: 5 × 4 × 3 = 60. 125 seria com algarismos repetidos.",
+    "position": 216
+  },
+  {
+    "id": "mat-estatistica-29",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "medium",
+    "text": "Lançam-se três moedas. Qual é a probabilidade de saírem três caras?",
+    "options": [
+      "1/8",
+      "1/3",
+      "1/6",
+      "3/8"
+    ],
+    "answer": 0,
+    "explanation": "Cada moeda dá cara com probabilidade 1/2 e são independentes: 1/2 × 1/2 × 1/2 = 1/8.",
+    "position": 217
+  },
+  {
     "id": "mat-estatistica-3",
     "subject": "matematica",
     "topic": "estatistica",
@@ -910,6 +1582,134 @@
     "answer": 0,
     "explanation": "Ordenando: 2, 4, 5, 7, 9. A mediana é o valor do meio, 5 (5,4 é a média).",
     "position": 107
+  },
+  {
+    "id": "mat-estatistica-30",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "medium",
+    "text": "Num grupo de 30 alunos, 18 são moças. Escolhendo um aluno ao acaso, qual é a probabilidade de ser rapaz?",
+    "options": [
+      "2/5",
+      "3/5",
+      "1/2",
+      "2/3"
+    ],
+    "answer": 0,
+    "explanation": "Há 30 − 18 = 12 rapazes: 12/30 = 2/5.",
+    "position": 218
+  },
+  {
+    "id": "mat-estatistica-31",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "medium",
+    "text": "Numa turma, 3 alunos tiveram 10 valores, 5 tiveram 14 e 2 tiveram 18. Qual é a média da turma?",
+    "options": [
+      "13,6",
+      "14",
+      "12",
+      "14,5"
+    ],
+    "answer": 0,
+    "explanation": "Média ponderada: (3 × 10 + 5 × 14 + 2 × 18) / 10 = (30 + 70 + 36) / 10 = 13,6. A média simples de 10, 14 e 18 (14) não conta quantos alunos tiveram cada nota.",
+    "position": 219
+  },
+  {
+    "id": "mat-estatistica-32",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "medium",
+    "text": "Lança-se um dado. Qual é a probabilidade de sair um número maior do que 4?",
+    "options": [
+      "1/3",
+      "1/2",
+      "2/3",
+      "1/6"
+    ],
+    "answer": 0,
+    "explanation": "Só 5 e 6 são maiores do que 4: 2 casos em 6, ou seja 1/3.",
+    "position": 220
+  },
+  {
+    "id": "mat-estatistica-33",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "hard",
+    "text": "Quantos anagramas tem a palavra LUANDA?",
+    "options": [
+      "360",
+      "720",
+      "120",
+      "180"
+    ],
+    "answer": 0,
+    "explanation": "São 6 letras, mas o A aparece 2 vezes. Trocar os dois A não dá uma palavra nova, por isso divide-se: 6!/2! = 720/2 = 360.",
+    "position": 221
+  },
+  {
+    "id": "mat-estatistica-34",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "hard",
+    "text": "Um saco tem 3 bolas vermelhas e 2 azuis. Tiram-se 2 bolas, sem reposição. Qual é a probabilidade de serem as duas vermelhas?",
+    "options": [
+      "3/10",
+      "9/25",
+      "3/5",
+      "1/5"
+    ],
+    "answer": 0,
+    "explanation": "A primeira é vermelha com probabilidade 3/5; ficam 2 vermelhas em 4, por isso a segunda é 2/4. 3/5 × 2/4 = 6/20 = 3/10. 9/25 seria com reposição.",
+    "position": 222
+  },
+  {
+    "id": "mat-estatistica-35",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "hard",
+    "text": "Oito pessoas cumprimentam-se todas umas às outras uma vez. Quantos apertos de mão há?",
+    "options": [
+      "28",
+      "56",
+      "64",
+      "16"
+    ],
+    "answer": 0,
+    "explanation": "Cada aperto de mão é um par de pessoas e a ordem não conta: C(8, 2) = 8 × 7 / 2 = 28.",
+    "position": 223
+  },
+  {
+    "id": "mat-estatistica-36",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "hard",
+    "text": "Num grupo, 60% gosta de futebol, 50% de basquetebol e 30% gosta dos dois. Que percentagem não gosta de nenhum?",
+    "options": [
+      "20%",
+      "10%",
+      "0%",
+      "30%"
+    ],
+    "answer": 0,
+    "explanation": "Gostam de pelo menos um: 60% + 50% − 30% = 80% (os 30% contaram duas vezes). Não gostam de nenhum: 100% − 80% = 20%.",
+    "position": 224
+  },
+  {
+    "id": "mat-estatistica-37",
+    "subject": "matematica",
+    "topic": "estatistica",
+    "level": "hard",
+    "text": "A e B são acontecimentos independentes, com P(A) = 0,5 e P(B) = 0,4. Quanto é P(A e B)?",
+    "options": [
+      "0,2",
+      "0,9",
+      "0,1",
+      "0,45"
+    ],
+    "answer": 0,
+    "explanation": "Para acontecimentos independentes, P(A e B) = P(A) × P(B) = 0,5 × 0,4 = 0,2. 0,9 seria somar, o que não se faz aqui.",
+    "position": 225
   },
   {
     "id": "mat-estatistica-4",
@@ -1232,6 +2032,134 @@
     "position": 41
   },
   {
+    "id": "mat-funcoes-22",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "easy",
+    "text": "Sendo f(x) = x² − 1, quanto é f(3)?",
+    "options": [
+      "8",
+      "5",
+      "9",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "f(3) = 3² − 1 = 9 − 1 = 8.",
+    "position": 143
+  },
+  {
+    "id": "mat-funcoes-23",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "easy",
+    "text": "O ponto (2, 7) pertence ao gráfico de qual destas funções?",
+    "options": [
+      "y = 3x + 1",
+      "y = 2x + 1",
+      "y = x + 7",
+      "y = 3x − 1"
+    ],
+    "answer": 0,
+    "explanation": "Substitui-se x = 2 em cada uma e vê-se qual dá y = 7: 3 × 2 + 1 = 7. As outras dão 5, 9 e 5.",
+    "position": 144
+  },
+  {
+    "id": "mat-funcoes-24",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "easy",
+    "text": "Qual destas funções é crescente?",
+    "options": [
+      "f(x) = 4x − 1",
+      "f(x) = −x + 3",
+      "f(x) = 5 − 2x",
+      "f(x) = 7"
+    ],
+    "answer": 0,
+    "explanation": "Uma função afim é crescente quando o declive (o número que multiplica x) é positivo. Só 4x − 1 tem declive positivo, 4; f(x) = 7 é constante.",
+    "position": 145
+  },
+  {
+    "id": "mat-funcoes-25",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "easy",
+    "text": "Sendo f(x) = 3 para todo o x, quanto é f(10)?",
+    "options": [
+      "3",
+      "10",
+      "30",
+      "13"
+    ],
+    "answer": 0,
+    "explanation": "É uma função constante: dá 3 seja qual for o x, por isso f(10) = 3.",
+    "position": 146
+  },
+  {
+    "id": "mat-funcoes-26",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "easy",
+    "text": "Uma corrida de táxi custa 500 Kz fixos mais 200 Kz por quilómetro. Qual é o preço p para d quilómetros?",
+    "options": [
+      "p(d) = 200d + 500",
+      "p(d) = 500d + 200",
+      "p(d) = 700d",
+      "p(d) = 200d − 500"
+    ],
+    "answer": 0,
+    "explanation": "O valor que depende dos quilómetros é 200 × d; o valor fixo soma-se sempre: p(d) = 200d + 500.",
+    "position": 147
+  },
+  {
+    "id": "mat-funcoes-27",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "medium",
+    "text": "Qual é o eixo de simetria da parábola y = 2x² − 8x + 1?",
+    "options": [
+      "x = 2",
+      "x = −2",
+      "x = 4",
+      "x = 1"
+    ],
+    "answer": 0,
+    "explanation": "O eixo de simetria passa pelo vértice, em x = −b/(2a) = 8/(2 × 2) = 2.",
+    "position": 148
+  },
+  {
+    "id": "mat-funcoes-28",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "medium",
+    "text": "Para que valores de x é f(x) = x² − 9 negativa?",
+    "options": [
+      "−3 < x < 3",
+      "x < −3 ou x > 3",
+      "x < 3",
+      "x > −3"
+    ],
+    "answer": 0,
+    "explanation": "Os zeros são −3 e 3. Como a parábola tem a concavidade para cima, fica abaixo do eixo dos x entre os zeros: −3 < x < 3.",
+    "position": 149
+  },
+  {
+    "id": "mat-funcoes-29",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "medium",
+    "text": "Sendo f(x) = x + 1 e g(x) = 2x, quanto é (g ∘ f)(3)?",
+    "options": [
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "(g ∘ f)(3) = g(f(3)). Primeiro f(3) = 4, depois g(4) = 8. A ordem conta: (f ∘ g)(3) seria 7.",
+    "position": 150
+  },
+  {
     "id": "mat-funcoes-3",
     "subject": "matematica",
     "topic": "funcoes",
@@ -1246,6 +2174,150 @@
     "answer": 0,
     "explanation": "2x − 8 = 0 ⇔ 2x = 8 ⇔ x = 4.",
     "position": 23
+  },
+  {
+    "id": "mat-funcoes-30",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "medium",
+    "text": "Qual é o domínio de f(x) = log(x − 1)?",
+    "options": [
+      "x > 1",
+      "x ≥ 1",
+      "x > 0",
+      "x ≠ 1"
+    ],
+    "answer": 0,
+    "explanation": "Só existe logaritmo de números positivos: x − 1 > 0, logo x > 1. Em x = 1 seria log 0, que não existe.",
+    "position": 151
+  },
+  {
+    "id": "mat-funcoes-31",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "medium",
+    "text": "Qual é a função inversa de f(x) = (x − 1)/3?",
+    "options": [
+      "f⁻¹(x) = 3x + 1",
+      "f⁻¹(x) = 3x − 1",
+      "f⁻¹(x) = (x + 1)/3",
+      "f⁻¹(x) = 3/(x − 1)"
+    ],
+    "answer": 0,
+    "explanation": "Escreve-se y = (x − 1)/3 e resolve-se em ordem a x: 3y = x − 1, logo x = 3y + 1. Trocando as letras: f⁻¹(x) = 3x + 1.",
+    "position": 152
+  },
+  {
+    "id": "mat-funcoes-32",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "medium",
+    "text": "Qual é o declive da reta que passa por (1, 2) e (3, 8)?",
+    "options": [
+      "3",
+      "2",
+      "6",
+      "1/3"
+    ],
+    "answer": 0,
+    "explanation": "Declive = variação de y / variação de x = (8 − 2)/(3 − 1) = 6/2 = 3.",
+    "position": 153
+  },
+  {
+    "id": "mat-funcoes-33",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "medium",
+    "text": "Qual é o contradomínio de f(x) = 3ˣ?",
+    "options": [
+      "]0, +∞[",
+      "[0, +∞[",
+      "ℝ",
+      "[1, +∞["
+    ],
+    "answer": 0,
+    "explanation": "Uma potência de base positiva é sempre positiva e nunca chega a 0, mas pode ficar tão perto de 0 ou tão grande quanto se quiser: ]0, +∞[.",
+    "position": 154
+  },
+  {
+    "id": "mat-funcoes-34",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "hard",
+    "text": "Para que valor de m a parábola y = x² + 4x + m toca o eixo dos x num só ponto?",
+    "options": [
+      "m = 4",
+      "m = −4",
+      "m = 2",
+      "m = 16"
+    ],
+    "answer": 0,
+    "explanation": "Toca num só ponto quando o discriminante é zero: Δ = 4² − 4 × 1 × m = 16 − 4m = 0, logo m = 4.",
+    "position": 155
+  },
+  {
+    "id": "mat-funcoes-35",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "hard",
+    "text": "Sendo f(x) = 2x − 3, para que x se tem f(f(x)) = 5?",
+    "options": [
+      "x = 7/2",
+      "x = 4",
+      "x = 2",
+      "x = 1/2"
+    ],
+    "answer": 0,
+    "explanation": "f(f(x)) = 2(2x − 3) − 3 = 4x − 9. Então 4x − 9 = 5, logo 4x = 14 e x = 7/2.",
+    "position": 156
+  },
+  {
+    "id": "mat-funcoes-36",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "hard",
+    "text": "Qual é o valor mínimo de f(x) = x² + 2x + 10?",
+    "options": [
+      "9",
+      "10",
+      "1",
+      "−1"
+    ],
+    "answer": 0,
+    "explanation": "Completando o quadrado: x² + 2x + 10 = (x + 1)² + 9. O quadrado nunca é negativo, por isso o mínimo é 9, em x = −1.",
+    "position": 157
+  },
+  {
+    "id": "mat-funcoes-37",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "hard",
+    "text": "Uma cultura de bactérias começa com 500 e duplica a cada hora. Quantas há ao fim de 4 horas?",
+    "options": [
+      "8000",
+      "2000",
+      "4000",
+      "2500"
+    ],
+    "answer": 0,
+    "explanation": "É um crescimento exponencial: N(t) = 500 × 2ᵗ. Ao fim de 4 horas, 500 × 2⁴ = 500 × 16 = 8000.",
+    "position": 158
+  },
+  {
+    "id": "mat-funcoes-38",
+    "subject": "matematica",
+    "topic": "funcoes",
+    "level": "hard",
+    "text": "Qual é o domínio de f(x) = √(4 − x²)?",
+    "options": [
+      "[−2, 2]",
+      "]−2, 2[",
+      "[0, 2]",
+      "]−∞, −2] ∪ [2, +∞["
+    ],
+    "answer": 0,
+    "explanation": "Dentro da raiz quadrada não pode haver negativos: 4 − x² ≥ 0 ⇔ x² ≤ 4 ⇔ −2 ≤ x ≤ 2. Os extremos entram porque √0 existe.",
+    "position": 159
   },
   {
     "id": "mat-funcoes-4",
@@ -1568,6 +2640,134 @@
     "position": 83
   },
   {
+    "id": "mat-geometria-22",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "easy",
+    "text": "Qual é o perímetro de um retângulo com 8 cm de comprimento e 5 cm de largura?",
+    "options": [
+      "26 cm",
+      "40 cm",
+      "13 cm",
+      "21 cm"
+    ],
+    "answer": 0,
+    "explanation": "O perímetro é a soma dos quatro lados: 2 × 8 + 2 × 5 = 26 cm. 40 seria a área, em cm².",
+    "position": 177
+  },
+  {
+    "id": "mat-geometria-23",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "easy",
+    "text": "Qual é a área de um triângulo com 10 cm de base e 6 cm de altura?",
+    "options": [
+      "30 cm²",
+      "60 cm²",
+      "16 cm²",
+      "15 cm²"
+    ],
+    "answer": 0,
+    "explanation": "Área do triângulo = base × altura / 2 = 10 × 6 / 2 = 30 cm².",
+    "position": 178
+  },
+  {
+    "id": "mat-geometria-24",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "easy",
+    "text": "Quanto mede cada ângulo interno de um triângulo equilátero?",
+    "options": [
+      "60°",
+      "90°",
+      "45°",
+      "180°"
+    ],
+    "answer": 0,
+    "explanation": "Os três ângulos são iguais e somam 180°: 180° / 3 = 60°.",
+    "position": 179
+  },
+  {
+    "id": "mat-geometria-25",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "easy",
+    "text": "Duas retas cruzam-se e um dos ângulos formados mede 40°. Quanto mede o ângulo verticalmente oposto?",
+    "options": [
+      "40°",
+      "140°",
+      "50°",
+      "320°"
+    ],
+    "answer": 0,
+    "explanation": "Ângulos verticalmente opostos são iguais: 40°. Os ângulos ao lado (adjacentes) medem 140°.",
+    "position": 180
+  },
+  {
+    "id": "mat-geometria-26",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "easy",
+    "text": "Qual é o volume de um paralelepípedo com 2 m, 3 m e 4 m de arestas?",
+    "options": [
+      "24 m³",
+      "9 m³",
+      "26 m³",
+      "12 m³"
+    ],
+    "answer": 0,
+    "explanation": "Volume = comprimento × largura × altura = 2 × 3 × 4 = 24 m³.",
+    "position": 181
+  },
+  {
+    "id": "mat-geometria-27",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "medium",
+    "text": "Quanto mede cada ângulo interno de um pentágono regular?",
+    "options": [
+      "108°",
+      "72°",
+      "120°",
+      "90°"
+    ],
+    "answer": 0,
+    "explanation": "A soma dos ângulos internos de um polígono de n lados é (n − 2) × 180°: (5 − 2) × 180° = 540°. Sendo regular, cada um mede 540° / 5 = 108°.",
+    "position": 182
+  },
+  {
+    "id": "mat-geometria-28",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "medium",
+    "text": "Qual é o declive de uma reta perpendicular a y = 2x + 1?",
+    "options": [
+      "−1/2",
+      "2",
+      "−2",
+      "1/2"
+    ],
+    "answer": 0,
+    "explanation": "Duas retas são perpendiculares quando o produto dos declives é −1: 2 × m = −1, logo m = −1/2.",
+    "position": 183
+  },
+  {
+    "id": "mat-geometria-29",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "medium",
+    "text": "Qual é a equação da reta que passa por (1, 3) e tem declive 2?",
+    "options": [
+      "y = 2x + 1",
+      "y = 2x + 3",
+      "y = 3x + 2",
+      "y = 2x − 1"
+    ],
+    "answer": 0,
+    "explanation": "y − 3 = 2(x − 1), logo y = 2x − 2 + 3 = 2x + 1. Confirma: com x = 1, y = 3.",
+    "position": 184
+  },
+  {
     "id": "mat-geometria-3",
     "subject": "matematica",
     "topic": "geometria",
@@ -1582,6 +2782,150 @@
     "answer": 0,
     "explanation": "Perímetro = 2πr = 2 × 3,14 × 5 = 31,4 cm. 78,5 cm² seria a área do círculo.",
     "position": 65
+  },
+  {
+    "id": "mat-geometria-30",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "medium",
+    "text": "Um cone tem 3 de raio da base e 4 de altura. Qual é o volume?",
+    "options": [
+      "12π",
+      "36π",
+      "48π",
+      "15π"
+    ],
+    "answer": 0,
+    "explanation": "Volume do cone = (1/3) × π r² × h = (1/3) × π × 9 × 4 = 12π. 36π seria o cilindro com as mesmas medidas.",
+    "position": 185
+  },
+  {
+    "id": "mat-geometria-31",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "medium",
+    "text": "Qual é a área total de um cubo com 3 cm de aresta?",
+    "options": [
+      "54 cm²",
+      "27 cm²",
+      "36 cm²",
+      "9 cm²"
+    ],
+    "answer": 0,
+    "explanation": "O cubo tem 6 faces quadradas de 3 × 3 = 9 cm²: 6 × 9 = 54 cm². 27 seria o volume, em cm³.",
+    "position": 186
+  },
+  {
+    "id": "mat-geometria-32",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "medium",
+    "text": "Ao mesmo tempo, uma vara de 2 m faz uma sombra de 1,5 m e uma árvore faz uma sombra de 6 m. Qual é a altura da árvore?",
+    "options": [
+      "8 m",
+      "4,5 m",
+      "9 m",
+      "12 m"
+    ],
+    "answer": 0,
+    "explanation": "Os triângulos são semelhantes, por isso as razões são iguais: h / 6 = 2 / 1,5. Logo h = 6 × 2 / 1,5 = 8 m.",
+    "position": 187
+  },
+  {
+    "id": "mat-geometria-33",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "medium",
+    "text": "Qual é o centro e o raio da circunferência x² + y² = 25?",
+    "options": [
+      "Centro (0, 0) e raio 5",
+      "Centro (0, 0) e raio 25",
+      "Centro (5, 5) e raio 5",
+      "Centro (0, 0) e raio 12,5"
+    ],
+    "answer": 0,
+    "explanation": "A equação (x − a)² + (y − b)² = r² tem centro (a, b) e raio r. Aqui a = b = 0 e r² = 25, logo r = 5.",
+    "position": 188
+  },
+  {
+    "id": "mat-geometria-34",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "hard",
+    "text": "A diagonal de um quadrado mede 8. Qual é a área do quadrado?",
+    "options": [
+      "32",
+      "64",
+      "16",
+      "8√2"
+    ],
+    "answer": 0,
+    "explanation": "Pelo teorema de Pitágoras, d² = l² + l² = 2l², logo l² = 64 / 2 = 32. A área é l², ou seja 32.",
+    "position": 189
+  },
+  {
+    "id": "mat-geometria-35",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "hard",
+    "text": "Num círculo de raio 6, qual é a área de um setor circular de 60°?",
+    "options": [
+      "6π",
+      "12π",
+      "36π",
+      "2π"
+    ],
+    "answer": 0,
+    "explanation": "O círculo inteiro tem área π × 6² = 36π. 60° é 1/6 de 360°, logo a área do setor é 36π / 6 = 6π.",
+    "position": 190
+  },
+  {
+    "id": "mat-geometria-36",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "hard",
+    "text": "Uma esfera tem raio 1 e outra tem raio 2. Quantas vezes o volume da maior é o da menor?",
+    "options": [
+      "8",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "O volume depende do cubo do raio (V = 4πr³/3). Se o raio duplica, o volume fica 2³ = 8 vezes maior.",
+    "position": 191
+  },
+  {
+    "id": "mat-geometria-37",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "hard",
+    "text": "Qual é o comprimento de um arco de 90° numa circunferência de raio 4?",
+    "options": [
+      "2π",
+      "4π",
+      "π",
+      "8π"
+    ],
+    "answer": 0,
+    "explanation": "O perímetro é 2π × 4 = 8π. 90° é 1/4 da volta, logo o arco mede 8π / 4 = 2π.",
+    "position": 192
+  },
+  {
+    "id": "mat-geometria-38",
+    "subject": "matematica",
+    "topic": "geometria",
+    "level": "hard",
+    "text": "Para que valor de k as retas y = 3x + 1 e y = kx − 2 são perpendiculares?",
+    "options": [
+      "k = −1/3",
+      "k = 3",
+      "k = −3",
+      "k = 1/3"
+    ],
+    "answer": 0,
+    "explanation": "Retas perpendiculares têm declives com produto −1: 3k = −1, logo k = −1/3. Com k = 3 seriam paralelas.",
+    "position": 193
   },
   {
     "id": "mat-geometria-4",
@@ -1904,6 +3248,134 @@
     "position": 104
   },
   {
+    "id": "mat-trigonometria-22",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "easy",
+    "text": "Quanto é sen 90°?",
+    "options": [
+      "1",
+      "0",
+      "−1",
+      "1/2"
+    ],
+    "answer": 0,
+    "explanation": "No círculo trigonométrico, 90° corresponde ao ponto (0, 1); o seno é a ordenada, 1.",
+    "position": 194
+  },
+  {
+    "id": "mat-trigonometria-23",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "easy",
+    "text": "Quanto é 45° em radianos?",
+    "options": [
+      "π/4",
+      "π/2",
+      "π/3",
+      "4π"
+    ],
+    "answer": 0,
+    "explanation": "180° = π rad, logo 45° = π × 45/180 = π/4.",
+    "position": 195
+  },
+  {
+    "id": "mat-trigonometria-24",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "easy",
+    "text": "Num triângulo retângulo, o cateto oposto ao ângulo α mede 3 e a hipotenusa 6. Quanto é sen α?",
+    "options": [
+      "1/2",
+      "2",
+      "3",
+      "√3/2"
+    ],
+    "answer": 0,
+    "explanation": "sen α = cateto oposto / hipotenusa = 3/6 = 1/2. O seno de um ângulo agudo nunca passa de 1.",
+    "position": 196
+  },
+  {
+    "id": "mat-trigonometria-25",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "easy",
+    "text": "Quanto é cos 90°?",
+    "options": [
+      "0",
+      "1",
+      "−1",
+      "1/2"
+    ],
+    "answer": 0,
+    "explanation": "No círculo trigonométrico, 90° corresponde ao ponto (0, 1); o cosseno é a abcissa, 0.",
+    "position": 197
+  },
+  {
+    "id": "mat-trigonometria-26",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "medium",
+    "text": "Quanto é cos 30° × tg 60°?",
+    "options": [
+      "3/2",
+      "√3/2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "cos 30° = √3/2 e tg 60° = √3. O produto é (√3 × √3)/2 = 3/2.",
+    "position": 198
+  },
+  {
+    "id": "mat-trigonometria-27",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "medium",
+    "text": "Quanto é sen 210°?",
+    "options": [
+      "−1/2",
+      "1/2",
+      "−√3/2",
+      "√3/2"
+    ],
+    "answer": 0,
+    "explanation": "210° = 180° + 30°, no 3.º quadrante, onde o seno é negativo: sen 210° = −sen 30° = −1/2.",
+    "position": 199
+  },
+  {
+    "id": "mat-trigonometria-28",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "medium",
+    "text": "Quanto é tg 135°?",
+    "options": [
+      "−1",
+      "1",
+      "0",
+      "−√2/2"
+    ],
+    "answer": 0,
+    "explanation": "135° = 180° − 45°, no 2.º quadrante, onde a tangente é negativa: tg 135° = −tg 45° = −1.",
+    "position": 200
+  },
+  {
+    "id": "mat-trigonometria-29",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "medium",
+    "text": "Qual é o período da função f(x) = cos(x/2)?",
+    "options": [
+      "4π",
+      "π",
+      "2π",
+      "π/2"
+    ],
+    "answer": 0,
+    "explanation": "O período de cos(kx) é 2π/k. Com k = 1/2: 2π / (1/2) = 4π.",
+    "position": 201
+  },
+  {
     "id": "mat-trigonometria-3",
     "subject": "matematica",
     "topic": "trigonometria",
@@ -1918,6 +3390,134 @@
     "answer": 0,
     "explanation": "Em 45°, seno e cosseno são iguais (√2/2), logo tg 45° = 1.",
     "position": 86
+  },
+  {
+    "id": "mat-trigonometria-30",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "medium",
+    "text": "Qual é o contradomínio de f(x) = 3 sen x?",
+    "options": [
+      "[−3, 3]",
+      "[−1, 1]",
+      "[0, 3]",
+      "ℝ"
+    ],
+    "answer": 0,
+    "explanation": "sen x varia entre −1 e 1; multiplicado por 3, varia entre −3 e 3.",
+    "position": 202
+  },
+  {
+    "id": "mat-trigonometria-31",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "medium",
+    "text": "Um avião levanta voo em linha reta com uma inclinação de 30° e percorre 2000 m. A que altura está?",
+    "options": [
+      "1000 m",
+      "2000 m",
+      "1000√3 m",
+      "500 m"
+    ],
+    "answer": 0,
+    "explanation": "O caminho é a hipotenusa e a altura é o cateto oposto ao ângulo: h = 2000 × sen 30° = 2000 × 1/2 = 1000 m.",
+    "position": 203
+  },
+  {
+    "id": "mat-trigonometria-32",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "medium",
+    "text": "Se cos α = 0,8 e α é agudo, quanto é sen α?",
+    "options": [
+      "0,6",
+      "0,2",
+      "0,8",
+      "0,36"
+    ],
+    "answer": 0,
+    "explanation": "sen²α + cos²α = 1, logo sen²α = 1 − 0,64 = 0,36 e sen α = 0,6 (positivo, porque α é agudo).",
+    "position": 204
+  },
+  {
+    "id": "mat-trigonometria-33",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "hard",
+    "text": "Quais são as soluções de sen x = 1/2 no intervalo [0°, 360°]?",
+    "options": [
+      "x = 30° ou x = 150°",
+      "x = 30° ou x = 330°",
+      "x = 60° ou x = 120°",
+      "x = 30°"
+    ],
+    "answer": 0,
+    "explanation": "sen 30° = 1/2. O seno também é positivo no 2.º quadrante, em 180° − 30° = 150°. Em 330° o seno é −1/2.",
+    "position": 205
+  },
+  {
+    "id": "mat-trigonometria-34",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "hard",
+    "text": "A quanto é igual 2 sen x cos x?",
+    "options": [
+      "sen(2x)",
+      "cos(2x)",
+      "2 sen(2x)",
+      "sen²x"
+    ],
+    "answer": 0,
+    "explanation": "É a fórmula do seno do ângulo duplo: sen(2x) = sen(x + x) = sen x cos x + cos x sen x = 2 sen x cos x.",
+    "position": 206
+  },
+  {
+    "id": "mat-trigonometria-35",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "hard",
+    "text": "Num triângulo, dois lados medem 5 e 8 e o ângulo entre eles mede 60°. Quanto mede o terceiro lado?",
+    "options": [
+      "7",
+      "√89",
+      "13",
+      "√39"
+    ],
+    "answer": 0,
+    "explanation": "Lei dos cossenos: c² = 5² + 8² − 2 × 5 × 8 × cos 60° = 25 + 64 − 40 = 49, logo c = 7.",
+    "position": 207
+  },
+  {
+    "id": "mat-trigonometria-36",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "hard",
+    "text": "Quanto é sen 75°?",
+    "options": [
+      "(√6 + √2)/4",
+      "(√6 − √2)/4",
+      "(√3 + √2)/2",
+      "1/2"
+    ],
+    "answer": 0,
+    "explanation": "sen 75° = sen(45° + 30°) = sen 45° cos 30° + cos 45° sen 30° = (√2/2)(√3/2) + (√2/2)(1/2) = (√6 + √2)/4.",
+    "position": 208
+  },
+  {
+    "id": "mat-trigonometria-37",
+    "subject": "matematica",
+    "topic": "trigonometria",
+    "level": "hard",
+    "text": "Dois lados de um triângulo medem 6 e 10 e formam um ângulo de 30°. Qual é a área do triângulo?",
+    "options": [
+      "15",
+      "30",
+      "60",
+      "15√3"
+    ],
+    "answer": 0,
+    "explanation": "Área = (1/2) × a × b × sen do ângulo entre eles = (1/2) × 6 × 10 × 1/2 = 15.",
+    "position": 209
   },
   {
     "id": "mat-trigonometria-4",
@@ -2029,7 +3629,7 @@
     ],
     "answer": 0,
     "explanation": "Modifica o verbo (diz como correu). Muitas palavras terminadas em -mente são advérbios de modo.",
-    "position": 164
+    "position": 264
   },
   {
     "id": "por-gramatica-10",
@@ -2045,7 +3645,7 @@
     ],
     "answer": 0,
     "explanation": "Alguns nomes formam o feminino com uma palavra diferente: genro e nora, como pai e mãe.",
-    "position": 173
+    "position": 273
   },
   {
     "id": "por-gramatica-11",
@@ -2061,7 +3661,7 @@
     ],
     "answer": 0,
     "explanation": "«Muito difícil» é o superlativo analítico (com advérbio) e «o mais difícil» é o superlativo relativo.",
-    "position": 174
+    "position": 274
   },
   {
     "id": "por-gramatica-12",
@@ -2077,7 +3677,7 @@
     ],
     "answer": 0,
     "explanation": "Retoma «os livros» (os livros que li = li os livros) e introduz uma oração relativa.",
-    "position": 175
+    "position": 275
   },
   {
     "id": "por-gramatica-13",
@@ -2093,7 +3693,7 @@
     ],
     "answer": 0,
     "explanation": "O complemento direto passa a sujeito, o verbo fica com «ser» no mesmo tempo (pretérito perfeito: foram) e o sujeito passa a agente.",
-    "position": 176
+    "position": 276
   },
   {
     "id": "por-gramatica-14",
@@ -2109,7 +3709,7 @@
     ],
     "answer": 0,
     "explanation": "No discurso indireto, o presente («estou») passa a pretérito imperfeito («estava») e a 1.ª pessoa passa à 3.ª.",
-    "position": 177
+    "position": 277
   },
   {
     "id": "por-gramatica-15",
@@ -2125,7 +3725,7 @@
     ],
     "answer": 0,
     "explanation": "Palavras negativas como «não» atraem o pronome para antes do verbo.",
-    "position": 178
+    "position": 278
   },
   {
     "id": "por-gramatica-16",
@@ -2141,7 +3741,7 @@
     ],
     "answer": 0,
     "explanation": "No futuro, sem palavra que atraia o pronome, ele fica no meio do verbo (mesóclise): dar-te-ei.",
-    "position": 179
+    "position": 279
   },
   {
     "id": "por-gramatica-17",
@@ -2157,7 +3757,7 @@
     ],
     "answer": 0,
     "explanation": "O verbo «haver» com o sentido de existir é impessoal e fica sempre no singular.",
-    "position": 180
+    "position": 280
   },
   {
     "id": "por-gramatica-18",
@@ -2173,7 +3773,7 @@
     ],
     "answer": 0,
     "explanation": "O verbo «fazer» a indicar tempo decorrido é impessoal e fica no singular.",
-    "position": 181
+    "position": 281
   },
   {
     "id": "por-gramatica-19",
@@ -2189,7 +3789,7 @@
     ],
     "answer": 0,
     "explanation": "«Mas» liga duas ideias opostas: conjunção coordenativa adversativa.",
-    "position": 182
+    "position": 282
   },
   {
     "id": "por-gramatica-2",
@@ -2205,7 +3805,7 @@
     ],
     "answer": 0,
     "explanation": "Quem estuda? «Os alunos». O verbo concorda com ele no plural.",
-    "position": 165
+    "position": 265
   },
   {
     "id": "por-gramatica-20",
@@ -2221,7 +3821,7 @@
     ],
     "answer": 0,
     "explanation": "Apresenta um obstáculo que não impede a ação principal: concessiva.",
-    "position": 183
+    "position": 283
   },
   {
     "id": "por-gramatica-21",
@@ -2237,7 +3837,7 @@
     ],
     "answer": 0,
     "explanation": "Deitou-se cedo porque estava cansado: «como» tem aqui valor causal.",
-    "position": 184
+    "position": 284
   },
   {
     "id": "por-gramatica-22",
@@ -2253,7 +3853,7 @@
     ],
     "answer": 0,
     "explanation": "Indica o momento em que algo acontece: temporal.",
-    "position": 185
+    "position": 285
   },
   {
     "id": "por-gramatica-23",
@@ -2269,7 +3869,7 @@
     ],
     "answer": 0,
     "explanation": "Caracteriza o nome «criança»: é um adjetivo.",
-    "position": 186
+    "position": 286
   },
   {
     "id": "por-gramatica-24",
@@ -2285,7 +3885,7 @@
     ],
     "answer": 0,
     "explanation": "Modifica o verbo «trabalha», indicando intensidade: advérbio. Em «muito trabalho» seria quantificador.",
-    "position": 187
+    "position": 287
   },
   {
     "id": "por-gramatica-25",
@@ -2301,7 +3901,7 @@
     ],
     "answer": 0,
     "explanation": "Acompanha o nome «casa» e indica a sua posição perto de quem fala: demonstrativo.",
-    "position": 188
+    "position": 288
   },
   {
     "id": "por-gramatica-26",
@@ -2317,7 +3917,7 @@
     ],
     "answer": 0,
     "explanation": "Com o «se» passivo, o verbo concorda com o sujeito: as casas são vendidas, logo «vendem-se casas».",
-    "position": 189
+    "position": 289
   },
   {
     "id": "por-gramatica-27",
@@ -2333,7 +3933,7 @@
     ],
     "answer": 0,
     "explanation": "Eu pus, tu puseste, ele pôs. «Pôs» é a 3.ª pessoa.",
-    "position": 190
+    "position": 290
   },
   {
     "id": "por-gramatica-28",
@@ -2349,7 +3949,7 @@
     ],
     "answer": 0,
     "explanation": "«Fazer» é irregular no futuro: farei, farás, fará…",
-    "position": 191
+    "position": 291
   },
   {
     "id": "por-gramatica-29",
@@ -2365,7 +3965,7 @@
     ],
     "answer": 0,
     "explanation": "«Trazer» é irregular: eu trouxe, eles trouxeram.",
-    "position": 192
+    "position": 292
   },
   {
     "id": "por-gramatica-3",
@@ -2381,7 +3981,7 @@
     ],
     "answer": 0,
     "explanation": "Comprou o quê? «um livro». Pode ser substituído por «o»: «A Maria comprou-o».",
-    "position": 166
+    "position": 266
   },
   {
     "id": "por-gramatica-30",
@@ -2397,7 +3997,7 @@
     ],
     "answer": 0,
     "explanation": "Depois de «é importante que» usa-se o conjuntivo: que eu seja, que tu sejas.",
-    "position": 193
+    "position": 293
   },
   {
     "id": "por-gramatica-31",
@@ -2413,7 +4013,7 @@
     ],
     "answer": 0,
     "explanation": "O sujeito não está escrito, mas a terminação do verbo mostra que é «nós».",
-    "position": 194
+    "position": 294
   },
   {
     "id": "por-gramatica-32",
@@ -2429,7 +4029,7 @@
     ],
     "answer": 0,
     "explanation": "Os verbos que exprimem fenómenos da natureza não têm sujeito: sujeito inexistente (nulo expletivo).",
-    "position": 195
+    "position": 295
   },
   {
     "id": "por-gramatica-33",
@@ -2445,7 +4045,7 @@
     ],
     "answer": 0,
     "explanation": "Depois de um verbo copulativo (ser, estar, parecer…), atribui uma característica ao sujeito.",
-    "position": 196
+    "position": 296
   },
   {
     "id": "por-gramatica-34",
@@ -2461,7 +4061,7 @@
     ],
     "answer": 0,
     "explanation": "Juntam-se duas palavras que já existem, «guarda» e «chuva», para formar uma nova.",
-    "position": 197
+    "position": 297
   },
   {
     "id": "por-gramatica-35",
@@ -2477,7 +4077,7 @@
     ],
     "answer": 0,
     "explanation": "Juntam-se ao mesmo tempo um prefixo (en-) e um sufixo (-ecer) a «tarde»; não existem «entarde» nem «tardecer».",
-    "position": 198
+    "position": 298
   },
   {
     "id": "por-gramatica-4",
@@ -2493,7 +4093,7 @@
     ],
     "answer": 0,
     "explanation": "Dei a quem? «ao meu irmão». Pode ser substituído por «lhe»: «Dei-lhe o caderno».",
-    "position": 167
+    "position": 267
   },
   {
     "id": "por-gramatica-5",
@@ -2509,7 +4109,7 @@
     ],
     "answer": 0,
     "explanation": "«Viajarei» indica uma ação que ainda vai acontecer: futuro do indicativo.",
-    "position": 168
+    "position": 268
   },
   {
     "id": "por-gramatica-6",
@@ -2525,7 +4125,7 @@
     ],
     "answer": 0,
     "explanation": "Exprime uma condição hipotética: pretérito imperfeito do conjuntivo (que eu tivesse, que tu tivesses…).",
-    "position": 169
+    "position": 269
   },
   {
     "id": "por-gramatica-7",
@@ -2541,7 +4141,7 @@
     ],
     "answer": 0,
     "explanation": "Cidadão faz o plural em -ãos, como irmão (irmãos) e mão (mãos).",
-    "position": 170
+    "position": 270
   },
   {
     "id": "por-gramatica-8",
@@ -2557,7 +4157,7 @@
     ],
     "answer": 0,
     "explanation": "Pão faz o plural em -ães, como cão (cães) e capitão (capitães).",
-    "position": 171
+    "position": 271
   },
   {
     "id": "por-gramatica-9",
@@ -2573,7 +4173,7 @@
     ],
     "answer": 0,
     "explanation": "Os nomes terminados em -el fazem o plural em -éis: papel, papéis; anel, anéis.",
-    "position": 172
+    "position": 272
   },
   {
     "id": "por-interpretacao-1",
@@ -2590,7 +4190,7 @@
     ],
     "answer": 0,
     "explanation": "O texto diz logo na primeira frase: «nasce no planalto do Bié». O Atlântico é onde o rio termina.",
-    "position": 126
+    "position": 226
   },
   {
     "id": "por-interpretacao-10",
@@ -2607,7 +4207,7 @@
     ],
     "answer": 0,
     "explanation": "Conta acontecimentos de uma personagem ao longo do tempo («Quando…», «Seis meses depois…», «Hoje…»).",
-    "position": 135
+    "position": 235
   },
   {
     "id": "por-interpretacao-11",
@@ -2624,7 +4224,7 @@
     ],
     "answer": 0,
     "explanation": "O autor diz que proibir não é a solução mais inteligente e propõe ensinar a usar o telemóvel com regras claras.",
-    "position": 136
+    "position": 236
   },
   {
     "id": "por-interpretacao-12",
@@ -2641,7 +4241,7 @@
     ],
     "answer": 0,
     "explanation": "Diz que o telemóvel «pode ser um dicionário, uma calculadora e uma biblioteca no bolso».",
-    "position": 137
+    "position": 237
   },
   {
     "id": "por-interpretacao-13",
@@ -2658,7 +4258,7 @@
     ],
     "answer": 0,
     "explanation": "Ambas exprimem oposição. «Portanto» é conclusivo, «porque» é causal e «além disso» é aditivo.",
-    "position": 138
+    "position": 238
   },
   {
     "id": "por-interpretacao-14",
@@ -2675,7 +4275,7 @@
     ],
     "answer": 0,
     "explanation": "O autor apresenta uma tese (proibir não é a melhor solução) e argumentos para a defender.",
-    "position": 139
+    "position": 239
   },
   {
     "id": "por-interpretacao-15",
@@ -2692,7 +4292,7 @@
     ],
     "answer": 0,
     "explanation": "Uma escola que ignora a tecnologia prepara para um mundo antigo, que «já não existe»: deve, pelo contrário, acompanhar o presente.",
-    "position": 140
+    "position": 240
   },
   {
     "id": "por-interpretacao-16",
@@ -2709,7 +4309,7 @@
     ],
     "answer": 0,
     "explanation": "Atribui-se uma ação humana (cantar) a um objeto. Não há «como» (comparação) nem exagero (hipérbole).",
-    "position": 141
+    "position": 241
   },
   {
     "id": "por-interpretacao-17",
@@ -2726,7 +4326,7 @@
     ],
     "answer": 0,
     "explanation": "Na casa da avó tudo parece calmo: a passagem do tempo sente-se mais lenta.",
-    "position": 142
+    "position": 242
   },
   {
     "id": "por-interpretacao-18",
@@ -2743,7 +4343,7 @@
     ],
     "answer": 0,
     "explanation": "Rimam o 2.º e o 4.º versos: «devagar» e «mar», com o mesmo som final.",
-    "position": 143
+    "position": 243
   },
   {
     "id": "por-interpretacao-19",
@@ -2760,7 +4360,7 @@
     ],
     "answer": 0,
     "explanation": "Cada linha é um verso; quatro versos formam uma quadra.",
-    "position": 144
+    "position": 244
   },
   {
     "id": "por-interpretacao-2",
@@ -2777,7 +4377,7 @@
     ],
     "answer": 0,
     "explanation": "A frase com «porém» aponta o lixo e a areia retirada sem controlo. A pesca e a agricultura aparecem como benefícios do rio.",
-    "position": 127
+    "position": 227
   },
   {
     "id": "por-interpretacao-20",
@@ -2794,7 +4394,7 @@
     ],
     "answer": 0,
     "explanation": "O texto explica: «Como o número de candidatos é muito superior ao de vagas», entram só os mais bem classificados.",
-    "position": 145
+    "position": 245
   },
   {
     "id": "por-interpretacao-21",
@@ -2811,7 +4411,7 @@
     ],
     "answer": 0,
     "explanation": "«Em regra» quer dizer «na maior parte dos casos», admitindo exceções.",
-    "position": 146
+    "position": 246
   },
   {
     "id": "por-interpretacao-22",
@@ -2828,7 +4428,7 @@
     ],
     "answer": 0,
     "explanation": "Do que foi dito (há poucas vagas) tira-se uma conclusão: preparar-se com tempo faz a diferença.",
-    "position": 147
+    "position": 247
   },
   {
     "id": "por-interpretacao-23",
@@ -2845,7 +4445,7 @@
     ],
     "answer": 0,
     "explanation": "Explica como funciona o acesso e termina com um conselho prático.",
-    "position": 148
+    "position": 248
   },
   {
     "id": "por-interpretacao-24",
@@ -2862,7 +4462,7 @@
     ],
     "answer": 0,
     "explanation": "O texto mostra o mercado através de pormenores: os produtos, os sons, o calor, o movimento.",
-    "position": 149
+    "position": 249
   },
   {
     "id": "por-interpretacao-25",
@@ -2879,7 +4479,7 @@
     ],
     "answer": 0,
     "explanation": "É uma metáfora: como num jornal, no mercado ficam-se a saber as novidades, porque as pessoas conversam.",
-    "position": 150
+    "position": 250
   },
   {
     "id": "por-interpretacao-26",
@@ -2896,7 +4496,7 @@
     ],
     "answer": 0,
     "explanation": "Regatear é discutir o preço para o baixar.",
-    "position": 151
+    "position": 251
   },
   {
     "id": "por-interpretacao-27",
@@ -2913,7 +4513,7 @@
     ],
     "answer": 0,
     "explanation": "Abrandar é diminuir de intensidade ou de velocidade: apesar do calor, há tanta gente como antes.",
-    "position": 152
+    "position": 252
   },
   {
     "id": "por-interpretacao-28",
@@ -2930,7 +4530,7 @@
     ],
     "answer": 0,
     "explanation": "Enumeram-se, um a seguir ao outro, os vários papéis do mercado.",
-    "position": 153
+    "position": 253
   },
   {
     "id": "por-interpretacao-29",
@@ -2947,7 +4547,7 @@
     ],
     "answer": 0,
     "explanation": "A primeira frase diz que é a picada do mosquito Anopheles fêmea infetado. A água parada é onde os mosquitos se reproduzem.",
-    "position": 154
+    "position": 254
   },
   {
     "id": "por-interpretacao-3",
@@ -2964,7 +4564,7 @@
     ],
     "answer": 0,
     "explanation": "«Sustento» é aquilo de que alguém vive: aqui, a pesca dá rendimento e comida às famílias.",
-    "position": 128
+    "position": 228
   },
   {
     "id": "por-interpretacao-30",
@@ -2981,7 +4581,7 @@
     ],
     "answer": 0,
     "explanation": "O texto refere a rede, as águas paradas e o centro de saúde. O banho não aparece.",
-    "position": 155
+    "position": 255
   },
   {
     "id": "por-interpretacao-31",
@@ -2998,7 +4598,7 @@
     ],
     "answer": 0,
     "explanation": "«Precoce» quer dizer que acontece cedo, logo nos primeiros sinais.",
-    "position": 156
+    "position": 256
   },
   {
     "id": "por-interpretacao-32",
@@ -3015,7 +4615,7 @@
     ],
     "answer": 0,
     "explanation": "«Sobretudo» destaca as crianças, sem excluir os outros: «principalmente».",
-    "position": 157
+    "position": 257
   },
   {
     "id": "por-interpretacao-33",
@@ -3032,7 +4632,7 @@
     ],
     "answer": 0,
     "explanation": "Diz o contrário do que pensa: elogia a pontualidade de quem chegou muito atrasado.",
-    "position": 158
+    "position": 258
   },
   {
     "id": "por-interpretacao-34",
@@ -3049,7 +4649,7 @@
     ],
     "answer": 0,
     "explanation": "A ironia serve aqui para criticar: o Kiala chegou quarenta minutos atrasado.",
-    "position": 159
+    "position": 259
   },
   {
     "id": "por-interpretacao-35",
@@ -3065,7 +4665,7 @@
     ],
     "answer": 0,
     "explanation": "É um exagero intencional para dar força à ideia: hipérbole.",
-    "position": 160
+    "position": 260
   },
   {
     "id": "por-interpretacao-36",
@@ -3081,7 +4681,7 @@
     ],
     "answer": 0,
     "explanation": "Suaviza-se uma ideia dura (a morte) com uma expressão mais leve: eufemismo.",
-    "position": 161
+    "position": 261
   },
   {
     "id": "por-interpretacao-37",
@@ -3097,7 +4697,7 @@
     ],
     "answer": 0,
     "explanation": "Há uma palavra que compara («como»). Sem ela («És um leão») seria uma metáfora.",
-    "position": 162
+    "position": 262
   },
   {
     "id": "por-interpretacao-38",
@@ -3113,7 +4713,7 @@
     ],
     "answer": 0,
     "explanation": "Identifica-se a vida com um rio, sem palavra comparativa: metáfora.",
-    "position": 163
+    "position": 263
   },
   {
     "id": "por-interpretacao-4",
@@ -3130,7 +4730,7 @@
     ],
     "answer": 0,
     "explanation": "O texto mostra a importância do rio e termina com o apelo a protegê-lo. As outras opções não estão no texto.",
-    "position": 129
+    "position": 229
   },
   {
     "id": "por-interpretacao-5",
@@ -3147,7 +4747,7 @@
     ],
     "answer": 0,
     "explanation": "«Porém» é uma conjunção adversativa: depois dos benefícios do rio, introduz o que se opõe a eles, as ameaças.",
-    "position": 130
+    "position": 230
   },
   {
     "id": "por-interpretacao-6",
@@ -3164,7 +4764,7 @@
     ],
     "answer": 0,
     "explanation": "O estágio veio do pai de uma das crianças, que reparou na paciência e na organização da jovem. Os currículos não tiveram resposta.",
-    "position": 131
+    "position": 231
   },
   {
     "id": "por-interpretacao-7",
@@ -3181,7 +4781,7 @@
     ],
     "answer": 0,
     "explanation": "Perante a falta de resposta, ela continuou a procurar outro caminho: é sinal de persistência.",
-    "position": 132
+    "position": 232
   },
   {
     "id": "por-interpretacao-8",
@@ -3198,7 +4798,7 @@
     ],
     "answer": 0,
     "explanation": "A «porta que esperamos» eram os currículos; a oportunidade veio por outra, o voluntariado.",
-    "position": 133
+    "position": 233
   },
   {
     "id": "por-interpretacao-9",
@@ -3215,7 +4815,7 @@
     ],
     "answer": 0,
     "explanation": "O estágio foi oferecido à jovem: «lhe» substitui «à Lueji» (complemento indireto).",
-    "position": 134
+    "position": 234
   },
   {
     "id": "por-ortografia-1",
@@ -3231,7 +4831,7 @@
     ],
     "answer": 0,
     "explanation": "Escreve-se com «xc»: excelente, como exceder.",
-    "position": 199
+    "position": 299
   },
   {
     "id": "por-ortografia-10",
@@ -3247,7 +4847,7 @@
     ],
     "answer": 0,
     "explanation": "Ascensão vem de «ascender» (subir): com «sc» e terminação «-são».",
-    "position": 208
+    "position": 308
   },
   {
     "id": "por-ortografia-11",
@@ -3263,7 +4863,7 @@
     ],
     "answer": 0,
     "explanation": "Escreve-se com «bs» e «ss»: obsessão, obsessivo.",
-    "position": 209
+    "position": 309
   },
   {
     "id": "por-ortografia-12",
@@ -3279,7 +4879,7 @@
     ],
     "answer": 0,
     "explanation": "Vem de «estender», mas escreve-se com «x»: extensão, extenso.",
-    "position": 210
+    "position": 310
   },
   {
     "id": "por-ortografia-13",
@@ -3295,7 +4895,7 @@
     ],
     "answer": 0,
     "explanation": "«Há» (do verbo haver) indica tempo passado. «À» é a preposição «a» com o artigo «a».",
-    "position": 211
+    "position": 311
   },
   {
     "id": "por-ortografia-14",
@@ -3311,7 +4911,7 @@
     ],
     "answer": 0,
     "explanation": "Vou a + a escola = à escola (contração da preposição com o artigo).",
-    "position": 212
+    "position": 312
   },
   {
     "id": "por-ortografia-15",
@@ -3327,7 +4927,7 @@
     ],
     "answer": 0,
     "explanation": "O verbo «pôr» leva acento para se distinguir da preposição «por».",
-    "position": 213
+    "position": 313
   },
   {
     "id": "por-ortografia-16",
@@ -3343,7 +4943,7 @@
     ],
     "answer": 0,
     "explanation": "Introduz uma causa: «porque», numa só palavra e sem acento.",
-    "position": 214
+    "position": 314
   },
   {
     "id": "por-ortografia-17",
@@ -3359,7 +4959,7 @@
     ],
     "answer": 0,
     "explanation": "No fim de uma pergunta, sozinho, escreve-se «porquê», com acento.",
-    "position": 215
+    "position": 315
   },
   {
     "id": "por-ortografia-18",
@@ -3375,7 +4975,7 @@
     ],
     "answer": 0,
     "explanation": "«Mas» liga ideias opostas. «Mais» indica quantidade e «más» é o feminino plural de «mau».",
-    "position": 216
+    "position": 316
   },
   {
     "id": "por-ortografia-19",
@@ -3391,7 +4991,7 @@
     ],
     "answer": 0,
     "explanation": "O «i» tónico depois de vogal, sozinho na sílaba, leva acento: sa-í-da.",
-    "position": 217
+    "position": 317
   },
   {
     "id": "por-ortografia-2",
@@ -3407,7 +5007,7 @@
     ],
     "answer": 0,
     "explanation": "Pri-vi-lé-gio: com «i» na primeira sílaba e terminação «-gio».",
-    "position": 200
+    "position": 300
   },
   {
     "id": "por-ortografia-20",
@@ -3423,7 +5023,7 @@
     ],
     "answer": 0,
     "explanation": "Ra-í-zes: o «i» tónico em hiato leva acento. «Raiz» não leva, porque o «z» fica na mesma sílaba.",
-    "position": 218
+    "position": 318
   },
   {
     "id": "por-ortografia-21",
@@ -3439,7 +5039,7 @@
     ],
     "answer": 0,
     "explanation": "«País» (nação) leva acento no «i»; «pais» é o plural de «pai».",
-    "position": 219
+    "position": 319
   },
   {
     "id": "por-ortografia-22",
@@ -3455,7 +5055,7 @@
     ],
     "answer": 0,
     "explanation": "Atrás escreve-se com «s» e acento na última sílaba.",
-    "position": 220
+    "position": 320
   },
   {
     "id": "por-ortografia-23",
@@ -3471,7 +5071,7 @@
     ],
     "answer": 0,
     "explanation": "Através escreve-se com «s» e acento no «e».",
-    "position": 221
+    "position": 321
   },
   {
     "id": "por-ortografia-24",
@@ -3487,7 +5087,7 @@
     ],
     "answer": 0,
     "explanation": "Vem de «ânsia», com «s»: ansioso, ansiedade.",
-    "position": 222
+    "position": 322
   },
   {
     "id": "por-ortografia-25",
@@ -3503,7 +5103,7 @@
     ],
     "answer": 0,
     "explanation": "Os nomes abstratos que vêm de adjetivos terminam em «-ez»: rígido, rigidez.",
-    "position": 223
+    "position": 323
   },
   {
     "id": "por-ortografia-26",
@@ -3519,7 +5119,7 @@
     ],
     "answer": 0,
     "explanation": "Na 3.ª pessoa do plural, «ter» leva acento circunflexo: ele tem, eles têm.",
-    "position": 224
+    "position": 324
   },
   {
     "id": "por-ortografia-27",
@@ -3535,7 +5135,7 @@
     ],
     "answer": 0,
     "explanation": "Mexer escreve-se com «x».",
-    "position": 225
+    "position": 325
   },
   {
     "id": "por-ortografia-28",
@@ -3551,7 +5151,7 @@
     ],
     "answer": 0,
     "explanation": "Depois de «en-» escreve-se geralmente «x»: enxada, enxame, enxugar.",
-    "position": 226
+    "position": 326
   },
   {
     "id": "por-ortografia-29",
@@ -3567,7 +5167,7 @@
     ],
     "answer": 0,
     "explanation": "Hesitar tem «h» inicial e «s».",
-    "position": 227
+    "position": 327
   },
   {
     "id": "por-ortografia-3",
@@ -3583,7 +5183,7 @@
     ],
     "answer": 0,
     "explanation": "Vem de «cabeleira» + «-eiro»: cabeleireiro.",
-    "position": 201
+    "position": 301
   },
   {
     "id": "por-ortografia-30",
@@ -3599,7 +5199,7 @@
     ],
     "answer": 0,
     "explanation": "«A fim de» (para) escreve-se separado. «Afim» é um adjetivo que quer dizer semelhante.",
-    "position": 228
+    "position": 328
   },
   {
     "id": "por-ortografia-4",
@@ -3615,7 +5215,7 @@
     ],
     "answer": 0,
     "explanation": "Escreve-se beneficente, como beneficência. Não há «i» depois do «c».",
-    "position": 202
+    "position": 302
   },
   {
     "id": "por-ortografia-5",
@@ -3631,7 +5231,7 @@
     ],
     "answer": 0,
     "explanation": "Vem do verbo «empecer» (estorvar): empecilho, com «e» inicial e «lh».",
-    "position": 203
+    "position": 303
   },
   {
     "id": "por-ortografia-6",
@@ -3647,7 +5247,7 @@
     ],
     "answer": 0,
     "explanation": "Men-di-go: sem «n» antes do «g».",
-    "position": 204
+    "position": 304
   },
   {
     "id": "por-ortografia-7",
@@ -3663,7 +5263,7 @@
     ],
     "answer": 0,
     "explanation": "Vem de «paralisia», com «s»: paralisar.",
-    "position": 205
+    "position": 305
   },
   {
     "id": "por-ortografia-8",
@@ -3679,7 +5279,7 @@
     ],
     "answer": 0,
     "explanation": "Escreve-se com «s», como analisar. A sílaba tónica é «na»: palavra esdrúxula, com acento.",
-    "position": 206
+    "position": 306
   },
   {
     "id": "por-ortografia-9",
@@ -3695,7 +5295,7 @@
     ],
     "answer": 0,
     "explanation": "Escreve-se com «s» (som de z entre vogais) e «qu».",
-    "position": 207
+    "position": 307
   },
   {
     "id": "por-vocabulario-1",
@@ -3711,7 +5311,7 @@
     ],
     "answer": 0,
     "explanation": "Efémero é o que dura pouco tempo. «Eterno» é o antónimo.",
-    "position": 229
+    "position": 329
   },
   {
     "id": "por-vocabulario-10",
@@ -3727,7 +5327,7 @@
     ],
     "answer": 0,
     "explanation": "«Sessão» é o tempo de uma reunião ou espetáculo; «cessão» é o ato de ceder.",
-    "position": 238
+    "position": 338
   },
   {
     "id": "por-vocabulario-11",
@@ -3743,7 +5343,7 @@
     ],
     "answer": 0,
     "explanation": "«Discrição» é a qualidade de quem é discreto; «descrição» é o ato de descrever.",
-    "position": 239
+    "position": 339
   },
   {
     "id": "por-vocabulario-12",
@@ -3759,7 +5359,7 @@
     ],
     "answer": 0,
     "explanation": "«Tráfico» é o comércio ilegal; «tráfego» é o movimento de veículos.",
-    "position": 240
+    "position": 340
   },
   {
     "id": "por-vocabulario-13",
@@ -3775,7 +5375,7 @@
     ],
     "answer": 0,
     "explanation": "Quem sai do seu país emigra; quem chega a um país imigra. Do ponto de vista de Angola, saíram: emigraram.",
-    "position": 241
+    "position": 341
   },
   {
     "id": "por-vocabulario-14",
@@ -3791,7 +5391,7 @@
     ],
     "answer": 0,
     "explanation": "Célere quer dizer rápido, veloz.",
-    "position": 242
+    "position": 342
   },
   {
     "id": "por-vocabulario-15",
@@ -3807,7 +5407,7 @@
     ],
     "answer": 0,
     "explanation": "Prolixo é quem diz em muitas palavras o que podia dizer em poucas; o contrário é conciso.",
-    "position": 243
+    "position": 343
   },
   {
     "id": "por-vocabulario-16",
@@ -3823,7 +5423,7 @@
     ],
     "answer": 0,
     "explanation": "É uma expressão popular para quem conta o que devia guardar.",
-    "position": 244
+    "position": 344
   },
   {
     "id": "por-vocabulario-17",
@@ -3839,7 +5439,7 @@
     ],
     "answer": 0,
     "explanation": "Diz-se de quem se confunde e faz ou diz as coisas de forma desajeitada.",
-    "position": 245
+    "position": 345
   },
   {
     "id": "por-vocabulario-18",
@@ -3855,7 +5455,7 @@
     ],
     "answer": 0,
     "explanation": "É a pessoa que se comporta de forma diferente (e mal vista) do resto do grupo.",
-    "position": 246
+    "position": 346
   },
   {
     "id": "por-vocabulario-19",
@@ -3871,7 +5471,7 @@
     ],
     "answer": 0,
     "explanation": "Ambíguo é o que se pode entender de mais de uma maneira.",
-    "position": 247
+    "position": 347
   },
   {
     "id": "por-vocabulario-2",
@@ -3887,7 +5487,7 @@
     ],
     "answer": 0,
     "explanation": "Perspicaz é quem percebe as coisas depressa e bem: sagaz.",
-    "position": 230
+    "position": 330
   },
   {
     "id": "por-vocabulario-20",
@@ -3903,7 +5503,7 @@
     ],
     "answer": 0,
     "explanation": "Inócuo é o que não faz mal.",
-    "position": 248
+    "position": 348
   },
   {
     "id": "por-vocabulario-21",
@@ -3919,7 +5519,7 @@
     ],
     "answer": 0,
     "explanation": "Êxito é sucesso; o contrário é fracasso.",
-    "position": 249
+    "position": 349
   },
   {
     "id": "por-vocabulario-22",
@@ -3935,7 +5535,7 @@
     ],
     "answer": 0,
     "explanation": "Exíguo é o que é pequeno ou insuficiente: escasso.",
-    "position": 250
+    "position": 350
   },
   {
     "id": "por-vocabulario-23",
@@ -3951,7 +5551,7 @@
     ],
     "answer": 0,
     "explanation": "«Lograr» também pode querer dizer enganar, mas aqui, seguido de um verbo, quer dizer conseguir.",
-    "position": 251
+    "position": 351
   },
   {
     "id": "por-vocabulario-24",
@@ -3967,7 +5567,7 @@
     ],
     "answer": 0,
     "explanation": "Obsoleto é o que caiu em desuso.",
-    "position": 252
+    "position": 352
   },
   {
     "id": "por-vocabulario-25",
@@ -3983,7 +5583,7 @@
     ],
     "answer": 0,
     "explanation": "Ufano é quem mostra orgulho ou vaidade.",
-    "position": 253
+    "position": 353
   },
   {
     "id": "por-vocabulario-26",
@@ -3999,7 +5599,7 @@
     ],
     "answer": 0,
     "explanation": "Benévolo é quem quer bem; malévolo é quem quer mal.",
-    "position": 254
+    "position": 354
   },
   {
     "id": "por-vocabulario-27",
@@ -4015,7 +5615,7 @@
     ],
     "answer": 0,
     "explanation": "Aconselha a valorizar o que já se tem em vez de o perder por algo incerto.",
-    "position": 255
+    "position": 355
   },
   {
     "id": "por-vocabulario-28",
@@ -4031,7 +5631,7 @@
     ],
     "answer": 0,
     "explanation": "Intrépido é quem não tem medo.",
-    "position": 256
+    "position": 356
   },
   {
     "id": "por-vocabulario-29",
@@ -4047,7 +5647,7 @@
     ],
     "answer": 0,
     "explanation": "Efémero é o que dura pouco; o contrário é duradouro.",
-    "position": 257
+    "position": 357
   },
   {
     "id": "por-vocabulario-3",
@@ -4063,7 +5663,7 @@
     ],
     "answer": 0,
     "explanation": "Escasso é o que existe em pouca quantidade; o contrário é abundante.",
-    "position": 231
+    "position": 331
   },
   {
     "id": "por-vocabulario-30",
@@ -4079,7 +5679,7 @@
     ],
     "answer": 0,
     "explanation": "Anuir é dar o seu acordo, consentir.",
-    "position": 258
+    "position": 358
   },
   {
     "id": "por-vocabulario-31",
@@ -4095,7 +5695,7 @@
     ],
     "answer": 0,
     "explanation": "«Terrível» vem de «terror», não de «terra». As outras partilham o radical terr- de terra.",
-    "position": 259
+    "position": 359
   },
   {
     "id": "por-vocabulario-4",
@@ -4111,7 +5711,7 @@
     ],
     "answer": 0,
     "explanation": "Generoso é quem dá com facilidade; avarento é quem não quer gastar nem dar.",
-    "position": 232
+    "position": 332
   },
   {
     "id": "por-vocabulario-5",
@@ -4127,7 +5727,7 @@
     ],
     "answer": 0,
     "explanation": "Ímpeto é um movimento repentino e forte: impulso.",
-    "position": 233
+    "position": 333
   },
   {
     "id": "por-vocabulario-6",
@@ -4143,7 +5743,7 @@
     ],
     "answer": 0,
     "explanation": "Ratificar é confirmar oficialmente. Não confundir com «retificar», que é corrigir.",
-    "position": 234
+    "position": 334
   },
   {
     "id": "por-vocabulario-7",
@@ -4159,7 +5759,7 @@
     ],
     "answer": 0,
     "explanation": "«Iminente» é o que está para acontecer; «eminente» quer dizer ilustre, importante.",
-    "position": 235
+    "position": 335
   },
   {
     "id": "por-vocabulario-8",
@@ -4175,7 +5775,7 @@
     ],
     "answer": 0,
     "explanation": "«Eminente» quer dizer ilustre, notável.",
-    "position": 236
+    "position": 336
   },
   {
     "id": "por-vocabulario-9",
@@ -4191,6 +5791,6 @@
     ],
     "answer": 0,
     "explanation": "«Comprimento» é a medida; «cumprimento» é a saudação ou o ato de cumprir.",
-    "position": 237
+    "position": 337
   }
 ]
