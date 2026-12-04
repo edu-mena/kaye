@@ -287,7 +287,7 @@ Ranking por ligas semanais com pontos corrigidos no servidor, a figurinha do Kay
 
 - [x] Prompt 1: ADR 0033, roadmap e legal.md (4/12/2026)
 - [x] Prompt 2: servidor, pseudónimo, registo de pontos (`point_events`) e desafio do dia por modalidade
-- [ ] Prompt 3: servidor, ligas semanais (`kaye:leagues`) e API do ranking
+- [x] Prompt 3: servidor, ligas semanais (`kaye:leagues`) e API do ranking
 - [ ] Prompt 4: ecrã do ranking, pseudónimo nas definições e desafio do dia por modalidade
 - [ ] Prompt 5: figurinha do Kayé (`KayeGuide`) e dicas em 3 níveis
 - [ ] Prompt 6: rondas curtas e os erros que voltam (1, 3 e 7 dias)

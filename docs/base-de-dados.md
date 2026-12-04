@@ -891,6 +891,18 @@ Os pontos do ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md
 
 Regras atuais: 20 pontos por resposta certa à primeira, multiplicador da sequência de dias seguidos (+0,04 por dia, máx. ×1,2), **teto de 250 pontos por dia** em todas as modalidades juntas, igual com e sem Plus.
 
+#### `leagues` e `league_members`
+
+As ligas semanais do ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)), em `App\Ranking\Leagues`. A semana começa à segunda às 00:00 de Angola.
+
+`leagues`: `modality`, `week` (a segunda-feira em que a semana começa), `tier` (o nível, de 1, o mais baixo, a 10), timestamps. Não tem dados pessoais.
+
+`league_members` (apagada com a conta): `league_id` (fk), `user_id` (fk), `points` (o total da semana, escrito quando ela fecha), timestamps; único por `league_id`+`user_id`. Durante a semana os pontos somam-se dos `point_events` da modalidade, guardados 5 minutos na cache em ficheiros (`local`, [ADR 0029](decisoes/0029-cache-em-ficheiros.md)).
+
+- **Fecho** (`kaye:leagues`, segunda às 00:05): em cada liga, os 5 primeiros com pontos sobem um nível e os 5 últimos dos restantes descem (menos numa liga com menos de 10 pessoas: metade, no máximo). Empate: fica à frente quem tem conta há mais tempo. Depois, quem ganhou pontos na modalidade na semana anterior é distribuído pelas ligas da nova semana, ~30 por liga em cada nível. Quem entra pela primeira vez começa no nível 1; quem volta depois de uma pausa, no nível da última liga.
+- **A meio da semana**, quem abre o ranking sem liga entra na primeira liga com lugar do seu nível (o mais baixo, se for novo).
+- **Só maiores com pseudónimo** são colocados ou mostrados. Um menor, ou quem não tem ano de nascimento, nunca aparece, mesmo que uma linha antiga o ponha numa liga: o filtro está na leitura e na distribuição.
+
 #### `comments` e `comment_reports`
 
 Comentários nas notícias, empresas e simulações (`Comment`). Só com conta; filtro automático (palavrões, telefones, emails, links); 3 denúncias escondem; o autor apaga o seu. A resposta da API traz só o id, o assunto, o autor (nome; só o primeiro nome se for menor ou a idade for desconhecida), o texto e a data.

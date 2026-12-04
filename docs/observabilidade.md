@@ -92,6 +92,7 @@ O cron da Hostinger corre `php artisan schedule:run` a cada minuto. As tarefas e
 | Diário, 02:30 | `activitylog:clean`: a auditoria com mais de um ano |
 | Diário, 03:00 a 04:00 | Cópia de segurança, limpeza das cópias com mais de 30 dias e verificação da idade da última ([infraestrutura.md](infraestrutura.md#cópias-de-segurança)) |
 | Diário, 08:00 | Lembretes dos prazos |
+| Segunda, 00:05 | `kaye:leagues`: fecha as ligas da semana anterior do ranking (os 5 primeiros sobem, os 5 últimos descem) e distribui quem jogou nessa semana pelas ligas da nova, ~30 por nível ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md)). Correr duas vezes na mesma semana não muda nada |
 | De hora a hora | Lembretes das sessões em grupo: na véspera e nas duas horas antes, a quem se inscreveu (`kaye:session-reminders`) |
 | Domingo, 04:30 | `kaye:backup-restore-test`: repor a última cópia e comparar as contagens |
 

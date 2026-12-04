@@ -50,6 +50,7 @@ use App\Http\Controllers\Api\PseudonymController;
 use App\Http\Controllers\Api\PublicCardController;
 use App\Http\Controllers\Api\PublicMentorPostController;
 use App\Http\Controllers\Api\PushSubscriptionController;
+use App\Http\Controllers\Api\RankingController;
 use App\Http\Controllers\Api\ReviewReportController;
 use App\Http\Controllers\Api\ScholarshipController;
 use App\Http\Controllers\Api\SimulationController;
@@ -206,6 +207,7 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
         Route::put('/me/pseudonym', [PseudonymController::class, 'update'])->middleware('throttle:comments');
         Route::get('/challenges/{modality}', [DailyChallengeController::class, 'show']);
         Route::post('/challenges/{modality}/answers', [DailyChallengeController::class, 'answer'])->middleware('throttle:comments');
+        Route::get('/ranking/{modality}', [RankingController::class, 'show']);
         Route::post('/kursos/{course}/answers', [KursoAccountController::class, 'answer'])->middleware('throttle:kurso-answers');
     });
 });

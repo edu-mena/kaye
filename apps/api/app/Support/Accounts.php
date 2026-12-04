@@ -10,6 +10,7 @@ use App\Models\Consent;
 use App\Models\GroupSessionRegistration;
 use App\Models\InstitutionClaim;
 use App\Models\KursoCompletion;
+use App\Models\LeagueMember;
 use App\Models\MessageDelivery;
 use App\Models\PointEvent;
 use App\Models\User;
@@ -157,6 +158,12 @@ class Accounts
                 'source' => $event->source,
                 'day' => $event->day->toDateString(),
             ])->all(),
+            'leagues' => LeagueMember::query()->where('user_id', $user->getKey())->with('league:id,modality,week,tier')->oldest('id')->get()->map(fn (LeagueMember $member): array => [
+                'modality' => $member->league->modality ?? '',
+                'week' => $member->league?->week->toDateString(),
+                'tier' => $member->league->tier ?? null,
+                'points' => $member->points,
+            ])->all(),
             'comments' => Comment::query()->where('user_id', $user->getKey())->oldest('id')->get()->map(fn (Comment $comment): array => [
                 'on' => $comment->subject_type.':'.$comment->subject_id,
                 'text' => $comment->body,
@@ -189,6 +196,7 @@ class Accounts
             AreaMembership::query()->where('user_id', $user->getKey())->delete();
             // The points and answers of the ranking go too (ADR 0033); the pseudonym goes with the row.
             PointEvent::query()->where('user_id', $user->getKey())->delete();
+            LeagueMember::query()->where('user_id', $user->getKey())->delete();
             ChallengeAnswer::query()->where('user_id', $user->getKey())->delete();
             Comment::query()->where('user_id', $user->getKey())->delete();
             DB::table('comment_reports')->where('user_id', $user->getKey())->delete();
