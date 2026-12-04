@@ -1,10 +1,9 @@
-import { dec, poly, ray } from '../kit'
+import { dec, minusX, poly, ray } from '../kit'
 import { topic } from './topic'
 
 // Topic 24: zeros, sign and monotonicity. Theme from College Algebra 2e (CC BY 4.0), sections 3.3 and 4.1; written
 // from scratch.
 
-const minus = (r: number) => poly([1, -r])
 const MONOTONY = ['Crescente', 'Decrescente', 'Nem crescente nem decrescente'] as const
 
 export default topic({
@@ -59,7 +58,7 @@ export default topic({
       const a = c.int(-6, 4)
       const b = a + c.int(1, 6)
       return c.ask(
-        `Resolve (${minus(a)})(${minus(b)}) < 0.`,
+        `Resolve (${minusX(a)})(${minusX(b)}) < 0.`,
         `]${dec(a)}, ${dec(b)}[`,
         [`]−∞, ${dec(a)}[ ∪ ]${dec(b)}, +∞[`, `[${dec(a)}, ${dec(b)}]`, `]${dec(-b)}, ${dec(-a)}[`],
         `Os zeros são ${dec(a)} e ${dec(b)}; entre eles, os fatores têm sinais contrários.`,
@@ -69,7 +68,7 @@ export default topic({
       const a = c.int(-6, 4)
       const b = a + c.int(1, 6)
       return c.ask(
-        `Resolve (${minus(a)})(${minus(b)}) ≥ 0.`,
+        `Resolve (${minusX(a)})(${minusX(b)}) ≥ 0.`,
         `]−∞, ${dec(a)}] ∪ [${dec(b)}, +∞[`,
         [`[${dec(a)}, ${dec(b)}]`, `]−∞, ${dec(a)}[ ∪ ]${dec(b)}, +∞[`, `[${dec(b)}, +∞[`],
         `Fora dos zeros os fatores têm o mesmo sinal; o ≥ inclui ${dec(a)} e ${dec(b)}.`,
@@ -79,7 +78,7 @@ export default topic({
       const a = c.int(-6, 4)
       const b = a + c.int(1, 6)
       return c.ask(
-        `Resolve (${minus(a)})/(${minus(b)}) ≤ 0.`,
+        `Resolve (${minusX(a)})/(${minusX(b)}) ≤ 0.`,
         `[${dec(a)}, ${dec(b)}[`,
         [`[${dec(a)}, ${dec(b)}]`, `]${dec(a)}, ${dec(b)}[`, `]−∞, ${dec(a)}] ∪ ]${dec(b)}, +∞[`],
         `Negativo entre ${dec(a)} e ${dec(b)}; o ${dec(a)} entra (dá 0), o ${dec(b)} não (anula o denominador).`,
@@ -126,7 +125,7 @@ export default topic({
       const [a, b, d] = [c.int(-4, 4), c.int(-4, 4), c.int(-4, 4)]
       const count = new Set([a, b, d]).size
       return c.num(
-        `Quantos zeros diferentes tem f(x) = (${minus(a)})(${minus(b)})(${minus(d)})?`,
+        `Quantos zeros diferentes tem f(x) = (${minusX(a)})(${minusX(b)})(${minusX(d)})?`,
         count,
         `Os zeros são ${dec(a)}, ${dec(b)} e ${dec(d)}; diferentes, são ${count}.`,
       )
@@ -138,7 +137,7 @@ export default topic({
       const value = (v - a) * (v - b)
       const answer = value > 0 ? 'Positivo' : value < 0 ? 'Negativo' : 'Zero'
       return c.ask(
-        `f(x) = (${minus(a)})(${minus(b)}). Qual é o sinal de f(${dec(v)})?`,
+        `f(x) = (${minusX(a)})(${minusX(b)}). Qual é o sinal de f(${dec(v)})?`,
         answer,
         ['Positivo', 'Negativo', 'Zero'].filter((name) => name !== answer),
         `f(${dec(v)}) = (${dec(v - a)}) × (${dec(v - b)}) = ${dec(value)}.`,

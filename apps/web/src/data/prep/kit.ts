@@ -55,6 +55,19 @@ export const poly = (coefs: number[], variable = 'x') =>
     }),
   )
 
+/** The solutions r and s of an equation, smallest first: "x = −2 ou x = 3", or "x = 4" when they are equal. */
+export function roots(r: number, s: number): string {
+  const [low, high] = r < s ? [r, s] : [s, r]
+  return low === high ? `x = ${dec(low)}` : `x = ${dec(low)} ou x = ${dec(high)}`
+}
+
+/** x − r written the usual way: "x − 3", "x + 2", "x". */
+export const minusX = (r: number) => poly([1, -r])
+
+/** a(x − h)² + k written the usual way: "(x − 2)² + 3", "−2(x + 1)²". */
+export const vertexForm = (a: number, h: number, k: number) =>
+  `${a === 1 ? '' : a === -1 ? '−' : dec(a)}(${minusX(h)})²${k === 0 ? '' : ` ${k < 0 ? '−' : '+'} ${Math.abs(k)}`}`
+
 export type Op = '<' | '≤' | '>' | '≥'
 
 /** The set "x op r" as an interval: ray('≤', 3) → "]−∞, 3]". */
@@ -64,6 +77,13 @@ export function ray(op: Op, r: number): string {
   if (op === '>') return `]${dec(r)}, +∞[`
   return `[${dec(r)}, +∞[`
 }
+
+/** The opposite sense (multiplying by a negative) and the strict / non-strict twin of each sign. */
+export const FLIP: Record<Op, Op> = { '<': '>', '≤': '≥', '>': '<', '≥': '≤' }
+export const STRICT: Record<Op, Op> = { '<': '≤', '≤': '<', '>': '≥', '≥': '>' }
+
+/** p(x) by Horner's rule, coefficients highest power first. */
+export const evaluate = (coefs: number[], x: number) => coefs.reduce((total, coef) => total * x + coef, 0)
 
 export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 

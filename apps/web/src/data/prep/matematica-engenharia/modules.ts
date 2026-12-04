@@ -98,7 +98,40 @@ export const MODULES: PrepModule[] = [
       { prompt: 'Qual é o domínio de f(x) = √(x − 1)?', options: [']1, +∞[', '[1, +∞[', 'ℝ'], answer: 1 },
     ],
   },
-  { id: 'm04', title: 'Funções quadráticas e polinomiais', topics: [] },
+  {
+    id: 'm04',
+    title: 'Funções quadráticas e polinomiais',
+    topics: [
+      { id: 't25', title: 'A parábola', summary: 'Concavidade, vértice e eixo de simetria.' },
+      { id: 't26', title: 'Equações do 2.º grau', summary: 'A fórmula resolvente e os casos incompletos.' },
+      { id: 't27', title: 'O discriminante', summary: 'Quantas soluções tem a equação, sem a resolver.' },
+      { id: 't28', title: 'Soma, produto e fatorização', summary: 'As raízes escondidas nos coeficientes.' },
+      { id: 't29', title: 'Inequações do 2.º grau', summary: 'O sinal da parábola entre e fora das raízes.' },
+      { id: 't30', title: 'Máximos e mínimos', summary: 'O vértice nos problemas de otimização.' },
+      {
+        id: 't31',
+        title: 'Operações com polinómios',
+        summary: 'Somar, multiplicar e dividir pela regra de Ruffini.',
+      },
+      {
+        id: 't32',
+        title: 'Teorema do resto e raízes',
+        summary: 'p(a) é o resto; se for zero, x − a é fator.',
+      },
+    ],
+    diagnostic: [
+      {
+        prompt: 'Quais são as soluções de x² − 5x + 6 = 0?',
+        options: ['x = 2 ou x = 3', 'x = −2 ou x = −3', 'x = 1 ou x = 6'],
+        answer: 0,
+      },
+      {
+        prompt: 'Qual é o vértice de y = (x − 1)² + 4?',
+        options: ['(−1, 4)', '(1, 4)', '(4, 1)'],
+        answer: 1,
+      },
+    ],
+  },
   { id: 'm05', title: 'Exponenciais e logaritmos', topics: [] },
   { id: 'm06', title: 'Trigonometria', topics: [] },
   { id: 'm07', title: 'Geometria plana e analítica', topics: [] },

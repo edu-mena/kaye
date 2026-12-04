@@ -1,10 +1,7 @@
-import { dec, poly } from '../kit'
+import { dec, minusX, poly } from '../kit'
 import { topic } from './topic'
 
 // Topic 18: the domain of a function. Theme from College Algebra 2e (CC BY 4.0), section 3.2; written from scratch.
-
-/** "x − 3", "x + 2", or "x" for r = 0. */
-const minus = (r: number) => poly([1, -r])
 
 export default topic({
   id: 't18',
@@ -51,19 +48,19 @@ export default topic({
     (c) => {
       const [a, r] = [c.int(1, 9), c.int(-9, 9) || 4]
       return c.ask(
-        `Qual é o domínio de f(x) = ${a}/(${minus(r)})?`,
+        `Qual é o domínio de f(x) = ${a}/(${minusX(r)})?`,
         `ℝ \\ {${dec(r)}}`,
         [`ℝ \\ {${dec(-r)}}`, `]${dec(r)}, +∞[`, 'ℝ'],
-        `${minus(r)} = 0 quando x = ${dec(r)}: é o único valor a tirar.`,
+        `${minusX(r)} = 0 quando x = ${dec(r)}: é o único valor a tirar.`,
       )
     },
     (c) => {
       const r = c.int(-9, 9) || 2
       return c.ask(
-        `Qual é o domínio de f(x) = √(${minus(r)})?`,
+        `Qual é o domínio de f(x) = √(${minusX(r)})?`,
         `[${dec(r)}, +∞[`,
         [`]${dec(r)}, +∞[`, `]−∞, ${dec(r)}]`, `[${dec(-r)}, +∞[`],
-        `${minus(r)} ≥ 0 ⇔ x ≥ ${dec(r)}, e o ${dec(r)} entra porque √0 = 0.`,
+        `${minusX(r)} ≥ 0 ⇔ x ≥ ${dec(r)}, e o ${dec(r)} entra porque √0 = 0.`,
       )
     },
     (c) => {
@@ -96,10 +93,10 @@ export default topic({
     (c) => {
       const r = c.int(-9, 9) || 1
       return c.ask(
-        `Qual é o domínio de f(x) = 1/√(${minus(r)})?`,
+        `Qual é o domínio de f(x) = 1/√(${minusX(r)})?`,
         `]${dec(r)}, +∞[`,
         [`[${dec(r)}, +∞[`, `ℝ \\ {${dec(r)}}`, `]−∞, ${dec(r)}[`],
-        `A raiz está no denominador: ${minus(r)} > 0 ⇔ x > ${dec(r)}.`,
+        `A raiz está no denominador: ${minusX(r)} > 0 ⇔ x > ${dec(r)}.`,
       )
     },
     (c) => {
@@ -107,7 +104,7 @@ export default topic({
       const second = b === a ? a + 1 : b
       const inside = [a, second].filter((value) => value >= 0 && value <= 10).length
       return c.num(
-        `Quantos números inteiros de 0 a 10 ficam fora do domínio de f(x) = 1/((${minus(a)})(${minus(second)}))?`,
+        `Quantos números inteiros de 0 a 10 ficam fora do domínio de f(x) = 1/((${minusX(a)})(${minusX(second)}))?`,
         inside,
         `Saem x = ${dec(a)} e x = ${dec(second)}; de 0 a 10 estão ${inside} deles.`,
       )
@@ -116,7 +113,7 @@ export default topic({
       const r = c.int(-5, 5)
       const s = r + c.int(1, 6)
       return c.ask(
-        `Qual é o domínio de f(x) = √(${minus(r)}) + 1/(${minus(s)})?`,
+        `Qual é o domínio de f(x) = √(${minusX(r)}) + 1/(${minusX(s)})?`,
         `[${dec(r)}, ${dec(s)}[ ∪ ]${dec(s)}, +∞[`,
         [`[${dec(r)}, +∞[`, `]${dec(r)}, ${dec(s)}[ ∪ ]${dec(s)}, +∞[`, `ℝ \\ {${dec(s)}}`],
         `As duas condições: x ≥ ${dec(r)} (raiz) e x ≠ ${dec(s)} (denominador).`,
