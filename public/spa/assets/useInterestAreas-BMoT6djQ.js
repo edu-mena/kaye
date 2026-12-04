@@ -1,1 +1,0 @@
-import{n as e}from"./useInterestFilter-BawL8X06.js";function t(){return e().areas}export{t};
