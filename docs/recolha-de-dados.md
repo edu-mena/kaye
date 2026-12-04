@@ -26,7 +26,7 @@ O que a app tem no fecho do frontend, contado a partir de `apps/web/src/data/sou
 | Bolsas | 14 | |
 | Estágios e programas de trainee | 13 | |
 | Admissões (exames e candidaturas) | 14 | |
-| Perguntas dos exames de acesso | 360 | Matemática 226, Língua Portuguesa 134; originais |
+| Perguntas dos exames de acesso | 460 | Matemática 226, Língua Portuguesa 234; originais |
 | Novidades | 66 | |
 | Cursos online grátis | 45 | |
 | Apoios para trabalhar por conta própria | 11 | |
@@ -449,7 +449,7 @@ Em `apps/web/src/data/demo/accessExams/`, um ficheiro por disciplina, usado em `
 | Disciplina | Perguntas | Temas |
 |---|---|---|
 | Matemática | 226 | Álgebra, funções, equações e inequações, geometria (38 cada), trigonometria, estatística e probabilidades (37 cada); 61 fáceis, 99 médias, 66 difíceis |
-| Língua Portuguesa | 134 | Interpretação de texto (8 textos curtos originais e figuras de estilo), gramática, ortografia, vocabulário |
+| Língua Portuguesa | 234 | Interpretação de texto (13 textos curtos originais e figuras de estilo) 63, gramática 60, ortografia 55, vocabulário 56; 75 fáceis, 113 médias, 46 difíceis |
 | Física, Química, Biologia, História, Geografia | 0 | Aparecem como "em breve" |
 
 Referência dos temas: os programas oficiais do II ciclo do ensino secundário geral (10.ª, 11.ª e 12.ª classes) de Matemática e de Língua Portuguesa, do INIDE/MED, e os tópicos publicados para 2026/27 pela [UAN](https://uan.ao/sobre-uan/admissao) e pela [UCAN](https://www.ucan.co.ao/topicos-para-os-exames-de-acesso/). Por fazer: confirmar tema a tema contra o PDF dos programas do INIDE e pôr aqui a ligação; escrever as outras disciplinas, uma de cada vez.

@@ -4080,6 +4080,70 @@
     "position": 298
   },
   {
+    "id": "por-gramatica-36",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Em «Comprei três cadernos», a que classe pertence «três»?",
+    "options": [
+      "Quantificador numeral",
+      "Adjetivo",
+      "Advérbio",
+      "Pronome pessoal"
+    ],
+    "answer": 0,
+    "explanation": "Indica a quantidade exata do nome «cadernos»: é um quantificador numeral.",
+    "position": 385
+  },
+  {
+    "id": "por-gramatica-37",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "easy",
+    "text": "Qual é o plural de «animal»?",
+    "options": [
+      "animais",
+      "animales",
+      "animals",
+      "animaes"
+    ],
+    "answer": 0,
+    "explanation": "Os nomes terminados em -al fazem o plural em -ais: animal, animais; jornal, jornais.",
+    "position": 386
+  },
+  {
+    "id": "por-gramatica-38",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "easy",
+    "text": "Qual é o plural de «fácil»?",
+    "options": [
+      "fáceis",
+      "fácils",
+      "fácilis",
+      "facéis"
+    ],
+    "answer": 0,
+    "explanation": "As palavras graves terminadas em -il fazem o plural em -eis: fácil, fáceis; útil, úteis. O acento fica na mesma sílaba.",
+    "position": 387
+  },
+  {
+    "id": "por-gramatica-39",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Qual é o plural de «mês»?",
+    "options": [
+      "meses",
+      "mêses",
+      "mezes",
+      "mês"
+    ],
+    "answer": 0,
+    "explanation": "Junta-se -es: meses. No plural a palavra passa a ter duas sílabas, é grave terminada em -es e já não leva acento.",
+    "position": 388
+  },
+  {
     "id": "por-gramatica-4",
     "subject": "portugues",
     "topic": "gramatica",
@@ -4094,6 +4158,166 @@
     "answer": 0,
     "explanation": "Dei a quem? «ao meu irmão». Pode ser substituído por «lhe»: «Dei-lhe o caderno».",
     "position": 267
+  },
+  {
+    "id": "por-gramatica-40",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "easy",
+    "text": "Qual é o feminino de «bode»?",
+    "options": [
+      "cabra",
+      "boda",
+      "bodeira",
+      "ovelha"
+    ],
+    "answer": 0,
+    "explanation": "Como genro e nora, o feminino de bode é uma palavra diferente: cabra. «Boda» é uma festa de casamento.",
+    "position": 389
+  },
+  {
+    "id": "por-gramatica-41",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "easy",
+    "text": "Completa: «Este caderno é ___ do que aquele.»",
+    "options": [
+      "melhor",
+      "mais bom",
+      "mais melhor",
+      "bem"
+    ],
+    "answer": 0,
+    "explanation": "«Bom» tem um comparativo próprio: melhor. «Mais bom» e «mais melhor» estão errados.",
+    "position": 390
+  },
+  {
+    "id": "por-gramatica-42",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "hard",
+    "text": "Qual é o superlativo absoluto sintético de «amável»?",
+    "options": [
+      "amabilíssimo",
+      "amavelíssimo",
+      "muito amável",
+      "o mais amável"
+    ],
+    "answer": 0,
+    "explanation": "Os adjetivos em -vel formam o superlativo em -bilíssimo: amável, amabilíssimo; terrível, terribilíssimo. «Muito amável» é o analítico e «o mais amável» o relativo.",
+    "position": 391
+  },
+  {
+    "id": "por-gramatica-43",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "easy",
+    "text": "Como se formou a palavra «desleal»?",
+    "options": [
+      "Por prefixação",
+      "Por sufixação",
+      "Por composição",
+      "Por parassíntese"
+    ],
+    "answer": 0,
+    "explanation": "Junta-se o prefixo des- à palavra «leal». «Leal» existe sozinha, por isso não é parassíntese.",
+    "position": 392
+  },
+  {
+    "id": "por-gramatica-44",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Completa: «Se ___ tempo amanhã, vou visitar-te.»",
+    "options": [
+      "tiver",
+      "ter",
+      "tenho",
+      "tivesse"
+    ],
+    "answer": 0,
+    "explanation": "Uma condição possível no futuro, com «se», pede o futuro do conjuntivo: se eu tiver. «Tivesse» é para hipóteses pouco prováveis.",
+    "position": 393
+  },
+  {
+    "id": "por-gramatica-45",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Completa: «Quando ___ o trabalho, aviso-te.»",
+    "options": [
+      "fizer",
+      "fazer",
+      "faço",
+      "fazia"
+    ],
+    "answer": 0,
+    "explanation": "Depois de «quando», a falar do futuro, usa-se o futuro do conjuntivo. «Fazer» é irregular: quando eu fizer.",
+    "position": 394
+  },
+  {
+    "id": "por-gramatica-46",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Completa com o verbo «chegar»: «Não ___ tarde, Paulo!»",
+    "options": [
+      "chegues",
+      "chega",
+      "chegas",
+      "chegue"
+    ],
+    "answer": 0,
+    "explanation": "O imperativo negativo usa as formas do conjuntivo: não chegues (tu). «Chega» é o imperativo afirmativo.",
+    "position": 395
+  },
+  {
+    "id": "por-gramatica-47",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Qual é a ativa de «A carta foi escrita pela Rosa»?",
+    "options": [
+      "A Rosa escreveu a carta.",
+      "A Rosa escrevia a carta.",
+      "A Rosa tinha escrito a carta.",
+      "A carta escreveu a Rosa."
+    ],
+    "answer": 0,
+    "explanation": "O agente da passiva («pela Rosa») passa a sujeito e o verbo fica no mesmo tempo: «foi escrita» (pretérito perfeito) dá «escreveu».",
+    "position": 396
+  },
+  {
+    "id": "por-gramatica-48",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "hard",
+    "text": "Ela disse: «Amanhã irei ao Lubango.» Qual é a frase em discurso indireto?",
+    "options": [
+      "Ela disse que no dia seguinte iria ao Lubango.",
+      "Ela disse que amanhã irei ao Lubango.",
+      "Ela disse que no dia seguinte irá ao Lubango.",
+      "Ela disse que no dia seguinte foi ao Lubango."
+    ],
+    "answer": 0,
+    "explanation": "No discurso indireto, o futuro («irei») passa a condicional («iria»), a 1.ª pessoa passa à 3.ª e «amanhã» passa a «no dia seguinte».",
+    "position": 397
+  },
+  {
+    "id": "por-gramatica-49",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Qual destas frases tem o pronome bem colocado?",
+    "options": [
+      "Espero que te sintas melhor.",
+      "Espero que sintas-te melhor.",
+      "Espero que sintaste melhor.",
+      "Espero que sintas melhor-te."
+    ],
+    "answer": 0,
+    "explanation": "Nas orações começadas por «que», o pronome vai para antes do verbo: que te sintas.",
+    "position": 398
   },
   {
     "id": "por-gramatica-5",
@@ -4112,6 +4336,166 @@
     "position": 268
   },
   {
+    "id": "por-gramatica-50",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Substitui «o livro» por um pronome: «Vou comprar o livro.»",
+    "options": [
+      "Vou comprá-lo.",
+      "Vou comprar-lo.",
+      "Vou comprar-o.",
+      "Vou compra-lo."
+    ],
+    "answer": 0,
+    "explanation": "Depois de uma forma verbal terminada em -r, o «o» passa a «lo» e o «r» cai: comprar + o = comprá-lo, com acento.",
+    "position": 399
+  },
+  {
+    "id": "por-gramatica-51",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "hard",
+    "text": "Substitui «o trabalho» por um pronome: «Fizeram o trabalho.»",
+    "options": [
+      "Fizeram-no.",
+      "Fizeram-o.",
+      "Fizeram-lo.",
+      "Fizeram-lho."
+    ],
+    "answer": 0,
+    "explanation": "Depois de uma forma verbal terminada em som nasal (-am, -em, -ão), o «o» passa a «no»: fizeram-no.",
+    "position": 400
+  },
+  {
+    "id": "por-gramatica-52",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "hard",
+    "text": "Qual é o sujeito de «Bateram à porta»?",
+    "options": [
+      "Indeterminado",
+      "Nulo subentendido (eles)",
+      "Inexistente",
+      "«à porta»"
+    ],
+    "answer": 0,
+    "explanation": "Alguém bateu, mas não se sabe nem se quer dizer quem: sujeito indeterminado. Não se refere a um «eles» já conhecido.",
+    "position": 401
+  },
+  {
+    "id": "por-gramatica-53",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "hard",
+    "text": "Em «Os alunos elegeram a Joana delegada de turma», que função desempenha «delegada de turma»?",
+    "options": [
+      "Predicativo do complemento direto",
+      "Predicativo do sujeito",
+      "Complemento indireto",
+      "Sujeito"
+    ],
+    "answer": 0,
+    "explanation": "Atribui uma característica ao complemento direto («a Joana»), não ao sujeito: predicativo do complemento direto.",
+    "position": 402
+  },
+  {
+    "id": "por-gramatica-54",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Em «Ontem, no mercado, comprei fruta», que função desempenha «Ontem»?",
+    "options": [
+      "Modificador",
+      "Complemento direto",
+      "Sujeito",
+      "Predicativo do sujeito"
+    ],
+    "answer": 0,
+    "explanation": "Indica o tempo e pode ser retirado sem a frase ficar incompleta: é um modificador. O complemento direto é «fruta».",
+    "position": 403
+  },
+  {
+    "id": "por-gramatica-55",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "hard",
+    "text": "Em «Ele gosta de música», que função desempenha «de música»?",
+    "options": [
+      "Complemento oblíquo",
+      "Complemento direto",
+      "Complemento indireto",
+      "Modificador"
+    ],
+    "answer": 0,
+    "explanation": "O verbo «gostar» pede um complemento com a preposição «de», que não pode ser substituído por «o» nem por «lhe»: complemento oblíquo.",
+    "position": 404
+  },
+  {
+    "id": "por-gramatica-56",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Em «Estudou muito, logo passou no exame», a oração «logo passou no exame» é coordenada…",
+    "options": [
+      "conclusiva",
+      "adversativa",
+      "copulativa",
+      "disjuntiva"
+    ],
+    "answer": 0,
+    "explanation": "«Logo» introduz uma conclusão do que foi dito antes: coordenada conclusiva.",
+    "position": 405
+  },
+  {
+    "id": "por-gramatica-57",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "easy",
+    "text": "Em «Fui ao centro de saúde porque tinha febre», a oração «porque tinha febre» é subordinada adverbial…",
+    "options": [
+      "causal",
+      "final",
+      "temporal",
+      "concessiva"
+    ],
+    "answer": 0,
+    "explanation": "Diz a razão de ter ido ao centro de saúde: causal.",
+    "position": 406
+  },
+  {
+    "id": "por-gramatica-58",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "medium",
+    "text": "Em «Estuda para que tenhas boas notas», a oração «para que tenhas boas notas» é subordinada adverbial…",
+    "options": [
+      "final",
+      "causal",
+      "condicional",
+      "consecutiva"
+    ],
+    "answer": 0,
+    "explanation": "«Para que» indica o objetivo do estudo: final.",
+    "position": 407
+  },
+  {
+    "id": "por-gramatica-59",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "hard",
+    "text": "Em «O Paulo disse que viria», a oração «que viria» é…",
+    "options": [
+      "subordinada substantiva completiva",
+      "subordinada adjetiva relativa",
+      "subordinada adverbial causal",
+      "coordenada explicativa"
+    ],
+    "answer": 0,
+    "explanation": "Completa o verbo «disse» e funciona como complemento direto (disse isso): completiva. Não retoma nenhum nome, por isso não é relativa.",
+    "position": 408
+  },
+  {
     "id": "por-gramatica-6",
     "subject": "portugues",
     "topic": "gramatica",
@@ -4126,6 +4510,22 @@
     "answer": 0,
     "explanation": "Exprime uma condição hipotética: pretérito imperfeito do conjuntivo (que eu tivesse, que tu tivesses…).",
     "position": 269
+  },
+  {
+    "id": "por-gramatica-60",
+    "subject": "portugues",
+    "topic": "gramatica",
+    "level": "easy",
+    "text": "Em «Se estudares, passas», a oração «Se estudares» é subordinada adverbial…",
+    "options": [
+      "condicional",
+      "temporal",
+      "concessiva",
+      "final"
+    ],
+    "answer": 0,
+    "explanation": "«Se» apresenta a condição para passar: condicional.",
+    "position": 409
   },
   {
     "id": "por-gramatica-7",
@@ -4716,6 +5116,23 @@
     "position": 263
   },
   {
+    "id": "por-interpretacao-39",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "O velho embondeiro\nguarda a sombra do caminho;\nquem passa leva o fruto,\nquem fica nunca está sozinho.",
+    "text": "Que recurso expressivo há em «O velho embondeiro / guarda a sombra do caminho»?",
+    "options": [
+      "Personificação",
+      "Comparação",
+      "Hipérbole",
+      "Eufemismo"
+    ],
+    "answer": 0,
+    "explanation": "Atribui-se a uma árvore uma ação de pessoa: guardar. Não há «como» (comparação) nem exagero (hipérbole).",
+    "position": 360
+  },
+  {
     "id": "por-interpretacao-4",
     "subject": "portugues",
     "topic": "interpretacao",
@@ -4731,6 +5148,176 @@
     "answer": 0,
     "explanation": "O texto mostra a importância do rio e termina com o apelo a protegê-lo. As outras opções não estão no texto.",
     "position": 229
+  },
+  {
+    "id": "por-interpretacao-40",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "hard",
+    "passage": "O velho embondeiro\nguarda a sombra do caminho;\nquem passa leva o fruto,\nquem fica nunca está sozinho.",
+    "text": "Nos versos «quem passa leva o fruto, / quem fica nunca está sozinho», a repetição de «quem» no início de versos seguidos chama-se…",
+    "options": [
+      "anáfora",
+      "aliteração",
+      "enumeração",
+      "rima"
+    ],
+    "answer": 0,
+    "explanation": "A anáfora é a repetição da mesma palavra no início de versos ou frases seguidos. A aliteração repete sons de consoantes.",
+    "position": 361
+  },
+  {
+    "id": "por-interpretacao-41",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "O velho embondeiro\nguarda a sombra do caminho;\nquem passa leva o fruto,\nquem fica nunca está sozinho.",
+    "text": "Como é apresentado o embondeiro no poema?",
+    "options": [
+      "Como uma presença que acolhe quem está por perto",
+      "Como uma árvore perigosa",
+      "Como um obstáculo no caminho",
+      "Como uma árvore que vai morrer"
+    ],
+    "answer": 0,
+    "explanation": "Dá sombra, dá fruto a quem passa e companhia a quem fica: acolhe todos. «Velho» indica idade, não doença.",
+    "position": 362
+  },
+  {
+    "id": "por-interpretacao-42",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "easy",
+    "passage": "O velho embondeiro\nguarda a sombra do caminho;\nquem passa leva o fruto,\nquem fica nunca está sozinho.",
+    "text": "Que palavras rimam no poema?",
+    "options": [
+      "caminho e sozinho",
+      "embondeiro e fruto",
+      "passa e fica",
+      "velho e sombra"
+    ],
+    "answer": 0,
+    "explanation": "Rimam o 2.º e o 4.º versos: «caminho» e «sozinho» terminam com o mesmo som, «-inho».",
+    "position": 363
+  },
+  {
+    "id": "por-interpretacao-43",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "easy",
+    "passage": "Muitos jovens dizem que não gostam de ler, mas passam horas a ler mensagens e publicações no telemóvel. O problema, portanto, não é a leitura em si, mas a falta de hábito de ler textos mais longos. Esse hábito constrói-se aos poucos: começar por livros curtos, sobre temas de que se gosta, e ler um pouco todos os dias. Quem lê mais escreve melhor, tem mais vocabulário e compreende mais depressa o que lhe pedem num exame.",
+    "text": "Que conselho dá o texto para criar o hábito de ler?",
+    "options": [
+      "Começar por livros curtos, sobre temas de que se gosta",
+      "Ler só livros muito grandes",
+      "Deixar de usar o telemóvel",
+      "Ler apenas na semana do exame"
+    ],
+    "answer": 0,
+    "explanation": "O texto diz que o hábito «constrói-se aos poucos: começar por livros curtos, sobre temas de que se gosta, e ler um pouco todos os dias».",
+    "position": 364
+  },
+  {
+    "id": "por-interpretacao-44",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "Muitos jovens dizem que não gostam de ler, mas passam horas a ler mensagens e publicações no telemóvel. O problema, portanto, não é a leitura em si, mas a falta de hábito de ler textos mais longos. Esse hábito constrói-se aos poucos: começar por livros curtos, sobre temas de que se gosta, e ler um pouco todos os dias. Quem lê mais escreve melhor, tem mais vocabulário e compreende mais depressa o que lhe pedem num exame.",
+    "text": "Segundo o autor, qual é o verdadeiro problema?",
+    "options": [
+      "A falta de hábito de ler textos mais longos",
+      "Os jovens não saberem ler",
+      "Os telemóveis serem proibidos",
+      "Os livros serem caros"
+    ],
+    "answer": 0,
+    "explanation": "A segunda frase diz: o problema «não é a leitura em si, mas a falta de hábito de ler textos mais longos».",
+    "position": 365
+  },
+  {
+    "id": "por-interpretacao-45",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "hard",
+    "passage": "Muitos jovens dizem que não gostam de ler, mas passam horas a ler mensagens e publicações no telemóvel. O problema, portanto, não é a leitura em si, mas a falta de hábito de ler textos mais longos. Esse hábito constrói-se aos poucos: começar por livros curtos, sobre temas de que se gosta, e ler um pouco todos os dias. Quem lê mais escreve melhor, tem mais vocabulário e compreende mais depressa o que lhe pedem num exame.",
+    "text": "Porque começa o autor por referir as mensagens e publicações no telemóvel?",
+    "options": [
+      "Para mostrar que os jovens já leem, ao contrário do que dizem",
+      "Para criticar o uso do telemóvel",
+      "Para aconselhar a ler só mensagens",
+      "Para provar que os jovens não leem nada"
+    ],
+    "answer": 0,
+    "explanation": "Os jovens dizem que não gostam de ler, mas leem mensagens durante horas: o autor usa essa contradição para mostrar que o problema é outro.",
+    "position": 366
+  },
+  {
+    "id": "por-interpretacao-46",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "Muitos jovens dizem que não gostam de ler, mas passam horas a ler mensagens e publicações no telemóvel. O problema, portanto, não é a leitura em si, mas a falta de hábito de ler textos mais longos. Esse hábito constrói-se aos poucos: começar por livros curtos, sobre temas de que se gosta, e ler um pouco todos os dias. Quem lê mais escreve melhor, tem mais vocabulário e compreende mais depressa o que lhe pedem num exame.",
+    "text": "No texto, «portanto» pode ser substituído, sem mudar o sentido, por…",
+    "options": [
+      "logo",
+      "contudo",
+      "porque",
+      "embora"
+    ],
+    "answer": 0,
+    "explanation": "Ambas são conclusivas: do que se observou tira-se uma conclusão. «Contudo» opõe, «porque» explica a causa, «embora» concede.",
+    "position": 367
+  },
+  {
+    "id": "por-interpretacao-47",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "Muitos jovens dizem que não gostam de ler, mas passam horas a ler mensagens e publicações no telemóvel. O problema, portanto, não é a leitura em si, mas a falta de hábito de ler textos mais longos. Esse hábito constrói-se aos poucos: começar por livros curtos, sobre temas de que se gosta, e ler um pouco todos os dias. Quem lê mais escreve melhor, tem mais vocabulário e compreende mais depressa o que lhe pedem num exame.",
+    "text": "Em «compreende mais depressa o que lhe pedem», o pronome «lhe» refere-se…",
+    "options": [
+      "a quem lê",
+      "ao exame",
+      "ao vocabulário",
+      "ao autor"
+    ],
+    "answer": 0,
+    "explanation": "O sujeito da frase é «Quem lê mais»: pedem-lhe, isto é, pedem a quem lê.",
+    "position": 368
+  },
+  {
+    "id": "por-interpretacao-48",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "easy",
+    "passage": "Exmo. Senhor Diretor da Escola,\nVenho, por este meio, solicitar a V. Ex.ª autorização para utilizar a sala de informática aos sábados de manhã, a fim de organizar, com outros alunos da 12.ª classe, um grupo de estudo para o exame de acesso. Comprometemo-nos a cuidar do equipamento e a deixar a sala arrumada.\nSem outro assunto de momento, subscrevo-me com elevada consideração.\nAna Domingos",
+    "text": "Qual é a finalidade do texto?",
+    "options": [
+      "Pedir autorização para usar a sala de informática",
+      "Queixar-se do diretor",
+      "Convidar o diretor para uma festa",
+      "Agradecer uma oferta de computadores"
+    ],
+    "answer": 0,
+    "explanation": "A aluna escreve para «solicitar a V. Ex.ª autorização para utilizar a sala de informática».",
+    "position": 369
+  },
+  {
+    "id": "por-interpretacao-49",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "easy",
+    "passage": "Exmo. Senhor Diretor da Escola,\nVenho, por este meio, solicitar a V. Ex.ª autorização para utilizar a sala de informática aos sábados de manhã, a fim de organizar, com outros alunos da 12.ª classe, um grupo de estudo para o exame de acesso. Comprometemo-nos a cuidar do equipamento e a deixar a sala arrumada.\nSem outro assunto de momento, subscrevo-me com elevada consideração.\nAna Domingos",
+    "text": "Que registo de língua usa a autora?",
+    "options": [
+      "Formal",
+      "Familiar",
+      "Popular",
+      "Calão"
+    ],
+    "answer": 0,
+    "explanation": "Escreve a um diretor, com fórmulas de cortesia como «Exmo. Senhor», «V. Ex.ª» e «com elevada consideração»: registo formal.",
+    "position": 370
   },
   {
     "id": "por-interpretacao-5",
@@ -4750,6 +5337,176 @@
     "position": 230
   },
   {
+    "id": "por-interpretacao-50",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "Exmo. Senhor Diretor da Escola,\nVenho, por este meio, solicitar a V. Ex.ª autorização para utilizar a sala de informática aos sábados de manhã, a fim de organizar, com outros alunos da 12.ª classe, um grupo de estudo para o exame de acesso. Comprometemo-nos a cuidar do equipamento e a deixar a sala arrumada.\nSem outro assunto de momento, subscrevo-me com elevada consideração.\nAna Domingos",
+    "text": "No texto, «V. Ex.ª» é…",
+    "options": [
+      "uma forma de tratamento de respeito",
+      "a abreviatura de «vosso exame»",
+      "a assinatura da aluna",
+      "um título académico"
+    ],
+    "answer": 0,
+    "explanation": "«V. Ex.ª» é a abreviatura de «Vossa Excelência», forma de tratamento usada para pessoas em cargos de responsabilidade.",
+    "position": 371
+  },
+  {
+    "id": "por-interpretacao-51",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "Exmo. Senhor Diretor da Escola,\nVenho, por este meio, solicitar a V. Ex.ª autorização para utilizar a sala de informática aos sábados de manhã, a fim de organizar, com outros alunos da 12.ª classe, um grupo de estudo para o exame de acesso. Comprometemo-nos a cuidar do equipamento e a deixar a sala arrumada.\nSem outro assunto de momento, subscrevo-me com elevada consideração.\nAna Domingos",
+    "text": "Com a frase «Comprometemo-nos a cuidar do equipamento», os alunos pretendem…",
+    "options": [
+      "dar confiança ao diretor para aceitar o pedido",
+      "pedir equipamento novo",
+      "dizer que o equipamento está estragado",
+      "recusar arrumar a sala"
+    ],
+    "answer": 0,
+    "explanation": "Ao prometerem cuidar da sala, mostram responsabilidade e respondem a uma preocupação que o diretor podia ter.",
+    "position": 372
+  },
+  {
+    "id": "por-interpretacao-52",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "hard",
+    "passage": "Exmo. Senhor Diretor da Escola,\nVenho, por este meio, solicitar a V. Ex.ª autorização para utilizar a sala de informática aos sábados de manhã, a fim de organizar, com outros alunos da 12.ª classe, um grupo de estudo para o exame de acesso. Comprometemo-nos a cuidar do equipamento e a deixar a sala arrumada.\nSem outro assunto de momento, subscrevo-me com elevada consideração.\nAna Domingos",
+    "text": "No texto, a expressão «a fim de organizar» exprime…",
+    "options": [
+      "a finalidade do pedido",
+      "a causa do pedido",
+      "o momento do pedido",
+      "uma condição para o pedido"
+    ],
+    "answer": 0,
+    "explanation": "«A fim de» quer dizer «para»: indica para que serve a sala, isto é, a finalidade.",
+    "position": 373
+  },
+  {
+    "id": "por-interpretacao-53",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "easy",
+    "passage": "Angola recebe sol forte durante quase todo o ano. Por isso, os painéis solares são uma forma de levar eletricidade a aldeias onde a rede elétrica não chega. Um painel transforma a luz do sol em energia elétrica, que pode ser guardada em baterias para ser usada à noite. Ainda assim, a energia solar não resolve tudo: as baterias são caras e precisam de manutenção, e nos dias muito nublados produz-se menos.",
+    "text": "Segundo o texto, porque é a energia solar adequada a Angola?",
+    "options": [
+      "Porque o país recebe sol forte durante quase todo o ano",
+      "Porque as baterias são baratas",
+      "Porque não há nuvens em Angola",
+      "Porque a rede elétrica chega a todas as aldeias"
+    ],
+    "answer": 0,
+    "explanation": "A primeira frase dá a razão, e «Por isso» liga-a ao uso dos painéis. O texto diz que as baterias são caras e que há dias nublados.",
+    "position": 374
+  },
+  {
+    "id": "por-interpretacao-54",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "easy",
+    "passage": "Angola recebe sol forte durante quase todo o ano. Por isso, os painéis solares são uma forma de levar eletricidade a aldeias onde a rede elétrica não chega. Um painel transforma a luz do sol em energia elétrica, que pode ser guardada em baterias para ser usada à noite. Ainda assim, a energia solar não resolve tudo: as baterias são caras e precisam de manutenção, e nos dias muito nublados produz-se menos.",
+    "text": "Que tipo de texto predomina?",
+    "options": [
+      "Expositivo",
+      "Narrativo",
+      "Poético",
+      "Dramático"
+    ],
+    "answer": 0,
+    "explanation": "Explica um assunto (como funciona a energia solar, vantagens e limites), sem personagens nem história.",
+    "position": 375
+  },
+  {
+    "id": "por-interpretacao-55",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "Angola recebe sol forte durante quase todo o ano. Por isso, os painéis solares são uma forma de levar eletricidade a aldeias onde a rede elétrica não chega. Um painel transforma a luz do sol em energia elétrica, que pode ser guardada em baterias para ser usada à noite. Ainda assim, a energia solar não resolve tudo: as baterias são caras e precisam de manutenção, e nos dias muito nublados produz-se menos.",
+    "text": "No texto, a expressão «Ainda assim» introduz…",
+    "options": [
+      "uma ressalva ao que foi dito antes",
+      "uma conclusão",
+      "uma causa",
+      "um exemplo"
+    ],
+    "answer": 0,
+    "explanation": "Depois das vantagens, «Ainda assim» introduz os limites da energia solar: opõe-se em parte ao que vinha antes.",
+    "position": 376
+  },
+  {
+    "id": "por-interpretacao-56",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "Angola recebe sol forte durante quase todo o ano. Por isso, os painéis solares são uma forma de levar eletricidade a aldeias onde a rede elétrica não chega. Um painel transforma a luz do sol em energia elétrica, que pode ser guardada em baterias para ser usada à noite. Ainda assim, a energia solar não resolve tudo: as baterias são caras e precisam de manutenção, e nos dias muito nublados produz-se menos.",
+    "text": "Que limitação da energia solar NÃO é referida no texto?",
+    "options": [
+      "Os painéis estragam-se com a chuva",
+      "As baterias são caras",
+      "As baterias precisam de manutenção",
+      "Nos dias muito nublados produz-se menos"
+    ],
+    "answer": 0,
+    "explanation": "A última frase refere o preço e a manutenção das baterias e os dias nublados. A chuva a estragar os painéis não aparece.",
+    "position": 377
+  },
+  {
+    "id": "por-interpretacao-57",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "hard",
+    "passage": "Angola recebe sol forte durante quase todo o ano. Por isso, os painéis solares são uma forma de levar eletricidade a aldeias onde a rede elétrica não chega. Um painel transforma a luz do sol em energia elétrica, que pode ser guardada em baterias para ser usada à noite. Ainda assim, a energia solar não resolve tudo: as baterias são caras e precisam de manutenção, e nos dias muito nublados produz-se menos.",
+    "text": "Em «aldeias onde a rede elétrica não chega», a palavra «onde» retoma…",
+    "options": [
+      "aldeias",
+      "rede elétrica",
+      "painéis solares",
+      "Angola"
+    ],
+    "answer": 0,
+    "explanation": "«Onde» é um relativo: a rede não chega às aldeias. Retoma o nome que vem imediatamente antes.",
+    "position": 378
+  },
+  {
+    "id": "por-interpretacao-58",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "easy",
+    "passage": "MÃE — Teresa, já são onze horas! Ainda estás na cama?\nTERESA (a esconder o telemóvel debaixo da almofada) — Estava a estudar, mãe.\nMÃE (a sorrir) — A estudar de olhos fechados? Isso é que é talento!",
+    "text": "A que tipo de texto pertence este excerto?",
+    "options": [
+      "Dramático",
+      "Poético",
+      "Expositivo",
+      "Argumentativo"
+    ],
+    "answer": 0,
+    "explanation": "É feito de falas de personagens, com o nome de quem fala antes de cada uma: é um texto dramático, para representar.",
+    "position": 379
+  },
+  {
+    "id": "por-interpretacao-59",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "hard",
+    "passage": "MÃE — Teresa, já são onze horas! Ainda estás na cama?\nTERESA (a esconder o telemóvel debaixo da almofada) — Estava a estudar, mãe.\nMÃE (a sorrir) — A estudar de olhos fechados? Isso é que é talento!",
+    "text": "Como se chamam as indicações entre parênteses, como «(a sorrir)»?",
+    "options": [
+      "Didascálias",
+      "Réplicas",
+      "Estrofes",
+      "Notas de rodapé"
+    ],
+    "answer": 0,
+    "explanation": "As didascálias dizem aos atores o que fazer ou como falar. As réplicas são as falas das personagens.",
+    "position": 380
+  },
+  {
     "id": "por-interpretacao-6",
     "subject": "portugues",
     "topic": "interpretacao",
@@ -4765,6 +5522,71 @@
     "answer": 0,
     "explanation": "O estágio veio do pai de uma das crianças, que reparou na paciência e na organização da jovem. Os currículos não tiveram resposta.",
     "position": 231
+  },
+  {
+    "id": "por-interpretacao-60",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "passage": "MÃE — Teresa, já são onze horas! Ainda estás na cama?\nTERESA (a esconder o telemóvel debaixo da almofada) — Estava a estudar, mãe.\nMÃE (a sorrir) — A estudar de olhos fechados? Isso é que é talento!",
+    "text": "A mãe acredita que a Teresa estava a estudar?",
+    "options": [
+      "Não: responde com ironia",
+      "Sim: elogia o talento da filha",
+      "Sim: está preocupada com o cansaço dela",
+      "Não se percebe pelo texto"
+    ],
+    "answer": 0,
+    "explanation": "«A estudar de olhos fechados? Isso é que é talento!» diz o contrário do que a mãe pensa: percebeu que a filha estava a dormir ou ao telemóvel.",
+    "position": 381
+  },
+  {
+    "id": "por-interpretacao-61",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "text": "Que recurso há em «O vento varre a vila vazia»?",
+    "options": [
+      "Aliteração",
+      "Anáfora",
+      "Antítese",
+      "Eufemismo"
+    ],
+    "answer": 0,
+    "explanation": "Repete-se o som da consoante «v» em várias palavras seguidas: aliteração.",
+    "position": 382
+  },
+  {
+    "id": "por-interpretacao-62",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "medium",
+    "text": "Que recurso há em «Era rico de amigos e pobre de dinheiro»?",
+    "options": [
+      "Antítese",
+      "Comparação",
+      "Hipérbole",
+      "Gradação"
+    ],
+    "answer": 0,
+    "explanation": "Põem-se lado a lado duas ideias opostas, «rico» e «pobre»: antítese.",
+    "position": 383
+  },
+  {
+    "id": "por-interpretacao-63",
+    "subject": "portugues",
+    "topic": "interpretacao",
+    "level": "hard",
+    "text": "Que recurso há em «Andou, correu, voou para chegar a tempo»?",
+    "options": [
+      "Gradação",
+      "Antítese",
+      "Eufemismo",
+      "Ironia"
+    ],
+    "answer": 0,
+    "explanation": "Os verbos seguem uma ordem crescente de intensidade (andar, correr, voar): gradação. Uma simples enumeração não tem essa ordem.",
+    "position": 384
   },
   {
     "id": "por-interpretacao-7",
@@ -5202,6 +6024,150 @@
     "position": 328
   },
   {
+    "id": "por-ortografia-31",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "easy",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "conseguir",
+      "conceguir",
+      "consseguir",
+      "comseguir"
+    ],
+    "answer": 0,
+    "explanation": "Con-se-guir: com «s» depois de «n», porque aí o «s» já soa como «ss».",
+    "position": 410
+  },
+  {
+    "id": "por-ortografia-32",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "excesso",
+      "exceço",
+      "escesso",
+      "excésso"
+    ],
+    "answer": 0,
+    "explanation": "Escreve-se com «xc» e «ss», como exceder e excessivo.",
+    "position": 411
+  },
+  {
+    "id": "por-ortografia-33",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "easy",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "cozinha",
+      "cosinha",
+      "couzinha",
+      "cozínha"
+    ],
+    "answer": 0,
+    "explanation": "Vem de «cozer» (cozinhar), com «z»: cozinha, cozinheiro.",
+    "position": 412
+  },
+  {
+    "id": "por-ortografia-34",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "surpresa",
+      "surpreza",
+      "supresa",
+      "surprêsa"
+    ],
+    "answer": 0,
+    "explanation": "Sur-pre-sa: com «r» na primeira sílaba e «s» com som de z, como surpreender.",
+    "position": 413
+  },
+  {
+    "id": "por-ortografia-35",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "hard",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "meteorologia",
+      "metereologia",
+      "meteriologia",
+      "meteorolojia"
+    ],
+    "answer": 0,
+    "explanation": "Vem de «meteoro» + «-logia»: meteorologia. O erro comum é trocar a ordem das vogais.",
+    "position": 414
+  },
+  {
+    "id": "por-ortografia-36",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "easy",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "puxar",
+      "puchar",
+      "pucsar",
+      "puxár"
+    ],
+    "answer": 0,
+    "explanation": "Puxar escreve-se com «x».",
+    "position": 415
+  },
+  {
+    "id": "por-ortografia-37",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "chávena",
+      "xávena",
+      "chavena",
+      "xavena"
+    ],
+    "answer": 0,
+    "explanation": "Escreve-se com «ch», como chá, e leva acento por ser esdrúxula: chá-ve-na.",
+    "position": 416
+  },
+  {
+    "id": "por-ortografia-38",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "necessário",
+      "nescessário",
+      "necesário",
+      "nessessário"
+    ],
+    "answer": 0,
+    "explanation": "Ne-ces-sá-rio: «c» na segunda sílaba e «ss» na terceira, como necessidade.",
+    "position": 417
+  },
+  {
+    "id": "por-ortografia-39",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "êxito",
+      "éxito",
+      "êsito",
+      "hêxito"
+    ],
+    "answer": 0,
+    "explanation": "Escreve-se com «x» e acento circunflexo, sem «h»: êxito.",
+    "position": 418
+  },
+  {
     "id": "por-ortografia-4",
     "subject": "portugues",
     "topic": "ortografia",
@@ -5218,6 +6184,166 @@
     "position": 302
   },
   {
+    "id": "por-ortografia-40",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "hard",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "disenteria",
+      "desinteria",
+      "desenteria",
+      "disinteria"
+    ],
+    "answer": 0,
+    "explanation": "Vem do grego «dys-» (mal) + «enteron» (intestino): dis-en-te-ri-a.",
+    "position": 419
+  },
+  {
+    "id": "por-ortografia-41",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "admissão",
+      "admição",
+      "admisão",
+      "adimissão"
+    ],
+    "answer": 0,
+    "explanation": "Vem de «admitir»: admissão, com «ss», como permitir e permissão.",
+    "position": 420
+  },
+  {
+    "id": "por-ortografia-42",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "discussão",
+      "discução",
+      "discusão",
+      "descussão"
+    ],
+    "answer": 0,
+    "explanation": "Vem de «discutir»: discussão, com «ss» e «-ão».",
+    "position": 421
+  },
+  {
+    "id": "por-ortografia-43",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Completa: «Eles ___ de Benguela todos os meses.»",
+    "options": [
+      "vêm",
+      "vem",
+      "vém",
+      "venhem"
+    ],
+    "answer": 0,
+    "explanation": "Na 3.ª pessoa do plural, «vir» leva acento circunflexo: ele vem, eles vêm.",
+    "position": 422
+  },
+  {
+    "id": "por-ortografia-44",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Completa: «Ontem ele não ___ ir à aula.»",
+    "options": [
+      "pôde",
+      "pode",
+      "póde",
+      "podê"
+    ],
+    "answer": 0,
+    "explanation": "No pretérito perfeito, «pôde» leva acento para se distinguir de «pode», no presente.",
+    "position": 423
+  },
+  {
+    "id": "por-ortografia-45",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "easy",
+    "text": "Completa: «Ele portou-se ___ na festa.»",
+    "options": [
+      "mal",
+      "mau",
+      "mao",
+      "mall"
+    ],
+    "answer": 0,
+    "explanation": "«Mal» opõe-se a «bem» (portou-se bem / mal). «Mau» opõe-se a «bom» (um bom / mau aluno).",
+    "position": 424
+  },
+  {
+    "id": "por-ortografia-46",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Completa: «Estuda, ___ chumbas no exame.»",
+    "options": [
+      "senão",
+      "se não",
+      "cenão",
+      "sinão"
+    ],
+    "answer": 0,
+    "explanation": "Aqui quer dizer «caso contrário»: escreve-se junto, «senão».",
+    "position": 425
+  },
+  {
+    "id": "por-ortografia-47",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "hard",
+    "text": "Qual destas frases está bem escrita?",
+    "options": [
+      "Se não chover, vamos à praia.",
+      "Senão chover, vamos à praia.",
+      "Cenão chover, vamos à praia.",
+      "Se-não chover, vamos à praia."
+    ],
+    "answer": 0,
+    "explanation": "Aqui há uma condição (caso não chova): «se» + «não», separados. «Senão» junto quer dizer «caso contrário».",
+    "position": 426
+  },
+  {
+    "id": "por-ortografia-48",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Completa: «___ chove, ___ faz sol.»",
+    "options": [
+      "Ora… ora",
+      "Hora… hora",
+      "Óra… óra",
+      "Hora… ora"
+    ],
+    "answer": 0,
+    "explanation": "«Ora… ora» indica alternância e escreve-se sem «h». «Hora» é a unidade de tempo.",
+    "position": 427
+  },
+  {
+    "id": "por-ortografia-49",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "easy",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "lâmpada",
+      "lampada",
+      "lâmpeda",
+      "lampáda"
+    ],
+    "answer": 0,
+    "explanation": "Lâm-pa-da é esdrúxula (acento na antepenúltima sílaba): todas as esdrúxulas levam acento.",
+    "position": 428
+  },
+  {
     "id": "por-ortografia-5",
     "subject": "portugues",
     "topic": "ortografia",
@@ -5232,6 +6358,102 @@
     "answer": 0,
     "explanation": "Vem do verbo «empecer» (estorvar): empecilho, com «e» inicial e «lh».",
     "position": 303
+  },
+  {
+    "id": "por-ortografia-50",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Completa: «A escola ___ o uso de telemóveis nos exames.»",
+    "options": [
+      "proíbe",
+      "proibe",
+      "próibe",
+      "proíbi"
+    ],
+    "answer": 0,
+    "explanation": "Pro-í-be: o «i» tónico em hiato, sozinho na sílaba, leva acento, como em saída.",
+    "position": 429
+  },
+  {
+    "id": "por-ortografia-51",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "hard",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "ressurreição",
+      "ressureição",
+      "resurreição",
+      "ressurreisão"
+    ],
+    "answer": 0,
+    "explanation": "Vem de «ressurgir»: «ss» no início, «rr» no meio e terminação «-ção».",
+    "position": 430
+  },
+  {
+    "id": "por-ortografia-52",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "medium",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "cinquenta",
+      "cincoenta",
+      "cinqüenta",
+      "sinquenta"
+    ],
+    "answer": 0,
+    "explanation": "Escreve-se cinquenta, com «qu» e sem trema.",
+    "position": 431
+  },
+  {
+    "id": "por-ortografia-53",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "easy",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "baixo",
+      "baicho",
+      "baxo",
+      "báixo"
+    ],
+    "answer": 0,
+    "explanation": "Depois de ditongo («ai», «ei», «ou») escreve-se geralmente «x»: baixo, caixa, peixe.",
+    "position": 432
+  },
+  {
+    "id": "por-ortografia-54",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "hard",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "assessor",
+      "acessor",
+      "assesor",
+      "asessor"
+    ],
+    "answer": 0,
+    "explanation": "Assessor tem dois pares de «ss»: as-ses-sor, como assessoria.",
+    "position": 433
+  },
+  {
+    "id": "por-ortografia-55",
+    "subject": "portugues",
+    "topic": "ortografia",
+    "level": "easy",
+    "text": "Qual palavra está bem escrita?",
+    "options": [
+      "giz",
+      "gis",
+      "jiz",
+      "gíz"
+    ],
+    "answer": 0,
+    "explanation": "Escreve-se com «g» e «z» final, sem acento: giz.",
+    "position": 434
   },
   {
     "id": "por-ortografia-6",
@@ -5698,6 +6920,134 @@
     "position": 359
   },
   {
+    "id": "por-vocabulario-32",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Qual é o sinónimo de «árduo»?",
+    "options": [
+      "custoso",
+      "fácil",
+      "ardente",
+      "rápido"
+    ],
+    "answer": 0,
+    "explanation": "Árduo é o que exige muito esforço: custoso, difícil. Não confundir com «ardente», que vem de arder.",
+    "position": 435
+  },
+  {
+    "id": "por-vocabulario-33",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "easy",
+    "text": "Qual é o antónimo de «aumentar»?",
+    "options": [
+      "diminuir",
+      "acrescentar",
+      "crescer",
+      "subir"
+    ],
+    "answer": 0,
+    "explanation": "Aumentar é tornar maior; o contrário é diminuir. As outras opções têm o mesmo sentido de aumentar.",
+    "position": 436
+  },
+  {
+    "id": "por-vocabulario-34",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "easy",
+    "text": "Qual é o sinónimo de «residência»?",
+    "options": [
+      "morada",
+      "viagem",
+      "resistência",
+      "recado"
+    ],
+    "answer": 0,
+    "explanation": "Residência é o lugar onde se vive: morada, casa.",
+    "position": 437
+  },
+  {
+    "id": "por-vocabulario-35",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "easy",
+    "text": "Qual é o antónimo de «humilde»?",
+    "options": [
+      "arrogante",
+      "modesto",
+      "simples",
+      "pobre"
+    ],
+    "answer": 0,
+    "explanation": "Humilde é quem não se acha superior aos outros; arrogante é quem se acha. «Modesto» e «simples» são sinónimos.",
+    "position": 438
+  },
+  {
+    "id": "por-vocabulario-36",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Um aluno «assíduo» é um aluno que…",
+    "options": [
+      "não falta às aulas",
+      "chega sempre atrasado",
+      "tem más notas",
+      "fala muito"
+    ],
+    "answer": 0,
+    "explanation": "Assíduo é quem está presente com regularidade; a assiduidade é a presença constante.",
+    "position": 439
+  },
+  {
+    "id": "por-vocabulario-37",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "hard",
+    "text": "Completa: «O condutor ___ o código da estrada e foi multado.»",
+    "options": [
+      "infringiu",
+      "infligiu",
+      "infringio",
+      "enfrigiu"
+    ],
+    "answer": 0,
+    "explanation": "Infringir é desrespeitar uma regra; infligir é aplicar um castigo («infligir uma pena»).",
+    "position": 440
+  },
+  {
+    "id": "por-vocabulario-38",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "hard",
+    "text": "Completa: «O pedido de bolsa foi ___: a bolsa foi concedida.»",
+    "options": [
+      "deferido",
+      "diferido",
+      "indeferido",
+      "difundido"
+    ],
+    "answer": 0,
+    "explanation": "Deferir é aceitar um pedido; diferir é adiar ou ser diferente. Indeferido seria recusado.",
+    "position": 441
+  },
+  {
+    "id": "por-vocabulario-39",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Completa: «Já ___ a luz da sala.»",
+    "options": [
+      "acendi",
+      "ascendi",
+      "assendi",
+      "acendí"
+    ],
+    "answer": 0,
+    "explanation": "Acender é pôr a luz ou o fogo a funcionar; ascender é subir.",
+    "position": 442
+  },
+  {
     "id": "por-vocabulario-4",
     "subject": "portugues",
     "topic": "vocabulario",
@@ -5714,6 +7064,166 @@
     "position": 332
   },
   {
+    "id": "por-vocabulario-40",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Completa: «Levei o telemóvel para ___ porque o ecrã partiu.»",
+    "options": [
+      "conserto",
+      "concerto",
+      "consserto",
+      "comserto"
+    ],
+    "answer": 0,
+    "explanation": "«Conserto» é a reparação (de consertar); «concerto» é o espetáculo de música.",
+    "position": 443
+  },
+  {
+    "id": "por-vocabulario-41",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Completa: «O ___ da população conta quantas pessoas vivem no país.»",
+    "options": [
+      "censo",
+      "senso",
+      "censso",
+      "cenço"
+    ],
+    "answer": 0,
+    "explanation": "«Censo» é a contagem da população; «senso» é juízo («bom senso»).",
+    "position": 444
+  },
+  {
+    "id": "por-vocabulario-42",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "easy",
+    "text": "O que quer dizer «estar com a cabeça nas nuvens»?",
+    "options": [
+      "Estar distraído",
+      "Estar com dores de cabeça",
+      "Viajar de avião",
+      "Estar muito contente com o tempo"
+    ],
+    "answer": 0,
+    "explanation": "Diz-se de quem está distraído, a pensar noutra coisa.",
+    "position": 445
+  },
+  {
+    "id": "por-vocabulario-43",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "easy",
+    "text": "O que quer dizer «custar os olhos da cara»?",
+    "options": [
+      "Ser muito caro",
+      "Causar dor nos olhos",
+      "Ser muito bonito",
+      "Ser difícil de ver"
+    ],
+    "answer": 0,
+    "explanation": "É uma expressão para dizer que algo tem um preço muito alto.",
+    "position": 446
+  },
+  {
+    "id": "por-vocabulario-44",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "O que quer dizer «pôr as mãos no fogo por alguém»?",
+    "options": [
+      "Confiar totalmente nessa pessoa",
+      "Castigar essa pessoa",
+      "Cozinhar para essa pessoa",
+      "Desconfiar dessa pessoa"
+    ],
+    "answer": 0,
+    "explanation": "Quem põe as mãos no fogo por alguém garante a sua honestidade, mesmo correndo riscos.",
+    "position": 447
+  },
+  {
+    "id": "por-vocabulario-45",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "O que quer dizer «chover no molhado»?",
+    "options": [
+      "Insistir no que já se sabe, sem resultado",
+      "Falar do tempo",
+      "Ter muita sorte",
+      "Resolver um problema difícil"
+    ],
+    "answer": 0,
+    "explanation": "Se já está molhado, a chuva não muda nada: é repetir o que já foi dito ou feito, sem efeito.",
+    "position": 448
+  },
+  {
+    "id": "por-vocabulario-46",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "easy",
+    "text": "O provérbio «Quem não arrisca não petisca» quer dizer que…",
+    "options": [
+      "sem correr algum risco não se consegue nada",
+      "é perigoso comer fora de casa",
+      "quem arrisca perde sempre",
+      "não se deve petiscar"
+    ],
+    "answer": 0,
+    "explanation": "Petiscar é aqui ganhar alguma coisa: quem nunca tenta não alcança nada.",
+    "position": 449
+  },
+  {
+    "id": "por-vocabulario-47",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "O provérbio «Água mole em pedra dura tanto bate até que fura» quer dizer que…",
+    "options": [
+      "com persistência consegue-se o que parece difícil",
+      "a água estraga as pedras",
+      "quem é duro nunca muda",
+      "não vale a pena insistir"
+    ],
+    "answer": 0,
+    "explanation": "Uma coisa fraca (a água), repetida muitas vezes, vence uma dura (a pedra): é o valor da persistência.",
+    "position": 450
+  },
+  {
+    "id": "por-vocabulario-48",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "hard",
+    "text": "Completa: «A proposta vai ___ do que os alunos pediam: aceitaram-na logo.»",
+    "options": [
+      "ao encontro",
+      "de encontro",
+      "a encontro",
+      "em encontro"
+    ],
+    "answer": 0,
+    "explanation": "«Ir ao encontro de» é estar de acordo; «ir de encontro a» é chocar, opor-se. Os alunos aceitaram: está de acordo.",
+    "position": 451
+  },
+  {
+    "id": "por-vocabulario-49",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "hard",
+    "text": "Uma pessoa «idónea» é uma pessoa…",
+    "options": [
+      "adequada e de confiança",
+      "muito idosa",
+      "que fala muitas línguas",
+      "desonesta"
+    ],
+    "answer": 0,
+    "explanation": "Idóneo é quem tem as qualidades certas para uma função e merece confiança. Não tem relação com «idoso».",
+    "position": 452
+  },
+  {
     "id": "por-vocabulario-5",
     "subject": "portugues",
     "topic": "vocabulario",
@@ -5728,6 +7238,118 @@
     "answer": 0,
     "explanation": "Ímpeto é um movimento repentino e forte: impulso.",
     "position": 333
+  },
+  {
+    "id": "por-vocabulario-50",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "hard",
+    "text": "Qual é o sinónimo de «parcimonioso»?",
+    "options": [
+      "poupado",
+      "esbanjador",
+      "parcial",
+      "apressado"
+    ],
+    "answer": 0,
+    "explanation": "Parcimonioso é quem gasta com moderação: poupado. «Esbanjador» é o antónimo.",
+    "position": 453
+  },
+  {
+    "id": "por-vocabulario-51",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Qual é o antónimo de «altruísta»?",
+    "options": [
+      "egoísta",
+      "generoso",
+      "solidário",
+      "artista"
+    ],
+    "answer": 0,
+    "explanation": "Altruísta é quem pensa nos outros; egoísta é quem só pensa em si.",
+    "position": 454
+  },
+  {
+    "id": "por-vocabulario-52",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "easy",
+    "text": "Qual é o antónimo de «expandir»?",
+    "options": [
+      "reduzir",
+      "alargar",
+      "espalhar",
+      "exportar"
+    ],
+    "answer": 0,
+    "explanation": "Expandir é tornar maior ou mais amplo; o contrário é reduzir. «Alargar» e «espalhar» são próximos de expandir.",
+    "position": 455
+  },
+  {
+    "id": "por-vocabulario-53",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Qual é o sinónimo de «vestígio»?",
+    "options": [
+      "sinal",
+      "vestido",
+      "prestígio",
+      "festa"
+    ],
+    "answer": 0,
+    "explanation": "Vestígio é o sinal ou rasto que fica de alguma coisa que passou.",
+    "position": 456
+  },
+  {
+    "id": "por-vocabulario-54",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Qual palavra NÃO pertence à família de «mar»?",
+    "options": [
+      "martelo",
+      "marinheiro",
+      "marítimo",
+      "maré"
+    ],
+    "answer": 0,
+    "explanation": "«Martelo» começa pelas mesmas letras, mas não tem nada a ver com o mar. As outras partilham o radical mar-.",
+    "position": 457
+  },
+  {
+    "id": "por-vocabulario-55",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "medium",
+    "text": "Em qual frase «banco» quer dizer instituição financeira?",
+    "options": [
+      "Abri uma conta no banco.",
+      "Sentei-me no banco do jardim.",
+      "O jogador ficou no banco.",
+      "Encontrou-se um banco de areia no rio."
+    ],
+    "answer": 0,
+    "explanation": "«Banco» tem vários sentidos (é polissémico). Só onde se abre uma conta é a instituição que guarda dinheiro.",
+    "position": 458
+  },
+  {
+    "id": "por-vocabulario-56",
+    "subject": "portugues",
+    "topic": "vocabulario",
+    "level": "easy",
+    "text": "Um «mentor» é…",
+    "options": [
+      "alguém que orienta e aconselha outra pessoa",
+      "alguém que mente muito",
+      "um aluno que chumbou",
+      "um aparelho de medida"
+    ],
+    "answer": 0,
+    "explanation": "O mentor é uma pessoa com experiência que guia alguém mais novo. Não vem de «mentir».",
+    "position": 459
   },
   {
     "id": "por-vocabulario-6",
