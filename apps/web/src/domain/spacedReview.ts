@@ -3,19 +3,19 @@
 // again at 1 day. The keys name the question (domain/psychotech.ts and domain/accessExams.ts make them).
 
 /** The days until a mistake comes back, one gap per right answer in review. */
-export const REVIEW_DAYS = [1, 3, 7] as const
+const REVIEW_DAYS = [1, 3, 7] as const
 
 /** The mistakes mixed into the start of a round. */
-export const REVIEWS_PER_ROUND = 3
+const REVIEWS_PER_ROUND = 3
 
 /** The extra points for getting right a mistake that came back. */
-export const REVIEW_BONUS = 2
+const REVIEW_BONUS = 2
 
 /** At most this many mistakes are kept (the oldest drop first), so the account's copy stays small. */
 const MAX_REVIEWS = 300
 
 /** `step`: the gap it waits now (an index of REVIEW_DAYS); `due`: the local day it comes back ("2026-12-05"). */
-export type ReviewCard = { step: number; due: string }
+type ReviewCard = { step: number; due: string }
 export type Reviews = Record<string, ReviewCard>
 
 /** A local day plus some days, as a local day. */
