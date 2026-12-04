@@ -122,16 +122,19 @@ class LeaguesTest extends TestCase
         $this->assertSame($league->json('position'), $response->json('position'));
 
         Sanctum::actingAs($minor);
-        $this->getJson('/api/v1/ranking/math')->assertOk()->assertExactJson(['status' => 'adults_only', 'xp' => 70]);
+        // The XP is the server's points, not the old `users.xp` column.
+        $this->getJson('/api/v1/ranking/math')->assertOk()->assertExactJson(['status' => 'adults_only', 'xp' => 999]);
         $this->assertSame(1, LeagueMember::query()->where('user_id', $minor->getKey())->count());
     }
 
     public function test_a_modality_with_fewer_than_fifty_players_is_still_growing(): void
     {
         $me = $this->player('me', 30, Leagues::currentWeek());
+        // Another modality and an older week count for the XP too.
+        PointEvent::factory()->create(['user_id' => $me->getKey(), 'modality' => 'psychotech', 'points' => 15, 'ref' => 'psychotech:2026-01-05', 'day' => '2026-01-05']);
         Sanctum::actingAs($me);
 
-        $this->getJson('/api/v1/ranking/math')->assertOk()->assertExactJson(['status' => 'growing', 'xp' => $me->xp]);
+        $this->getJson('/api/v1/ranking/math')->assertOk()->assertExactJson(['status' => 'growing', 'xp' => 45]);
         $this->assertFalse(LeagueMember::query()->exists());
     }
 }

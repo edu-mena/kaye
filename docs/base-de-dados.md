@@ -56,7 +56,7 @@ Uma pessoa com conta. O login é feito só com o Google (e, no iOS, com a Apple)
 | `current_education_level` | varchar(32) | |
 | `locale` | varchar(5), por omissão `pt` | `pt`, `en` ou `fr` (`App\Enums\Locale`) |
 | `app_authentication_secret`, `app_authentication_recovery_codes` | text, podem ser vazios, **cifradas** | O segundo fator (TOTP) do painel e os códigos de recuperação. Nunca saem no JSON do modelo |
-| `xp` | int | Pontos da gamificação |
+| `xp` | int | Não usada: o XP do ranking é a soma dos `point_events` da pessoa (ADR 0033) |
 | `last_login_at` | timestamp, pode ser vazio | O último login com o Google |
 | `password` | varchar, pode ser vazio | **Só para o admin local**, até o painel passar para o login Google. Os utilizadores nunca têm senha |
 | `remember_token` | varchar | Sessão do painel |
