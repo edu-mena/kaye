@@ -21,6 +21,14 @@ export const MODULES: PrepModule[] = [
         summary: 'A distância a zero e os conjuntos na reta.',
       },
     ],
+    diagnostic: [
+      { prompt: 'Quanto é 2 + 3 × 4²?', options: ['80', '50', '196'], answer: 1 },
+      {
+        prompt: 'Um preço de 5 000 Kz sobe 20%. Quanto passa a custar?',
+        options: ['5 020 Kz', '7 000 Kz', '6 000 Kz'],
+        answer: 2,
+      },
+    ],
   },
   { id: 'm02', title: 'Expressões, equações e inequações', topics: [] },
   { id: 'm03', title: 'Funções', topics: [] },

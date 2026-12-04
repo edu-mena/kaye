@@ -21,7 +21,16 @@ type MathCtx = {
 export const dec = (value: number) =>
   `${value < 0 ? '−' : ''}${String(Math.round(Math.abs(value) * 1e6) / 1e6).replace('.', ',')}`
 
-const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
+/** 250000 → "250 000": a space between thousands, as in Angola. */
+export const thousands = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+
+/** An exponent written up: 12 → "¹²", −3 → "⁻³" (so "10" + sup(−3) reads 10⁻³). */
+export const sup = (value: number) =>
+  `${value < 0 ? '⁻' : ''}${[...String(Math.abs(value))].map((digit) => SUPERSCRIPT[Number(digit)]).join('')}`
+
+export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b))
 
 /** A fraction in lowest terms: "3/4", "−1/2", or a whole number ("2"). */
 export function frac(numerator: number, denominator: number): string {
