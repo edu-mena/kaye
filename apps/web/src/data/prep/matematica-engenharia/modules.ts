@@ -30,7 +30,48 @@ export const MODULES: PrepModule[] = [
       },
     ],
   },
-  { id: 'm02', title: 'Expressões, equações e inequações', topics: [] },
+  {
+    id: 'm02',
+    title: 'Expressões, equações e inequações',
+    topics: [
+      {
+        id: 't09',
+        title: 'Expressões algébricas',
+        summary: 'Termos semelhantes, distributiva e valor numérico.',
+      },
+      {
+        id: 't10',
+        title: 'Produtos notáveis',
+        summary: 'O quadrado da soma, o da diferença e a diferença de quadrados.',
+      },
+      {
+        id: 't11',
+        title: 'Fatorização',
+        summary: 'Fator comum, diferença de quadrados e trinómio quadrado perfeito.',
+      },
+      {
+        id: 't12',
+        title: 'Equações do 1.º grau',
+        summary: 'Resolver, verificar e pôr um problema em equação.',
+      },
+      { id: 't13', title: 'Equações com denominadores', summary: 'Tirar os denominadores com o m.m.c.' },
+      { id: 't14', title: 'Sistemas de duas equações', summary: 'Substituição, adição e classificação.' },
+      {
+        id: 't15',
+        title: 'Inequações do 1.º grau',
+        summary: 'O sentido troca ao multiplicar por um negativo.',
+      },
+      {
+        id: 't16',
+        title: 'Fórmulas: isolar uma variável',
+        summary: 'As fórmulas da Física e da Engenharia, resolvidas em ordem a outra letra.',
+      },
+    ],
+    diagnostic: [
+      { prompt: 'Resolve 3x − 7 = 2x + 5.', options: ['x = 12', 'x = −2', 'x = 2'], answer: 0 },
+      { prompt: 'Quanto é (x − 3)²?', options: ['x² − 9', 'x² − 6x + 9', 'x² + 9'], answer: 1 },
+    ],
+  },
   { id: 'm03', title: 'Funções', topics: [] },
   { id: 'm04', title: 'Funções quadráticas e polinomiais', topics: [] },
   { id: 'm05', title: 'Exponenciais e logaritmos', topics: [] },
