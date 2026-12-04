@@ -40,6 +40,8 @@ class MeResource extends JsonResource
             'locale' => $user->locale->value,
             // The public name in the ranking (ADR 0033): adults only, so always null for a minor.
             'pseudonym' => $user->pseudonym,
+            // The hour (Angola) of the daily study reminder, null when there is none (ADR 0033).
+            'studyHour' => $user->study_hour,
             'minor' => ! $user->isAdult(),
             'consents' => $user->consents()->active()->oldest('id')->get()
                 ->map(fn (Consent $consent): string => $consent->kind->value)->unique()->values()->all(),

@@ -36,6 +36,8 @@ Schedule::command('kaye:deadline-reminders')->dailyAt('08:00');
 // The group sessions: the day before and in the last two hours before they start (ADR 0030).
 // "O meu plano" with no step ticked in a week: a reminder on Monday morning.
 Schedule::command('kaye:plan-reminders')->weeklyOn(1, '08:00')->withoutOverlapping();
+// The daily study reminder at the hour each person chose, if they did not study yet; never from 22h to 7h (ADR 0033).
+Schedule::command('kaye:study-reminders')->hourly()->withoutOverlapping(10);
 Schedule::command('kaye:session-reminders')->hourly()->withoutOverlapping(10);
 
 // The ranking's weekly leagues (ADR 0033): the week ends on Monday at 00:00; 5 up and 5 down, then the new leagues.
