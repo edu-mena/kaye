@@ -1,0 +1,1 @@
+import{o as e}from"./kit-MB6yNRgi.js";import{n as t}from"./modules-DOdGrPEj.js";var n=`OpenStax, Prealgebra 2e, College Algebra 2e, Algebra and Trigonometry 2e e Precalculus 2e (CC BY 4.0) só como tema; pergunta escrita de raiz pelo Kayé, números gerados`,r=r=>e(r,t,n);export{r as t};
