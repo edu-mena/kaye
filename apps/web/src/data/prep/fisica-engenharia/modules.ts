@@ -224,7 +224,53 @@ export const MODULES: PrepModule[] = [
       },
     ],
   },
-  { id: 'm07', title: 'Rotação, gravitação e equilíbrio', topics: [] },
+  {
+    id: 'm07',
+    title: 'Rotação, gravitação e equilíbrio',
+    topics: [
+      {
+        id: 't49',
+        title: 'Cinemática da rotação',
+        summary: 'Radianos, aceleração angular e as voltas de uma roda.',
+      },
+      {
+        id: 't50',
+        title: 'Momento de uma força',
+        summary: 'τ = r F sen θ, o braço e porque a maçaneta fica longe.',
+      },
+      {
+        id: 't51',
+        title: 'Equilíbrio de um corpo rígido',
+        summary: 'Forças e momentos nulos, a gangorra e as vigas.',
+      },
+      { id: 't52', title: 'Momento de inércia', summary: 'I = Σ m r², anéis e discos, e τ = I α.' },
+      {
+        id: 't53',
+        title: 'Energia cinética de rotação',
+        summary: '½ I ω², rolar sem escorregar e a corrida no plano.',
+      },
+      { id: 't54', title: 'Momento angular', summary: 'L = I ω, a patinadora e os cometas.' },
+      {
+        id: 't55',
+        title: 'Lei da gravitação universal',
+        summary: 'F = G m₁ m₂ / r², o inverso do quadrado e o g dos planetas.',
+      },
+      { id: 't56', title: 'Satélites e órbitas', summary: 'A velocidade orbital, Kepler e o AngoSat-2.' },
+    ],
+    diagnostic: [
+      {
+        prompt:
+          'Uma força de 20 N é aplicada na ponta de uma chave de 0,5 m, perpendicular a ela. Qual é o momento?',
+        options: ['10 N·m', '40 N·m', '20,5 N·m'],
+        answer: 0,
+      },
+      {
+        prompt: 'Se a distância entre dois corpos duplica, a força gravítica entre eles…',
+        options: ['duplica', 'fica 4 vezes menor', 'fica 2 vezes menor'],
+        answer: 1,
+      },
+    ],
+  },
   { id: 'm08', title: 'Fluidos', topics: [] },
   { id: 'm09', title: 'Calor e termodinâmica', topics: [] },
   { id: 'm10', title: 'Oscilações, ondas e ótica', topics: [] },
