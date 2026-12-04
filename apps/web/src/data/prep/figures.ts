@@ -1,4 +1,5 @@
 import type { DiagramBlock, Shape, ShapeTone } from '../kursos/types'
+import { dec } from './kit'
 
 // Figures for the physics topics of the Preparação: vectors drawn in physics units (y up) and turned into a
 // diagram block (y down, as in SVG), scaled to fit.
@@ -47,4 +48,49 @@ export function vectorDiagram(
     )
   }
   return { type: 'diagram', caption, alt, width: SIZE, height: SIZE, shapes }
+}
+
+type Graph = { points: [number, number][]; tone?: ShapeTone }
+
+const [WIDTH, HEIGHT, LEFT, BOTTOM, TOP, RIGHT] = [260, 200, 40, 30, 20, 24]
+
+/** A graph against time (x(t), v(t)): lines through points, with the values in `marks` written on the axes. */
+export function graphDiagram(
+  caption: string,
+  alt: string,
+  axes: [time: string, value: string],
+  lines: Graph[],
+  marks: { t: number[]; value: number[] },
+): DiagramBlock {
+  const all = lines.flatMap((line) => line.points)
+  const tMax = Math.max(1, ...all.map(([t]) => t))
+  const [low, high] = [Math.min(0, ...all.map(([, v]) => v)), Math.max(1, ...all.map(([, v]) => v))]
+  const at = ([t, v]: [number, number]): [number, number] => [
+    LEFT + (t / tMax) * (WIDTH - LEFT - RIGHT),
+    TOP + ((high - v) / (high - low)) * (HEIGHT - TOP - BOTTOM),
+  ]
+  const [originX, zeroY] = at([0, 0])
+  const shapes: Shape[] = [
+    { kind: 'line', from: [originX, HEIGHT - 8], to: [originX, 6], tone: 'faint', arrow: true },
+    { kind: 'line', from: [originX - 4, zeroY], to: [WIDTH - 6, zeroY], tone: 'faint', arrow: true },
+    { kind: 'text', at: [WIDTH - 10, zeroY - 12], text: axes[0], tone: 'faint' },
+    { kind: 'text', at: [originX + 16, 10], text: axes[1], tone: 'faint' },
+    ...marks.t.map((t): Shape => {
+      const [x, y] = at([t, 0])
+      return { kind: 'text', at: [x, y + 14], text: dec(t), tone: 'faint' }
+    }),
+    ...marks.value.map((v): Shape => {
+      const [x, y] = at([0, v])
+      return { kind: 'text', at: [x - 8, y], text: dec(v), anchor: 'end', tone: 'faint' }
+    }),
+  ]
+  for (const { points, tone = 'accent' } of lines) {
+    shapes.push({ kind: 'path', points: points.map(at), tone })
+    for (const point of points) {
+      const [x, y] = at(point)
+      if (point[0] > 0)
+        shapes.push({ kind: 'line', from: [x, zeroY], to: [x, y], dashed: true, tone: 'faint' })
+    }
+  }
+  return { type: 'diagram', caption, alt, width: WIDTH, height: HEIGHT, shapes }
 }

@@ -121,7 +121,7 @@ Antes de criar alguma coisa, procura se já existe:
 | Filtros no URL | `useUrlFilters` em `apps/web/src/lib/useUrlFilters.ts`; para um campo de texto (pesquisa), `useUrlText`, que não perde letras escritas depressa |
 | Mostrar Kz, percentagens, durações, avaliações | `formatKz`, `formatPercent` (`domain/format.ts`), `useDuration`, `useRatingLabel` (`lib/useFormat.ts`) |
 | A carregar ou erro | `QueryState` |
-| Uma figura numa lição (diagrama de Física, vetores, forças) | O bloco `diagram` (`data/kursos/types.ts`, desenhado por `features/kursos/Diagram.tsx`); para setas em eixos, `vectorDiagram` em `apps/web/src/data/prep/figures.ts` |
+| Uma figura numa lição (diagrama de Física, vetores, forças) | O bloco `diagram` (`data/kursos/types.ts`, desenhado por `features/kursos/Diagram.tsx`); para setas em eixos, `vectorDiagram`, e para gráficos x(t) e v(t), `graphDiagram`, ambos em `apps/web/src/data/prep/figures.ts` |
 | Um ecrã que precisa de perfil | `withProfile()` em `router.tsx` |
 | Montar um componente num teste | `renderWithApp`, `mockFetchJson`; dados da pessoa com `seedUser`, `seedTested` (`src/test/user.ts`) |
 | A lista de idiomas no PHP | `App\Enums\Locale` |
