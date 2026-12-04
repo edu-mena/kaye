@@ -6,9 +6,13 @@ import { Chip } from '../../components/ui/Chip'
 import { TextAreaField } from '../../components/ui/Field'
 import { Panel } from '../../components/ui/Panel'
 import { ProgressBar } from '../../components/ui/ProgressBar'
+import { TypedText } from '../../components/TypedText'
 import type { InterviewQuestion } from '../../data/demo/interviews'
+import type { Outfit } from '../../domain/interviewBank'
 import { ANSWER_SECONDS, type InterviewAnswer, THINK_SECONDS } from '../../domain/interviews'
 import { useDictation } from '../../lib/useDictation'
+import { useTypewriter } from '../../lib/useTypewriter'
+import { Interviewer } from './Interviewer'
 
 type Phase = 'think' | 'answer'
 
@@ -19,12 +23,17 @@ const clock = (seconds: number) => {
 
 type RunnerProps = {
   questions: InterviewQuestion[]
+  /** How the interviewer is dressed: by the career's group, or office clothes. */
+  outfit?: Outfit
   onFinish: (answers: InterviewAnswer[]) => void
   onQuit: () => void
 }
 
-/** One question at a time: 30 s to think, 2 min to answer (typed or dictated), then the next. */
-export function InterviewRunner({ questions, onFinish, onQuit }: RunnerProps) {
+/**
+ * One question at a time, asked by the interviewer: 30 s to think, 2 min to answer (typed or
+ * dictated), then the next.
+ */
+export function InterviewRunner({ questions, outfit = 'casual', onFinish, onQuit }: RunnerProps) {
   const { t } = useTranslation()
   const [answers, setAnswers] = useState<InterviewAnswer[]>([])
   const index = answers.length
@@ -48,7 +57,13 @@ export function InterviewRunner({ questions, onFinish, onQuit }: RunnerProps) {
         label={t('assessment.progress', { current: index + 1, total: questions.length })}
         className="mb-5"
       />
-      <Step key={question.id} question={question} last={index === questions.length - 1} onDone={next} />
+      <Step
+        key={question.id}
+        question={question}
+        outfit={outfit}
+        last={index === questions.length - 1}
+        onDone={next}
+      />
       <Button variant="ghost" size="sm" className="mt-6" onClick={onQuit}>
         {t('interviews.quit')}
       </Button>
@@ -56,10 +71,16 @@ export function InterviewRunner({ questions, onFinish, onQuit }: RunnerProps) {
   )
 }
 
-type StepProps = { question: InterviewQuestion; last: boolean; onDone: (answer: InterviewAnswer) => void }
+type StepProps = {
+  question: InterviewQuestion
+  outfit: Outfit
+  last: boolean
+  onDone: (answer: InterviewAnswer) => void
+}
 
-function Step({ question, last, onDone }: StepProps) {
+function Step({ question, outfit, last, onDone }: StepProps) {
   const { t, i18n } = useTranslation()
+  const typing = useTypewriter(question.text)
   const [phase, setPhase] = useState<Phase>('think')
   const [phaseStartedAt, setPhaseStartedAt] = useState(() => Date.now())
   const [now, setNow] = useState(() => Date.now())
@@ -110,7 +131,18 @@ function Step({ question, last, onDone }: StepProps) {
   return (
     <div>
       {question.kind && <Chip className="mb-3">{t(`interviews.kind_${question.kind}`)}</Chip>}
-      <p className="font-display text-xl leading-snug font-bold text-night sm:text-2xl">{question.text}</p>
+      <div className="flex items-end gap-3">
+        <Interviewer outfit={outfit} speaking={!typing.done} className="size-20 sm:size-28" />
+        <div className="min-w-0 flex-1 rounded-2xl rounded-bl-sm bg-ash-100 p-4">
+          <TypedText
+            text={question.text}
+            shown={typing.shown}
+            done={typing.done}
+            onSkip={typing.skip}
+            className="font-display text-lg leading-snug font-bold text-night sm:text-2xl"
+          />
+        </div>
+      </div>
 
       <div className="mt-4 flex items-center gap-3 text-sm font-light text-muted">
         <Icon name="clock" className="size-4 shrink-0" />

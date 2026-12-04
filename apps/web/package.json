@@ -19,7 +19,8 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run knip && npm run test:coverage",
     "preview": "vite preview",
     "android": "cap open android",
-    "export:data": "tsx scripts/export-data.ts"
+    "export:data": "tsx scripts/export-data.ts",
+    "interviews:build": "tsx scripts/build-interviews.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",

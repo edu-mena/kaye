@@ -473,7 +473,7 @@ A lista final do fecho do backend (ADR 0019). Cada rota pública corresponde a u
 | GET | `/assessment` | `getAssessment` | `AssessmentQuestion[]` na língua pedida |
 | GET | `/access-exams` | `data/demo/accessExams` | O banco de perguntas, cada uma com a sua disciplina e tema |
 | GET | `/psychotech`, `/provinces` | `data/demo/psychotech`, `data/provinces` | As listas dos psicotécnicos e as 21 províncias, como estão |
-| GET | `/interview-questions` | `data/demo/interviews` | As perguntas do treino de entrevistas |
+| GET | `/interview-questions` | `data/demo/interviews` | As perguntas gerais e por área do treino de entrevistas (o banco por profissão e nível, `data/interviews`, vai no build, um ficheiro por área) |
 | GET | `/mentors` | `data/demo/mentors` | `Mentor[]` (só `grupo` quando quem pede é menor) |
 | GET | `/video-stories` | `data/demo/videoStories` | `VideoStory[]` |
 | GET | `/simulations`, `/occupations/{slug}/simulations` | `data/demo/simulations` | `Simulation[]`: os dias de trabalho, com `example: true` enquanto esperam a revisão de um agente |

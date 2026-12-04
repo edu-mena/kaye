@@ -259,6 +259,28 @@ Sem commit até ao fim: tudo na branch `feat/web-home-for-you`, num só PR depoi
 - [ ] Fluxo com o encarregado de educação para menores usarem o Plus (hoje ficam fora, com tudo aberto)
 - [ ] Rever os Termos e a política de privacidade, e a landing (`home.freeBadge`: passa a dizer que *explorar* é grátis), antes de ligar `VITE_PLUS_ENABLED`
 
+## Entrevistas por carreira e nível (4 de dezembro de 2026)
+
+Perguntas de nicho por grupo de carreiras e por nível (Júnior, Pleno, Sénior), com um entrevistador 2D e a apresentação do Kayé antes de começar. O banco escreve-se primeiro em [entrevistas/](entrevistas/README.md), uma área por sessão.
+
+- [x] Mapa das 256 carreiras em 107 grupos, títulos por nível e roupa do entrevistador
+- [x] Perguntas da Tecnologia (TEC-01 a TEC-16, 560 perguntas)
+- [x] Perguntas da Saúde (SAU-01 a SAU-17, 595 perguntas mais as de cada especialidade)
+- [x] Perguntas da Gestão (GES-01 a GES-16, 560 perguntas)
+- [x] Perguntas do Direito e Público (DIR-01 a DIR-05 e PUB-01 a PUB-03, 280 perguntas)
+- [x] Perguntas das Ciências sociais e Humanidades (SOC-01 a SOC-03 e HUM-01, 140 perguntas)
+- [x] Perguntas da Comunicação e Artes (COM-01 a COM-04 e ART-01 a ART-03, 245 perguntas)
+- [x] Perguntas das Ciências (CIE-01 a CIE-05, 175 perguntas)
+- [x] Perguntas da Educação (EDU-01 a EDU-05, 175 perguntas mais 22 por disciplina)
+- [x] Perguntas da Engenharia (ENG-01 a ENG-11, 385 perguntas)
+- [x] Perguntas do Petróleo e Minas (OIL-01 a OIL-05, 175 perguntas)
+- [x] Perguntas do Agro e Ambiente (AGR-01 a AGR-04, 140 perguntas)
+- [x] Perguntas da Logística (LOG-01 a LOG-05, 175 perguntas)
+- [x] Perguntas da Hotelaria (HOT-01 a HOT-04, 140 perguntas). Banco completo a 4/12/2026: 107 grupos, 3854 perguntas (109 acrescentadas para cada carreira ter 15 por nível), mais 38 por especialidade e disciplina
+- [x] Dados: o banco passa dos docs para `apps/web/src/data/interviews` com `npm run interviews:build`, com testes (todas as carreiras têm grupo, pelo menos 15 perguntas por nível em cada carreira); sem ADR, por decisão do Eduardo (4/12/2026). As perguntas feitas a partir da página da profissão ficam como plano B
+- [x] Simulador: a apresentação do Kayé, a escolha do nível e da empresa, 7 perguntas (2 gerais, 2 do grupo, 3 do nível); botão "Treinar uma entrevista para esta empresa" na página da empresa (4/12/2026)
+- [x] Entrevistador 2D em SVG com 11 roupas e boca a mexer, pergunta escrita letra a letra com "Mostrar tudo" e sem animação para quem a desliga (4/12/2026)
+
 ## Fase 3 — Monetização
 
 O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md): Kayé Plus a 1.999 Kz/mês, atrás de uma flag, ainda sem cobrar.
