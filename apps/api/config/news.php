@@ -45,11 +45,11 @@ return [
     ],
 
     /**
-     * Sections that are not news for Kayé: paid content (nothing paid enters Kayé), opinion and sport. Matched in the link's path.
+     * Sections that are not news for Kayé: paid content (nothing paid enters Kayé), cartoons and sport. Opinion stays (Eduardo, 4/12/2026). Matched in the link's path.
      *
      * @var list<string>
      */
-    'excluded_paths' => ['/patrocinado/', '/opiniao/', '/cartoon/', '/desporto/'],
+    'excluded_paths' => ['/patrocinado/', '/cartoon/', '/desporto/'],
 
     /**
      * Words that make a piece about training, work, grants, public competitions or careers (no accents, lowercase).

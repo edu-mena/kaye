@@ -21,7 +21,7 @@ Só entra o que fala de formação, emprego, bolsas, concursos públicos, empres
 
 Ficam de fora, mesmo que batam numa regra acima:
 
-- **Secções que não são notícia para o Kayé** (`news.excluded_paths`, procurado na ligação): conteúdo pago (`/patrocinado/`: nada pago entra no Kayé), opinião (`/opiniao/`, `/cartoon/`: o resumo apresentaria uma opinião como facto) e desporto (`/desporto/`).
+- **Secções que não são notícia para o Kayé** (`news.excluded_paths`, procurado na ligação): conteúdo pago (`/patrocinado/`: nada pago entra no Kayé), cartoons (`/cartoon/`: não têm texto) e desporto (`/desporto/`). Os artigos de opinião entram (decisão do Eduardo a 4/12/2026), se falarem dos temas do Kayé.
 - **"Bolsas" sozinho**: na Expansão quer dizer bolsas de valores. Só contam "bolsas de estudo", "de mérito", "internas", "externas" e "bolseiros".
 - **Carreiras com nome de palavra comum** (`news.ambiguous_careers`: Físico, Químico, Matemático, Estatístico, Farmacêutico, Intérprete): "livro físico" não liga à carreira de Físico.
 - **Estado, justiça e saúde** (`news.topic_needed_sectors`): ministérios, tribunais e hospitais aparecem todos os dias nas páginas de crime e política. O nome sozinho não chega; precisa também de uma palavra de tema ("Tribunal Supremo abre concurso público" entra, "Magistrado julgado no Tribunal Supremo" não).

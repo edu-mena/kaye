@@ -155,11 +155,11 @@ class NewsCollectionTest extends TestCase
         $this->assertSame('Concurso público com 18 vagas – candidaturas até Janeiro', News::query()->sole()->getTranslation('title', 'pt'));
     }
 
-    public function test_paid_content_and_opinion_stay_out_and_doubled_slashes_are_cleaned(): void
+    public function test_paid_content_and_cartoons_stay_out_and_doubled_slashes_are_cleaned(): void
     {
         Http::fake(['a.test/*' => Http::response('', 500), 'b.test/*' => Http::response($this->sitemap([
             ['Banco patrocina bolsas de estudo', 'http://b.test//weekend/patrocinado/detalhe/1', $this->today()],
-            ['O emprego visto por um colunista', 'http://b.test//opiniao/detalhe/2', $this->today()],
+            ['O emprego num cartoon', 'http://b.test//opiniao/cartoon/detalhe/2', $this->today()],
             ['Abertas 50 vagas de estágio', 'http://b.test//empresas/detalhe/3', $this->today()],
         ]))]);
 
