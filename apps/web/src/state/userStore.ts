@@ -695,10 +695,14 @@ export const userActions = {
     }),
 
   addPsychotech: (result: PsychotechResult) =>
-    update((user) => ({ ...user, psychotech: [result, ...user.psychotech].slice(0, MAX_PSYCHOTECH) })),
+    update((user) =>
+      withActivity({ ...user, psychotech: [result, ...user.psychotech].slice(0, MAX_PSYCHOTECH) }),
+    ),
 
   addAccessExam: (result: AccessExamResult) =>
-    update((user) => ({ ...user, accessExams: [result, ...user.accessExams].slice(0, MAX_ACCESS_EXAMS) })),
+    update((user) =>
+      withActivity({ ...user, accessExams: [result, ...user.accessExams].slice(0, MAX_ACCESS_EXAMS) }),
+    ),
 
   /** The answers of a finished session move each question in the spaced review (`key`: domain/spacedReview.ts). */
   reviewAnswers: (answers: { key: string; correct: boolean }[]) =>
@@ -713,13 +717,17 @@ export const userActions = {
 
   /** "Gostei / não gostei" after a simulation; answering again replaces the earlier answer. */
   rateSimulation: (result: SimulationResult) =>
-    update((user) => ({ ...user, simulations: withResult(user.simulations, result) })),
+    update((user) => withActivity({ ...user, simulations: withResult(user.simulations, result) })),
 
   addCvReview: (result: CvReviewResult) =>
-    update((user) => ({ ...user, cvReviews: [result, ...(user.cvReviews ?? [])].slice(0, MAX_CV_REVIEWS) })),
+    update((user) =>
+      withActivity({ ...user, cvReviews: [result, ...(user.cvReviews ?? [])].slice(0, MAX_CV_REVIEWS) }),
+    ),
 
   addInterview: (result: InterviewResult) =>
-    update((user) => ({ ...user, interviews: [result, ...user.interviews].slice(0, MAX_INTERVIEWS) })),
+    update((user) =>
+      withActivity({ ...user, interviews: [result, ...user.interviews].slice(0, MAX_INTERVIEWS) }),
+    ),
 
   /** "Concluir e seguir": the step is done, with its grade when it is a unit review. */
   completeKursoStep: (course: string, step: string, score?: { unit: string; value: number }) => {
@@ -794,12 +802,14 @@ export const userActions = {
   addKursoTime: (course: string, seconds: number) =>
     updateKurso(course, (progress) => ({ ...progress, seconds: progress.seconds + seconds })),
 
-  addKursoExam: (course: string, attempt: KursoExamAttempt, certificate?: string) =>
+  addKursoExam: (course: string, attempt: KursoExamAttempt, certificate?: string) => {
     updateKurso(course, (progress) => ({
       ...progress,
       exam: [attempt, ...progress.exam].slice(0, 20),
       ...(certificate && !progress.completedAt ? { completedAt: attempt.at, certificate } : {}),
-    })),
+    }))
+    update(withActivity)
+  },
 
   /** "Adicionar ao CV": a suggestion in the education of the open CV (one is made if there is none). */
   addCvEducation: (entry: Omit<CvEntry, 'id'>) =>
@@ -826,7 +836,7 @@ export const userActions = {
       if (!user.plan) return user
       const done = toggle(user.plan.done, id)
       const ticked = done.includes(id)
-      return {
+      const next = {
         ...user,
         plan: {
           ...user.plan,
@@ -834,6 +844,8 @@ export const userActions = {
           ...(ticked ? { lastDoneAt: new Date().toISOString().slice(0, 10) } : {}),
         },
       }
+      // Ticking a step is doing something; unticking is not.
+      return ticked ? withActivity(next) : next
     }),
 
   setPlanReminders: (on: boolean) =>

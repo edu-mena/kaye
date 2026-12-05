@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../../components/icons'
 import { Card } from '../../components/ui/Card'
-import { currentStreak, weekView, type DayState } from '../../domain/streak'
+import { activeDays, currentStreak, weekView, type DayState } from '../../domain/streak'
 import { todayIso } from '../../domain/scholarships'
 import { useUser } from '../../state/userStore'
 import { CardHeading } from './CardHeading'
@@ -23,7 +23,8 @@ const DOT: Record<DayState, string> = {
 /** The days in a row with something done, and the week at a glance. Missing one day does not cut it. */
 export function Streak() {
   const { t, i18n } = useTranslation()
-  const { activity = [] } = useUser()
+  // Every dated thing the person did, not only `activity`: a Kurso topic on another device, a test, an interview.
+  const activity = activeDays(useUser())
   const today = todayIso()
   const days = currentStreak(activity, today)
   const week = weekView(activity, today)
