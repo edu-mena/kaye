@@ -26,6 +26,8 @@ Element.prototype.scrollIntoView = () => {}
 // jsdom reports an en-US device; every test starts in Portuguese, with no saved data.
 beforeEach(async () => {
   localStorage.clear()
+  // The guide's news open for everyone (WhatsNewPopup): every test is someone who has already seen them.
+  localStorage.setItem('kaye.whatsNew.seen', '9999-12-31')
   // The onboarding keeps its draft here: one test must not start where the last one stopped.
   sessionStorage.clear()
   reloadUser()

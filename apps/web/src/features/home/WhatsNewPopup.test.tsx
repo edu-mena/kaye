@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useWhatsNewShowing } from '../../lib/whatsNewShowing'
 import { renderWithApp } from '../../test/render'
 import { seedUser } from '../../test/user'
 import { WHATS_NEW_SEEN, WhatsNewPopup } from './WhatsNewPopup'
@@ -10,11 +12,30 @@ const at = (day: string) => vi.setSystemTime(new Date(`${day}T10:00:00`))
 const dialog = () => screen.queryByRole('dialog', { name: 'Novo no Kayé' })
 const balloon = () => document.querySelector('[aria-live="polite"]')
 
+/** Paused until the button is pressed, like the question about the areas being answered. */
+function Paused() {
+  const [paused, setPaused] = useState(true)
+  return (
+    <>
+      <button type="button" onClick={() => setPaused(false)}>
+        Respondido
+      </button>
+      <WhatsNewPopup paused={paused} />
+    </>
+  )
+}
+
+/** What the tour reads to know whether to wait. */
+function TourProbe() {
+  return <output data-testid="news-showing">{String(useWhatsNewShowing())}</output>
+}
+
 describe('WhatsNewPopup', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
     at(WHATS_NEW_DATE)
-    localStorage.setItem('kaye.tour.done', '1')
+    // test/setup.ts marks the news as seen for every other test.
+    localStorage.removeItem(WHATS_NEW_SEEN)
   })
   afterEach(() => {
     vi.useRealTimers()
@@ -97,18 +118,34 @@ describe('WhatsNewPopup', () => {
     expect(dialog()).toBeInTheDocument()
   })
 
-  it('waits for the guided tour to be done', () => {
-    localStorage.removeItem('kaye.tour.done')
-    seedUser()
+  it('shows to everyone: a visitor without a profile, before any tour', () => {
     renderWithApp(<WhatsNewPopup />)
-    expect(dialog()).not.toBeInTheDocument()
+    expect(dialog()).toBeInTheDocument()
+    expect(balloon()).toHaveTextContent('Olá! Há 8 novidades no Kayé. Mostro-tas uma de cada vez?')
   })
 
-  it('needs a profile, and news still new', () => {
-    const { unmount } = renderWithApp(<WhatsNewPopup />)
+  it('waits while paused (the question about the areas, a reading, a test), then opens', async () => {
+    const user = userEvent.setup()
+    renderWithApp(<Paused />)
     expect(dialog()).not.toBeInTheDocument()
-    unmount()
+    await user.click(screen.getByRole('button', { name: 'Respondido' }))
+    expect(dialog()).toBeInTheDocument()
+  })
 
+  it('tells the tour it is showing, so the tour waits for it to close', async () => {
+    const user = userEvent.setup()
+    renderWithApp(
+      <>
+        <WhatsNewPopup />
+        <TourProbe />
+      </>,
+    )
+    expect(screen.getByTestId('news-showing')).toHaveTextContent('true')
+    await user.click(within(dialog() as HTMLElement).getByRole('button', { name: 'Fechar' }))
+    expect(screen.getByTestId('news-showing')).toHaveTextContent('false')
+  })
+
+  it('goes away when the news are no longer new', () => {
     seedUser()
     at('2026-12-20')
     expect(WHATS_NEW_UNTIL).toBe('2026-12-19')

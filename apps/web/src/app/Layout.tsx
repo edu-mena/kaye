@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration, useMatches } from 'react-router'
 import { AccountPrompt } from '../components/AccountPrompt'
+import { asksForAreas } from '../components/asksForAreas'
 import { InterestGate } from '../components/InterestGate'
 import { BottomNav, Sidebar, TopBar } from '../components/Navigation'
 import { TourHost } from '../components/Tour'
+import { WhatsNewPopup } from '../features/home/WhatsNewPopup'
 import { useFocusMode } from '../lib/focusMode'
 import { usePersistentFlag } from '../lib/usePersistentFlag'
 import { useUser } from '../state/userStore'
@@ -25,7 +27,8 @@ export function Layout() {
   const handles = useMatches().map((match) => match.handle as RouteHandle | undefined)
   const wide = handles.some((handle) => handle?.wide)
   const bare = handles.some((handle) => handle?.bare)
-  const { profile } = useUser()
+  const user = useUser()
+  const { profile } = user
   const reader = handles.some((handle) => handle?.reader)
   const focus = useFocusMode() || reader
 
@@ -41,6 +44,7 @@ export function Layout() {
             <Outlet />
           </main>
         )}
+        <WhatsNewPopup />
         <AppStatus />
         <ScrollRestoration />
       </>
@@ -76,6 +80,8 @@ export function Layout() {
       {/* The guided tour is for people with a profile: it moves the page around. */}
       {profile && <TourHost />}
       <InterestGate />
+      {/* The news, for everyone, once per release: after the question about the areas, not over a reading or a test. */}
+      <WhatsNewPopup paused={focus || asksForAreas(user)} />
       <AccountPrompt />
       <AppStatus />
       {/* New screens start at the top; going back restores where you were. */}

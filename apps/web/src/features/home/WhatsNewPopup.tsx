@@ -1,32 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../../components/icons'
 import { KayeGuide } from '../../components/KayeGuide'
 import type { GuideMood } from '../../components/guideMoods'
 import { Button, ButtonLink } from '../../components/ui/Button'
 import { Dialog } from '../../components/ui/Dialog'
-import { useFocusMode } from '../../lib/focusMode'
+import { setWhatsNewShowing } from '../../lib/whatsNewShowing'
 import { useUser } from '../../state/userStore'
 import { useWhatsNewItems, WHATS_NEW_DATE } from './whatsNewItems'
 
 /** The day of the last news the person was shown, on this device ("2026-12-05"). */
 export const WHATS_NEW_SEEN = 'kaye.whatsNew.seen'
-/** The guided tour comes first (components/Tour.tsx): a new person sees the app before its news. */
-const TOUR_DONE = 'kaye.tour.done'
 
-function read(key: string): string | null {
-  try {
-    return localStorage.getItem(key)
-  } catch {
-    return null
-  }
-}
-
-/** Once per release day, and only after the tour. Without storage it is not shown: it would come back at every visit. */
+/** Once per release day. Without storage it is not shown: it would come back at every visit. */
 function shouldOpen(): boolean {
-  if (read(TOUR_DONE) !== '1') return false
-  const seen = read(WHATS_NEW_SEEN)
-  return seen === null || seen < WHATS_NEW_DATE
+  try {
+    const seen = localStorage.getItem(WHATS_NEW_SEEN)
+    return seen === null || seen < WHATS_NEW_DATE
+  } catch {
+    return false
+  }
 }
 
 function markSeen() {
@@ -41,21 +34,28 @@ function markSeen() {
 const MOODS: GuideMood[] = ['encouraging', 'thinking', 'happy']
 
 /**
- * The Kayé guide presents what is new, one piece at a time, the first time the home opens after a release. A modal
- * (native <dialog>: Esc and the close button work, focus comes back), never during the tour or a focused task. Each
- * piece slides in with its picture; with reduced motion nothing moves. Closing it, or going to try something, marks the
- * release as seen on this device; the row "Novo no Kayé" on the home keeps the same list for later.
+ * The Kayé guide presents what is new, one piece at a time, to everyone (with or without a profile, on any page they
+ * arrive at, the landing page included), once per release. Not like the tour: it does not wait for it; the tour waits
+ * for it instead (lib/whatsNewShowing.ts). `paused`: the question about the areas, a reading or a test in progress come
+ * first. A modal (native <dialog>: Esc and the close button work, focus comes back). Each piece slides in with its
+ * picture; with reduced motion nothing moves. Closing it, or going to try something, marks the release as seen on this
+ * device; the row "Novo no Kayé" keeps the same list for later.
  */
-export function WhatsNewPopup() {
+export function WhatsNewPopup({ paused = false }: { paused?: boolean }) {
   const { t } = useTranslation()
   const { profile } = useUser()
   const items = useWhatsNewItems()
-  const focus = useFocusMode()
   const [open, setOpen] = useState(shouldOpen)
   // -1: the guide says hello and lists what is coming; then one piece at a time.
   const [index, setIndex] = useState(-1)
+  const visible = open && !paused && items.length > 0
 
-  if (!profile || items.length === 0) return null
+  useEffect(() => {
+    setWhatsNewShowing(visible)
+    return () => setWhatsNewShowing(false)
+  }, [visible])
+
+  if (items.length === 0) return null
 
   const close = () => {
     markSeen()
@@ -67,7 +67,7 @@ export function WhatsNewPopup() {
 
   return (
     <Dialog
-      open={open && !focus}
+      open={visible}
       onClose={close}
       title={t('whatsNew.title')}
       footer={
@@ -103,7 +103,11 @@ export function WhatsNewPopup() {
       }
     >
       <KayeGuide mood={mood}>
-        {item ? item.body : t('whatsNewPopup.hello', { name: profile.name, count: items.length })}
+        {item
+          ? item.body
+          : profile
+            ? t('whatsNewPopup.hello', { name: profile.name, count: items.length })
+            : t('whatsNewPopup.helloGuest', { count: items.length })}
       </KayeGuide>
       {item ? (
         // A new key slides each piece in.

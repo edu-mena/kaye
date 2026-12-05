@@ -509,6 +509,8 @@ export const fr: Messages = {
   whatsNewPopup: {
     hello_one: 'Salut, {{name}} ! Il y a {{count}} nouveauté sur Kayé. Je te la montre ?',
     hello_other: 'Salut, {{name}} ! Il y a {{count}} nouveautés sur Kayé. Je te les montre une par une ?',
+    helloGuest_one: 'Salut ! Il y a {{count}} nouveauté sur Kayé. Je te la montre ?',
+    helloGuest_other: 'Salut ! Il y a {{count}} nouveautés sur Kayé. Je te les montre une par une ?',
     show: 'Montrer',
     next: 'Suivant',
     back: 'Précédent',

@@ -500,6 +500,8 @@ export const pt = {
   whatsNewPopup: {
     hello_one: 'Olá, {{name}}! Há {{count}} novidade no Kayé. Mostro-ta?',
     hello_other: 'Olá, {{name}}! Há {{count}} novidades no Kayé. Mostro-tas uma de cada vez?',
+    helloGuest_one: 'Olá! Há {{count}} novidade no Kayé. Mostro-ta?',
+    helloGuest_other: 'Olá! Há {{count}} novidades no Kayé. Mostro-tas uma de cada vez?',
     show: 'Mostrar',
     next: 'Seguinte',
     back: 'Anterior',

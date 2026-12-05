@@ -503,6 +503,8 @@ export const en: Messages = {
   whatsNewPopup: {
     hello_one: 'Hi, {{name}}! There is {{count}} new thing on Kayé. Shall I show you?',
     hello_other: 'Hi, {{name}}! There are {{count}} new things on Kayé. Shall I show you, one at a time?',
+    helloGuest_one: 'Hi! There is {{count}} new thing on Kayé. Shall I show you?',
+    helloGuest_other: 'Hi! There are {{count}} new things on Kayé. Shall I show you, one at a time?',
     show: 'Show me',
     next: 'Next',
     back: 'Back',

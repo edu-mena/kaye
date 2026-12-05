@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { MARKET_AREAS, type MarketArea } from '../data/types'
 import { AREA_ICONS } from './areaIcons'
 import { getUser, userActions, useUser } from '../state/userStore'
+import { asksForAreas } from './asksForAreas'
 import { Button } from './ui/Button'
 import { Dialog } from './ui/Dialog'
 import { Toggles } from './ui/Toggles'
@@ -14,9 +15,9 @@ import { Toggles } from './ui/Toggles'
  */
 export function InterestGate() {
   const { t } = useTranslation()
-  const { interestAreas, discovery } = useUser()
+  const user = useUser()
   const [draft, setDraft] = useState<MarketArea[]>([])
-  const open = interestAreas === null && discovery === null
+  const open = asksForAreas(user)
 
   return (
     <Dialog

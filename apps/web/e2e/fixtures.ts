@@ -33,6 +33,8 @@ export const test = base.extend<Fixtures>({
   tourDone: [true, { option: true }],
   areasAsked: [true, { option: true }],
   page: async ({ page, signedIn, tourDone, areasAsked }, provide) => {
+    // The guide's news (WhatsNewPopup) open for everyone once per release: tests are people who have seen them.
+    await page.addInitScript(() => localStorage.setItem('kaye.whatsNew.seen', '9999-12-31'))
     if (!signedIn && areasAsked) {
       await page.addInitScript(() => {
         if (localStorage.getItem('kaye.user.v1')) return
@@ -47,8 +49,6 @@ export const test = base.extend<Fixtures>({
           sessionStorage.setItem('e2e.seeded', '1')
           localStorage.setItem('kaye.user.v1', user)
           if (tour) localStorage.setItem('kaye.tour.done', '1')
-          // The guide's news (WhatsNewPopup) come after the tour: a returning user has seen them.
-          if (tour) localStorage.setItem('kaye.whatsNew.seen', '9999-12-31')
         },
         { user: JSON.stringify(PROFILE), tour: tourDone },
       )
