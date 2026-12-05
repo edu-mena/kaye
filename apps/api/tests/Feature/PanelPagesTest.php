@@ -54,6 +54,7 @@ class PanelPagesTest extends TestCase
         yield 'Consentimentos' => ['/admin/consents', StaffRole::Admin, StaffRole::Editor];
         yield 'Relatórios' => ['/admin/communication-reports', StaffRole::Editor, StaffRole::Reviewer];
         yield 'Pessoas' => ['/admin/pessoas', StaffRole::Admin, StaffRole::Editor];
+        yield 'Questionário' => ['/admin/questionario', StaffRole::Admin, StaffRole::Editor];
         yield 'Lista de espera' => ['/admin/waitlist-entries', StaffRole::Admin, StaffRole::Reviewer];
         yield 'Equipa e papéis' => ['/admin/equipa', StaffRole::Admin, StaffRole::Editor];
         yield 'Auditoria' => ['/admin/auditoria', StaffRole::Admin, StaffRole::Reviewer];

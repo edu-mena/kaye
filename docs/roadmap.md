@@ -298,6 +298,16 @@ Ranking por ligas semanais com pontos corrigidos no servidor, a figurinha do Kay
 - [x] Prompts 11+: Matemática para Engenharia, um módulo por prompt (12 módulos). Feito: módulo 1, Números e cálculo (tópicos 1 e 2 no prompt 8, 3 a 8 a 04/12/2026, com as 2 perguntas do diagnóstico); módulo 2, Expressões, equações e inequações (tópicos 9 a 16, 04/12/2026); módulo 3, Funções (tópicos 17 a 24, 04/12/2026); módulo 4, Funções quadráticas e polinomiais (tópicos 25 a 32, 04/12/2026); módulo 5, Exponenciais e logaritmos (tópicos 33 a 40, 04/12/2026); módulo 6, Trigonometria (tópicos 41 a 48, 04/12/2026); módulo 7, Geometria plana e analítica (tópicos 49 a 56, 04/12/2026); módulo 8, Sucessões e progressões (tópicos 57 a 64, 04/12/2026); módulo 9, Limites e continuidade (tópicos 65 a 72, 04/12/2026); módulo 10, Derivadas (tópicos 73 a 80, 04/12/2026); módulo 11, Combinatória e probabilidades (tópicos 81 a 88, 04/12/2026); módulo 12, Vetores e matrizes (tópicos 89 a 96, 04/12/2026)
 - [ ] Física para Engenharia, um módulo por prompt (12 módulos, com diagramas em SVG). Feito: módulo 1, Grandezas, unidades e vetores (tópicos 1 a 8, 04/12/2026, com as 2 perguntas do diagnóstico e o bloco de diagrama nas lições); módulo 2, Movimento retilíneo (tópicos 9 a 16, 04/12/2026, com gráficos x(t) e v(t)); módulo 3, Movimento no plano (tópicos 17 a 24, 04/12/2026, com trajetórias de projéteis desenhadas à escala); módulo 4, Leis de Newton (tópicos 25 a 32, 04/12/2026, com diagramas de forças, plano inclinado e roldana); módulo 5, Trabalho, energia e potência (tópicos 33 a 40, 04/12/2026, com a pista de energia e o gráfico F(x) da mola); módulo 6, Quantidade de movimento e colisões (tópicos 41 a 48, 04/12/2026, com o gráfico F(t) de um choque e os diagramas antes e depois); módulo 7, Rotação, gravitação e equilíbrio (tópicos 49 a 56, 04/12/2026, com a chave e o momento, a gangorra, a patinadora e a órbita de um satélite)
 
+## Reter os primeiros mil (5/12/2026)
+
+Decisão do Eduardo: os primeiros utilizadores passam a **Fundadores do Kayé**: gratidão, voz na melhoria contínua, parte da missão, um Certificado de Fundador Kayé e a subscrição paga a 1999 Kz para sempre. Por esta ordem:
+
+- [x] Medir quem volta: `users.last_seen_at` (no máximo uma escrita por dia e por pessoa) e "Ativos (7 dias)", com os 30 dias e o total de contas, no painel inicial, sem a equipa (5/12/2026)
+- [x] Questionário de 3 perguntas no início de quem tem conta (o que quer ser, o que lhe falta, o que o Kayé deve fazer a seguir), uma vez por pessoa, "Agora não" esconde-o 3 dias; respostas em "Pessoas → Questionário" sem nome nem email (5/12/2026)
+- [ ] "Pediste → fizemos": mostrar na app o que foi feito a partir das respostas e avisar quem o pediu
+- [ ] Selo de Fundador com número e Certificado de Fundador Kayé; o preço de 1999 Kz guardado na conta para quando o Plus for cobrado
+- [ ] Reativar quem está parado há 7 dias ou mais, com algo da sua área (só com consentimento; nada de marketing para menores)
+
 ## Fase 3 — Monetização
 
 O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md): Kayé Plus a 1.999 Kz/mês, atrás de uma flag, ainda sem cobrar.

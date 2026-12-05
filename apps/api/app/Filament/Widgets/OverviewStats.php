@@ -35,6 +35,14 @@ class OverviewStats extends StatsOverviewWidget
         }
         $stats = [];
         if ($user->can(StaffPermission::PeopleView->value)) {
+            // Only the app's people: the team's accounts would count themselves as active.
+            $people = User::query()->whereDoesntHave('roles');
+            $active7 = (clone $people)->where('last_seen_at', '>=', now()->subDays(7))->count();
+            $active30 = (clone $people)->where('last_seen_at', '>=', now()->subDays(30))->count();
+            $accounts = Number::format($people->count(), locale: 'pt');
+            $stats[] = Stat::make('Ativos (7 dias)', Number::format($active7, locale: 'pt'))
+                ->description(Number::format($active30, locale: 'pt')." em 30 dias · {$accounts} contas")
+                ->icon(Heroicon::UserGroup);
             $week = WaitlistEntry::query()->where('created_at', '>=', now()->subDays(7))->count();
             $confirmed = WaitlistEntry::query()->whereNotNull('confirmed_at')->count();
             $stats[] = Stat::make('Lista de espera', Number::format(WaitlistEntry::query()->count(), locale: 'pt'))
