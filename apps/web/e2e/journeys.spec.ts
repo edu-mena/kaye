@@ -1,11 +1,21 @@
 import type { Page } from '@playwright/test'
 import { expect, expectAccessible, test } from './fixtures'
 
-/** The cards fade in: the contrast is only measured once they stopped. */
+/**
+ * The cards fade in: the contrast is only measured once they stopped. Endless animations (the floating cards of the
+ * drawn pictures) never finish, so they are left out, as in expectAccessible.
+ */
 async function settled(page: Page) {
   const finish = () =>
     page
-      .evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)))
+      .evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((animation) => animation.effect?.getTiming().iterations !== Infinity)
+            .map((animation) => animation.finished),
+        ),
+      )
       // A page that reloads under our feet (the service worker taking over) has nothing left to wait for.
       .catch(() => undefined)
   // Cards keep arriving while the data loads: finish, give them a moment, finish again.
