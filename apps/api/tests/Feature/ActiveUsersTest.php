@@ -29,7 +29,7 @@ class ActiveUsersTest extends TestCase
         $this->getJson('/api/v1/me')->assertOk();
         $user->refresh();
         $this->assertSame('2026-12-05 09:00:00', $user->last_seen_at?->toDateTimeString());
-        $this->assertSame('2026-11-01 10:00:00', $user->updated_at?->toDateTimeString(), 'Using the app is not an edit.');
+        $this->assertSame('2026-11-01 10:00:00', $user->updated_at->toDateTimeString(), 'Using the app is not an edit.');
 
         // Later the same day: no new write.
         Carbon::setTestNow('2026-12-05 18:00:00');

@@ -42,7 +42,7 @@ class SurveyController extends Controller
             'user_id' => $user->getKey(),
             'survey' => $survey,
             'goal' => $request->string('goal')->trim()->value(),
-            'blockers' => array_values(array_map(strval(...), (array) $request->input('blockers'))),
+            'blockers' => array_values(array_filter((array) $request->input('blockers'), is_string(...))),
             'next' => $next === '' ? null : $next,
         ]);
 

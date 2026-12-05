@@ -18,7 +18,10 @@ class SurveyTest extends TestCase
 
     private const URL = '/api/v1/me/surveys/founders-2026-12';
 
-    /** @return array<string, mixed> */
+    /**
+     * @param  array<string, mixed>  $overrides
+     * @return array<string, mixed>
+     */
     private static function answers(array $overrides = []): array
     {
         return [

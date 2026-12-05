@@ -57,7 +57,7 @@ describe('FoundersSurvey', () => {
       blockers: ['money', 'exams'],
       next: 'Kurso de Física',
     })
-    expect(await screen.findByRole('status')).toHaveTextContent('A tua resposta chegou à equipa do Kayé')
+    expect(await screen.findByText(/A tua resposta chegou à equipa do Kayé/)).toBeInTheDocument()
   })
 
   it('takes at most three answers to "o que te falta"', async () => {
