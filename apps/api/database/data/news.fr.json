@@ -30,7 +30,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:Construction_of_classrooms_by_Mbengwi_council.jpg"
       }
     },
-    "position": 2
+    "position": 10
   },
   {
     "id": "africell-rede-julho-2026",
@@ -47,17 +47,17 @@
     ],
     "to": "/empresas/africell",
     "image": {
-      "thumb": "/src/assets/careers/formador-de-tic-400.webp",
-      "small": "/src/assets/careers/formador-de-tic-800.webp",
-      "large": "/src/assets/careers/formador-de-tic-1600.webp",
-      "alt": "Professor a ensinar um aluno ao computador",
+      "thumb": "/src/assets/careers/gestor-de-ti-400.webp",
+      "small": "/src/assets/careers/gestor-de-ti-800.webp",
+      "large": "/src/assets/careers/gestor-de-ti-1600.webp",
+      "alt": "Gestor ao portátil no escritório, com um colega a ajudar",
       "credit": {
-        "author": "Nduati.githae",
+        "author": "Jordanmwesiga",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Teacher_teaches_computers.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:DSC_0127_edited.jpg"
       }
     },
-    "position": 58
+    "position": 66
   },
   {
     "id": "analise-fin-summit-2026",
@@ -80,17 +80,17 @@
       "contabilista"
     ],
     "image": {
-      "thumb": "/src/assets/careers/analista-financeiro-400.webp",
-      "small": "/src/assets/careers/analista-financeiro-800.webp",
-      "large": "/src/assets/careers/analista-financeiro-1600.webp",
-      "alt": "Profissional africano num escritório, com um portátil",
+      "thumb": "/src/assets/careers/contabilista-400.webp",
+      "small": "/src/assets/careers/contabilista-800.webp",
+      "large": "/src/assets/careers/contabilista-1600.webp",
+      "alt": "Jovem contabilista a trabalhar",
       "credit": {
-        "author": "Minette Lontsie",
+        "author": "Mweufika",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:African_in_a_office_with_a_laptop.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
       }
     },
-    "position": 33
+    "position": 41
   },
   {
     "id": "analise-jovem-lideranca-einstein",
@@ -122,7 +122,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:Resilient_Business_forum.jpg"
       }
     },
-    "position": 34
+    "position": 42
   },
   {
     "id": "angola-cables-aicep-2026",
@@ -139,17 +139,17 @@
     ],
     "to": "/empresas/angola-cables",
     "image": {
-      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
-      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
-      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
-      "alt": "Dois colegas a analisar documentos ao lado do portátil",
+      "thumb": "/src/assets/careers/product-manager-400.webp",
+      "small": "/src/assets/careers/product-manager-800.webp",
+      "large": "/src/assets/careers/product-manager-1600.webp",
+      "alt": "Equipa de jovens profissionais num encontro de trabalho",
       "credit": {
-        "author": "Alex Ndongmo",
+        "author": "Trssuretm",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Africa_Operations_Management_Conference_2017.jpg"
       }
     },
-    "position": 62
+    "position": 70
   },
   {
     "id": "angola-cables-programa-1",
@@ -180,7 +180,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:Switch-and-nest.jpg"
       }
     },
-    "position": 43
+    "position": 51
   },
   {
     "id": "angola-lng-manutencao-2026",
@@ -197,17 +197,17 @@
     ],
     "to": "/empresas/angola-lng",
     "image": {
-      "thumb": "/src/assets/careers/gestor-de-ti-400.webp",
-      "small": "/src/assets/careers/gestor-de-ti-800.webp",
-      "large": "/src/assets/careers/gestor-de-ti-1600.webp",
-      "alt": "Gestor ao portátil no escritório, com um colega a ajudar",
+      "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
+      "small": "/src/assets/careers/consultor-de-gestao-800.webp",
+      "large": "/src/assets/careers/consultor-de-gestao-1600.webp",
+      "alt": "Formação de jovens empresários",
       "credit": {
-        "author": "Jordanmwesiga",
+        "author": "Ejay273",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:DSC_0127_edited.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Training_young_Business_people.jpg"
       }
     },
-    "position": 59
+    "position": 67
   },
   {
     "id": "bai-afis-2026",
@@ -224,17 +224,17 @@
     ],
     "to": "/empresas/bai",
     "image": {
-      "thumb": "/src/assets/careers/formador-de-tic-400.webp",
-      "small": "/src/assets/careers/formador-de-tic-800.webp",
-      "large": "/src/assets/careers/formador-de-tic-1600.webp",
-      "alt": "Professor a ensinar um aluno ao computador",
+      "thumb": "/src/assets/careers/gestor-de-ti-400.webp",
+      "small": "/src/assets/careers/gestor-de-ti-800.webp",
+      "large": "/src/assets/careers/gestor-de-ti-1600.webp",
+      "alt": "Gestor ao portátil no escritório, com um colega a ajudar",
       "credit": {
-        "author": "Nduati.githae",
+        "author": "Jordanmwesiga",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Teacher_teaches_computers.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:DSC_0127_edited.jpg"
       }
     },
-    "position": 30
+    "position": 38
   },
   {
     "id": "bai-programa-1",
@@ -262,17 +262,17 @@
       "bai"
     ],
     "image": {
-      "thumb": "/src/assets/careers/gestor-de-projetos-de-ti-400.webp",
-      "small": "/src/assets/careers/gestor-de-projetos-de-ti-800.webp",
-      "large": "/src/assets/careers/gestor-de-projetos-de-ti-1600.webp",
-      "alt": "Reunião técnica numa sala com mesas em U",
+      "thumb": "/src/assets/careers/administrador-de-base-de-dados-400.webp",
+      "small": "/src/assets/careers/administrador-de-base-de-dados-800.webp",
+      "large": "/src/assets/careers/administrador-de-base-de-dados-1600.webp",
+      "alt": "Técnico de serviço ao computador, com o portátil aberto ao lado",
       "credit": {
-        "author": "Tom Cat King",
+        "author": "Emmanuel masetera",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Technical_meeting.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Technician_on_duty.jpg"
       }
     },
-    "position": 44
+    "position": 52
   },
   {
     "id": "bci-programa-1",
@@ -300,17 +300,17 @@
       "bci"
     ],
     "image": {
-      "thumb": "/src/assets/careers/analista-de-dados-400.webp",
-      "small": "/src/assets/careers/analista-de-dados-800.webp",
-      "large": "/src/assets/careers/analista-de-dados-1600.webp",
-      "alt": "Analista com auscultadores a trabalhar no portátil, ao lado de dois monitores",
+      "thumb": "/src/assets/careers/analista-de-ciberseguranca-400.webp",
+      "small": "/src/assets/careers/analista-de-ciberseguranca-800.webp",
+      "large": "/src/assets/careers/analista-de-ciberseguranca-1600.webp",
+      "alt": "Mãos a escrever no portátil, num ambiente escuro",
       "credit": {
-        "author": "Daudi Mukiibi",
+        "author": "Rasheedhrasheed",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Software_developer_at_work_02.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Work_hard_anywhere.jpg"
       }
     },
-    "position": 47
+    "position": 55
   },
   {
     "id": "bfa-lideranca-2026",
@@ -328,17 +328,17 @@
     ],
     "to": "/empresas/bfa",
     "image": {
-      "thumb": "/src/assets/careers/formador-de-tic-400.webp",
-      "small": "/src/assets/careers/formador-de-tic-800.webp",
-      "large": "/src/assets/careers/formador-de-tic-1600.webp",
-      "alt": "Professor a ensinar um aluno ao computador",
+      "thumb": "/src/assets/careers/gestor-de-ti-400.webp",
+      "small": "/src/assets/careers/gestor-de-ti-800.webp",
+      "large": "/src/assets/careers/gestor-de-ti-1600.webp",
+      "alt": "Gestor ao portátil no escritório, com um colega a ajudar",
       "credit": {
-        "author": "Nduati.githae",
+        "author": "Jordanmwesiga",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Teacher_teaches_computers.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:DSC_0127_edited.jpg"
       }
     },
-    "position": 65
+    "position": 73
   },
   {
     "id": "bfa-programa-1",
@@ -369,7 +369,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:Engineers_at_the_Construction_Site_13.jpg"
       }
     },
-    "position": 45
+    "position": 53
   },
   {
     "id": "bfa-programa-2",
@@ -400,7 +400,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:Work_hard_anywhere.jpg"
       }
     },
-    "position": 46
+    "position": 54
   },
   {
     "id": "catoca-resultados-2025",
@@ -417,17 +417,17 @@
     ],
     "to": "/empresas/sociedade-mineira-de-catoca",
     "image": {
-      "thumb": "/src/assets/careers/product-manager-400.webp",
-      "small": "/src/assets/careers/product-manager-800.webp",
-      "large": "/src/assets/careers/product-manager-1600.webp",
-      "alt": "Equipa de jovens profissionais num encontro de trabalho",
+      "thumb": "/src/assets/careers/analista-de-bi-400.webp",
+      "small": "/src/assets/careers/analista-de-bi-800.webp",
+      "large": "/src/assets/careers/analista-de-bi-1600.webp",
+      "alt": "Analista a tomar notas ao lado do portátil, num escritório",
       "credit": {
-        "author": "Trssuretm",
+        "author": "Mweufika",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Africa_Operations_Management_Conference_2017.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
       }
     },
-    "position": 63
+    "position": 71
   },
   {
     "id": "chevron-bloco-0-2026",
@@ -444,17 +444,17 @@
     ],
     "to": "/empresas/chevron",
     "image": {
-      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
-      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
-      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
-      "alt": "Dois colegas a analisar documentos ao lado do portátil",
+      "thumb": "/src/assets/careers/product-manager-400.webp",
+      "small": "/src/assets/careers/product-manager-800.webp",
+      "large": "/src/assets/careers/product-manager-1600.webp",
+      "alt": "Equipa de jovens profissionais num encontro de trabalho",
       "credit": {
-        "author": "Alex Ndongmo",
+        "author": "Trssuretm",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Africa_Operations_Management_Conference_2017.jpg"
       }
     },
-    "position": 55
+    "position": 63
   },
   {
     "id": "ende-contadores-2026",
@@ -471,17 +471,17 @@
     ],
     "to": "/empresas/empresa-nacional-de-distribuicao-de-electricidade-ende",
     "image": {
-      "thumb": "/src/assets/careers/designer-ui-ux-400.webp",
-      "small": "/src/assets/careers/designer-ui-ux-800.webp",
-      "large": "/src/assets/careers/designer-ui-ux-1600.webp",
-      "alt": "Designer a sorrir enquanto trabalha no portátil",
+      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
+      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
+      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
+      "alt": "Dois colegas a analisar documentos ao lado do portátil",
       "credit": {
-        "author": "Ngwedi Mokgoro",
+        "author": "Alex Ndongmo",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Graphic_designer_5.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
       }
     },
-    "position": 61
+    "position": 69
   },
   {
     "id": "endiama-chiri-2026",
@@ -498,17 +498,17 @@
     ],
     "to": "/empresas/endiama",
     "image": {
-      "thumb": "/src/assets/careers/analista-de-bi-400.webp",
-      "small": "/src/assets/careers/analista-de-bi-800.webp",
-      "large": "/src/assets/careers/analista-de-bi-1600.webp",
-      "alt": "Analista a tomar notas ao lado do portátil, num escritório",
+      "thumb": "/src/assets/careers/formador-de-tic-400.webp",
+      "small": "/src/assets/careers/formador-de-tic-800.webp",
+      "large": "/src/assets/careers/formador-de-tic-1600.webp",
+      "alt": "Professor a ensinar um aluno ao computador",
       "credit": {
-        "author": "Mweufika",
+        "author": "Nduati.githae",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Teacher_teaches_computers.jpg"
       }
     },
-    "position": 64
+    "position": 72
   },
   {
     "id": "escisah-mbanza-kongo-2026-12",
@@ -542,7 +542,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:The_Bansa,_or_residence_of_the_King_of_Kongo,_called_St._Salvador_(M%27Banza_Kongo),_Astley_1745.jpg"
       }
     },
-    "position": 1
+    "position": 9
   },
   {
     "id": "evento-angola-developer-summit-2026",
@@ -594,7 +594,47 @@
         "url": "https://www.vibra.ao/eventos/angola-developer-summit-2026"
       }
     },
-    "position": 22
+    "position": 30
+  },
+  {
+    "id": "evento-angro-expo-2027",
+    "title": "Angro Expo: Feira Internacional do Agronegócio (1.ª edição)",
+    "summary": "Feira do agronegócio e show da produção nacional, numa fazenda do Cuanza Norte.",
+    "event": {
+      "starts": "2027-05-06",
+      "ends": "2027-05-09",
+      "venue": "Fazenda Lucalagro",
+      "city": "Cuanza Norte",
+      "formats": [
+        "feira"
+      ],
+      "free": false,
+      "organizer": "Eventos Arena"
+    },
+    "source": {
+      "label": "Eventos Arena",
+      "url": "https://eventosarena.co.ao/wp-content/uploads/2026/10/Calendario_Eventos_A4_2026_v28.pdf"
+    },
+    "careers": [
+      "engenheiro-agronomo",
+      "agricultor-e-criador",
+      "zootecnico",
+      "medico-veterinario"
+    ],
+    "date": "2026-12-05",
+    "kind": "eventos",
+    "image": {
+      "thumb": "/src/assets/careers/medico-veterinario-400.webp",
+      "small": "/src/assets/careers/medico-veterinario-800.webp",
+      "large": "/src/assets/careers/medico-veterinario-1600.webp",
+      "alt": "Médica veterinária",
+      "credit": {
+        "author": "Barispearl",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Female,_Veterinarian,_Proud.jpg"
+      }
+    },
+    "position": 3
   },
   {
     "id": "evento-batuque-fest-2026",
@@ -644,7 +684,7 @@
         "url": "https://ticket.ao/event/fest-batuque-criative-economy-hub/"
       }
     },
-    "position": 4
+    "position": 12
   },
   {
     "id": "evento-bitur-2026",
@@ -690,7 +730,7 @@
         "url": "https://check-in.ao/events/bitur-2026"
       }
     },
-    "position": 10
+    "position": 18
   },
   {
     "id": "evento-bonitas-com-proposito-2026",
@@ -716,17 +756,17 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/designer-ui-ux-400.webp",
-      "small": "/src/assets/careers/designer-ui-ux-800.webp",
-      "large": "/src/assets/careers/designer-ui-ux-1600.webp",
-      "alt": "Designer a sorrir enquanto trabalha no portátil",
+      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
+      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
+      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
+      "alt": "Dois colegas a analisar documentos ao lado do portátil",
       "credit": {
-        "author": "Ngwedi Mokgoro",
+        "author": "Alex Ndongmo",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Graphic_designer_5.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
       }
     },
-    "position": 12
+    "position": 20
   },
   {
     "id": "evento-conferencia-minas-2026",
@@ -766,7 +806,7 @@
         "url": "https://www.verangola.net/va/pt/092026/eventos/50228/Conferência-Internacional-de-Minas-de-Angola-Conferências.htm"
       }
     },
-    "position": 16
+    "position": 24
   },
   {
     "id": "evento-desperte-para-a-mudanca-2026",
@@ -810,7 +850,7 @@
         "url": "https://www.vibra.ao/eventos/desperte-para-a-mudanca-hovqkt"
       }
     },
-    "position": 20
+    "position": 28
   },
   {
     "id": "evento-devfest-luanda-2026",
@@ -855,7 +895,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:NASA_Armstrong%E2%80%99s_Mission_Control_Center,_or_MCC,_is_where_culmination_of_all_data-gathering_occurs_(AFRC2017-0076-1).jpg"
       }
     },
-    "position": 23
+    "position": 31
   },
   {
     "id": "evento-digital-summit-2026",
@@ -904,7 +944,50 @@
         "url": "https://commons.wikimedia.org/wiki/File:Work_hard_anywhere.jpg"
       }
     },
-    "position": 14
+    "position": 22
+  },
+  {
+    "id": "evento-edukwanza-2027",
+    "title": "Edukwanza: Feira de Educação Financeira de Angola (1.ª edição)",
+    "summary": "Uma feira de educação financeira para crianças, jovens, famílias e escolas, onde se aprende a lidar com o dinheiro experimentando.",
+    "body": [
+      "Da Eventos Arena com o Ministério das Finanças. A página da feira ainda indica 3 a 6 de outubro de 2026; o calendário mais recente do organizador passa-a para fevereiro de 2027."
+    ],
+    "event": {
+      "starts": "2027-02-25",
+      "ends": "2027-02-28",
+      "venue": "Baía de Luanda, junto ao Porto de Luanda",
+      "city": "Luanda",
+      "formats": [
+        "feira"
+      ],
+      "free": false,
+      "organizer": "Eventos Arena",
+      "unconfirmed": true
+    },
+    "source": {
+      "label": "Eventos Arena",
+      "url": "https://eventosarena.co.ao/descricao_edukwanza/"
+    },
+    "careers": [
+      "economista",
+      "contabilista",
+      "gestor-de-empresas"
+    ],
+    "date": "2026-12-05",
+    "kind": "eventos",
+    "image": {
+      "thumb": "/src/assets/careers/contabilista-400.webp",
+      "small": "/src/assets/careers/contabilista-800.webp",
+      "large": "/src/assets/careers/contabilista-1600.webp",
+      "alt": "Jovem contabilista a trabalhar",
+      "credit": {
+        "author": "Mweufika",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
+      }
+    },
+    "position": 1
   },
   {
     "id": "evento-experiencias-oportunidades-2026",
@@ -948,7 +1031,86 @@
         "url": "https://www.vibra.ao/eventos/experiencias-que-transformam-oportunidades-em-resultados"
       }
     },
-    "position": 24
+    "position": 32
+  },
+  {
+    "id": "evento-expo-cultura-angola-2027",
+    "title": "Expo Cultura Angola 2027 (1.ª edição)",
+    "summary": "Primeira feira da cultura angolana na Baía de Luanda, da Eventos Arena com o Ministério da Cultura.",
+    "event": {
+      "starts": "2027-01-21",
+      "ends": "2027-01-24",
+      "venue": "Baía de Luanda, junto ao Porto de Luanda",
+      "city": "Luanda",
+      "formats": [
+        "feira"
+      ],
+      "free": false,
+      "organizer": "Eventos Arena"
+    },
+    "source": {
+      "label": "Eventos Arena",
+      "url": "https://eventosarena.co.ao/wp-content/uploads/2026/10/Calendario_Eventos_A4_2026_v28.pdf"
+    },
+    "careers": [
+      "gestor-cultural",
+      "musico",
+      "artista-plastico",
+      "designer-grafico"
+    ],
+    "date": "2026-12-05",
+    "kind": "eventos",
+    "image": {
+      "thumb": "/src/assets/careers/gestor-cultural-400.webp",
+      "small": "/src/assets/careers/gestor-cultural-800.webp",
+      "large": "/src/assets/careers/gestor-cultural-1600.webp",
+      "alt": "Concerto num festival no Senegal",
+      "credit": {
+        "author": "M.GADJ!",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Concert_lors_du_Dialaw_Festival_%C3%A0_Toubab_Dialaw.jpg"
+      }
+    },
+    "position": 0
+  },
+  {
+    "id": "evento-expo-huambo-2027",
+    "title": "Expo Huambo 2027 (4.ª edição)",
+    "summary": "A feira do Huambo no Jardim Botânico, da Eventos Arena com o Governo Provincial do Huambo.",
+    "event": {
+      "starts": "2027-06-02",
+      "ends": "2027-06-06",
+      "venue": "Jardim Botânico",
+      "city": "Huambo",
+      "formats": [
+        "feira"
+      ],
+      "free": false,
+      "organizer": "Eventos Arena"
+    },
+    "source": {
+      "label": "Eventos Arena",
+      "url": "https://eventosarena.co.ao/wp-content/uploads/2026/10/Calendario_Eventos_A4_2026_v28.pdf"
+    },
+    "careers": [
+      "engenheiro-agronomo",
+      "gestor-de-empresas",
+      "economista"
+    ],
+    "date": "2026-12-05",
+    "kind": "eventos",
+    "image": {
+      "thumb": "/src/assets/careers/engenheiro-agronomo-400.webp",
+      "small": "/src/assets/careers/engenheiro-agronomo-800.webp",
+      "large": "/src/assets/careers/engenheiro-agronomo-1600.webp",
+      "alt": "Inspecção de arrozais em Apac, no Uganda",
+      "credit": {
+        "author": "Bram Jacobs",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Inspection_of_rice_fields_in_Apac,_Uganda.jpg"
+      }
+    },
+    "position": 6
   },
   {
     "id": "evento-faje-2026",
@@ -989,17 +1151,17 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/product-manager-400.webp",
-      "small": "/src/assets/careers/product-manager-800.webp",
-      "large": "/src/assets/careers/product-manager-1600.webp",
-      "alt": "Equipa de jovens profissionais num encontro de trabalho",
+      "thumb": "/src/assets/careers/gestor-de-empresas-400.webp",
+      "small": "/src/assets/careers/gestor-de-empresas-800.webp",
+      "large": "/src/assets/careers/gestor-de-empresas-1600.webp",
+      "alt": "Mulher de negócios a trabalhar",
       "credit": {
-        "author": "Trssuretm",
+        "author": "Emily Onyango",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Africa_Operations_Management_Conference_2017.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Business_woman.jpg"
       }
     },
-    "position": 19
+    "position": 27
   },
   {
     "id": "evento-feira-geociencias-2026",
@@ -1041,7 +1203,91 @@
         "url": "https://commons.wikimedia.org/wiki/File:Surveyor_on_site.jpg"
       }
     },
-    "position": 11
+    "position": 19
+  },
+  {
+    "id": "evento-fib-2027",
+    "title": "FIB: Feira Internacional de Benguela (16.ª edição)",
+    "summary": "A feira de negócios de Benguela, da Eventos Arena com o Governo Provincial de Benguela.",
+    "event": {
+      "starts": "2027-05-12",
+      "ends": "2027-05-16",
+      "venue": "Estádio Nacional de Ombaka",
+      "city": "Benguela",
+      "formats": [
+        "feira",
+        "networking"
+      ],
+      "free": false,
+      "organizer": "Eventos Arena"
+    },
+    "source": {
+      "label": "Eventos Arena",
+      "url": "https://eventosarena.co.ao/wp-content/uploads/2026/10/Calendario_Eventos_A4_2026_v28.pdf"
+    },
+    "careers": [
+      "gestor-de-empresas",
+      "economista",
+      "gestor-de-marketing"
+    ],
+    "date": "2026-12-05",
+    "kind": "eventos",
+    "image": {
+      "thumb": "/src/assets/careers/economista-400.webp",
+      "small": "/src/assets/careers/economista-800.webp",
+      "large": "/src/assets/careers/economista-1600.webp",
+      "alt": "Cimeira de jovens africanos numa universidade do Gana",
+      "credit": {
+        "author": "Totibill2017",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Young_African_Summit_at_Ashesi_University.jpg"
+      }
+    },
+    "position": 4
+  },
+  {
+    "id": "evento-filda-2027",
+    "title": "FILDA 2027: Feira Internacional de Angola (42.ª edição)",
+    "summary": "A maior feira de negócios do país: empresas, empreendedores e investidores de vários países, com o Ministério da Indústria e Comércio.",
+    "body": [
+      "Em 2025 juntou empresas de 18 países e 2 194 participações, segundo o organizador."
+    ],
+    "event": {
+      "starts": "2027-07-13",
+      "ends": "2027-07-18",
+      "venue": "Parque de Exposições (ZEE)",
+      "city": "Ícolo e Bengo",
+      "formats": [
+        "feira",
+        "networking"
+      ],
+      "free": false,
+      "organizer": "Eventos Arena"
+    },
+    "source": {
+      "label": "Eventos Arena",
+      "url": "https://eventosarena.co.ao/descricao_filda/"
+    },
+    "careers": [
+      "gestor-de-empresas",
+      "economista",
+      "gestor-de-marketing",
+      "consultor-de-gestao"
+    ],
+    "date": "2026-12-05",
+    "kind": "eventos",
+    "image": {
+      "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
+      "small": "/src/assets/careers/consultor-de-gestao-800.webp",
+      "large": "/src/assets/careers/consultor-de-gestao-1600.webp",
+      "alt": "Formação de jovens empresários",
+      "credit": {
+        "author": "Ejay273",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Training_young_Business_people.jpg"
+      }
+    },
+    "position": 7
   },
   {
     "id": "evento-fit-turismo-2026",
@@ -1072,17 +1318,60 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/tecnico-de-turismo-400.webp",
-      "small": "/src/assets/careers/tecnico-de-turismo-800.webp",
-      "large": "/src/assets/careers/tecnico-de-turismo-1600.webp",
-      "alt": "Parque Nacional do Iona, em Angola",
+      "thumb": "/src/assets/careers/guia-turistico-400.webp",
+      "small": "/src/assets/careers/guia-turistico-800.webp",
+      "large": "/src/assets/careers/guia-turistico-1600.webp",
+      "alt": "Guia turística",
       "credit": {
-        "author": "Edward Middleton",
+        "author": "Lilian Maina",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_do_lona_10.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Lady_tour_guide.jpg"
       }
     },
-    "position": 9
+    "position": 17
+  },
+  {
+    "id": "evento-fmca-2027",
+    "title": "FMCA 2027: Feira dos Municípios e Cidades de Angola (6.ª edição)",
+    "summary": "Administrações municipais, empresas e investidores das 21 províncias mostram o que cada município tem para crescer.",
+    "body": [
+      "Com o Ministério da Administração do Território. Lema: \"A vida faz-se nos Municípios\"."
+    ],
+    "event": {
+      "starts": "2027-04-28",
+      "ends": "2027-05-02",
+      "venue": "Parque de Exposições (ZEE)",
+      "city": "Ícolo e Bengo",
+      "formats": [
+        "feira",
+        "networking"
+      ],
+      "free": false,
+      "organizer": "Eventos Arena"
+    },
+    "source": {
+      "label": "Eventos Arena",
+      "url": "https://eventosarena.co.ao/descricao_fmca/"
+    },
+    "careers": [
+      "urbanista",
+      "economista",
+      "gestor-de-empresas"
+    ],
+    "date": "2026-12-05",
+    "kind": "eventos",
+    "image": {
+      "thumb": "/src/assets/careers/gestor-de-empresas-400.webp",
+      "small": "/src/assets/careers/gestor-de-empresas-800.webp",
+      "large": "/src/assets/careers/gestor-de-empresas-1600.webp",
+      "alt": "Mulher de negócios a trabalhar",
+      "credit": {
+        "author": "Emily Onyango",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Business_woman.jpg"
+      }
+    },
+    "position": 2
   },
   {
     "id": "evento-forbes-annual-summit-2026",
@@ -1125,7 +1414,7 @@
         "url": "https://forbesafricalusofona.com/annual-summit-2026-regressa-a-luanda-a-15-de-outubro/"
       }
     },
-    "position": 8
+    "position": 16
   },
   {
     "id": "evento-forges-2026",
@@ -1161,17 +1450,17 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/docente-do-ensino-superior-400.webp",
-      "small": "/src/assets/careers/docente-do-ensino-superior-800.webp",
-      "large": "/src/assets/careers/docente-do-ensino-superior-1600.webp",
-      "alt": "Docente universitário a trabalhar",
+      "thumb": "/src/assets/careers/especialista-de-administracao-da-educacao-400.webp",
+      "small": "/src/assets/careers/especialista-de-administracao-da-educacao-800.webp",
+      "large": "/src/assets/careers/especialista-de-administracao-da-educacao-1600.webp",
+      "alt": "Visita a uma escola primária na Tanzânia",
       "credit": {
-        "author": "Flixtey",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Lecturer_at_Work.jpg"
+        "author": "USAID in Africa",
+        "license": "Public domain",
+        "url": "https://commons.wikimedia.org/wiki/File:Mission_Director_visits_primary_school,_Tanzania_(25856084078).jpg"
       }
     },
-    "position": 15
+    "position": 23
   },
   {
     "id": "evento-forum-negocios-2026",
@@ -1212,7 +1501,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:Chef_agence_Moov.jpg"
       }
     },
-    "position": 21
+    "position": 29
   },
   {
     "id": "evento-gew-angola-2026",
@@ -1249,17 +1538,17 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/product-manager-400.webp",
-      "small": "/src/assets/careers/product-manager-800.webp",
-      "large": "/src/assets/careers/product-manager-1600.webp",
-      "alt": "Equipa de jovens profissionais num encontro de trabalho",
+      "thumb": "/src/assets/careers/gestor-de-empresas-400.webp",
+      "small": "/src/assets/careers/gestor-de-empresas-800.webp",
+      "large": "/src/assets/careers/gestor-de-empresas-1600.webp",
+      "alt": "Mulher de negócios a trabalhar",
       "credit": {
-        "author": "Trssuretm",
+        "author": "Emily Onyango",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Africa_Operations_Management_Conference_2017.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Business_woman.jpg"
       }
     },
-    "position": 7
+    "position": 15
   },
   {
     "id": "evento-growth-summit-2026",
@@ -1306,7 +1595,7 @@
         "url": "https://growthsummitangola.com/"
       }
     },
-    "position": 6
+    "position": 14
   },
   {
     "id": "evento-improvaveis-2026",
@@ -1332,17 +1621,17 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
-      "small": "/src/assets/careers/consultor-de-gestao-800.webp",
-      "large": "/src/assets/careers/consultor-de-gestao-1600.webp",
-      "alt": "Formação de jovens empresários",
+      "thumb": "/src/assets/careers/designer-ui-ux-400.webp",
+      "small": "/src/assets/careers/designer-ui-ux-800.webp",
+      "large": "/src/assets/careers/designer-ui-ux-1600.webp",
+      "alt": "Designer a sorrir enquanto trabalha no portátil",
       "credit": {
-        "author": "Ejay273",
+        "author": "Ngwedi Mokgoro",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Training_young_Business_people.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Graphic_designer_5.jpg"
       }
     },
-    "position": 18
+    "position": 26
   },
   {
     "id": "evento-infertilidade-2026",
@@ -1373,17 +1662,17 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/enfermeiro-400.webp",
-      "small": "/src/assets/careers/enfermeiro-800.webp",
-      "large": "/src/assets/careers/enfermeiro-1600.webp",
-      "alt": "Enfermeira mede a tensão arterial a uma doente deitada na enfermaria",
+      "thumb": "/src/assets/careers/medico-ginecologista-obstetra-400.webp",
+      "small": "/src/assets/careers/medico-ginecologista-obstetra-800.webp",
+      "large": "/src/assets/careers/medico-ginecologista-obstetra-1600.webp",
+      "alt": "Profissional de saúde a fazer uma ecografia a uma grávida",
       "credit": {
-        "author": "Countvictor",
+        "author": "Alagboso Chibuike",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Nurse.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Health_worker_pregnant_woman_in_IDP.jpg"
       }
     },
-    "position": 25
+    "position": 33
   },
   {
     "id": "evento-jovens-contabilistas-2027",
@@ -1415,17 +1704,17 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/auditor-400.webp",
-      "small": "/src/assets/careers/auditor-800.webp",
-      "large": "/src/assets/careers/auditor-1600.webp",
-      "alt": "Profissionais de administração a trabalhar",
+      "thumb": "/src/assets/careers/tecnico-de-contabilidade-400.webp",
+      "small": "/src/assets/careers/tecnico-de-contabilidade-800.webp",
+      "large": "/src/assets/careers/tecnico-de-contabilidade-1600.webp",
+      "alt": "Jovens contabilistas a trabalhar",
       "credit": {
-        "author": "Mairabt",
+        "author": "Chimeremnma",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Administradores.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Young_accountants.jpg"
       }
     },
-    "position": 26
+    "position": 34
   },
   {
     "id": "evento-jovens-que-inspiram-2026",
@@ -1474,7 +1763,7 @@
         "url": "https://www.vibra.ao/eventos/jovens-que-inspiram"
       }
     },
-    "position": 5
+    "position": 13
   },
   {
     "id": "evento-lucrar-com-ia-2026",
@@ -1522,7 +1811,47 @@
         "url": "https://www.vibra.ao/eventos/lucrar-com-inteligencia-artificial-na-pratica"
       }
     },
-    "position": 13
+    "position": 21
+  },
+  {
+    "id": "evento-minea-2027",
+    "title": "Conferência Internacional sobre Energia e Águas e Exposição (3.ª edição)",
+    "summary": "Conferência e exposição sobre energia e água, com o Ministério da Energia e Águas.",
+    "event": {
+      "starts": "2027-05-27",
+      "ends": "2027-05-28",
+      "venue": "Baía de Luanda, junto ao Porto de Luanda",
+      "city": "Luanda",
+      "formats": [
+        "conferencia",
+        "feira"
+      ],
+      "free": false,
+      "organizer": "Eventos Arena"
+    },
+    "source": {
+      "label": "Eventos Arena",
+      "url": "https://eventosarena.co.ao/wp-content/uploads/2026/10/Calendario_Eventos_A4_2026_v28.pdf"
+    },
+    "careers": [
+      "engenheiro-electrotecnico",
+      "engenheiro-hidraulico",
+      "engenheiro-de-energias-renovaveis"
+    ],
+    "date": "2026-12-05",
+    "kind": "eventos",
+    "image": {
+      "thumb": "/src/assets/careers/engenheiro-de-energias-renovaveis-400.webp",
+      "small": "/src/assets/careers/engenheiro-de-energias-renovaveis-800.webp",
+      "large": "/src/assets/careers/engenheiro-de-energias-renovaveis-1600.webp",
+      "alt": "Instalação de um sistema solar no Quénia",
+      "credit": {
+        "author": "PowerAfricaSolar",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:3.6_Kw_Solar_System_Installation_In_Kenya.jpg"
+      }
+    },
+    "position": 5
   },
   {
     "id": "evento-she-moves-2026",
@@ -1572,7 +1901,7 @@
         "url": "https://www.vibra.ao/eventos/she-moves-2-edicao"
       }
     },
-    "position": 3
+    "position": 11
   },
   {
     "id": "evento-wake-up-angola-2026",
@@ -1609,17 +1938,17 @@
     "date": "2026-11-12",
     "kind": "eventos",
     "image": {
-      "thumb": "/src/assets/careers/engenheiro-agroalimentar-400.webp",
-      "small": "/src/assets/careers/engenheiro-agroalimentar-800.webp",
-      "large": "/src/assets/careers/engenheiro-agroalimentar-1600.webp",
-      "alt": "Mulheres a produzir garri, derivado da mandioca",
+      "thumb": "/src/assets/careers/gestor-comercial-400.webp",
+      "small": "/src/assets/careers/gestor-comercial-800.webp",
+      "large": "/src/assets/careers/gestor-comercial-1600.webp",
+      "alt": "Chefe de uma agência de telecomunicações",
       "credit": {
-        "author": "Ei’eke",
+        "author": "Marnel fr",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Women_making_garri.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Chef_agence_Moov.jpg"
       }
     },
-    "position": 17
+    "position": 25
   },
   {
     "id": "kaye-academias-empresas",
@@ -1628,6 +1957,26 @@
     "title": "Academias e Empresas reais",
     "summary": "Universidades, institutos e empresas de Angola, só com factos de fontes públicas, e as profissões a que cada um está ligado.",
     "to": "/academias",
+    "image": {
+      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
+      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
+      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
+      "alt": "Dois colegas a analisar documentos ao lado do portátil",
+      "credit": {
+        "author": "Alex Ndongmo",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
+      }
+    },
+    "position": 48
+  },
+  {
+    "id": "kaye-bolsas",
+    "date": "2026-11-03",
+    "kind": "kaye",
+    "title": "Bolsas de estudo",
+    "summary": "As bolsas do INAGBE, de empresas e de governos estrangeiros, com o prazo, o que cobrem e a fonte de cada uma.",
+    "to": "/oportunidades?tab=bolsas",
     "image": {
       "thumb": "/src/assets/careers/designer-ui-ux-400.webp",
       "small": "/src/assets/careers/designer-ui-ux-800.webp",
@@ -1642,52 +1991,12 @@
     "position": 40
   },
   {
-    "id": "kaye-bolsas",
-    "date": "2026-11-03",
-    "kind": "kaye",
-    "title": "Bolsas de estudo",
-    "summary": "As bolsas do INAGBE, de empresas e de governos estrangeiros, com o prazo, o que cobrem e a fonte de cada uma.",
-    "to": "/oportunidades?tab=bolsas",
-    "image": {
-      "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
-      "small": "/src/assets/careers/consultor-de-gestao-800.webp",
-      "large": "/src/assets/careers/consultor-de-gestao-1600.webp",
-      "alt": "Formação de jovens empresários",
-      "credit": {
-        "author": "Ejay273",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Training_young_Business_people.jpg"
-      }
-    },
-    "position": 32
-  },
-  {
     "id": "kaye-carreiras",
     "date": "2026-10-24",
     "kind": "kaye",
     "title": "Carreiras e Cursos de cara nova",
     "summary": "Uma foto para cada profissão, filtros por área, procura e salário, e os cursos classificados por profissão.",
     "to": "/carreiras",
-    "image": {
-      "thumb": "/src/assets/careers/formador-de-tic-400.webp",
-      "small": "/src/assets/careers/formador-de-tic-800.webp",
-      "large": "/src/assets/careers/formador-de-tic-1600.webp",
-      "alt": "Professor a ensinar um aluno ao computador",
-      "credit": {
-        "author": "Nduati.githae",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Teacher_teaches_computers.jpg"
-      }
-    },
-    "position": 51
-  },
-  {
-    "id": "kaye-como-entrar",
-    "date": "2026-11-03",
-    "kind": "kaye",
-    "title": "Como entrar no ensino superior",
-    "summary": "Em cada curso e instituição: as datas da candidatura e do exame, as disciplinas, as vagas, a taxa e a fonte oficial.",
-    "to": "/cursos",
     "image": {
       "thumb": "/src/assets/careers/gestor-de-ti-400.webp",
       "small": "/src/assets/careers/gestor-de-ti-800.webp",
@@ -1699,15 +2008,15 @@
         "url": "https://commons.wikimedia.org/wiki/File:DSC_0127_edited.jpg"
       }
     },
-    "position": 31
+    "position": 59
   },
   {
-    "id": "kaye-configuracoes",
-    "date": "2026-10-27",
+    "id": "kaye-como-entrar",
+    "date": "2026-11-03",
     "kind": "kaye",
-    "title": "Configurações",
-    "summary": "O idioma, uma cópia dos teus dados e o botão para os apagar, num só sítio.",
-    "to": "/configuracoes",
+    "title": "Como entrar no ensino superior",
+    "summary": "Em cada curso e instituição: as datas da candidatura e do exame, as disciplinas, as vagas, a taxa e a fonte oficial.",
+    "to": "/cursos",
     "image": {
       "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
       "small": "/src/assets/careers/consultor-de-gestao-800.webp",
@@ -1722,6 +2031,26 @@
     "position": 39
   },
   {
+    "id": "kaye-configuracoes",
+    "date": "2026-10-27",
+    "kind": "kaye",
+    "title": "Configurações",
+    "summary": "O idioma, uma cópia dos teus dados e o botão para os apagar, num só sítio.",
+    "to": "/configuracoes",
+    "image": {
+      "thumb": "/src/assets/careers/designer-ui-ux-400.webp",
+      "small": "/src/assets/careers/designer-ui-ux-800.webp",
+      "large": "/src/assets/careers/designer-ui-ux-1600.webp",
+      "alt": "Designer a sorrir enquanto trabalha no portátil",
+      "credit": {
+        "author": "Ngwedi Mokgoro",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Graphic_designer_5.jpg"
+      }
+    },
+    "position": 47
+  },
+  {
     "id": "kaye-cursos-gratis",
     "date": "2026-11-05",
     "kind": "kaye",
@@ -1729,17 +2058,17 @@
     "summary": "Em cada carreira, cursos online grátis (Cisco, Microsoft Learn, Khan Academy, freeCodeCamp, NAU, OMS) e o que dão no fim. E certificações baratas, com o preço oficial: AWS, Microsoft, Google Cloud, Python Institute e Udemy.",
     "to": "/carreiras/desenvolvedor-frontend?secao=path",
     "image": {
-      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
-      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
-      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
-      "alt": "Dois colegas a analisar documentos ao lado do portátil",
+      "thumb": "/src/assets/careers/product-manager-400.webp",
+      "small": "/src/assets/careers/product-manager-800.webp",
+      "large": "/src/assets/careers/product-manager-1600.webp",
+      "alt": "Equipa de jovens profissionais num encontro de trabalho",
       "credit": {
-        "author": "Alex Ndongmo",
+        "author": "Trssuretm",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Africa_Operations_Management_Conference_2017.jpg"
       }
     },
-    "position": 27
+    "position": 35
   },
   {
     "id": "kaye-estagios",
@@ -1748,66 +2077,6 @@
     "title": "Estágios e programas de trainee",
     "summary": "Os estágios do INEFOP, de bancos, operadoras e petrolíferas: para quem são, se são pagos, o prazo e a fonte de cada um.",
     "to": "/oportunidades?tab=estagios",
-    "image": {
-      "thumb": "/src/assets/careers/analista-de-bi-400.webp",
-      "small": "/src/assets/careers/analista-de-bi-800.webp",
-      "large": "/src/assets/careers/analista-de-bi-1600.webp",
-      "alt": "Analista a tomar notas ao lado do portátil, num escritório",
-      "credit": {
-        "author": "Mweufika",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
-      }
-    },
-    "position": 29
-  },
-  {
-    "id": "kaye-mercado-novidades",
-    "date": "2026-10-27",
-    "kind": "kaye",
-    "title": "Mercado e Novidades",
-    "summary": "As áreas em alta, onde falta formação e quem contrata em Angola, e esta página com o que muda.",
-    "to": "/mercado",
-    "image": {
-      "thumb": "/src/assets/careers/analista-de-bi-400.webp",
-      "small": "/src/assets/careers/analista-de-bi-800.webp",
-      "large": "/src/assets/careers/analista-de-bi-1600.webp",
-      "alt": "Analista a tomar notas ao lado do portátil, num escritório",
-      "credit": {
-        "author": "Mweufika",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
-      }
-    },
-    "position": 36
-  },
-  {
-    "id": "kaye-pagina-curso",
-    "date": "2026-10-25",
-    "kind": "kaye",
-    "title": "Uma página para cada curso",
-    "summary": "Vê que instituições oferecem o mesmo curso, a que profissões leva, e compara as ofertas.",
-    "to": "/cursos",
-    "image": {
-      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
-      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
-      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
-      "alt": "Dois colegas a analisar documentos ao lado do portátil",
-      "credit": {
-        "author": "Alex Ndongmo",
-        "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
-      }
-    },
-    "position": 41
-  },
-  {
-    "id": "kaye-pesquisa",
-    "date": "2026-10-27",
-    "kind": "kaye",
-    "title": "Pesquisa: tudo num só sítio",
-    "summary": "Procura carreiras, cursos, academias e empresas ao mesmo tempo, sem te preocupares com acentos.",
-    "to": "/pesquisa",
     "image": {
       "thumb": "/src/assets/careers/formador-de-tic-400.webp",
       "small": "/src/assets/careers/formador-de-tic-800.webp",
@@ -1822,12 +2091,32 @@
     "position": 37
   },
   {
-    "id": "kaye-prazos",
-    "date": "2026-11-04",
+    "id": "kaye-mercado-novidades",
+    "date": "2026-10-27",
     "kind": "kaye",
-    "title": "Calendário de prazos",
-    "summary": "Os prazos das bolsas, das candidaturas e exames de acesso e dos estágios, por data, com lembrete no calendário do telemóvel.",
-    "to": "/prazos",
+    "title": "Mercado e Novidades",
+    "summary": "As áreas em alta, onde falta formação e quem contrata em Angola, e esta página com o que muda.",
+    "to": "/mercado",
+    "image": {
+      "thumb": "/src/assets/careers/formador-de-tic-400.webp",
+      "small": "/src/assets/careers/formador-de-tic-800.webp",
+      "large": "/src/assets/careers/formador-de-tic-1600.webp",
+      "alt": "Professor a ensinar um aluno ao computador",
+      "credit": {
+        "author": "Nduati.githae",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Teacher_teaches_computers.jpg"
+      }
+    },
+    "position": 44
+  },
+  {
+    "id": "kaye-pagina-curso",
+    "date": "2026-10-25",
+    "kind": "kaye",
+    "title": "Uma página para cada curso",
+    "summary": "Vê que instituições oferecem o mesmo curso, a que profissões leva, e compara as ofertas.",
+    "to": "/cursos",
     "image": {
       "thumb": "/src/assets/careers/product-manager-400.webp",
       "small": "/src/assets/careers/product-manager-800.webp",
@@ -1839,15 +2128,15 @@
         "url": "https://commons.wikimedia.org/wiki/File:Africa_Operations_Management_Conference_2017.jpg"
       }
     },
-    "position": 28
+    "position": 49
   },
   {
-    "id": "kaye-privacidade",
+    "id": "kaye-pesquisa",
     "date": "2026-10-27",
     "kind": "kaye",
-    "title": "Termos de uso e Política de privacidade",
-    "summary": "Em palavras simples: que dados usamos, para quê e como os apagas. Ainda são uma versão provisória.",
-    "to": "/privacidade",
+    "title": "Pesquisa: tudo num só sítio",
+    "summary": "Procura carreiras, cursos, academias e empresas ao mesmo tempo, sem te preocupares com acentos.",
+    "to": "/pesquisa",
     "image": {
       "thumb": "/src/assets/careers/gestor-de-ti-400.webp",
       "small": "/src/assets/careers/gestor-de-ti-800.webp",
@@ -1859,7 +2148,47 @@
         "url": "https://commons.wikimedia.org/wiki/File:DSC_0127_edited.jpg"
       }
     },
-    "position": 38
+    "position": 45
+  },
+  {
+    "id": "kaye-prazos",
+    "date": "2026-11-04",
+    "kind": "kaye",
+    "title": "Calendário de prazos",
+    "summary": "Os prazos das bolsas, das candidaturas e exames de acesso e dos estágios, por data, com lembrete no calendário do telemóvel.",
+    "to": "/prazos",
+    "image": {
+      "thumb": "/src/assets/careers/analista-de-bi-400.webp",
+      "small": "/src/assets/careers/analista-de-bi-800.webp",
+      "large": "/src/assets/careers/analista-de-bi-1600.webp",
+      "alt": "Analista a tomar notas ao lado do portátil, num escritório",
+      "credit": {
+        "author": "Mweufika",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
+      }
+    },
+    "position": 36
+  },
+  {
+    "id": "kaye-privacidade",
+    "date": "2026-10-27",
+    "kind": "kaye",
+    "title": "Termos de uso e Política de privacidade",
+    "summary": "Em palavras simples: que dados usamos, para quê e como os apagas. Ainda são uma versão provisória.",
+    "to": "/privacidade",
+    "image": {
+      "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
+      "small": "/src/assets/careers/consultor-de-gestao-800.webp",
+      "large": "/src/assets/careers/consultor-de-gestao-1600.webp",
+      "alt": "Formação de jovens empresários",
+      "credit": {
+        "author": "Ejay273",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Training_young_Business_people.jpg"
+      }
+    },
+    "position": 46
   },
   {
     "id": "mca-programa-1",
@@ -1892,7 +2221,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:Electricity_workers.jpg"
       }
     },
-    "position": 49
+    "position": 57
   },
   {
     "id": "mca-programa-2",
@@ -1925,7 +2254,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:A_young_entreprenuer_and_engineer.jpg"
       }
     },
-    "position": 50
+    "position": 58
   },
   {
     "id": "minint-defice-efectivos-2026-12",
@@ -1957,7 +2286,7 @@
         "url": "https://commons.wikimedia.org/wiki/File:A_police_officer_coordinating_traffic.jpg"
       }
     },
-    "position": 0
+    "position": 8
   },
   {
     "id": "pmi-angola-ix-conferencia",
@@ -1978,17 +2307,17 @@
       "scrum-master"
     ],
     "image": {
-      "thumb": "/src/assets/careers/planeador-de-projectos-400.webp",
-      "small": "/src/assets/careers/planeador-de-projectos-800.webp",
-      "large": "/src/assets/careers/planeador-de-projectos-1600.webp",
-      "alt": "Arquitecta urbanista no Togo",
+      "thumb": "/src/assets/careers/gestor-de-projectos-400.webp",
+      "small": "/src/assets/careers/gestor-de-projectos-800.webp",
+      "large": "/src/assets/careers/gestor-de-projectos-1600.webp",
+      "alt": "Engenheiros numa obra",
       "credit": {
-        "author": "gabedem",
+        "author": "Manu4ster",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:-1_Femme_Architecte_urbaniste_TOGO.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Engineers_at_the_Construction_Site_13.jpg"
       }
     },
-    "position": 67
+    "position": 75
   },
   {
     "id": "pmi-angola-ordem-engenheiros",
@@ -2009,17 +2338,17 @@
       "scrum-master"
     ],
     "image": {
-      "thumb": "/src/assets/careers/gestor-de-programas-e-portfolio-400.webp",
-      "small": "/src/assets/careers/gestor-de-programas-e-portfolio-800.webp",
-      "large": "/src/assets/careers/gestor-de-programas-e-portfolio-1600.webp",
-      "alt": "Reunião informal de trabalho",
+      "thumb": "/src/assets/careers/coordenador-de-projectos-400.webp",
+      "small": "/src/assets/careers/coordenador-de-projectos-800.webp",
+      "large": "/src/assets/careers/coordenador-de-projectos-1600.webp",
+      "alt": "Mulher engenheira a trabalhar",
       "credit": {
-        "author": "Nebiyu.s",
+        "author": "ADAMBITA",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Informal_Meeting.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Une_femme_ing%C3%A9nieur.jpg"
       }
     },
-    "position": 68
+    "position": 76
   },
   {
     "id": "pmi-angola-selenium",
@@ -2043,17 +2372,17 @@
       "selenium-digital-solutions"
     ],
     "image": {
-      "thumb": "/src/assets/careers/gestor-de-projectos-400.webp",
-      "small": "/src/assets/careers/gestor-de-projectos-800.webp",
-      "large": "/src/assets/careers/gestor-de-projectos-1600.webp",
-      "alt": "Engenheiros numa obra",
+      "thumb": "/src/assets/careers/gestor-de-programas-e-portfolio-400.webp",
+      "small": "/src/assets/careers/gestor-de-programas-e-portfolio-800.webp",
+      "large": "/src/assets/careers/gestor-de-programas-e-portfolio-1600.webp",
+      "alt": "Reunião informal de trabalho",
       "credit": {
-        "author": "Manu4ster",
+        "author": "Nebiyu.s",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Engineers_at_the_Construction_Site_13.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Informal_Meeting.jpg"
       }
     },
-    "position": 35
+    "position": 43
   },
   {
     "id": "primavera-programa-1",
@@ -2075,17 +2404,17 @@
       "primavera"
     ],
     "image": {
-      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
-      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
-      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
-      "alt": "Dois colegas a analisar documentos ao lado do portátil",
+      "thumb": "/src/assets/careers/formador-de-tic-400.webp",
+      "small": "/src/assets/careers/formador-de-tic-800.webp",
+      "large": "/src/assets/careers/formador-de-tic-1600.webp",
+      "alt": "Professor a ensinar um aluno ao computador",
       "credit": {
-        "author": "Alex Ndongmo",
+        "author": "Nduati.githae",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Teacher_teaches_computers.jpg"
       }
     },
-    "position": 48
+    "position": 56
   },
   {
     "id": "project-summit-angola-2026",
@@ -2106,17 +2435,17 @@
       "scrum-master"
     ],
     "image": {
-      "thumb": "/src/assets/careers/planeador-de-projectos-400.webp",
-      "small": "/src/assets/careers/planeador-de-projectos-800.webp",
-      "large": "/src/assets/careers/planeador-de-projectos-1600.webp",
-      "alt": "Arquitecta urbanista no Togo",
+      "thumb": "/src/assets/careers/gestor-de-projectos-400.webp",
+      "small": "/src/assets/careers/gestor-de-projectos-800.webp",
+      "large": "/src/assets/careers/gestor-de-projectos-1600.webp",
+      "alt": "Engenheiros numa obra",
       "credit": {
-        "author": "gabedem",
+        "author": "Manu4ster",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:-1_Femme_Architecte_urbaniste_TOGO.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Engineers_at_the_Construction_Site_13.jpg"
       }
     },
-    "position": 52
+    "position": 60
   },
   {
     "id": "sonangol-benguela-2026",
@@ -2133,17 +2462,17 @@
     ],
     "to": "/empresas/sonangol",
     "image": {
-      "thumb": "/src/assets/careers/product-manager-400.webp",
-      "small": "/src/assets/careers/product-manager-800.webp",
-      "large": "/src/assets/careers/product-manager-1600.webp",
-      "alt": "Equipa de jovens profissionais num encontro de trabalho",
+      "thumb": "/src/assets/careers/analista-de-bi-400.webp",
+      "small": "/src/assets/careers/analista-de-bi-800.webp",
+      "large": "/src/assets/careers/analista-de-bi-1600.webp",
+      "alt": "Analista a tomar notas ao lado do portátil, num escritório",
       "credit": {
-        "author": "Trssuretm",
+        "author": "Mweufika",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Africa_Operations_Management_Conference_2017.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
       }
     },
-    "position": 56
+    "position": 64
   },
   {
     "id": "taag-novo-pce-2025",
@@ -2160,17 +2489,17 @@
     ],
     "to": "/empresas/taag",
     "image": {
-      "thumb": "/src/assets/careers/gestor-de-ti-400.webp",
-      "small": "/src/assets/careers/gestor-de-ti-800.webp",
-      "large": "/src/assets/careers/gestor-de-ti-1600.webp",
-      "alt": "Gestor ao portátil no escritório, com um colega a ajudar",
+      "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
+      "small": "/src/assets/careers/consultor-de-gestao-800.webp",
+      "large": "/src/assets/careers/consultor-de-gestao-1600.webp",
+      "alt": "Formação de jovens empresários",
       "credit": {
-        "author": "Jordanmwesiga",
+        "author": "Ejay273",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:DSC_0127_edited.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Training_young_Business_people.jpg"
       }
     },
-    "position": 66
+    "position": 74
   },
   {
     "id": "taag-semestre-2026",
@@ -2187,17 +2516,17 @@
     ],
     "to": "/empresas/taag",
     "image": {
-      "thumb": "/src/assets/careers/designer-ui-ux-400.webp",
-      "small": "/src/assets/careers/designer-ui-ux-800.webp",
-      "large": "/src/assets/careers/designer-ui-ux-1600.webp",
-      "alt": "Designer a sorrir enquanto trabalha no portátil",
+      "thumb": "/src/assets/careers/analista-de-sistemas-400.webp",
+      "small": "/src/assets/careers/analista-de-sistemas-800.webp",
+      "large": "/src/assets/careers/analista-de-sistemas-1600.webp",
+      "alt": "Dois colegas a analisar documentos ao lado do portátil",
       "credit": {
-        "author": "Ngwedi Mokgoro",
+        "author": "Alex Ndongmo",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Graphic_designer_5.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:R%C3%A9union_Intelligentsia_2.jpg"
       }
     },
-    "position": 54
+    "position": 62
   },
   {
     "id": "totalenergies-investimento-2026",
@@ -2214,17 +2543,17 @@
     ],
     "to": "/empresas/totalenergies",
     "image": {
-      "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
-      "small": "/src/assets/careers/consultor-de-gestao-800.webp",
-      "large": "/src/assets/careers/consultor-de-gestao-1600.webp",
-      "alt": "Formação de jovens empresários",
+      "thumb": "/src/assets/careers/designer-ui-ux-400.webp",
+      "small": "/src/assets/careers/designer-ui-ux-800.webp",
+      "large": "/src/assets/careers/designer-ui-ux-1600.webp",
+      "alt": "Designer a sorrir enquanto trabalha no portátil",
       "credit": {
-        "author": "Ejay273",
+        "author": "Ngwedi Mokgoro",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Training_young_Business_people.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Graphic_designer_5.jpg"
       }
     },
-    "position": 53
+    "position": 61
   },
   {
     "id": "unitel-bodiva-2026",
@@ -2241,17 +2570,17 @@
     ],
     "to": "/empresas/unitel",
     "image": {
-      "thumb": "/src/assets/careers/analista-de-bi-400.webp",
-      "small": "/src/assets/careers/analista-de-bi-800.webp",
-      "large": "/src/assets/careers/analista-de-bi-1600.webp",
-      "alt": "Analista a tomar notas ao lado do portátil, num escritório",
+      "thumb": "/src/assets/careers/formador-de-tic-400.webp",
+      "small": "/src/assets/careers/formador-de-tic-800.webp",
+      "large": "/src/assets/careers/formador-de-tic-1600.webp",
+      "alt": "Professor a ensinar um aluno ao computador",
       "credit": {
-        "author": "Mweufika",
+        "author": "Nduati.githae",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Young_%26_Dedicated_Accountant_at_Work.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Teacher_teaches_computers.jpg"
       }
     },
-    "position": 57
+    "position": 65
   },
   {
     "id": "unitel-oferta-publica-2026",
@@ -2268,17 +2597,17 @@
     ],
     "to": "/empresas/unitel",
     "image": {
-      "thumb": "/src/assets/careers/consultor-de-gestao-400.webp",
-      "small": "/src/assets/careers/consultor-de-gestao-800.webp",
-      "large": "/src/assets/careers/consultor-de-gestao-1600.webp",
-      "alt": "Formação de jovens empresários",
+      "thumb": "/src/assets/careers/designer-ui-ux-400.webp",
+      "small": "/src/assets/careers/designer-ui-ux-800.webp",
+      "large": "/src/assets/careers/designer-ui-ux-1600.webp",
+      "alt": "Designer a sorrir enquanto trabalha no portátil",
       "credit": {
-        "author": "Ejay273",
+        "author": "Ngwedi Mokgoro",
         "license": "CC BY-SA 4.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Training_young_Business_people.jpg"
+        "url": "https://commons.wikimedia.org/wiki/File:Graphic_designer_5.jpg"
       }
     },
-    "position": 60
+    "position": 68
   },
   {
     "id": "unitel-programa-1",
@@ -2311,16 +2640,16 @@
       "unitel"
     ],
     "image": {
-      "thumb": "/src/assets/careers/tecnico-de-telecomunicacoes-400.webp",
-      "small": "/src/assets/careers/tecnico-de-telecomunicacoes-800.webp",
-      "large": "/src/assets/careers/tecnico-de-telecomunicacoes-1600.webp",
-      "alt": "Técnico a trabalhar no topo de um poste de telecomunicações",
+      "thumb": "/src/assets/careers/jurista-400.webp",
+      "small": "/src/assets/careers/jurista-800.webp",
+      "large": "/src/assets/careers/jurista-1600.webp",
+      "alt": "Contrato a ser assinado com uma caneta",
       "credit": {
-        "author": "Neil Theasby",
-        "license": "CC BY-SA 2.0",
-        "url": "https://commons.wikimedia.org/wiki/File:Telecommunications_engineer_-_geograph.org.uk_-_8092160.jpg"
+        "author": "Blogtrepreneur",
+        "license": "CC BY 2.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Legal_Contract_%26_Signature_-_Warm_Tones.jpg"
       }
     },
-    "position": 42
+    "position": 50
   }
 ]

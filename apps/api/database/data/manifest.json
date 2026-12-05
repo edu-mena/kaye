@@ -240,18 +240,18 @@
   "news": {
     "pt": {
       "file": "news.pt.json",
-      "records": 69,
-      "sha256": "b314c8272dfd5e295d1e98263dbc4296a9f3f0b9d35ae18f898c66e499ddec94"
+      "records": 77,
+      "sha256": "2f8338819b2e0b40b5005907c32a2375d8fea3ca565ffa684db9aa195dfb1b34"
     },
     "en": {
       "file": "news.en.json",
-      "records": 69,
-      "sha256": "b314c8272dfd5e295d1e98263dbc4296a9f3f0b9d35ae18f898c66e499ddec94"
+      "records": 77,
+      "sha256": "2f8338819b2e0b40b5005907c32a2375d8fea3ca565ffa684db9aa195dfb1b34"
     },
     "fr": {
       "file": "news.fr.json",
-      "records": 69,
-      "sha256": "b314c8272dfd5e295d1e98263dbc4296a9f3f0b9d35ae18f898c66e499ddec94"
+      "records": 77,
+      "sha256": "2f8338819b2e0b40b5005907c32a2375d8fea3ca565ffa684db9aa195dfb1b34"
     }
   },
   "scholarships": {

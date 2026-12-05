@@ -1,7 +1,8 @@
 import type { NewsEvent, NewsItem, Photo, SourceLink } from '../types'
 
 // Events in Angola with talks, networking or room to share ideas, collected on 12 November 2026 from
-// the organisers' pages, the ticket sites (Vibra, Môevento, Ticket.ao, Check-in.ao) and the press.
+// the organisers' pages, the ticket sites (Vibra, Môevento, Ticket.ao, Check-in.ao) and the press;
+// the 2027 fairs of Eventos Arena on 5 December 2026, from its site and calendar.
 // Prices and times are as published; `unconfirmed` marks what only one secondary source gives.
 // Posters are the organisers' own, kept in public/eventos and credited to them.
 
@@ -29,10 +30,22 @@ type EventSeed = {
   careers?: string[]
   /** File name in public/eventos, without the extension. */
   poster?: string
+  /** Day it reached Kayé, when not the first collection (REACHED). */
+  reached?: string
 }
 
 const vibra = (slug: string): SourceLink => ({ label: 'Vibra', url: `https://www.vibra.ao/eventos/${slug}` })
 const moevento = (host: string): SourceLink => ({ label: 'Môevento', url: `https://${host}.moevento.com` })
+// Eventos Arena (Grupo Arena): the fair page when there is one, otherwise the 2027 calendar (PDF).
+const arena = (page?: string): SourceLink => ({
+  label: 'Eventos Arena',
+  url: page
+    ? `https://eventosarena.co.ao/${page}/`
+    : 'https://eventosarena.co.ao/wp-content/uploads/2026/10/Calendario_Eventos_A4_2026_v28.pdf',
+})
+const ARENA_REACHED = '2026-12-05'
+const BAIA = 'Baía de Luanda, junto ao Porto de Luanda'
+const ZEE = 'Parque de Exposições (ZEE)'
 
 const SEEDS: EventSeed[] = [
   {
@@ -533,13 +546,159 @@ const SEEDS: EventSeed[] = [
     source: moevento('conferencia-nacional-de-jovens-contabilista-4-edicao'),
     careers: ['contabilista', 'tecnico-de-contabilidade', 'auditor'],
   },
+  {
+    id: 'evento-expo-cultura-angola-2027',
+    title: 'Expo Cultura Angola 2027 (1.ª edição)',
+    summary:
+      'Primeira feira da cultura angolana na Baía de Luanda, da Eventos Arena com o Ministério da Cultura.',
+    event: {
+      starts: '2027-01-21',
+      ends: '2027-01-24',
+      venue: BAIA,
+      city: 'Luanda',
+      formats: ['feira'],
+      free: false,
+      organizer: 'Eventos Arena',
+    },
+    source: arena(),
+    careers: ['gestor-cultural', 'musico', 'artista-plastico', 'designer-grafico'],
+    reached: ARENA_REACHED,
+  },
+  {
+    id: 'evento-edukwanza-2027',
+    title: 'Edukwanza: Feira de Educação Financeira de Angola (1.ª edição)',
+    summary:
+      'Uma feira de educação financeira para crianças, jovens, famílias e escolas, onde se aprende a lidar com o dinheiro experimentando.',
+    body: [
+      'Da Eventos Arena com o Ministério das Finanças. A página da feira ainda indica 3 a 6 de outubro de 2026; o calendário mais recente do organizador passa-a para fevereiro de 2027.',
+    ],
+    event: {
+      starts: '2027-02-25',
+      ends: '2027-02-28',
+      venue: BAIA,
+      city: 'Luanda',
+      formats: ['feira'],
+      free: false,
+      organizer: 'Eventos Arena',
+      unconfirmed: true,
+    },
+    source: arena('descricao_edukwanza'),
+    careers: ['economista', 'contabilista', 'gestor-de-empresas'],
+    reached: ARENA_REACHED,
+  },
+  {
+    id: 'evento-fmca-2027',
+    title: 'FMCA 2027: Feira dos Municípios e Cidades de Angola (6.ª edição)',
+    summary:
+      'Administrações municipais, empresas e investidores das 21 províncias mostram o que cada município tem para crescer.',
+    body: ['Com o Ministério da Administração do Território. Lema: "A vida faz-se nos Municípios".'],
+    event: {
+      starts: '2027-04-28',
+      ends: '2027-05-02',
+      venue: ZEE,
+      city: 'Ícolo e Bengo',
+      formats: ['feira', 'networking'],
+      free: false,
+      organizer: 'Eventos Arena',
+    },
+    source: arena('descricao_fmca'),
+    careers: ['urbanista', 'economista', 'gestor-de-empresas'],
+    reached: ARENA_REACHED,
+  },
+  {
+    id: 'evento-angro-expo-2027',
+    title: 'Angro Expo: Feira Internacional do Agronegócio (1.ª edição)',
+    summary: 'Feira do agronegócio e show da produção nacional, numa fazenda do Cuanza Norte.',
+    event: {
+      starts: '2027-05-06',
+      ends: '2027-05-09',
+      venue: 'Fazenda Lucalagro',
+      city: 'Cuanza Norte',
+      formats: ['feira'],
+      free: false,
+      organizer: 'Eventos Arena',
+    },
+    source: arena(),
+    careers: ['engenheiro-agronomo', 'agricultor-e-criador', 'zootecnico', 'medico-veterinario'],
+    reached: ARENA_REACHED,
+  },
+  {
+    id: 'evento-fib-2027',
+    title: 'FIB: Feira Internacional de Benguela (16.ª edição)',
+    summary: 'A feira de negócios de Benguela, da Eventos Arena com o Governo Provincial de Benguela.',
+    event: {
+      starts: '2027-05-12',
+      ends: '2027-05-16',
+      venue: 'Estádio Nacional de Ombaka',
+      city: 'Benguela',
+      formats: ['feira', 'networking'],
+      free: false,
+      organizer: 'Eventos Arena',
+    },
+    source: arena(),
+    careers: ['gestor-de-empresas', 'economista', 'gestor-de-marketing'],
+    reached: ARENA_REACHED,
+  },
+  {
+    id: 'evento-minea-2027',
+    title: 'Conferência Internacional sobre Energia e Águas e Exposição (3.ª edição)',
+    summary: 'Conferência e exposição sobre energia e água, com o Ministério da Energia e Águas.',
+    event: {
+      starts: '2027-05-27',
+      ends: '2027-05-28',
+      venue: BAIA,
+      city: 'Luanda',
+      formats: ['conferencia', 'feira'],
+      free: false,
+      organizer: 'Eventos Arena',
+    },
+    source: arena(),
+    careers: ['engenheiro-electrotecnico', 'engenheiro-hidraulico', 'engenheiro-de-energias-renovaveis'],
+    reached: ARENA_REACHED,
+  },
+  {
+    id: 'evento-expo-huambo-2027',
+    title: 'Expo Huambo 2027 (4.ª edição)',
+    summary: 'A feira do Huambo no Jardim Botânico, da Eventos Arena com o Governo Provincial do Huambo.',
+    event: {
+      starts: '2027-06-02',
+      ends: '2027-06-06',
+      venue: 'Jardim Botânico',
+      city: 'Huambo',
+      formats: ['feira'],
+      free: false,
+      organizer: 'Eventos Arena',
+    },
+    source: arena(),
+    careers: ['engenheiro-agronomo', 'gestor-de-empresas', 'economista'],
+    reached: ARENA_REACHED,
+  },
+  {
+    id: 'evento-filda-2027',
+    title: 'FILDA 2027: Feira Internacional de Angola (42.ª edição)',
+    summary:
+      'A maior feira de negócios do país: empresas, empreendedores e investidores de vários países, com o Ministério da Indústria e Comércio.',
+    body: ['Em 2025 juntou empresas de 18 países e 2 194 participações, segundo o organizador.'],
+    event: {
+      starts: '2027-07-13',
+      ends: '2027-07-18',
+      venue: ZEE,
+      city: 'Ícolo e Bengo',
+      formats: ['feira', 'networking'],
+      free: false,
+      organizer: 'Eventos Arena',
+    },
+    source: arena('descricao_filda'),
+    careers: ['gestor-de-empresas', 'economista', 'gestor-de-marketing', 'consultor-de-gestao'],
+    reached: ARENA_REACHED,
+  },
 ]
 
 // `seed` is a fresh object from the rest pattern, so filling it in place changes nothing shared.
-export const EVENTS: NewsItem[] = SEEDS.map(({ poster: file, ...seed }) =>
+export const EVENTS: NewsItem[] = SEEDS.map(({ poster: file, reached, ...seed }) =>
   Object.assign(
     seed,
-    { date: REACHED, kind: 'eventos' as const },
+    { date: reached ?? REACHED, kind: 'eventos' as const },
     file
       ? { image: poster(file, seed.title, seed.event.organizer ?? seed.source.label, seed.source.url) }
       : {},
