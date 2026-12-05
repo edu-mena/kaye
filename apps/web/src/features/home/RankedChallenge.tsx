@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { Icon } from '../../components/icons'
 import { Button } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
+import { Dialog } from '../../components/ui/Dialog'
 import {
   answerChallenge,
   getChallenge,
@@ -14,6 +15,7 @@ import {
   type Modality,
 } from '../../data/ranking'
 import { ApiError } from '../../lib/api'
+import { useWide } from '../../lib/useWide'
 import { userActions, useUser } from '../../state/userStore'
 import { QuestionPrompt } from '../ranking/QuestionPrompt'
 
@@ -223,37 +225,113 @@ function Done({ challenge }: { challenge: Challenge }) {
   )
 }
 
+/** The modality picker and, below it, today's questions (or why there are none, or the attempt already made). */
+function ChallengeBody({ modality }: { modality: Modality }) {
+  const { t } = useTranslation()
+  const challenge = useChallenge(modality)
+
+  let body
+  if (challenge.isPending)
+    body = <p className="mt-4 text-sm font-light text-white/80">{t('ranking.loading')}</p>
+  else if (challenge.isError) body = <Unavailable error={challenge.error} className="mt-4" />
+  else if (challenge.data.attempted) body = <Done challenge={challenge.data} />
+  else body = <Play key={`${challenge.data.modality}:${challenge.data.day}`} challenge={challenge.data} />
+
+  return (
+    <>
+      <ModalityPicker value={modality} />
+      {body}
+    </>
+  )
+}
+
+const useChallenge = (modality: Modality) =>
+  useQuery({ queryKey: ['challenge', modality], queryFn: () => getChallenge(modality) })
+
+function Unavailable({ error, className }: { error: Error; className: string }) {
+  const { t } = useTranslation()
+  return (
+    <p className={`text-sm font-light text-white/80 ${className}`}>
+      {error instanceof ApiError && error.status === 404 ? t('ranking.noBank') : t('ranking.offline')}
+    </p>
+  )
+}
+
+/**
+ * On desktop the home card only invites: the picker and the questions open in a popup, where they have room.
+ * Closing it refreshes the challenge, so the card (and the popup next time) shows the attempt just made.
+ */
+function ChallengeTeaser({ modality }: { modality: Modality }) {
+  const { t } = useTranslation()
+  const queryClient = useQueryClient()
+  const [open, setOpen] = useState(false)
+  const challenge = useChallenge(modality)
+  const name = t(`ranking.modality_${modality}`)
+
+  let summary
+  if (challenge.isPending)
+    summary = <p className="text-sm font-light text-white/80">{t('ranking.loading')}</p>
+  else if (challenge.isError) summary = <Unavailable error={challenge.error} className="" />
+  else if (challenge.data.attempted)
+    summary = (
+      <p className="text-lg leading-snug font-extrabold">
+        {t('ranking.doneToday', { modality: name, count: challenge.data.points ?? 0 })}
+      </p>
+    )
+  else
+    summary = (
+      <p className="text-lg leading-snug font-extrabold">
+        {t('ranking.teaser', { modality: name, count: challenge.data.questions.length })}
+      </p>
+    )
+
+  return (
+    <Card as="section" tone="coal" aria-labelledby="home-daily" className="relative p-5">
+      <h2 id="home-daily" className="mb-3 text-xs font-light text-white/80">
+        {t('ranking.challengeLabel')}
+      </h2>
+      {summary}
+      <Button
+        variant="onDark"
+        size="sm"
+        className="mt-4 after:absolute after:inset-0 after:rounded-card"
+        onClick={() => setOpen(true)}
+      >
+        {challenge.data?.attempted ? t('ranking.teaserSee') : t('ranking.teaserStart')}
+      </Button>
+      <Dialog
+        open={open}
+        variant="dark"
+        title={t('ranking.challengeTitle')}
+        onClose={() => {
+          setOpen(false)
+          void queryClient.invalidateQueries({ queryKey: ['challenge'] })
+        }}
+      >
+        {open && <ChallengeBody modality={modality} />}
+      </Dialog>
+    </Card>
+  )
+}
+
 /**
  * The daily challenge with an account (ADR 0033): the modality the person chose, five questions that are the
- * same for everyone today, graded on the server. Only these points count for the ranking.
+ * same for everyone today, graded on the server. Only these points count for the ranking. On a phone it is
+ * answered in the card; on desktop, in a popup opened from it.
  */
 export function RankedChallenge() {
   const { t } = useTranslation()
   const { challengeModality } = useUser()
   const modality = challengeModality ?? 'general'
-  const challenge = useQuery({ queryKey: ['challenge', modality], queryFn: () => getChallenge(modality) })
+  const wide = useWide()
 
-  let body
-  if (challenge.isPending)
-    body = <p className="mt-4 text-sm font-light text-white/80">{t('ranking.loading')}</p>
-  else if (challenge.isError)
-    body = (
-      <p className="mt-4 text-sm font-light text-white/80">
-        {challenge.error instanceof ApiError && challenge.error.status === 404
-          ? t('ranking.noBank')
-          : t('ranking.offline')}
-      </p>
-    )
-  else if (challenge.data.attempted) body = <Done challenge={challenge.data} />
-  else body = <Play key={`${challenge.data.modality}:${challenge.data.day}`} challenge={challenge.data} />
-
+  if (wide) return <ChallengeTeaser modality={modality} />
   return (
     <Card as="section" tone="coal" aria-labelledby="home-daily" className="p-5">
       <h2 id="home-daily" className="mb-3 text-xs font-light text-white/80">
         {t('ranking.challengeLabel')}
       </h2>
-      <ModalityPicker value={modality} />
-      {body}
+      <ChallengeBody modality={modality} />
     </Card>
   )
 }
