@@ -472,6 +472,23 @@ export const pt = {
     kursosContinue: 'Continuar {{course}}',
     kursosProgress: '{{value}} feito',
   },
+  whatsNew: {
+    title: 'Novo no Kayé',
+    date: 'Novidades de {{date}}',
+    try: 'Experimentar',
+    mathTitle: 'Matemática para Engenharia',
+    mathBody_one: '{{count}} tópico para o exame de acesso, um de cada vez.',
+    mathBody_other: '{{count}} tópicos para o exame de acesso, um de cada vez.',
+    physicsTitle: 'Física para Engenharia',
+    physicsBody_one: '{{count}} tópico com diagramas, para o exame de acesso.',
+    physicsBody_other: '{{count}} tópicos com diagramas, para o exame de acesso.',
+    roundTitle: 'Ronda de 3 minutos por dia',
+    roundBody: 'Os erros voltam ao fim de 1, 3 e 7 dias, e o Kayé lembra-te à tua hora de estudo.',
+    examsTitle: '+200 perguntas nos exames de acesso',
+    examsBody: 'Mais 100 de Matemática e mais 100 de Língua Portuguesa.',
+    rankingTitle: 'Ranking com o desafio do dia',
+    rankingBody: 'Ligas semanais de 30 pessoas. Só aparece o teu pseudónimo.',
+  },
   assessment: {
     title: 'Teste vocacional',
     intro:

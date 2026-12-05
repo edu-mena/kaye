@@ -322,3 +322,83 @@ export function VocationalScene({ className = '' }: SceneProps) {
     </Scene>
   )
 }
+
+/** The round of 3 minutes: a timer, the reminder bell and the days the mistakes come back (1, 3 and 7). */
+export function RoundScene({ className = '' }: SceneProps) {
+  return (
+    <Scene
+      name="round"
+      className={`grid place-items-center bg-coal bg-[radial-gradient(circle_at_30%_20%,rgb(255_192_0/0.18),transparent_55%)] ${className}`}
+    >
+      <div className="relative grid size-28 place-items-center sm:size-32">
+        <svg viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90">
+          <circle cx="50" cy="50" r="44" className="fill-none stroke-white/15" strokeWidth="8" />
+          <circle
+            cx="50"
+            cy="50"
+            r="44"
+            pathLength="100"
+            strokeDasharray="72 100"
+            strokeLinecap="round"
+            className="fill-none stroke-gold"
+            strokeWidth="8"
+          />
+        </svg>
+        <span className="font-display text-3xl font-extrabold text-white tabular-nums sm:text-4xl">3:00</span>
+      </div>
+      <span
+        style={delay(0.4)}
+        className="absolute top-[12%] left-[10%] grid size-10 rotate-[-8deg] animate-float place-items-center rounded-xl bg-gold-soft text-night shadow-lift"
+      >
+        <Icon name="bell" className="size-5" />
+      </span>
+      <FloatCard wait={1} className="top-[14%] right-[8%] rotate-[5deg] bg-gold text-night not-italic">
+        +1%
+      </FloatCard>
+      <FloatCard wait={1.6} className="bottom-[12%] left-[8%] rotate-[3deg] bg-blue text-white not-italic">
+        1 · 3 · 7
+      </FloatCard>
+    </Scene>
+  )
+}
+
+const PODIUM = [
+  { place: 2, height: 'h-14', skin: '#4a2c1a', hair: '#120c09', shirt: '#b33a24' },
+  { place: 1, height: 'h-20', skin: '#6b4226', hair: '#1d1410', shirt: '#ffc000' },
+  { place: 3, height: 'h-10', skin: '#5a3520', hair: '#1d1410', shirt: '#2f6b4f' },
+]
+
+/** The league of the week: a podium, the leader's star and the points of the daily challenge. */
+export function LeagueScene({ className = '' }: SceneProps) {
+  return (
+    <Scene
+      name="league"
+      className={`flex items-end justify-center bg-blue bg-[radial-gradient(circle_at_50%_20%,rgb(255_192_0/0.25),transparent_60%)] px-[12%] ${className}`}
+    >
+      {PODIUM.map((step) => (
+        <div key={step.place} className="flex w-1/3 max-w-24 flex-col items-center">
+          {step.place === 1 && <Icon name="star" className="mb-1 size-6 animate-float fill-gold text-gold" />}
+          <Avatar
+            skin={step.skin}
+            hair={step.hair}
+            shirt={step.shirt}
+            className="mb-1.5 size-10 sm:size-11"
+          />
+          <span
+            className={`grid w-full place-items-start justify-center rounded-t-lg pt-1.5 text-lg font-extrabold ${step.height} ${
+              step.place === 1 ? 'bg-gold text-night' : 'bg-white/90 text-blue'
+            }`}
+          >
+            {step.place}
+          </span>
+        </div>
+      ))}
+      <span
+        style={delay(0.8)}
+        className="absolute top-[12%] right-[7%] grid size-10 rotate-[6deg] animate-float place-items-center rounded-xl bg-surface text-blue shadow-lift"
+      >
+        <Icon name="bolt" className="size-5" />
+      </span>
+    </Scene>
+  )
+}
