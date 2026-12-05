@@ -280,5 +280,7 @@ describe('CompletedPage', () => {
     await userEvent.click(screen.getByRole('button', { name: /Adicionar ao CV/ }))
     expect(screen.getByText('Adicionado à formação do teu CV.')).toBeInTheDocument()
     expect(JSON.stringify(getUser().cvs)).toContain(COURSE.title)
+    expect(JSON.stringify(getUser().cvs)).not.toContain('sem validade')
+    expect(screen.queryByText(/Versão de teste/)).not.toBeInTheDocument()
   })
 })

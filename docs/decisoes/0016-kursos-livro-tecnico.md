@@ -1,6 +1,6 @@
 # 0016. Kursos: cursos como livro técnico, progresso e certificado no aparelho
 
-12 de novembro de 2026 · Estado: Aceite
+12 de novembro de 2026 · Estado: Aceite. A faixa "Versão de teste" e a marca de água "SEM VALIDADE" saíram com a [0035](0035-certificado-de-reconhecimento.md).
 
 ## Contexto
 

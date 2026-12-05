@@ -9,7 +9,6 @@ import type { Course } from '../../data/kursos/types'
 import { usePersistentFlag } from '../../lib/usePersistentFlag'
 import type { KursoProgress } from '../../state/userStore'
 import { stepHref } from './shared'
-import { TestBanner } from './TestBanner'
 
 type ReaderProps = {
   course: Course
@@ -63,7 +62,6 @@ export function Reader({ course, progress, title, share, current, footer, childr
           </div>
           <span className="text-xs font-semibold text-night">{Math.round(share * 100)}%</span>
         </div>
-        <TestBanner />
       </header>
 
       <div className="flex flex-1">

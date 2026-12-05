@@ -41,6 +41,7 @@ Um ADR regista uma decisão difícil de desfazer: o contexto, o que se decidiu e
 | [0032](0032-instituicoes-cursos-e-precos.md) | As instituições propõem a faculdade, a duração e a propina dos seus cursos (sempre com o ano letivo); um revisor aprova, a app mostra "Indicado pela instituição" e o import não lhe toca | Aceite |
 | [0033](0033-ranking-figurinha-e-preparacao.md) | Ranking Kayé por ligas semanais só com pontos corrigidos no servidor, pseudónimo e menores fora; figurinha do Kayé; Preparação para a Universidade e o Trabalho (grátis limitada, plano no Plus); lembretes de estudo; regra dos testes destes prompts | Aceite |
 | [0034](0034-ci-e-a-fonte-de-verdade-dos-testes.md) | Os testes correm só no CI, a fonte de verdade: localmente só os hooks de formatação e lint; merge só com o CI verde no último commit | Aceite |
+| [0035](0035-certificado-de-reconhecimento.md) | Kursos: sai a faixa "Versão de teste"; o certificado passa a ser de reconhecimento, sem marca de água, com novo desenho (logótipo, Montserrat, selo do aproveitamento) | Aceite |
 
 Modelo para um novo ADR:
 

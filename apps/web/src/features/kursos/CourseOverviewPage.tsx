@@ -12,7 +12,6 @@ import { courseState, EXAM_SIZE, formatMinutes, nextAttemptAt } from '../../doma
 import type { KursoProgress } from '../../state/userStore'
 import { isTopicLocked, percent, resumeStep, stepHref, totalMinutes, useCourse, useTopicGate } from './shared'
 import { Credits } from './Credits'
-import { TestBanner } from './TestBanner'
 
 type UnitStatus = 'done' | 'current' | 'todo' | 'soon'
 
@@ -52,9 +51,6 @@ export default function CourseOverviewPage() {
         subtitle={course.subtitle}
         back={{ to: '/kursos', label: t('kursos.title') }}
       />
-      <div className="-mx-3 overflow-hidden lg:mx-0 lg:rounded-2xl">
-        <TestBanner />
-      </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_20rem]">
         <Card className="space-y-4 p-6">
