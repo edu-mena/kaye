@@ -18,6 +18,7 @@ import { TOUR_RESTART } from '../lib/tourRestart'
 import { usePersistentFlag } from '../lib/usePersistentFlag'
 import { useWhatsNewShowing } from '../lib/whatsNewShowing'
 import { useRecommendations } from '../lib/useRecommendations'
+import { useWide } from '../lib/useWide'
 import { useUser } from '../state/userStore'
 import { Button } from './ui/Button'
 
@@ -69,18 +70,6 @@ function useRect(element: HTMLElement | null) {
   }, [element])
   // Without an element there is nothing to frame, whatever was measured before.
   return element ? rect : null
-}
-
-const useWide = () => {
-  const query = '(min-width: 1024px)'
-  const [wide, setWide] = useState(() => window.matchMedia(query).matches)
-  useEffect(() => {
-    const media = window.matchMedia(query)
-    const change = () => setWide(media.matches)
-    media.addEventListener('change', change)
-    return () => media.removeEventListener('change', change)
-  }, [])
-  return wide
 }
 
 /** Mounted by the layout: decides whether the tour runs and walks through its steps. */

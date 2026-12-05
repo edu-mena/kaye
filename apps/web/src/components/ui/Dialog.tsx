@@ -8,8 +8,11 @@ type DialogProps = {
   title: string
   children: ReactNode
   footer?: ReactNode
-  /** "sheet": light, from the bottom on phones. "drawer": dark, from the right (the phone menu). */
-  variant?: 'sheet' | 'drawer' | 'wide'
+  /**
+   * "sheet": light, from the bottom on phones. "drawer": dark, from the right (the phone menu).
+   * "dark": a coal card in the centre.
+   */
+  variant?: 'sheet' | 'drawer' | 'wide' | 'dark'
 }
 
 const VARIANTS = {
@@ -29,6 +32,14 @@ const VARIANTS = {
     title: 'text-night',
     close: 'text-night hover:bg-ash-100',
     body: 'min-h-0 flex-1',
+  },
+  // A dark card opened from the page, such as the daily challenge on desktop: centred, coal like its card.
+  dark: {
+    dialog: 'm-auto max-h-[88dvh] w-[min(32rem,92vw)] rounded-card bg-coal text-white',
+    header: 'border-white/10',
+    title: 'text-white',
+    close: 'text-white hover:bg-white/10',
+    body: '',
   },
   drawer: {
     dialog: 'ml-auto h-dvh max-h-none w-[min(20rem,88vw)] rounded-l-card bg-coal text-white',
