@@ -1,1 +1,0 @@
-import{n as e}from"./useInterestFilter-BFIB_-4k.js";function t(){return e().areas}export{t};
