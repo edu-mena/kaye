@@ -17,7 +17,8 @@ if (!HTMLDialogElement.prototype.showModal) {
   HTMLDialogElement.prototype.close = close
 }
 window.scrollTo = () => {}
-window.matchMedia = () => ({ matches: false }) as MediaQueryList
+window.matchMedia = () =>
+  ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }) as unknown as MediaQueryList
 HTMLMediaElement.prototype.play = () => Promise.resolve()
 HTMLMediaElement.prototype.pause = () => {}
 Element.prototype.scrollTo = () => {}
