@@ -2,6 +2,7 @@ import { InstallCard } from '../../components/InstallApp'
 import { NewStories } from '../videos/VideoStories'
 import { DailyChallenge } from './DailyChallenge'
 import { Feed } from './Feed'
+import { FoundersSurvey } from './FoundersSurvey'
 import { HeroTile } from './HeroTile'
 import { Journey } from './Journey'
 import { NewsHighlight } from './NewsHighlight'
@@ -21,8 +22,9 @@ export function ForYouHome() {
       <NewStories />
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <div className="contents min-w-0 lg:block lg:space-y-4">
-          <div className="order-1">
+          <div className="order-1 space-y-4">
             <HeroTile />
+            <FoundersSurvey />
           </div>
           <WhatsNew className="order-3" />
           <div className="order-4 min-w-0 space-y-4">

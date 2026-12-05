@@ -59,6 +59,7 @@ Uma pessoa com conta. O login é feito só com o Google (e, no iOS, com a Apple)
 | `app_authentication_secret`, `app_authentication_recovery_codes` | text, podem ser vazios, **cifradas** | O segundo fator (TOTP) do painel e os códigos de recuperação. Nunca saem no JSON do modelo |
 | `xp` | int | Não usada: o XP do ranking é a soma dos `point_events` da pessoa (ADR 0033) |
 | `last_login_at` | timestamp, pode ser vazio | O último login com o Google |
+| `last_seen_at` | timestamp, pode ser vazio, com índice | O último dia em que a pessoa usou a app com a conta: o middleware `TouchLastSeen` escreve-o no máximo uma vez por dia, em qualquer pedido com sessão, sem mexer em `updated_at`. O login também o escreve. Dá os "Ativos (7 dias)" e os 30 dias no painel inicial, sem as contas da equipa |
 | `password` | varchar, pode ser vazio | **Só para o admin local**, até o painel passar para o login Google. Os utilizadores nunca têm senha |
 | `remember_token` | varchar | Sessão do painel |
 | `created_at`, `updated_at`, `deleted_at` | timestamp | |
@@ -89,6 +90,22 @@ Com o login Google já existem `user_data` (o `UserData` da app, com versão) e 
 | Documento | `App\Models\UserData::document()`, `setDocument()` | Guarda e lê o JSON como objetos, para `{}` continuar a ser um registo (e não uma lista) quando volta à app |
 | Fusão | `App\Support\UserDataMerger` | Junta a cópia do aparelho com a do servidor sem perder nada ([arquitetura.md, 5.1](arquitetura.md#51-login-com-google)) |
 | Contas | `App\Support\Accounts` | Login pelo Google, perfil copiado de `user_data` para `users`, exportação e apagamento |
+
+### Questionário
+
+#### `survey_answers`
+
+As respostas de uma pessoa a um questionário da app, uma vez por questionário (`founders-2026-12`, o dos primeiros utilizadores). A equipa lê-as no painel ("Pessoas → Questionário", só com `people.view`), sem nome nem email, só com "Menor", "Maior" ou "Por saber". Saem na exportação (`surveys`) e apagam-se com a conta.
+
+| Coluna | Tipo | Notas |
+|---|---|---|
+| `id` | bigint | |
+| `user_id` | bigint, chave para `users`, apaga em cascata | |
+| `survey` | varchar(40) | O questionário (`App\Models\SurveyAnswer::SURVEYS`); único com `user_id` |
+| `goal` | varchar(200) | "O que queres ser?" |
+| `blockers` | json | "O que te falta?": 1 a 3 de `path`, `money`, `exams`, `experience`, `contacts`, `jobs` e `other` |
+| `next` | varchar(500), pode ser vazio | "O que queres que o Kayé faça a seguir?" |
+| `created_at`, `updated_at` | timestamp | Índice com `survey` |
 
 ### Escritas sem conta (ADR 0019)
 

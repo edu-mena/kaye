@@ -67,6 +67,23 @@ export const revokeConsent = (kind: ConsentKind) => api<void>(`/me/consents/${ki
 export const putStudyHour = (hour: number | null) =>
   api<{ studyHour: number | null }>('/me/study-hour', { method: 'PUT', ...json({ hour }) })
 
+/** The in-app questionnaire of the first users; the server refuses any other (404). */
+export const FOUNDERS_SURVEY = 'founders-2026-12'
+
+/** "O que te falta?": the same values the server accepts (SurveyAnswer::BLOCKERS). */
+export const SURVEY_BLOCKERS = ['path', 'money', 'exams', 'experience', 'contacts', 'jobs', 'other'] as const
+export type SurveyBlocker = (typeof SURVEY_BLOCKERS)[number]
+
+export type SurveyAnswers = { goal: string; blockers: SurveyBlocker[]; next: string }
+
+/** Whether the person answered it already. */
+export const getSurvey = (survey: string) =>
+  api<{ survey: string; answered: boolean }>(`/me/surveys/${survey}`)
+
+/** Answers it, once: a second answer is a 409. */
+export const answerSurvey = (survey: string, answers: SurveyAnswers) =>
+  api<{ survey: string; answered: boolean }>(`/me/surveys/${survey}`, { method: 'POST', ...json(answers) })
+
 /** The public VAPID key for Web Push; null while the server has push off. */
 export const getPushKey = () => api<{ key: string | null }>('/push/key').then((answer) => answer.key)
 
