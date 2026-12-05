@@ -16,6 +16,7 @@ import { tourSteps, type TourStepId } from '../domain/tour'
 import { useFocusMode } from '../lib/focusMode'
 import { TOUR_RESTART } from '../lib/tourRestart'
 import { usePersistentFlag } from '../lib/usePersistentFlag'
+import { useWhatsNewShowing } from '../lib/whatsNewShowing'
 import { useRecommendations } from '../lib/useRecommendations'
 import { useUser } from '../state/userStore'
 import { Button } from './ui/Button'
@@ -86,6 +87,8 @@ const useWide = () => {
 export function TourHost() {
   const { discovery } = useUser()
   const focus = useFocusMode()
+  // The guide presenting the news comes first; the tour starts when it closes.
+  const news = useWhatsNewShowing()
   const { data: careers } = useCareers()
   const recommendations = useRecommendations(1)
   const [done, setDone] = usePersistentFlag('kaye.tour.done', false)
@@ -98,7 +101,7 @@ export function TourHost() {
   const [skipped, setSkipped] = useState<ReadonlySet<TourStepId>>(new Set())
   const [target, setTarget] = useState<HTMLElement | null>(null)
   // Wait for the careers, so the steps that need one do not appear halfway through.
-  const active = !done && !focus && careers !== undefined
+  const active = !done && !focus && !news && careers !== undefined
   const step = steps[position.index]
 
   useEffect(() => {

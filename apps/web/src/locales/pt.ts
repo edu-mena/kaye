@@ -486,8 +486,27 @@ export const pt = {
     roundBody: 'Os erros voltam ao fim de 1, 3 e 7 dias, e o Kayé lembra-te à tua hora de estudo.',
     examsTitle: '+200 perguntas nos exames de acesso',
     examsBody: 'Mais 100 de Matemática e mais 100 de Língua Portuguesa.',
+    kursosTitle: 'Kursos arrumados por área',
+    kursosBody:
+      'Línguas, Tecnologia e Gestão, cada curso com a sua foto, e o que estás a fazer logo no topo.',
+    certificateTitle: 'Novo certificado dos Kursos',
+    certificateBody:
+      'Ao terminar um Kurso: o teu aproveitamento, as horas de estudo e um código para confirmar.',
+    fairsTitle: 'Feiras de 2027 nos eventos',
+    fairsBody: 'FILDA, Edukwanza, Expo Huambo e mais cinco feiras, com as datas e a ligação ao organizador.',
     rankingTitle: 'Ranking com o desafio do dia',
     rankingBody: 'Ligas semanais de 30 pessoas. Só aparece o teu pseudónimo.',
+  },
+  whatsNewPopup: {
+    hello_one: 'Olá, {{name}}! Há {{count}} novidade no Kayé. Mostro-ta?',
+    hello_other: 'Olá, {{name}}! Há {{count}} novidades no Kayé. Mostro-tas uma de cada vez?',
+    helloGuest_one: 'Olá! Há {{count}} novidade no Kayé. Mostro-ta?',
+    helloGuest_other: 'Olá! Há {{count}} novidades no Kayé. Mostro-tas uma de cada vez?',
+    show: 'Mostrar',
+    next: 'Seguinte',
+    back: 'Anterior',
+    done: 'Terminar',
+    step: '{{current}} de {{total}}',
   },
   assessment: {
     title: 'Teste vocacional',

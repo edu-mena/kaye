@@ -4,7 +4,8 @@ import { findSubject, writtenTopics } from '../../data/prep'
 import { setDataSaver } from '../../lib/useDataSaver'
 import { renderWithApp } from '../../test/render'
 import { seedUser } from '../../test/user'
-import { WHATS_NEW_DATE, WHATS_NEW_UNTIL, WhatsNew } from './WhatsNew'
+import { WhatsNew } from './WhatsNew'
+import { WHATS_NEW_DATE, WHATS_NEW_UNTIL } from './whatsNewItems'
 
 const topics = (id: string) => {
   const subject = findSubject(id)
@@ -32,7 +33,16 @@ describe('WhatsNew', () => {
 
     const section = screen.getByRole('region', { name: 'Novo no Kayé' })
     expect(within(section).getByText('Novidades de 5 de dezembro')).toBeInTheDocument()
-    expect(items()).toEqual(['math', 'physics', 'round', 'exams', 'ranking'])
+    expect(items()).toEqual([
+      'math',
+      'physics',
+      'round',
+      'kursos',
+      'certificate',
+      'exams',
+      'fairs',
+      'ranking',
+    ])
     expect(screen.getByRole('link', { name: 'Matemática para Engenharia' })).toHaveAttribute(
       'href',
       '/preparacao/matematica-engenharia',
@@ -49,6 +59,15 @@ describe('WhatsNew', () => {
       'href',
       '/exames-de-acesso',
     )
+    expect(screen.getByRole('link', { name: 'Kursos arrumados por área' })).toHaveAttribute('href', '/kursos')
+    expect(screen.getByRole('link', { name: 'Novo certificado dos Kursos' })).toHaveAttribute(
+      'href',
+      '/kursos',
+    )
+    expect(screen.getByRole('link', { name: 'Feiras de 2027 nos eventos' })).toHaveAttribute(
+      'href',
+      '/novidades?tipo=eventos',
+    )
     expect(screen.getByRole('link', { name: 'Ranking com o desafio do dia' })).toHaveAttribute(
       'href',
       '/ranking',
@@ -62,16 +81,20 @@ describe('WhatsNew', () => {
       screen.getByText(`${topics('fisica-engenharia')} tópicos com diagramas, para o exame de acesso.`),
     ).toBeInTheDocument()
 
-    // Drawn pictures are decorative; the one photo too (the title says what it is).
+    // Drawn pictures are decorative; the photos too (the title says what it is).
     const scenes = [...section.querySelectorAll('[data-scene]')]
     expect(scenes.map((scene) => scene.getAttribute('data-scene'))).toEqual([
       'formulas',
       'physics',
       'round',
+      'certificate',
+      'fairs',
       'league',
     ])
     for (const scene of scenes) expect(scene).toHaveAttribute('aria-hidden', 'true')
-    expect(section.querySelector('img')).toHaveAttribute('alt', '')
+    const photos = [...section.querySelectorAll('img')]
+    expect(photos).toHaveLength(2)
+    for (const photo of photos) expect(photo).toHaveAttribute('alt', '')
   })
 
   it('leaves the ranking out for a minor: it is for adults', () => {
@@ -86,7 +109,7 @@ describe('WhatsNew', () => {
     })
     renderWithApp(<WhatsNew />)
 
-    expect(items()).toEqual(['math', 'physics', 'round', 'exams'])
+    expect(items()).toEqual(['math', 'physics', 'round', 'kursos', 'certificate', 'exams', 'fairs'])
     expect(screen.queryByRole('link', { name: 'Ranking com o desafio do dia' })).not.toBeInTheDocument()
   })
 
@@ -107,12 +130,12 @@ describe('WhatsNew', () => {
     expect(screen.queryByRole('region', { name: 'Novo no Kayé' })).not.toBeInTheDocument()
   })
 
-  it('in data saver mode, keeps the drawings and lets the photo load on a tap', () => {
+  it('in data saver mode, keeps the drawings and lets the photos load on a tap', () => {
     setDataSaver('on')
     seedUser()
     renderWithApp(<WhatsNew />)
 
-    expect(screen.getByRole('button', { name: /foto/i })).toBeInTheDocument()
-    expect(document.querySelectorAll('[data-scene]')).toHaveLength(4)
+    expect(screen.getAllByRole('button', { name: /foto/i })).toHaveLength(2)
+    expect(document.querySelectorAll('[data-scene]')).toHaveLength(6)
   })
 })

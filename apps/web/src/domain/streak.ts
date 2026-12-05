@@ -27,6 +27,67 @@ export function currentStreak(activity: readonly string[], today: string): numbe
   }
 }
 
+type Dated = { at: string }
+
+/** What the streak reads from the person's copy: every dated thing they did (state/userStore.ts `UserData`). */
+export type StreakSources = {
+  activity?: readonly string[]
+  history?: readonly (Dated & { type: string })[]
+  psychotech?: readonly Dated[]
+  accessExams?: readonly Dated[]
+  interviews?: readonly Dated[]
+  cvReviews?: readonly Dated[]
+  simulations?: readonly Dated[]
+  kursos?: Readonly<Record<string, { doneOn?: readonly { day: string }[]; exam?: readonly Dated[] }>>
+  prep?: Readonly<Record<string, { doneOn: readonly { day: string }[]; rounds: readonly string[] }>>
+  daily?: Readonly<Record<string, unknown>>
+  ranked?: Readonly<Record<string, number>>
+  plan?: { lastDoneAt?: string } | null
+}
+
+const DAY_ONLY = /^\d{4}-\d{2}-\d{2}$/
+
+/** The local day of a moment ("2026-11-24T21:30:00.000Z" is the 24th or the 25th, depending on where you are). */
+const localDay = (at: string) => {
+  if (DAY_ONLY.test(at)) return at
+  const time = Date.parse(at)
+  return Number.isNaN(time) ? null : new Date(time).toLocaleDateString('sv-SE')
+}
+
+/**
+ * The days with something useful done, from everything the copy keeps with a date, not only `activity`: days
+ * before `activity` existed, and things done on another device (a Kurso topic, a Preparação topic) or by actions
+ * that did not record the day, still count. Editing the profile is not studying, so it does not count.
+ */
+export function activeDays(user: StreakSources): string[] {
+  const moments = [
+    ...(user.history ?? []).filter((event) => event.type !== 'profileEdit'),
+    ...(user.psychotech ?? []),
+    ...(user.accessExams ?? []),
+    ...(user.interviews ?? []),
+    ...(user.cvReviews ?? []),
+    ...(user.simulations ?? []),
+    ...Object.values(user.kursos ?? {}).flatMap((progress) => progress.exam ?? []),
+  ].map((entry) => entry.at)
+  const days = [
+    ...(user.activity ?? []),
+    ...Object.values(user.kursos ?? {}).flatMap((progress) =>
+      (progress.doneOn ?? []).map((entry) => entry.day),
+    ),
+    ...Object.values(user.prep ?? {}).flatMap((progress) => progress.doneOn.map((entry) => entry.day)),
+    ...Object.values(user.prep ?? {}).flatMap((progress) => progress.rounds),
+    ...Object.keys(user.daily ?? {}),
+    // "2026-11-24:logica": the day, then the modality.
+    ...Object.keys(user.ranked ?? {}).map((key) => key.slice(0, 10)),
+    ...(user.plan?.lastDoneAt ? [user.plan.lastDoneAt] : []),
+  ]
+  return [
+    ...new Set(
+      [...days, ...moments].map(localDay).filter((day): day is string => day !== null && DAY_ONLY.test(day)),
+    ),
+  ].toSorted()
+}
+
 export type DayState = 'done' | 'today' | 'rest' | 'future'
 export type WeekDay = { day: string; state: DayState }
 

@@ -182,10 +182,13 @@ describe('userStore', () => {
 
     userActions.togglePlanStep('cv')
     expect(getUser().plan).toMatchObject({ done: ['cv'], lastDoneAt: '2026-11-30' })
+    // Ticking a step counts for the streak; unticking it does not.
+    expect(getUser().activity).toEqual(['2026-11-30'])
 
     vi.setSystemTime(new Date('2026-12-02T09:00:00Z'))
     userActions.togglePlanStep('cv')
     expect(getUser().plan).toMatchObject({ done: [], lastDoneAt: '2026-11-30' })
+    expect(getUser().activity).toEqual(['2026-11-30'])
 
     userActions.setPlanReminders(false)
     expect(getUser().plan?.reminders).toBe(false)
@@ -234,6 +237,38 @@ describe('userStore: the home (streak, challenge, feed)', () => {
     ['answering a test question', () => userActions.answer('R1', 3)],
     ['choosing a card in a situation', () => userActions.choose('S1', 'I')],
     ['finishing a step of a Kurso', () => userActions.completeKursoStep('ingles', 'u1/l1')],
+    [
+      'finishing a psychotechnical session',
+      () =>
+        userActions.addPsychotech({ at: new Date().toISOString(), mode: 'full', level: 'easy', scores: {} }),
+    ],
+    [
+      'finishing an access exam',
+      () =>
+        userActions.addAccessExam({
+          at: new Date().toISOString(),
+          subject: 'matematica',
+          mode: 'practice',
+          topics: {},
+        }),
+    ],
+    [
+      'sending an interview',
+      () => userActions.addInterview({ at: new Date().toISOString(), area: 'technology', questions: 5 }),
+    ],
+    [
+      'sending a CV to the mentors',
+      () => userActions.addCvReview({ at: new Date().toISOString(), id: 'r1', career: 'Enfermeiro' }),
+    ],
+    [
+      'rating a simulation',
+      () =>
+        userActions.rateSimulation({ id: 's1', careerSlug: 'x', liked: true, at: new Date().toISOString() }),
+    ],
+    [
+      'trying the exam of a Kurso',
+      () => userActions.addKursoExam('ingles', { at: new Date().toISOString(), score: 0.5, units: {} }),
+    ],
   ])('%s counts for the streak', (_name, act) => {
     seedUser()
     act()
