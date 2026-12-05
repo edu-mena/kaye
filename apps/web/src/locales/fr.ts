@@ -481,6 +481,23 @@ export const fr: Messages = {
     kursosContinue: 'Continuer {{course}}',
     kursosProgress: '{{value}} fait',
   },
+  whatsNew: {
+    title: 'Nouveau sur Kayé',
+    date: 'Nouveautés du {{date}}',
+    try: 'Essayer',
+    mathTitle: "Mathématiques pour l'ingénierie",
+    mathBody_one: "{{count}} sujet pour l'examen d'accès, un à la fois.",
+    mathBody_other: "{{count}} sujets pour l'examen d'accès, un à la fois.",
+    physicsTitle: "Physique pour l'ingénierie",
+    physicsBody_one: "{{count}} sujet avec des schémas, pour l'examen d'accès.",
+    physicsBody_other: "{{count}} sujets avec des schémas, pour l'examen d'accès.",
+    roundTitle: 'Une manche de 3 minutes par jour',
+    roundBody: "Tes erreurs reviennent après 1, 3 et 7 jours, et Kayé te le rappelle à ton heure d'étude.",
+    examsTitle: "+200 questions dans les examens d'accès",
+    examsBody: '100 de plus en mathématiques et 100 de plus en portugais.',
+    rankingTitle: 'Classement avec le défi du jour',
+    rankingBody: 'Des ligues hebdomadaires de 30 personnes. Seul ton pseudonyme apparaît.',
+  },
   assessment: {
     title: 'Test d’orientation',
     intro:

@@ -18,6 +18,7 @@ import { ScreensSection } from './ScreensSection'
 import { WaitlistSection } from './WaitlistSection'
 import { CvScene, DiscoverScene, GuideSun, HeroScene, ManifestoScene, MarketScene, PathScene } from './scenes'
 import { SOCIALS } from '../../lib/socials'
+import { WhatsNew } from '../home/WhatsNew'
 
 const PROMISES = [
   { id: 'free', icon: 'heart' },
@@ -128,6 +129,8 @@ export function LandingPage() {
             <HeroScene careers={careers} />
           </div>
         </section>
+
+        <WhatsNew className="mx-auto max-w-6xl px-4 pt-16" />
 
         <section className="mx-auto max-w-2xl px-4 py-20 text-center lg:py-28">
           <GuideSun />

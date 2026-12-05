@@ -7,10 +7,11 @@ import { Journey } from './Journey'
 import { NewsHighlight } from './NewsHighlight'
 import { PlusCard } from '../plus/PlusCard'
 import { Streak } from './Streak'
+import { WhatsNew } from './WhatsNew'
 
 /**
- * The home of who has a profile ("Para ti"). On a phone, one column: hero, streak, challenge, news of the person's
- * area, then the feed and the journey. From `lg`, the feed on the left and a fixed column on the right with the
+ * The home of who has a profile ("Para ti"). On a phone, one column: hero, streak, challenge, what is new on Kayé, news
+ * of the person's area, then the feed and the journey. From `lg`, the feed on the left and a fixed column on the right with the
  * streak, the challenge and the journey.
  */
 export function ForYouHome() {
@@ -23,6 +24,7 @@ export function ForYouHome() {
           <div className="order-1">
             <HeroTile />
           </div>
+          <WhatsNew className="order-3" />
           <div className="order-4 min-w-0 space-y-4">
             <NewsHighlight />
             <Feed />

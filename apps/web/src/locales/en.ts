@@ -475,6 +475,23 @@ export const en: Messages = {
     kursosContinue: 'Continue {{course}}',
     kursosProgress: '{{value}} done',
   },
+  whatsNew: {
+    title: 'New on Kayé',
+    date: 'News from {{date}}',
+    try: 'Try it',
+    mathTitle: 'Mathematics for Engineering',
+    mathBody_one: '{{count}} topic for the entrance exam, one at a time.',
+    mathBody_other: '{{count}} topics for the entrance exam, one at a time.',
+    physicsTitle: 'Physics for Engineering',
+    physicsBody_one: '{{count}} topic with diagrams, for the entrance exam.',
+    physicsBody_other: '{{count}} topics with diagrams, for the entrance exam.',
+    roundTitle: 'A 3-minute round a day',
+    roundBody: 'Your mistakes come back after 1, 3 and 7 days, and Kayé reminds you at your study time.',
+    examsTitle: '+200 questions in the entrance exams',
+    examsBody: '100 more in Mathematics and 100 more in Portuguese.',
+    rankingTitle: 'Ranking with the daily challenge',
+    rankingBody: 'Weekly leagues of 30 people. Only your pseudonym shows.',
+  },
   assessment: {
     title: 'Career test',
     intro:
