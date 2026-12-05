@@ -45,7 +45,9 @@ export function WhatsNewPopup({ paused = false }: { paused?: boolean }) {
   const { t } = useTranslation()
   const { profile } = useUser()
   const items = useWhatsNewItems()
-  const [open, setOpen] = useState(shouldOpen)
+  // Read once: who has seen these news does not even get the (closed) dialog on the page.
+  const [due] = useState(shouldOpen)
+  const [open, setOpen] = useState(due)
   // -1: the guide says hello and lists what is coming; then one piece at a time.
   const [index, setIndex] = useState(-1)
   const visible = open && !paused && items.length > 0
@@ -55,7 +57,7 @@ export function WhatsNewPopup({ paused = false }: { paused?: boolean }) {
     return () => setWhatsNewShowing(false)
   }, [visible])
 
-  if (items.length === 0) return null
+  if (!due || items.length === 0) return null
 
   const close = () => {
     markSeen()

@@ -109,6 +109,8 @@ describe('WhatsNewPopup', () => {
 
     renderWithApp(<WhatsNewPopup />)
     expect(dialog()).not.toBeInTheDocument()
+    // Not even closed: its words would be on the page, hidden.
+    expect(document.querySelector('dialog')).toBeNull()
   })
 
   it('comes back for newer news than the ones seen', () => {
