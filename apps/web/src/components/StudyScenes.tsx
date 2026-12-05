@@ -402,3 +402,32 @@ export function LeagueScene({ className = '' }: SceneProps) {
     </Scene>
   )
 }
+
+/** A first conversation in English, in bubbles: what Inglês A1 teaches. The words are the lesson, not translated. */
+export function EnglishScene({ className = '' }: SceneProps) {
+  return (
+    <Scene
+      name="english"
+      className={`flex flex-col justify-center gap-3 bg-blue bg-[radial-gradient(circle_at_80%_20%,rgb(255_192_0/0.2),transparent_55%)] px-[8%] ${className}`}
+    >
+      <div className="flex items-end gap-2.5">
+        <Avatar skin="#5a3520" hair="#1d1410" shirt="#ffc000" className="size-10" />
+        <p className="rounded-2xl rounded-bl-sm bg-surface px-4 py-2.5 font-semibold text-night shadow-card">
+          Hi! I’m Joana.
+        </p>
+      </div>
+      <div className="flex items-end justify-end gap-2.5">
+        <p
+          style={delay(0.5)}
+          className="animate-float rounded-2xl rounded-br-sm bg-gold px-4 py-2.5 font-semibold text-night shadow-card"
+        >
+          Nice to meet you!
+        </p>
+        <Avatar skin="#4a2c1a" hair="#120c09" shirt="#b33a24" className="size-10" />
+      </div>
+      <FloatCard wait={1} className="top-[9%] left-[7%] rotate-[-5deg] bg-surface text-blue">
+        I am · you are
+      </FloatCard>
+    </Scene>
+  )
+}
