@@ -1,0 +1,1 @@
+import{n as e}from"./useInterestFilter-CNB7kgV7.js";function t(){return e().areas}export{t};
