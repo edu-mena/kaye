@@ -254,7 +254,7 @@ describe('userStore: the home (streak, challenge, feed)', () => {
     ],
     [
       'sending an interview',
-      () => userActions.addInterview({ at: new Date().toISOString(), area: 'tecnologia', questions: 5 }),
+      () => userActions.addInterview({ at: new Date().toISOString(), area: 'technology', questions: 5 }),
     ],
     [
       'sending a CV to the mentors',
