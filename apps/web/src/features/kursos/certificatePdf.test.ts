@@ -63,7 +63,8 @@ describe('downloadCertificate', () => {
       'KY-7Q2M',
     ])
       expect(text).toContain(part)
-    expect(text).toContain('6,5 h de estudo')
+    // The sentences are written word by word, so each word is its own piece of text.
+    for (const word of ['(6,5 )', '(h )', '(estudo)']) expect(text).toContain(word)
     expect(text).not.toContain('SEM VALIDADE')
     expect(text).not.toMatch(/vers.o de teste/i)
     expect(text).not.toContain('grau acad')
