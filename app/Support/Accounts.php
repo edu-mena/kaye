@@ -14,6 +14,7 @@ use App\Models\LeagueMember;
 use App\Models\MessageDelivery;
 use App\Models\PointEvent;
 use App\Models\PrepCompletion;
+use App\Models\SurveyAnswer;
 use App\Models\User;
 use App\Models\UserData;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -51,6 +52,7 @@ class Accounts
         $user->email = $email;
         $user->avatar_url = $google['picture'];
         $user->last_login_at = now();
+        $user->last_seen_at = now();
         $user->save();
 
         return $user;
@@ -111,6 +113,7 @@ class Accounts
                 ...(new MeResource($user))->resolve(),
                 'createdAt' => $user->created_at?->toIso8601String(),
                 'lastLoginAt' => $user->last_login_at?->toIso8601String(),
+                'lastSeenAt' => $user->last_seen_at?->toIso8601String(),
             ],
             'data' => $data instanceof UserData ? $data->document() : null,
             'consents' => $user->consents()->oldest('id')->get()->map(fn (Consent $consent): array => [
@@ -177,6 +180,13 @@ class Accounts
                 'at' => $comment->created_at->toIso8601String(),
                 'hidden' => $comment->hidden_at !== null,
             ])->all(),
+            'surveys' => SurveyAnswer::query()->where('user_id', $user->getKey())->oldest('id')->get()->map(fn (SurveyAnswer $answer): array => [
+                'survey' => $answer->survey,
+                'goal' => $answer->goal,
+                'blockers' => $answer->blockers,
+                'next' => $answer->next,
+                'at' => $answer->created_at->toIso8601String(),
+            ])->all(),
             'devices' => $user->tokens()->oldest('id')->get()->map(fn ($token): array => [
                 'name' => $token->name,
                 'createdAt' => $token->created_at?->toIso8601String(),
@@ -207,6 +217,7 @@ class Accounts
             LeagueMember::query()->where('user_id', $user->getKey())->delete();
             ChallengeAnswer::query()->where('user_id', $user->getKey())->delete();
             Comment::query()->where('user_id', $user->getKey())->delete();
+            SurveyAnswer::query()->where('user_id', $user->getKey())->delete();
             DB::table('comment_reports')->where('user_id', $user->getKey())->delete();
             // A morph relation: no foreign key deletes them by itself.
             $user->pushSubscriptions()->delete();

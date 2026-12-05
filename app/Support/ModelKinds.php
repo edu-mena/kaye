@@ -75,6 +75,7 @@ final class ModelKinds
         Models\PointEvent::class,
         Models\PrepCompletion::class,
         Models\PublicCard::class,
+        Models\SurveyAnswer::class,
         Models\UserData::class,
         Models\WaitlistEntry::class,
     ];

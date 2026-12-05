@@ -58,12 +58,14 @@ use App\Http\Controllers\Api\SimulationController;
 use App\Http\Controllers\Api\SkillController;
 use App\Http\Controllers\Api\StudyHourController;
 use App\Http\Controllers\Api\SupportProgramController;
+use App\Http\Controllers\Api\SurveyController;
 use App\Http\Controllers\Api\TestimonialController;
 use App\Http\Controllers\Api\VideoStoryController;
 use App\Http\Controllers\Api\WaitlistController;
 use App\Http\Controllers\Auth\GoogleTokenController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\HealthController;
+use App\Http\Middleware\TouchLastSeen;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
@@ -153,7 +155,8 @@ Route::delete('/public-cards/{slug}', [PublicCardController::class, 'destroy'])-
 Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): void {
     Route::post('/auth/google', GoogleTokenController::class)->middleware('throttle:login');
 
-    Route::middleware('auth:sanctum')->group(function (): void {
+    // TouchLastSeen: the day the person used the app, for the active counts on the dashboard.
+    Route::middleware(['auth:sanctum', TouchLastSeen::class])->group(function (): void {
         Route::post('/auth/logout', LogoutController::class);
         Route::get('/me', [MeController::class, 'show']);
         Route::get('/me/sessions', [GroupSessionController::class, 'mine']);
@@ -211,6 +214,8 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
         // The ranking (ADR 0033): only the daily challenge, graded here, gives points.
         Route::put('/me/study-hour', [StudyHourController::class, 'update'])->middleware('throttle:comments');
         Route::put('/me/pseudonym', [PseudonymController::class, 'update'])->middleware('throttle:comments');
+        Route::get('/me/surveys/{survey}', [SurveyController::class, 'show']);
+        Route::post('/me/surveys/{survey}', [SurveyController::class, 'store'])->middleware('throttle:comments');
         Route::get('/challenges/{modality}', [DailyChallengeController::class, 'show']);
         Route::post('/challenges/{modality}/answers', [DailyChallengeController::class, 'answer'])->middleware('throttle:comments');
         Route::get('/ranking/{modality}', [RankingController::class, 'show']);
