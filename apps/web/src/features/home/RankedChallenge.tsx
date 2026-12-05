@@ -20,11 +20,14 @@ import { QuestionPrompt } from '../ranking/QuestionPrompt'
 const OPTION =
   'flex min-h-11 items-center justify-between gap-3 rounded-full px-5 py-2 text-left text-sm font-semibold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-coal'
 
-/** The modality of the day's challenge: a row of buttons on the dark card, the chosen one in white. */
+/**
+ * The modality of the day's challenge: buttons on the dark card, the chosen one in white. They wrap instead of
+ * scrolling, so a narrow card never hides the last modality behind its edge.
+ */
 function ModalityPicker({ value }: { value: Modality }) {
   const { t } = useTranslation()
   return (
-    <fieldset className="m-0 -mx-1 no-scrollbar flex min-w-0 gap-2 overflow-x-auto border-0 px-1 py-0">
+    <fieldset className="m-0 flex min-w-0 flex-wrap gap-2 border-0 p-0">
       <legend className="sr-only">{t('ranking.modalities')}</legend>
       {MODALITIES.map((modality) => (
         <button
