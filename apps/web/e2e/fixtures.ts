@@ -47,6 +47,8 @@ export const test = base.extend<Fixtures>({
           sessionStorage.setItem('e2e.seeded', '1')
           localStorage.setItem('kaye.user.v1', user)
           if (tour) localStorage.setItem('kaye.tour.done', '1')
+          // The guide's news (WhatsNewPopup) come after the tour: a returning user has seen them.
+          if (tour) localStorage.setItem('kaye.whatsNew.seen', '9999-12-31')
         },
         { user: JSON.stringify(PROFILE), tour: tourDone },
       )

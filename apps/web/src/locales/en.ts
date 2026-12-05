@@ -489,8 +489,25 @@ export const en: Messages = {
     roundBody: 'Your mistakes come back after 1, 3 and 7 days, and Kayé reminds you at your study time.',
     examsTitle: '+200 questions in the entrance exams',
     examsBody: '100 more in Mathematics and 100 more in Portuguese.',
+    kursosTitle: 'Kursos sorted by area',
+    kursosBody:
+      'Languages, Technology and Business, each course with its photo, and what you are doing at the top.',
+    certificateTitle: 'New Kursos certificate',
+    certificateBody: 'When you finish a Kurso: your grade, your study hours and a code to check it.',
+    fairsTitle: '2027 fairs in events',
+    fairsBody:
+      'FILDA, Edukwanza, Expo Huambo and five more fairs, with their dates and a link to the organiser.',
     rankingTitle: 'Ranking with the daily challenge',
     rankingBody: 'Weekly leagues of 30 people. Only your pseudonym shows.',
+  },
+  whatsNewPopup: {
+    hello_one: 'Hi, {{name}}! There is {{count}} new thing on Kayé. Shall I show you?',
+    hello_other: 'Hi, {{name}}! There are {{count}} new things on Kayé. Shall I show you, one at a time?',
+    show: 'Show me',
+    next: 'Next',
+    back: 'Back',
+    done: 'Done',
+    step: '{{current}} of {{total}}',
   },
   assessment: {
     title: 'Career test',

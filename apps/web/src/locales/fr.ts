@@ -495,8 +495,25 @@ export const fr: Messages = {
     roundBody: "Tes erreurs reviennent après 1, 3 et 7 jours, et Kayé te le rappelle à ton heure d'étude.",
     examsTitle: "+200 questions dans les examens d'accès",
     examsBody: '100 de plus en mathématiques et 100 de plus en portugais.',
+    kursosTitle: 'Les Kursos rangés par domaine',
+    kursosBody:
+      'Langues, Technologie et Gestion, chaque cours avec sa photo, et ce que tu fais tout en haut.',
+    certificateTitle: 'Nouveau certificat des Kursos',
+    certificateBody: 'À la fin d’un Kurso : ta note, tes heures d’étude et un code pour le vérifier.',
+    fairsTitle: 'Les salons de 2027 dans les événements',
+    fairsBody:
+      'FILDA, Edukwanza, Expo Huambo et cinq autres salons, avec les dates et le lien vers l’organisateur.',
     rankingTitle: 'Classement avec le défi du jour',
     rankingBody: 'Des ligues hebdomadaires de 30 personnes. Seul ton pseudonyme apparaît.',
+  },
+  whatsNewPopup: {
+    hello_one: 'Salut, {{name}} ! Il y a {{count}} nouveauté sur Kayé. Je te la montre ?',
+    hello_other: 'Salut, {{name}} ! Il y a {{count}} nouveautés sur Kayé. Je te les montre une par une ?',
+    show: 'Montrer',
+    next: 'Suivant',
+    back: 'Précédent',
+    done: 'Terminer',
+    step: '{{current}} sur {{total}}',
   },
   assessment: {
     title: 'Test d’orientation',

@@ -431,3 +431,76 @@ export function EnglishScene({ className = '' }: SceneProps) {
     </Scene>
   )
 }
+
+/** The certificate of a Kurso: a sheet with its night-blue band, the grade's seal and the code below. */
+export function CertificateScene({ className = '' }: SceneProps) {
+  return (
+    <Scene
+      name="certificate"
+      className={`grid place-items-center bg-gold-soft bg-[radial-gradient(circle_at_80%_15%,rgb(2_29_109/0.12),transparent_55%)] ${className}`}
+    >
+      <div className="relative flex h-[68%] w-[74%] rotate-[-3deg] overflow-hidden rounded-md bg-surface shadow-lift">
+        <div className="flex flex-1 flex-col justify-center gap-2 px-[8%]">
+          <Line width="w-1/2" tone="bg-gold" />
+          <Line width="w-5/6" tone="bg-night/80" />
+          <Line width="w-2/3" tone="bg-ash-300" />
+          <Line width="w-3/4" tone="bg-ash-300" />
+          <span className="mt-1 font-mono text-[10px] font-semibold tracking-normal text-muted">
+            KY-2026-0412
+          </span>
+        </div>
+        <div className="flex w-[30%] flex-col items-center justify-center gap-1.5 bg-night">
+          <span className="block h-2 w-2/3 rounded-full bg-white/30" />
+          <span className="block h-2 w-1/2 rounded-full bg-white/30" />
+          <span className="block h-2 w-2/3 rounded-full bg-white/30" />
+        </div>
+      </div>
+      <span
+        style={delay(0.5)}
+        className="absolute right-[10%] bottom-[10%] grid size-14 animate-float place-items-center rounded-full bg-gold font-display text-sm font-extrabold text-night shadow-lift ring-4 ring-gold-soft"
+      >
+        92%
+      </span>
+      <span
+        style={delay(1.2)}
+        className="absolute top-[10%] left-[9%] grid size-10 rotate-[-8deg] animate-float place-items-center rounded-xl bg-blue text-white shadow-lift"
+      >
+        <Icon name="award" className="size-5" />
+      </span>
+    </Scene>
+  )
+}
+
+const FAIR_DAYS = ['18', '14', '09']
+
+/** The fairs of the year: three days on calendar cards (numbers only, nothing to translate), the year and a pin. */
+export function FairScene({ className = '' }: SceneProps) {
+  return (
+    <Scene
+      name="fairs"
+      className={`flex items-center justify-center gap-3 bg-blue bg-[radial-gradient(circle_at_20%_20%,rgb(255_192_0/0.25),transparent_55%)] ${className}`}
+    >
+      {FAIR_DAYS.map((day, index) => (
+        <span
+          key={day}
+          style={delay(index * 0.5)}
+          className={`grid w-[22%] max-w-20 animate-float overflow-hidden rounded-xl bg-surface text-center shadow-lift ${
+            index === 1 ? '-translate-y-2 rotate-[3deg]' : 'rotate-[-3deg]'
+          }`}
+        >
+          <span className="block h-4 bg-coral" />
+          <span className="py-2 font-display text-2xl font-extrabold text-night">{day}</span>
+        </span>
+      ))}
+      <FloatCard wait={1} className="top-[10%] right-[8%] rotate-[5deg] bg-gold text-night not-italic">
+        2027
+      </FloatCard>
+      <span
+        style={delay(1.6)}
+        className="absolute bottom-[10%] left-[8%] grid size-10 rotate-[-6deg] animate-float place-items-center rounded-xl bg-surface text-blue shadow-lift"
+      >
+        <Icon name="pin" className="size-5" />
+      </span>
+    </Scene>
+  )
+}
