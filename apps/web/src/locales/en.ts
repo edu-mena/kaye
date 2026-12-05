@@ -3362,7 +3362,6 @@ export const en: Messages = {
   kursos: {
     title: 'Kursos Kayé',
     subtitle: 'Short Kayé courses, at your pace and free.',
-    banner: 'Test version: the content is under review and the certificate is not valid yet.',
     soon: 'Coming soon',
     unitsCount_one: '{{count}} unit',
     unitsCount_other: '{{count}} units',

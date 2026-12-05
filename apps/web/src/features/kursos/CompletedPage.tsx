@@ -11,7 +11,6 @@ import { formatMinutes } from '../../domain/kursos'
 import { userActions, useUser } from '../../state/userStore'
 import { downloadCertificate } from './certificatePdf'
 import { percent, useCourse, useTopicGate } from './shared'
-import { TestBanner } from './TestBanner'
 
 /** After the exam: the grade, time, grade per unit, the certificate and what comes next. */
 export default function CompletedPage() {
@@ -42,7 +41,7 @@ export default function CompletedPage() {
         name: profile?.name ?? '',
         course: course.title,
         level: course.level,
-        date: date.toLocaleDateString('pt-PT'),
+        date: date.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }),
         score: attempt.score,
         hours: progress.seconds / 3600,
         code: progress.certificate ?? '',
@@ -54,7 +53,7 @@ export default function CompletedPage() {
   }
   const addToCv = () => {
     userActions.addCvEducation({
-      title: `${course.title}, nível ${course.level} (versão de teste, sem validade)`,
+      title: `${course.title}, nível ${course.level}`,
       place: 'Kayé · Kursos',
       period: String(date.getFullYear()),
       description: `Formação livre, ${Math.max(1, Math.round(progress.seconds / 3600))} h de estudo. Nota do exame: ${percent(attempt.score)}%.`,
@@ -65,9 +64,6 @@ export default function CompletedPage() {
   return (
     <div className="space-y-6">
       <PageHeader title={t('kursos.congrats')} back={{ to: `/kursos/${course.id}`, label: course.title }} />
-      <div className="-mx-3 overflow-hidden lg:mx-0 lg:rounded-2xl">
-        <TestBanner />
-      </div>
 
       <Card tone="coal" className="space-y-5 p-6">
         <div className="flex items-center gap-3">

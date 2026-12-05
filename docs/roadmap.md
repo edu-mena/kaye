@@ -209,7 +209,7 @@ Decisão: o Kayé deixa de ser "tudo grátis". Explorar continua grátis; nos Ku
 - [x] Testes psicotécnicos: competência quantitativa (geometria, percentagens, proporções, probabilidades) e séries intercaladas no nível difícil; simulação de 24 perguntas em 18 minutos
 - [ ] Depois da Contabilidade: Finanças e Gestão de Empresas
 - [ ] Completar os Kursos que já existem e rever o conteúdo (pedido do Eduardo, 3/12/2026): Inglês A1 tem as unidades 1 e 2 de 8; Gestão de Projetos, Cibersegurança, Marketing Digital e Análise de Dados têm as unidades 1 e 2 de 6
-- [ ] Melhorar o aspeto do certificado dos Kursos (pedido do Eduardo, 3/12/2026)
+- [x] Melhorar o aspeto do certificado dos Kursos (pedido do Eduardo, 3/12/2026): certificado de reconhecimento e sem a faixa "Versão de teste" (ADR 0035, 5/12/2026)
 - [x] Vista de administração com as perguntas mais falhadas
 - [x] Identificação por área (Estudante, Aspirante, Licenciado, Profissional), números das comunidades (a partir de 50) e selos "Pioneiro #N"
 - [x] Motor de palavras-chave do CV (24/11/2026): PDF lido no aparelho com o pdf.js (o worker é um ficheiro do próprio domínio, CSP igual), ou texto colado; dicionário de competências pt/en; a pessoa confirma as etiquetas; menores saltam o passo. O texto nunca sai do aparelho (política de privacidade atualizada)

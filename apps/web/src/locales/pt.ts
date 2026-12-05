@@ -3361,7 +3361,6 @@ export const pt = {
   kursos: {
     title: 'Kursos Kayé',
     subtitle: 'Cursos curtos do Kayé, ao teu ritmo e grátis.',
-    banner: 'Versão de teste: o conteúdo está em revisão e o certificado ainda não tem validade.',
     soon: 'Em breve',
     unitsCount_one: '{{count}} unidade',
     unitsCount_other: '{{count}} unidades',

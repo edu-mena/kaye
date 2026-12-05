@@ -6,7 +6,6 @@ import { courseState } from '../../domain/kursos'
 import { EMPTY_KURSO, useUser } from '../../state/userStore'
 import { CourseBanner } from './CourseBanner'
 import { percent, totalMinutes } from './shared'
-import { TestBanner } from './TestBanner'
 
 /** The Kursos catalogue: the written courses and the ones announced. */
 export default function KursosPage() {
@@ -16,9 +15,6 @@ export default function KursosPage() {
   return (
     <div className="space-y-5">
       <PageHeader compact title={t('kursos.title')} subtitle={t('kursos.subtitle')} />
-      <div className="-mx-3 overflow-hidden lg:mx-0 lg:rounded-2xl">
-        <TestBanner />
-      </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {KURSOS.map((course) => {
           const progress = kursos[course.id] ?? EMPTY_KURSO
