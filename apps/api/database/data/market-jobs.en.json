@@ -1,109 +1,109 @@
 {
-  "updated": "2026-11-24",
-  "from": "2025-11-25",
-  "postings": 2603,
+  "updated": "2026-12-06",
+  "from": "2025-12-07",
+  "postings": 2402,
   "kinds": {
-    "vaga": 2353,
-    "estagio": 83,
+    "vaga": 2151,
+    "estagio": 84,
     "espontanea": 18,
     "concurso": 149
   },
   "months": [
     {
-      "month": "2025-12",
-      "postings": 278
-    },
-    {
       "month": "2026-01",
-      "postings": 126
+      "postings": 106
     },
     {
       "month": "2026-02",
-      "postings": 321
+      "postings": 201
     },
     {
       "month": "2026-03",
-      "postings": 263
+      "postings": 403
     },
     {
       "month": "2026-04",
-      "postings": 335
+      "postings": 295
     },
     {
       "month": "2026-05",
-      "postings": 238
+      "postings": 78
     },
     {
       "month": "2026-06",
-      "postings": 95
+      "postings": 415
     },
     {
       "month": "2026-07",
-      "postings": 297
+      "postings": 93
     },
     {
       "month": "2026-08",
-      "postings": 131
+      "postings": 280
     },
     {
       "month": "2026-09",
-      "postings": 142
+      "postings": 130
     },
     {
       "month": "2026-10",
-      "postings": 156
+      "postings": 98
     },
     {
       "month": "2026-11",
-      "postings": 182
+      "postings": 125
+    },
+    {
+      "month": "2026-12",
+      "postings": 123
     }
   ],
   "blocks": [
     {
-      "month": "2025-12",
-      "postings": 725
+      "month": "2026-01",
+      "postings": 710
     },
     {
-      "month": "2026-03",
-      "postings": 836
+      "month": "2026-04",
+      "postings": 788
     },
     {
-      "month": "2026-06",
-      "postings": 523
+      "month": "2026-07",
+      "postings": 503
     },
     {
-      "month": "2026-09",
-      "postings": 480
+      "month": "2026-10",
+      "postings": 346
     }
   ],
   "areas": [
     {
       "area": "business",
-      "postings": 945
+      "postings": 853
     },
     {
       "area": "engineering",
-      "postings": 350
+      "postings": 313
     },
     {
       "area": "other",
-      "postings": 255
+      "postings": 257
     },
     {
       "area": "logistics",
-      "postings": 210
+      "postings": 195
     },
     {
       "area": "technology",
-      "postings": 199
+      "postings": 182
     },
     {
       "area": "oil_mining",
-      "postings": 143
+      "postings": 132
     },
     {
       "area": "public",
-      "postings": 126
+      "postings": 125
     },
     {
       "area": "health",
@@ -111,107 +111,107 @@
     },
     {
       "area": "communication",
-      "postings": 84
-    },
-    {
-      "area": "education",
-      "postings": 81
+      "postings": 77
     },
     {
       "area": "hospitality",
-      "postings": 68
+      "postings": 67
+    },
+    {
+      "area": "education",
+      "postings": 63
     },
     {
       "area": "agriculture",
-      "postings": 27
+      "postings": 25
     },
     {
       "area": "legal",
-      "postings": 25
+      "postings": 23
     }
   ],
   "sectors": [
     {
       "sector": "administration",
-      "postings": 446
+      "postings": 395
     },
     {
       "sector": "other",
-      "postings": 255
+      "postings": 257
     },
     {
       "sector": "sales",
-      "postings": 251
+      "postings": 230
     },
     {
       "sector": "finance",
-      "postings": 248
+      "postings": 228
     },
     {
       "sector": "engineering",
-      "postings": 238
+      "postings": 219
     },
     {
       "sector": "logistics",
-      "postings": 210
+      "postings": 195
     },
     {
       "sector": "technology",
-      "postings": 178
+      "postings": 163
     },
     {
       "sector": "oil_mining",
-      "postings": 143
+      "postings": 132
     },
     {
       "sector": "construction",
-      "postings": 112
+      "postings": 94
     },
     {
       "sector": "health",
       "postings": 90
     },
     {
-      "sector": "marketing",
-      "postings": 84
-    },
-    {
-      "sector": "education",
-      "postings": 81
-    },
-    {
       "sector": "public_admin",
       "postings": 78
     },
     {
+      "sector": "marketing",
+      "postings": 77
+    },
+    {
       "sector": "hospitality",
-      "postings": 68
+      "postings": 67
+    },
+    {
+      "sector": "education",
+      "postings": 63
     },
     {
       "sector": "security",
-      "postings": 48
+      "postings": 47
     },
     {
       "sector": "agriculture",
-      "postings": 27
-    },
-    {
-      "sector": "legal",
       "postings": 25
     },
     {
+      "sector": "legal",
+      "postings": 23
+    },
+    {
       "sector": "telecom",
-      "postings": 21
+      "postings": 19
     }
   ],
   "provinces": [
     {
       "province": "Luanda",
-      "postings": 1903
+      "postings": 1713
     },
     {
       "province": "Benguela",
-      "postings": 47
+      "postings": 44
     },
     {
       "province": "Zaire",
@@ -219,23 +219,23 @@
     },
     {
       "province": "Huíla",
-      "postings": 43
+      "postings": 41
     },
     {
       "province": "Cabinda",
-      "postings": 42
+      "postings": 41
     },
     {
       "province": "Huambo",
-      "postings": 35
-    },
-    {
-      "province": "Cunene",
-      "postings": 27
+      "postings": 34
     },
     {
       "province": "Bengo",
       "postings": 25
+    },
+    {
+      "province": "Cunene",
+      "postings": 24
     },
     {
       "province": "Malanje",
@@ -243,27 +243,23 @@
     },
     {
       "province": "Icolo e Bengo",
-      "postings": 23
+      "postings": 21
     },
     {
       "province": "Cuanza Norte",
-      "postings": 12
-    },
-    {
-      "province": "Lunda Sul",
-      "postings": 12
+      "postings": 13
     },
     {
       "province": "Cubango",
       "postings": 10
     },
     {
-      "province": "Moxico",
-      "postings": 9
+      "province": "Lunda Sul",
+      "postings": 10
     },
     {
-      "province": "Cuanza Sul",
-      "postings": 8
+      "province": "Moxico",
+      "postings": 9
     },
     {
       "province": "Uíge",
@@ -274,12 +270,16 @@
       "postings": 8
     },
     {
-      "province": "Moxico Leste",
-      "postings": 6
+      "province": "Cuanza Sul",
+      "postings": 7
     },
     {
       "province": "Namibe",
-      "postings": 4
+      "postings": 6
+    },
+    {
+      "province": "Moxico Leste",
+      "postings": 6
     },
     {
       "province": "Bié",
@@ -291,13 +291,13 @@
     },
     {
       "province": "Todas as províncias",
-      "postings": 2
+      "postings": 3
     }
   ],
   "companies": [
     {
       "name": "MINEA - RECLIMA",
-      "postings": 78
+      "postings": 79
     },
     {
       "name": "RCS Angola",
@@ -305,7 +305,7 @@
     },
     {
       "name": "Wange International Angola",
-      "postings": 34
+      "postings": 30
     },
     {
       "name": "Academia Baxtter",
@@ -313,31 +313,31 @@
     },
     {
       "name": "SOL SORRISO- COMÉRCIO E INDÚSTRIA",
-      "postings": 24
-    },
-    {
-      "name": "Organizações Kiazop",
-      "postings": 21
-    },
-    {
-      "name": "Carter Center",
-      "postings": 19
+      "postings": 23
     },
     {
       "name": "St. Andrews English School - Mar dol Car",
       "postings": 19
     },
     {
+      "name": "Carter Center",
+      "postings": 18
+    },
+    {
       "name": "Southey Contracting",
       "postings": 17
     },
     {
-      "name": "Pilar Campos",
+      "name": "Noble Group-Industrial Sector (Future Group)",
       "postings": 15
     },
     {
+      "name": "Pilar Campos",
+      "postings": 14
+    },
+    {
       "name": "Webcor Group",
-      "postings": 11
+      "postings": 12
     },
     {
       "name": "PREFANGOL  (Prefangol)",
@@ -345,7 +345,7 @@
     }
   ],
   "agencies": {
-    "postings": 201,
+    "postings": 208,
     "names": [
       "KEPT PEOPLE",
       "Ascending",
@@ -355,45 +355,45 @@
     ]
   },
   "asks": {
-    "read": 910,
+    "read": 813,
     "education": [
       {
         "level": "licenciatura",
-        "postings": 354
+        "postings": 290
       },
       {
         "level": "medio_tecnico",
-        "postings": 107
+        "postings": 110
       },
       {
         "level": "ii_ciclo",
-        "postings": 80
-      },
-      {
-        "level": "primario",
-        "postings": 14
+        "postings": 51
       },
       {
         "level": "mestrado",
-        "postings": 13
+        "postings": 11
       },
       {
         "level": "i_ciclo",
         "postings": 10
+      },
+      {
+        "level": "primario",
+        "postings": 8
       }
     ],
     "fields": [
       {
         "area": "business",
-        "postings": 61
+        "postings": 53
       },
       {
         "area": "engineering",
-        "postings": 27
+        "postings": 20
       },
       {
         "area": "health",
-        "postings": 17
+        "postings": 18
       },
       {
         "area": "technology",
@@ -401,14 +401,14 @@
       },
       {
         "area": "legal",
-        "postings": 10
-      },
-      {
-        "area": "agriculture",
-        "postings": 3
+        "postings": 7
       },
       {
         "area": "logistics",
+        "postings": 3
+      },
+      {
+        "area": "agriculture",
         "postings": 3
       },
       {
@@ -416,80 +416,72 @@
         "postings": 3
       },
       {
-        "area": "communication",
-        "postings": 3
-      },
-      {
         "area": "hospitality",
-        "postings": 1
+        "postings": 2
       },
       {
-        "area": "oil_mining",
+        "area": "communication",
         "postings": 1
       }
     ],
     "experience": [
       {
         "band": "none",
-        "postings": 210
+        "postings": 207
       },
       {
         "band": "junior",
-        "postings": 528
+        "postings": 474
       },
       {
         "band": "mid",
-        "postings": 1079
+        "postings": 969
       },
       {
         "band": "senior",
-        "postings": 252
+        "postings": 225
       }
     ]
   },
   "careers": [
     {
       "slug": "tecnico-de-suporte",
-      "postings": 29
+      "postings": 28
     },
     {
       "slug": "gestor-de-marketing-digital",
-      "postings": 16
-    },
-    {
-      "slug": "designer-grafico",
       "postings": 13
     },
     {
-      "slug": "administrador-de-redes",
-      "postings": 12
+      "slug": "designer-grafico",
+      "postings": 10
     },
     {
-      "slug": "tecnico-de-hardware",
-      "postings": 7
+      "slug": "administrador-de-redes",
+      "postings": 9
     },
     {
       "slug": "analista-de-dados",
+      "postings": 7
+    },
+    {
+      "slug": "tecnico-de-hardware",
       "postings": 6
     },
     {
       "slug": "administrador-de-base-de-dados",
-      "postings": 6
+      "postings": 5
     },
     {
       "slug": "analista-de-sistemas",
-      "postings": 4
+      "postings": 3
     },
     {
       "slug": "desenvolvedor-full-stack",
-      "postings": 4
+      "postings": 3
     },
     {
       "slug": "desenvolvedor-mobile",
-      "postings": 2
-    },
-    {
-      "slug": "tecnico-de-telecomunicacoes",
       "postings": 2
     },
     {
@@ -505,15 +497,19 @@
       "postings": 1
     },
     {
-      "slug": "analista-de-ciberseguranca",
-      "postings": 1
-    },
-    {
       "slug": "engenheiro-de-dados",
       "postings": 1
     },
     {
+      "slug": "analista-de-ciberseguranca",
+      "postings": 1
+    },
+    {
       "slug": "desenvolvedor-frontend",
+      "postings": 1
+    },
+    {
+      "slug": "tecnico-de-telecomunicacoes",
       "postings": 1
     },
     {
@@ -530,8 +526,8 @@
     }
   ],
   "salaries": {
-    "count": 4,
-    "median": 550000
+    "count": 3,
+    "median": 400000
   },
   "public": {
     "areas": [
@@ -775,28 +771,28 @@
       "id": "angoemprego",
       "name": "Ango Emprego",
       "url": "https://angoemprego.com",
-      "postings": 336,
+      "postings": 338,
       "since": "2019-07-02"
     },
     {
       "id": "angorecruta",
       "name": "AngoRecruta",
       "url": "https://angorecruta.com",
-      "postings": 154,
+      "postings": 155,
       "since": "2021-06-05"
     },
     {
       "id": "jobartis",
       "name": "Jobartis",
       "url": "https://www.jobartis.com",
-      "postings": 2075,
-      "since": "2025-10-08"
+      "postings": 1878,
+      "since": "2025-10-27"
     },
     {
       "id": "verangola",
       "name": "Ver Angola Empregos",
       "url": "https://empregos.verangola.net",
-      "postings": 18,
+      "postings": 11,
       "since": "2023-04-03"
     }
   ]

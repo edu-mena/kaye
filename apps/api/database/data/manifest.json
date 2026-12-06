@@ -190,17 +190,17 @@
     "pt": {
       "file": "market-jobs.pt.json",
       "records": 1,
-      "sha256": "85c8131039284b9ba5bc4475416691f598cb8cdc1253da19e97f3144fd833d1b"
+      "sha256": "8145c84e07b9cc2363e006c1fea1d47f81b899c599b68d91af8b1cef2f1a7046"
     },
     "en": {
       "file": "market-jobs.en.json",
       "records": 1,
-      "sha256": "85c8131039284b9ba5bc4475416691f598cb8cdc1253da19e97f3144fd833d1b"
+      "sha256": "8145c84e07b9cc2363e006c1fea1d47f81b899c599b68d91af8b1cef2f1a7046"
     },
     "fr": {
       "file": "market-jobs.fr.json",
       "records": 1,
-      "sha256": "85c8131039284b9ba5bc4475416691f598cb8cdc1253da19e97f3144fd833d1b"
+      "sha256": "8145c84e07b9cc2363e006c1fea1d47f81b899c599b68d91af8b1cef2f1a7046"
     }
   },
   "market-education": {
