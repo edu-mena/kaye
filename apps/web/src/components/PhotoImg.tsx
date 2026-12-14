@@ -5,7 +5,8 @@ import { useDataSaver } from '../lib/useDataSaver'
 import { Icon } from './icons'
 
 type PhotoImgProps = {
-  photo: Photo
+  /** Only its files: the text and the credit are the caller's. */
+  photo: Omit<Photo, 'alt' | 'credit'> & Partial<Pick<Photo, 'alt' | 'credit'>>
   /** How wide the photo is shown, so the browser picks the smallest file that is sharp enough. */
   sizes: string
   /** Decorative by default: the name next to it says what it is. */

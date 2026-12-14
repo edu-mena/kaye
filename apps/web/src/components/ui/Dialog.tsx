@@ -18,7 +18,7 @@ type DialogProps = {
 const VARIANTS = {
   sheet: {
     dialog:
-      'mt-auto max-h-[88dvh] w-full rounded-t-card bg-surface text-ink sm:m-auto sm:max-w-lg sm:rounded-card',
+      'mt-auto max-h-[88dvh] w-full rounded-t-card bg-surface text-ink max-sm:pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))] sm:m-auto sm:max-w-lg sm:rounded-card',
     header: 'border-line',
     title: 'text-night',
     close: 'text-night hover:bg-ash-100',
