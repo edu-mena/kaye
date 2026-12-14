@@ -28,7 +28,7 @@ Isto vale também para textos que venham do servidor para dentro da app (avisos,
 | Limite diário dos Kursos e da Preparação atingido | "Amanhã abre o próximo." |
 | Experiência grátis ("experimenta 1 vez") já gasta | "Não está disponível na tua conta." |
 
-As regras de acesso são as do site: os menores mantêm abertas as funcionalidades do [ADR 0024](0024-plano-kaye-plus.md) e têm o limite diário e não recebem certificado ([ADR 0025](0025-kursos-diarios-e-fim-do-tudo-gratis.md)). O que lhes aparece fechado usa os mesmos textos neutros. A app não diz porquê.
+As regras de acesso são as do site. Com o Plus cobrado (`PLUS_CHARGING`), os menores mantêm abertas as funcionalidades do [ADR 0024](0024-plano-kaye-plus.md) e têm o limite diário e não recebem certificado ([ADR 0025](0025-kursos-diarios-e-fim-do-tudo-gratis.md)). O que lhes aparece fechado usa os mesmos textos neutros. A app não diz porquê.
 
 ### Quem é Plus vê
 
