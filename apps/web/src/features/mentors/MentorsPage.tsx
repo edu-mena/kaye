@@ -11,6 +11,7 @@ import { PageHeader } from '../../components/ui/PageHeader'
 import { ACCOUNTS } from '../../data/account'
 import { useCareers } from '../../data/queries'
 import type { CareerSummary, Mentor } from '../../data/types'
+import { isNativeApp } from '../../lib/platform'
 import { useUrlFilters } from '../../lib/useUrlFilters'
 import { canRequest, requestChannels, requestHref, sessionKind, type RequestChannel } from './mentorRequest'
 import { useIsMentor } from './useIsMentor'
@@ -49,7 +50,7 @@ export default function MentorsPage() {
   return (
     <>
       <PageHeader title={t('mentors.title')} subtitle={t('mentors.subtitle')} />
-      {isMentor && (
+      {isMentor && !isNativeApp() && (
         <ButtonLink to="/mentor/revisoes" className="mb-4">
           <Icon name="message" className="size-4" />
           {t('mentors.reviewsLink')}

@@ -1,7 +1,10 @@
 import { MENTORS } from '../data/demo/mentors'
 import type { IconName } from './icons'
 
-type NavKey =
+export type NavKey =
+  | 'accessExams'
+  | 'interviews'
+  | 'psychotech'
   | 'home'
   | 'search'
   | 'careers'

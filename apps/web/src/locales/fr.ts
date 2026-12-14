@@ -48,6 +48,11 @@ export const fr: Messages = {
     profile: 'Profil',
     people: 'Personnes',
     pages: 'Pages',
+    accessExams: 'Examens d’accès',
+    tabToday: 'Aujourd’hui',
+    tabPractice: 'S’entraîner',
+    tabExplore: 'Explorer',
+    tabMe: 'Moi',
     label: 'Navigation principale',
   },
   common: {

@@ -315,7 +315,7 @@ Regra no [ADR 0036](decisoes/0036-app-android-so-de-consumo.md), passos em [prom
 - [x] Definir a app: só consumo, sem paywall, fluxo próprio, o que entra na primeira versão
 - [ ] Conta de programador da Google Play e 12 pessoas para o teste (Eduardo)
 - [x] 1. Acesso decidido pelo servidor (14/12/2026)
-- [ ] 2. Esqueleto da app: Hoje, Praticar, Explorar, Eu
+- [x] 2. Esqueleto da app: Hoje, Praticar, Explorar, Eu (14/12/2026)
 - [ ] 3. Login nativo e dados reais
 - [ ] 4. Hoje e Praticar
 - [ ] 5. Explorar e Eu

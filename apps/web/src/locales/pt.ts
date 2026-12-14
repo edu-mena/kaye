@@ -48,6 +48,11 @@ export const pt = {
     profile: 'Perfil',
     people: 'Pessoas',
     pages: 'Páginas',
+    accessExams: 'Exames de acesso',
+    tabToday: 'Hoje',
+    tabPractice: 'Praticar',
+    tabExplore: 'Explorar',
+    tabMe: 'Eu',
     label: 'Navegação principal',
   },
   common: {
