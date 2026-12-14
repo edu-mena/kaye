@@ -11,6 +11,7 @@ use App\Models\KursoUnit;
 use App\Models\User;
 use App\Support\Accounts;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\Sanctum;
@@ -18,8 +19,8 @@ use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
- * ADR 0025: one topic a day without Plus (enforced on the server), the certificate only for adults with Plus,
- * and anonymous per-question counters.
+ * ADR 0025: one topic a day without Plus once it is charged (enforced on the server), the certificate only for adults
+ * with Plus, and anonymous per-question counters.
  */
 class KursosDiariosTest extends TestCase
 {
@@ -28,6 +29,7 @@ class KursosDiariosTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Config::set('kaye.plus.charging', true);
         $kurso = Kurso::factory()->create(['slug' => 'contabilidade', 'status' => 'published']);
         foreach (['t1', 't2'] as $slug) {
             $unit = KursoUnit::factory()->create(['kurso_id' => $kurso->id, 'slug' => $slug, 'status' => 'published']);
@@ -59,6 +61,16 @@ class KursosDiariosTest extends TestCase
 
         $this->complete('t1')->assertOk();
         $this->complete('t2')->assertStatus(409);
+    }
+
+    public function test_while_nothing_is_charged_every_account_records_as_many_topics_as_it_does(): void
+    {
+        Config::set('kaye.plus.charging', false);
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->complete('t1')->assertOk();
+        $this->complete('t2')->assertOk();
+        $this->getJson('/api/v1/kursos/progress')->assertOk()->assertJsonCount(2, 'completions');
     }
 
     public function test_plus_has_no_daily_limit(): void

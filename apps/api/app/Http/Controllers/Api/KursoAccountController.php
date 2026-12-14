@@ -13,6 +13,7 @@ use App\Support\Communities;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -67,7 +68,7 @@ class KursoAccountController extends Controller
         if ($topic === KursoCompletion::EXAM) {
             abort_unless($user->can('kursos.unlimited'), 403);
             abort_unless($score !== null && $score >= self::EXAM_PASS, 422, 'The exam was not passed.');
-        } elseif (! $user->can('kursos.unlimited') && $this->finishedOn($user, $day) >= 1) {
+        } elseif (Config::boolean('kaye.plus.charging') && ! $user->can('kursos.unlimited') && $this->finishedOn($user, $day) >= 1) {
             return response()->json(['code' => 'daily_limit', 'opensOn' => $day->copy()->addDay()->toDateString()], 409);
         }
 
