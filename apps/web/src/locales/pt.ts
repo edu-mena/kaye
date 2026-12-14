@@ -1250,8 +1250,6 @@ export const pt = {
     q_free: 'Tenho de pagar alguma coisa?',
     a_free:
       'Explorar é grátis: carreiras, cursos, empresas, o mercado e o teste vocacional. Nos Kursos fazes um tópico por dia sem pagar; o Kayé Plus tira o limite e inclui o certificado e os lembretes. Nada pago influencia as recomendações.',
-    a_freeApp:
-      'Explorar é grátis: carreiras, cursos, empresas, o mercado e o teste vocacional. Nada pago influencia as recomendações.',
     q_training: 'O Kayé dá cursos ou formações?',
     a_training:
       'Não. Mostramos os cursos e as academias que existem, com as fontes. A inscrição faz-se na própria instituição.',

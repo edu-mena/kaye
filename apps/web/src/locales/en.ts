@@ -1254,8 +1254,6 @@ export const en: Messages = {
     q_free: 'Do I have to pay for anything?',
     a_free:
       'Exploring is free: careers, courses, companies, the market and the vocational test. In the Kursos you do one topic a day for free; Kayé Plus removes the limit and adds the certificate and the reminders. Nothing paid influences the recommendations.',
-    a_freeApp:
-      'Exploring is free: careers, courses, companies, the market and the vocational test. Nothing paid influences the recommendations.',
     q_training: 'Does Kayé give courses or training?',
     a_training:
       'No. We show the courses and academies that exist, with their sources. You enrol with the institution itself.',

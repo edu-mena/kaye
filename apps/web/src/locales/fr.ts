@@ -1276,8 +1276,6 @@ export const fr: Messages = {
     q_free: 'Est-ce que je dois payer quelque chose ?',
     a_free:
       'Explorer est gratuit : métiers, formations, entreprises, le marché et le test d’orientation. Dans les Kursos, tu fais un sujet par jour gratuitement ; Kayé Plus enlève la limite et ajoute le certificat et les rappels. Rien de payant n’influence les recommandations.',
-    a_freeApp:
-      'Explorer est gratuit : métiers, formations, entreprises, le marché et le test d’orientation. Rien de payant n’influence les recommandations.',
     q_training: 'Kayé donne-t-il des cours ou des formations ?',
     a_training:
       'Non. Nous montrons les formations et les écoles qui existent, avec leurs sources. L’inscription se fait auprès de l’établissement.',
