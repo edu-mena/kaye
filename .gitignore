@@ -14,3 +14,7 @@ scrapers/data/*.tmp
 scrapers/data/*.jsonl
 
 .env.local
+
+# Signing keys never go in the repository (docs/infraestrutura.md)
+*.jks
+*.keystore

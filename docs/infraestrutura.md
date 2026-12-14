@@ -64,6 +64,51 @@ flowchart LR
 - As actions estão fixadas pelo hash do commit; o Dependabot atualiza-as.
 - Um push novo no mesmo ramo cancela a execução anterior.
 
+## App Android na CI
+
+Definida em `.github/workflows/android.yml`, à parte da CI normal. O projeto Android está em `apps/web/android`; a app web vai lá para dentro com `npm run build:native`, contra a API de produção (`apps/web/.env.native`).
+
+| Quando | O que sai | Assinado com | Onde está |
+| --- | --- | --- | --- |
+| Cada PR que mexa em `apps/web/` | APK de teste (`kaye-test-apk`, 14 dias) | a chave de teste | *Checks → Android → Summary → Artifacts* |
+| A pedido (*Actions → Android → Run workflow*, ramo `main`, ou `gh workflow run android.yml -f version_name=1.0`) | AAB para a Google Play (7 dias) | a chave de envio | nos artefactos da execução |
+
+- **`versionCode`** é o número da execução do workflow: sobe sempre, como a Play exige. Mudar o nome do ficheiro do workflow faz a contagem recomeçar.
+- **`versionName`** (o que a pessoa vê) escreve-se ao pedir o AAB.
+- O repositório é público: quem tiver conta no GitHub pode descarregar os artefactos. Não levam segredos.
+- O botão *Run workflow* só aparece depois de o ficheiro estar no `main`.
+
+### Chaves de assinatura (uma vez)
+
+São duas. A **de teste** é a que o Android já criou no PC (`~/.android/debug.keystore`): na CI dá a mesma impressão SHA-1, por isso o login Google funciona no APK e cada APK instala-se por cima do anterior. A **de envio** (*upload key*) assina o que vai para a Play; a Google volta a assinar a app com a sua ([Assinatura de apps](https://support.google.com/googleplay/android-developer/answer/9842756)), e uma chave de envio perdida pode ser substituída pelo suporte.
+
+Os comandos correm em PowerShell, num terminal teu (não numa sessão com o Claude). As palavras-passe são pedidas no ecrã e não ficam no histórico.
+
+```powershell
+$keytool = "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe"
+
+# 1. O ambiente que guarda a chave de envio, aberto só ao ramo main. Antes dos segredos e do primeiro AAB.
+'{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' |
+  gh api -X PUT repos/edu-mena/kaye/environments/android-release --input -
+gh api -X POST repos/edu-mena/kaye/environments/android-release/deployment-branch-policies -f name=main
+
+# 2. A chave de envio. Escolhe uma palavra-passe longa e guarda-a no gestor de senhas.
+New-Item -ItemType Directory -Force "$HOME\kaye-keys"
+& $keytool -genkeypair -keystore "$HOME\kaye-keys\kaye-upload.jks" -storetype PKCS12 -alias upload -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Kaye, C=AO"
+
+# 3. Os segredos. O segundo comando pede a palavra-passe do passo 2.
+gh secret set ANDROID_KEYSTORE_BASE64 --env android-release --body ([Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\kaye-keys\kaye-upload.jks")))
+gh secret set ANDROID_KEYSTORE_PASSWORD --env android-release
+
+# 4. A chave de teste, como segredo do repositório (os PRs precisam dela).
+gh secret set ANDROID_DEBUG_KEYSTORE_BASE64 --body ([Convert]::ToBase64String([IO.File]::ReadAllBytes("$HOME\.android\debug.keystore")))
+
+# 5. A impressão SHA-1 da chave de envio, para o Google Cloud (ver abaixo).
+& $keytool -list -v -keystore "$HOME\kaye-keys\kaye-upload.jks" -alias upload
+```
+
+Guarda uma cópia de `kaye-upload.jks` e da palavra-passe fora do PC. O ficheiro nunca entra no repositório.
+
 ## Entrega (CD)
 
 ### O pacote
@@ -240,12 +285,13 @@ No mesmo projeto do cliente web, em **APIs e serviços → Credenciais**, um ID 
 | Chave | De onde vem a impressão SHA-1 |
 | --- | --- |
 | Teste neste PC | `keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey` (palavra-passe `android`, a padrão do Android) |
-| Envio para a loja (CI) | a chave de assinatura, quando for criada (passo 7 de [prompts-app-android.md](prompts-app-android.md)) |
+| APK de teste (CI) | a mesma do PC, com o segredo `ANDROID_DEBUG_KEYSTORE_BASE64`; o resumo de cada execução mostra-a |
+| Envio para a loja (CI) | a chave de envio: [Chaves de assinatura](#chaves-de-assinatura-uma-vez), passo 5 |
 | Google Play | Play Console → Integridade da app → Assinatura de apps |
 
 O ID destes clientes Android não vai para o código nem para o `.env`: o Google só o usa para confirmar o pacote e a assinatura. Sem ele, o ecrã do Google fecha-se sozinho e a app trata-o como "a pessoa desistiu" (o motivo fica no registo do Logcat). A impressão SHA-1 não é um segredo; a chave e a sua palavra-passe são.
 
-## Segredos no GitHub (para o deploy)
+## Segredos no GitHub
 
 | Segredo | Ambiente |
 |---|---|
@@ -255,6 +301,8 @@ O ID destes clientes Android não vai para o código nem para o `.env`: o Google
 | `HEALTH_TOKEN` (opcional, o mesmo valor do `.env` desse site): com ele, o teste de fumo de fora também lê o cron | `staging`, `production`, cada um o seu |
 | `HOSTINGER_SSH_KEY` (chave privada só para o deploy) | `staging`, `production` |
 | `HOSTINGER_SSH_KNOWN_HOSTS` (impressão digital do servidor) | `staging`, `production` |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` (chave de envio da app, [acima](#chaves-de-assinatura-uma-vez)) | `android-release` (só o ramo `main`) |
+| `ANDROID_DEBUG_KEYSTORE_BASE64` (chave de teste da app) | repositório |
 
 ## Monitor de disponibilidade
 
