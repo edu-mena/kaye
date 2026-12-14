@@ -4,6 +4,7 @@ import { ButtonLink } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { formatKz } from '../../domain/format'
 import { PLUS_PRICE_KZ } from '../../lib/plan'
+import { isNativeApp } from '../../lib/platform'
 
 // Free and Plus side by side (docs/decisoes/0025). "included: false" is shown, locked, so nobody finds out late.
 const FREE_ROWS = [
@@ -30,6 +31,9 @@ const PLUS_ROWS = [
 /** What the person gets for free and what the Plus adds: two cards, the way price pages usually look. */
 export function PlansSection({ signIn }: { signIn: string }) {
   const { t } = useTranslation()
+
+  // Prices are for the site: the app sells nothing (docs/decisoes/0036).
+  if (isNativeApp()) return null
 
   return (
     <section aria-labelledby="plans-title" className="mx-auto max-w-5xl px-4 py-20 lg:py-28">

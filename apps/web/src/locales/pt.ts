@@ -825,6 +825,9 @@ export const pt = {
     careers_other: '{{count}} profissões ligadas',
     backTo: 'Voltar a {{name}}',
   },
+  access: {
+    unavailable: 'Não está disponível na tua conta.',
+  },
   plus: {
     title: 'Kayé Plus',
     subtitle: 'Explorar é grátis. O Plus é para quem quer treinar e preparar-se sem limites.',
@@ -1247,6 +1250,8 @@ export const pt = {
     q_free: 'Tenho de pagar alguma coisa?',
     a_free:
       'Explorar é grátis: carreiras, cursos, empresas, o mercado e o teste vocacional. Nos Kursos fazes um tópico por dia sem pagar; o Kayé Plus tira o limite e inclui o certificado e os lembretes. Nada pago influencia as recomendações.',
+    a_freeApp:
+      'Explorar é grátis: carreiras, cursos, empresas, o mercado e o teste vocacional. Nada pago influencia as recomendações.',
     q_training: 'O Kayé dá cursos ou formações?',
     a_training:
       'Não. Mostramos os cursos e as academias que existem, com as fontes. A inscrição faz-se na própria instituição.',
@@ -3977,6 +3982,7 @@ export const pt = {
     rulesServer: 'Só conta o desafio do dia: 5 perguntas, iguais para toda a gente, corrigidas no servidor.',
     rulesPoints: 'Acertar à primeira vale mais. Dias seguidos dão um pequeno bónus, até ×1,2.',
     rulesCap: 'Há um máximo de pontos por dia, igual com e sem Kayé Plus.',
+    rulesCapApp: 'Há um máximo de pontos por dia, igual para toda a gente.',
     rulesWeek: 'A semana recomeça à segunda às 00:00 de Angola: os 5 primeiros sobem, os 5 últimos descem.',
     rulesPublic: 'Só se mostra o pseudónimo e a pontuação. Quem tem menos de 18 anos não entra.',
     pseudonymLabel: 'Pseudónimo no ranking',

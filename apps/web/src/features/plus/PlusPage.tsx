@@ -20,10 +20,10 @@ const FAQ = [
 /** Kayé Plus: what it includes, the price, short answers, and "Avisa-me quando abrir". Nothing is charged yet. */
 export default function PlusPage() {
   const { t } = useTranslation()
-  const { enabled, promotable } = usePlus()
+  const { enabled, promotable, native } = usePlus()
   const price = usePlusPrice()
-  // With the flag off the page does not exist for anyone.
-  if (!enabled) return <Navigate to="/" replace />
+  // With the flag off the page does not exist for anyone, and the app never has it (docs/decisoes/0036).
+  if (!enabled || native) return <Navigate to="/" replace />
 
   if (!promotable) {
     return (

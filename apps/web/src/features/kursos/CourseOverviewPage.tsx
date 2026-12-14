@@ -197,7 +197,7 @@ export default function CourseOverviewPage() {
               {gate.limited ? (
                 <p className="flex items-center gap-2 text-sm font-semibold text-night">
                   <Icon name="lock" className="size-4" />
-                  {gate.promotable ? t('kursos.plusOnly') : t('kursos.plusOnlyMinor')}
+                  {t(gate.closedNote)}
                 </p>
               ) : progress.completedAt ? (
                 <>

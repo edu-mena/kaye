@@ -6,6 +6,7 @@ import { Panel } from '../../components/ui/Panel'
 import { Soon } from '../../components/ui/Rows'
 import { FeedbackForm } from '../landing/FeedbackForm'
 import { LegalLinks } from '../settings/SettingsParts'
+import { isNativeApp } from '../../lib/platform'
 
 /** The questions, by group; their texts are support.q_<id> and support.a_<id>. */
 const GROUPS = [
@@ -48,7 +49,11 @@ export default function SupportPage() {
                         className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90"
                       />
                     </summary>
-                    <p className="mt-1 mb-1 text-sm font-light text-copy">{t(`support.a_${question}`)}</p>
+                    <p className="mt-1 mb-1 text-sm font-light text-copy">
+                      {t(
+                        question === 'free' && isNativeApp() ? 'support.a_freeApp' : `support.a_${question}`,
+                      )}
+                    </p>
                   </details>
                 ))}
               </div>

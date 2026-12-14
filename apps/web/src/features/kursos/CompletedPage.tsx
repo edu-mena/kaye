@@ -90,7 +90,7 @@ export default function CompletedPage() {
           {gate.limited ? (
             <p className="flex items-center gap-2 font-semibold">
               <Icon name="lock" className="size-4" />
-              {gate.promotable ? t('kursos.plusOnly') : t('kursos.plusOnlyMinor')}
+              {t(gate.closedNote)}
             </p>
           ) : (
             <Button variant="onDark" onClick={() => void download()} disabled={busy}>

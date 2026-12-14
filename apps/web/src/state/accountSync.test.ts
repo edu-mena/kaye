@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+const native = vi.hoisted(() => ({ value: false }))
+vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => native.value } }))
+
 // The sync with the account (VITE_DATA_SOURCE=api): offline first, merged at the first login, then each
 // change goes up with its version; a 409 is merged, never overwritten. Each test loads fresh modules,
 // so the store and the sync start as they do when the app opens.
@@ -63,6 +66,7 @@ function seedDevice(data: Record<string, unknown>) {
   localStorage.setItem('kaye.user.v1', JSON.stringify({ version: 1, ...data }))
 }
 
+const access = () => JSON.parse(localStorage.getItem('kaye.access.v1') ?? 'null') as unknown
 const record = () => JSON.parse(localStorage.getItem('kaye.sync.v1') ?? 'null') as unknown
 
 describe('account sync', () => {
@@ -83,6 +87,7 @@ describe('account sync', () => {
     onlineListeners = []
     vi.useRealTimers()
     vi.unstubAllEnvs()
+    native.value = false
   })
 
   it('does nothing on the demo site, which has no accounts', async () => {
@@ -334,5 +339,59 @@ describe('account sync', () => {
     await sync.reportKursoTopic('contabilidade', 't1', 1)
 
     expect(calls).toEqual([])
+  })
+
+  const PLUS_ME = {
+    ...ME,
+    birthYear: 1990,
+    minor: false,
+    plus: { active: true, until: '2099-01-01T00:00:00+00:00' },
+    charging: true,
+  }
+  it('keeps what the account says about access, and drops the Plus on signing out', async () => {
+    localStorage.setItem('kaye.signingIn', '1')
+    serve({
+      'GET /me': { body: PLUS_ME },
+      'POST /me/data/merge': { body: { version: 1, data: null } },
+      'POST /auth/logout': { status: 204 },
+    })
+    const { sync } = await load()
+
+    await sync.startAccountSync()
+    expect(access()).toEqual({ charging: true, plusUntil: '2099-01-01T00:00:00+00:00' })
+
+    await sync.signOut()
+    expect(access()).toEqual({ charging: true, plusUntil: null })
+  })
+
+  it('in the Android app asks whether the Plus is charged, even without an account', async () => {
+    serve({ 'GET /access': { body: { charging: true } } })
+    native.value = true
+    const { sync } = await load()
+
+    await sync.startAccountSync()
+
+    await vi.waitFor(() => expect(access()).toEqual({ charging: true, plusUntil: null }))
+  })
+
+  it('without network the app keeps the last answer about access', async () => {
+    localStorage.setItem('kaye.access.v1', JSON.stringify({ charging: true, plusUntil: null }))
+    serve({ 'GET /access': 'offline' })
+    native.value = true
+    const { sync } = await load()
+
+    await sync.startAccountSync()
+
+    expect(sent('GET', '/access')).toHaveLength(1)
+    expect(access()).toEqual({ charging: true, plusUntil: null })
+  })
+
+  it('the website does not ask: it has its own switch', async () => {
+    serve({})
+    const { sync } = await load()
+
+    await sync.startAccountSync()
+
+    expect(sent('GET', '/access')).toEqual([])
   })
 })

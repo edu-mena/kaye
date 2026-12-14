@@ -516,6 +516,7 @@ A lista final do fecho do backend (ADR 0019). Cada rota pública corresponde a u
 | POST | `/waitlist` | `data/waitlist.ts` | Campo-isco `website`; consentimento obrigatório; email sem acentos antes do `@` (o SMTP recusa-os), o mesmo padrão em `Contact::EMAIL` |
 | GET | `/waitlist/confirm/{token}` | | Confirmação dupla do email (URL assinada, 7 dias). Fora de `/api/v1`, como o seguinte: são links dos emails |
 | GET, POST | `/unsubscribe/{token}?kind=…` | | "Deixar de receber" de cada email (URL assinada), sem conta; o `POST` é o botão de um clique do Gmail (`List-Unsubscribe-Post`) |
+| GET | `/access` | `data/account.ts` | `{charging}`: se o Kayé Plus está a ser cobrado. Público; a app Android pergunta para não precisar de uma versão nova quando a cobrança ligar ([ADR 0036](decisoes/0036-app-android-so-de-consumo.md)). O que a conta tem (`plus: {active, until}`) vem em `GET /me` |
 | GET | `/push/key` | `data/account.ts` | A chave pública VAPID do Web Push (`null`: push desligado) |
 | POST | `/feedback` | `data/waitlist.ts` | Campo-isco `website` |
 | POST | `/client-errors` | `lib/errorReporting.ts` | Um erro da app, enviado ao Sentry sem dados pessoais; responde 202 ([observabilidade.md](observabilidade.md#erros-sentry)) |
