@@ -79,7 +79,11 @@ const links = (name: string) =>
   within(screen.getByRole('list', { name }))
     .getAllByRole('link')
     .map((link) => link.getAttribute('href'))
-const pressBack = (canGoBack = true) => act(async () => phone.back?.({ canGoBack }))
+/** The listener is registered just after the screen shows: wait for it, then press. */
+async function pressBack(canGoBack = true) {
+  await waitFor(() => expect(phone.back).toBeDefined())
+  await act(async () => phone.back?.({ canGoBack }))
+}
 
 /** Nothing on the screen sells: no price, no "Plus", no link to it. */
 function expectNothingForSale() {
