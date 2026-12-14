@@ -18,12 +18,12 @@ import {
   type Me,
   type Remote,
 } from '../data/account'
-import { ApiError } from '../lib/api'
+import { ApiError, setTokenSession } from '../lib/api'
 import { LEGAL_VERSION } from '../data/legalVersion'
 import { todayIso } from '../domain/scholarships'
 import { forgetGoogleAccount, googleIdToken } from '../lib/googleSignIn'
 import { isNativeApp } from '../lib/platform'
-import { clearSession, onSessionEnd, readToken, saveSession } from '../lib/session'
+import { clearSession, endSession, onSessionEnd, readToken, saveSession } from '../lib/session'
 import { setAccess } from './access'
 import { getUser, replaceUser, subscribeUser, toAccount, userActions, type UserData } from './userStore'
 
@@ -254,7 +254,10 @@ export function startAccountSync(): Promise<void> {
   started = true
   subscribeUser(onUserChange)
   // Before the first request: an expired or refused token signs the app out.
-  if (isNativeApp()) onSessionEnd(() => void signedOut())
+  if (isNativeApp()) {
+    setTokenSession({ read: readToken, end: endSession })
+    onSessionEnd(() => void signedOut())
+  }
   void pullAccessRules()
   window.addEventListener('online', () => {
     void pullAccessRules()

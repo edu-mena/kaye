@@ -1,6 +1,4 @@
 import { i18n } from './i18n'
-import { isNativeApp } from './platform'
-import { endSession, readToken } from './session'
 
 // The web app talks to the API on the same domain; the native apps need the full URL.
 const BASE_URL = import.meta.env.VITE_API_URL ?? '/api/v1'
@@ -41,6 +39,19 @@ function csrfToken(): string | null {
   return cookie ? decodeURIComponent(cookie.slice('XSRF-TOKEN='.length)) : null
 }
 
+/** The Android app's token (ADR 0003): where to read it, and what to do when the server refuses it. */
+export type TokenSession = { read: () => Promise<string | null>; end: () => Promise<void> }
+
+let tokenSession: TokenSession | null = null
+
+/**
+ * Switches the client to token sign-in: the app does it at launch (state/accountSync.ts). Handed in rather
+ * than imported, so this module, which the content loads early, does not depend on the platform.
+ */
+export function setTokenSession(session: TokenSession) {
+  tokenSession = session
+}
+
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers)
   headers.set('Accept', 'application/json')
@@ -50,10 +61,10 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json')
   }
   // The Android app sends its token (ADR 0003); the website its session cookie and the CSRF token.
-  const native = isNativeApp()
+  const app = tokenSession
   let bearer: string | null = null
-  if (native) {
-    bearer = await readToken()
+  if (app) {
+    bearer = await app.read()
     if (bearer) headers.set('Authorization', `Bearer ${bearer}`)
   } else if (!SAFE_METHODS.has((init.method ?? 'GET').toUpperCase())) {
     const token = csrfToken()
@@ -61,12 +72,12 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
 
   // The session cookie goes only to this site, never to another origin; the app has none to send.
-  const credentials = native ? 'omit' : 'same-origin'
+  const credentials = app ? 'omit' : 'same-origin'
   const response = await fetch(`${BASE_URL}${path}`, { credentials, ...init, headers })
 
   if (!response.ok) {
     // The server no longer accepts this token (revoked, account closed): the session is over.
-    if (response.status === 401 && bearer && bearer === (await readToken())) await endSession()
+    if (app && bearer && response.status === 401 && bearer === (await app.read())) await app.end()
     throw new ApiError(
       response.status,
       `${init.method ?? 'GET'} ${path} failed with ${response.status}`,
