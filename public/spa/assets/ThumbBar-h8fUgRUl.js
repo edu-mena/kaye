@@ -1,0 +1,1 @@
+import{t as e}from"./platform-bkhK-Zhm.js";import{v as t}from"./icons-BaUALuIx.js";var n=t(),r=`sticky bottom-[calc(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))+0.5rem)] z-10 rounded-2xl bg-surface p-2 shadow-lift`;function i({className:t=``,children:i}){return(0,n.jsx)(`div`,{className:`${t} ${e()?r:``}`,children:i})}export{i as t};

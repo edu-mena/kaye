@@ -1,0 +1,1 @@
+import{F as e,I as t}from"./source-DjwvsUow.js";var n=e=>e===`institution`?`/me/institution/ads`:`/me/mentor/ads`,r=e=>t(n(e)),i=(e,r)=>t(n(e),{method:`POST`,body:JSON.stringify(r)});async function a(){try{return await t(`/me/institution`)}catch(t){if(t instanceof e&&(t.status===401||t.status===403))return null;throw t}}export{r as n,i as r,a as t};

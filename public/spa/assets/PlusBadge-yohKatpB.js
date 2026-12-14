@@ -1,1 +1,0 @@
-import{i as e}from"./access-BsMPvh8V.js";import{t}from"./Chip-C3ob_Ouu.js";import{v as n}from"./icons-BaUALuIx.js";var r=n();function i({className:n=``}){return e()?null:(0,r.jsx)(t,{tone:`gold`,className:n,children:`Plus`})}export{i as t};
