@@ -3,15 +3,16 @@ import { screens, signInRoute } from '../app/router'
 import { AppLoading } from '../components/AppLoading'
 import { AppLayout, SafeScreen, type AppHandle } from './AppLayout'
 import { AppRoot } from './AppRoot'
+import { ExplorePage } from './ExplorePage'
+import { MePage } from './MePage'
 import { PracticePage } from './PracticePage'
-import { TabPage } from './TabPage'
 import { TABS, type Tab } from './tabs'
 import { TodayPage } from './TodayPage'
 
 function tabRoute(tab: Tab): RouteObject {
   if (tab.path === '/') return { index: true, element: <TodayPage /> }
-  const element = tab.path === '/praticar' ? <PracticePage tab={tab} /> : <TabPage tab={tab} />
-  return { path: tab.path.slice(1), element }
+  const Page = { '/praticar': PracticePage, '/explorar': ExplorePage, '/eu': MePage }[tab.path]
+  return { path: tab.path.slice(1), element: <Page tab={tab} /> }
 }
 
 /** Exercises and readings without focus mode of their own: in the app they take the whole screen. */

@@ -1,7 +1,7 @@
 import type { IconName } from '../components/icons'
 import { FOOTER, NAV_GROUPS, type NavKey } from '../components/navItems'
 
-type TabLink = { to: string; key: NavKey; icon: IconName }
+export type TabLink = { to: string; key: NavKey; icon: IconName }
 
 export type Tab = {
   path: '/' | '/praticar' | '/explorar' | '/eu'
@@ -18,7 +18,7 @@ const WEB_LINKS: TabLink[] = [...NAV_GROUPS.flatMap((group) => group.items), ...
 const fromMenu = (...paths: string[]): TabLink[] =>
   paths.flatMap((path) => WEB_LINKS.filter((item) => item.to === path))
 
-// Hoje and Praticar have their own screens; Explorar and Eu are plain lists until step 5.
+// Each tab has its own screen; Hoje's is not a list of links.
 const TODAY: Tab = {
   path: '/',
   label: 'tabToday',
@@ -48,15 +48,15 @@ export const TABS: Tab[] = [
     links: fromMenu(
       '/pesquisa',
       '/carreiras',
-      '/areas',
       '/cursos',
       '/academias',
       '/empresas',
       '/mercado',
       '/oportunidades',
+      '/novidades',
+      '/areas',
       '/sem-universidade',
       '/mentores',
-      '/novidades',
     ),
     also: ['/sessoes', '/bolsas', '/estagios'],
   },

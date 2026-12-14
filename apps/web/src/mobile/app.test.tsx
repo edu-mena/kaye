@@ -49,16 +49,26 @@ const TAB_LINKS = {
   Explorar: [
     '/pesquisa',
     '/carreiras',
-    '/areas',
     '/cursos',
     '/academias',
     '/empresas',
     '/mercado',
     '/oportunidades',
-    '/sem-universidade',
     '/novidades',
+    '/areas',
+    '/sem-universidade',
   ],
-  Eu: ['/perfil', '/plano', '/cv', '/prazos', '/ranking', '/notificacoes', '/suporte', '/configuracoes'],
+  Eu: [
+    '/entrar',
+    '/perfil',
+    '/plano',
+    '/cv',
+    '/prazos',
+    '/ranking',
+    '/notificacoes',
+    '/suporte',
+    '/configuracoes',
+  ],
 }
 
 function open(...entries: string[]) {
@@ -75,8 +85,8 @@ const heading = (name: string) => screen.findByRole('heading', { level: 1, name 
 const tabs = () => screen.getByRole('navigation', { name: 'Navegação principal' })
 const at = (router: ReturnType<typeof open>) =>
   `${router.state.location.pathname}${router.state.location.search}`
-const links = (name: string) =>
-  within(screen.getByRole('list', { name }))
+const links = () =>
+  within(screen.getByRole('main'))
     .getAllByRole('link')
     .map((link) => link.getAttribute('href'))
 /** The listener is registered just after the screen shows: wait for it, then press. */
@@ -120,7 +130,7 @@ describe('the Android app', () => {
     for (const [name, expected] of Object.entries(TAB_LINKS)) {
       await userEvent.click(within(tabs()).getByRole('link', { name }))
       await heading(name)
-      expect(links(name)).toEqual(expected)
+      expect(links()).toEqual(expected)
       expect(within(tabs()).getByRole('link', { name })).toHaveAttribute('aria-current', 'page')
       expectNothingForSale()
     }
