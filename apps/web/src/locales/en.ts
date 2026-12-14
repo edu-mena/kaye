@@ -829,6 +829,9 @@ export const en: Messages = {
     careers_other: '{{count}} related careers',
     backTo: 'Back to {{name}}',
   },
+  access: {
+    unavailable: 'It is not available on your account.',
+  },
   plus: {
     title: 'Kayé Plus',
     subtitle: 'Exploring is free. Plus is for those who want to practise and prepare without limits.',
@@ -3973,6 +3976,7 @@ export const en: Messages = {
     rulesServer: 'Only the daily challenge counts: 5 questions, the same for everyone, graded on the server.',
     rulesPoints: 'Getting it right first time is worth more. Days in a row give a small bonus, up to ×1.2.',
     rulesCap: 'There is a daily maximum of points, the same with or without Kayé Plus.',
+    rulesCapApp: 'There is a maximum of points a day, the same for everyone.',
     rulesWeek: 'The week restarts on Monday at 00:00 Angola time: the top 5 go up, the bottom 5 go down.',
     rulesPublic: 'Only the pseudonym and the score are shown. Under-18s do not take part.',
     pseudonymLabel: 'Ranking pseudonym',

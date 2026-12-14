@@ -89,7 +89,7 @@ export const percent = (share: number) => Math.round(share * 100)
 /** The daily-topic rule (docs/decisoes/0025): on the free account, one topic finished a day. */
 export function useTopicGate() {
   const { kursos } = useUser()
-  const { enabled, isPlus, promotable } = usePlus()
+  const { enabled, isPlus, promotable, native } = usePlus()
   const limit = dailyLimit(enabled, isPlus)
   const completions = Object.values(kursos).flatMap((progress) => progress.doneOn ?? [])
   return {
@@ -97,8 +97,14 @@ export function useTopicGate() {
     limited: Number.isFinite(limit),
     /** Another topic may be finished today. */
     open: canStartTopic(completions, todayIso(), limit),
-    /** The Plus may be mentioned (adults only: a minor never sees the promotion). */
+    /** The Plus may be mentioned (adults only, and never in the app). */
     promotable,
+    /** What the certificate and the exam say when they are closed to this person. */
+    closedNote: native
+      ? ('access.unavailable' as const)
+      : promotable
+        ? ('kursos.plusOnly' as const)
+        : ('kursos.plusOnlyMinor' as const),
   }
 }
 

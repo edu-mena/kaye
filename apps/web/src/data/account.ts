@@ -26,6 +26,10 @@ export type Me = {
   /** Under 18, or no birth year: no ranking and no pseudonym. */
   minor: boolean
   consents: string[]
+  /** Kayé Plus on this account, and until when; never for a minor. */
+  plus?: { active: boolean; until: string | null }
+  /** The Plus is being charged: only then is anything closed in the app (ADR 0036). */
+  charging?: boolean
 }
 
 /** The account's copy of the data and its version; `data` is null before the first write. */
@@ -47,6 +51,9 @@ export async function getMe(): Promise<Me | null> {
     throw error
   }
 }
+
+/** Public: whether the Plus is being charged, for who has no account. */
+export const getAccessRules = () => api<{ charging: boolean }>('/access')
 
 export const getData = <T>() => api<Remote<T>>('/me/data')
 

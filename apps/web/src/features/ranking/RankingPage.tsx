@@ -9,6 +9,7 @@ import { TabPanel, Tabs } from '../../components/ui/Tabs'
 import { getRanking, MODALITIES, type Modality, type Ranking } from '../../data/ranking'
 import { achievements, totalXp } from '../../domain/achievements'
 import { untilClose, zoneOf } from '../../domain/leagues'
+import { isNativeApp } from '../../lib/platform'
 import { beginSignIn, useAccount } from '../../state/accountSync'
 import { useUser } from '../../state/userStore'
 import { PseudonymForm } from './PseudonymForm'
@@ -234,7 +235,9 @@ export default function RankingPage() {
           </h2>
           <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm font-light text-copy">
             {(['rulesServer', 'rulesPoints', 'rulesCap', 'rulesWeek', 'rulesPublic'] as const).map((key) => (
-              <li key={key}>{t(`ranking.${key}`)}</li>
+              <li key={key}>
+                {t(key === 'rulesCap' && isNativeApp() ? 'ranking.rulesCapApp' : `ranking.${key}`)}
+              </li>
             ))}
           </ul>
         </section>

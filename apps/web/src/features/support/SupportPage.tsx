@@ -6,6 +6,7 @@ import { Panel } from '../../components/ui/Panel'
 import { Soon } from '../../components/ui/Rows'
 import { FeedbackForm } from '../landing/FeedbackForm'
 import { LegalLinks } from '../settings/SettingsParts'
+import { isNativeApp } from '../../lib/platform'
 
 /** The questions, by group; their texts are support.q_<id> and support.a_<id>. */
 const GROUPS = [
@@ -39,18 +40,21 @@ export default function SupportPage() {
               title={t(`support.group_${group.id}`)}
             >
               <div className="-my-2 divide-y divide-line">
-                {group.questions.map((question) => (
-                  <details key={question} className="group py-2">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-1 text-sm font-normal text-night [&::-webkit-details-marker]:hidden">
-                      {t(`support.q_${question}`)}
-                      <Icon
-                        name="chevronRight"
-                        className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90"
-                      />
-                    </summary>
-                    <p className="mt-1 mb-1 text-sm font-light text-copy">{t(`support.a_${question}`)}</p>
-                  </details>
-                ))}
+                {group.questions
+                  // The app does not raise the subject of paying (docs/decisoes/0036).
+                  .filter((question) => question !== 'free' || !isNativeApp())
+                  .map((question) => (
+                    <details key={question} className="group py-2">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-1 text-sm font-normal text-night [&::-webkit-details-marker]:hidden">
+                        {t(`support.q_${question}`)}
+                        <Icon
+                          name="chevronRight"
+                          className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90"
+                        />
+                      </summary>
+                      <p className="mt-1 mb-1 text-sm font-light text-copy">{t(`support.a_${question}`)}</p>
+                    </details>
+                  ))}
               </div>
             </Panel>
           ))}

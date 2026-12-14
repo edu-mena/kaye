@@ -13,7 +13,7 @@ import { PageHeader } from '../../components/ui/PageHeader'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { Switch } from '../../components/ui/Switch'
 import { useCareer, useCareers } from '../../data/queries'
-import { remainingSteps } from '../../domain/education'
+import { isMinor, remainingSteps } from '../../domain/education'
 import { myCareers } from '../../domain/path'
 import { nextSteps, PHASE_OF, PHASES, type PlanStepKind } from '../../domain/plan'
 import { usePlus } from '../../lib/plan'
@@ -281,8 +281,11 @@ function PlanBody({ view, onChange }: { view: PlanView; onChange: () => void }) 
  */
 function ReminderSwitch({ on }: { on: boolean }) {
   const { t } = useTranslation()
-  const { promotable, isPlus } = usePlus()
+  const { promotable, isPlus, enabled, native } = usePlus()
+  const { profile } = useUser()
   const plusOnly = promotable && !isPlus
+  // In the app the server will not send it to an adult without the Plus: say so, without the switch (ADR 0036).
+  const unavailable = native && enabled && !isPlus && profile !== null && !isMinor(profile.birthYear)
 
   return (
     <Card className="flex items-center justify-between gap-4 p-4">
@@ -292,11 +295,12 @@ function ReminderSwitch({ on }: { on: boolean }) {
           {plusOnly && <PlusBadge />}
         </p>
         <p className="mt-0.5 text-xs font-light text-copy">
-          {t(plusOnly ? 'plan.remindersPlus' : 'plan.remindersHint')}
+          {t(unavailable ? 'access.unavailable' : plusOnly ? 'plan.remindersPlus' : 'plan.remindersHint')}
         </p>
       </div>
       <Switch
-        checked={on}
+        checked={on && !unavailable}
+        disabled={unavailable}
         label={t('plan.reminders')}
         onChange={(next) => userActions.setPlanReminders(next)}
       />

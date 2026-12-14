@@ -1,10 +1,14 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import { setAccess } from '../../state/access'
 import { getUser } from '../../state/userStore'
 import { renderWithApp } from '../../test/render'
 import { seedTested, seedUser } from '../../test/user'
 import PlanPage from './PlanPage'
+
+const native = vi.hoisted(() => ({ value: false }))
+vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => native.value } }))
 
 const CYBER = 'analista-de-ciberseguranca'
 const today = new Date().toISOString().slice(0, 10)
@@ -108,6 +112,28 @@ describe('PlanPage', () => {
 
     await userEvent.click(reminder)
     expect(getUser().plan?.reminders).toBe(true)
+  })
+
+  it('in the app, says the reminder is not available to an adult without the Plus, with no way to buy it', async () => {
+    native.value = true
+    setAccess({ charging: true, plusUntil: null })
+    seedUser({
+      profile: {
+        name: 'Ana',
+        birthYear: 1990,
+        province: 'Luanda',
+        education: 'licenciatura',
+        guardianInformed: false,
+      },
+      plan: { career: CYBER, pathway: '', done: [], startedAt: today },
+    })
+    renderWithApp(<PlanPage />, { route: '/plano' })
+    const reminder = await screen.findByRole('switch', { name: 'Lembrete semanal' })
+    expect(reminder).toBeDisabled()
+    expect(reminder).toHaveAttribute('aria-checked', 'false')
+    expect(screen.getByText('Não está disponível na tua conta.')).toBeInTheDocument()
+    expect(document.body.textContent).not.toContain('Kayé Plus')
+    native.value = false
   })
 
   it('opens the picker on the career of the link, and marks the saved careers', async () => {

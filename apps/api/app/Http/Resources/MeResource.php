@@ -6,6 +6,7 @@ use App\Models\Consent;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Config;
 
 /**
  * The signed-in person (`GET /me`): the account and what the server's rules decided. Never the Google id.
@@ -28,6 +29,8 @@ class MeResource extends JsonResource
     public function toArray(Request $request): array
     {
         $user = $this->resource;
+        // The same rule as the server's limits: Plus is for adults only.
+        $plus = $user->can('kursos.unlimited');
 
         return [
             'id' => $user->getKey(),
@@ -43,6 +46,9 @@ class MeResource extends JsonResource
             // The hour (Angola) of the daily study reminder, null when there is none (ADR 0033).
             'studyHour' => $user->study_hour,
             'minor' => ! $user->isAdult(),
+            // What the apps unlock (ADR 0036), and whether anything is closed at all.
+            'plus' => ['active' => $plus, 'until' => $plus ? $user->plus_until?->toIso8601String() : null],
+            'charging' => Config::boolean('kaye.plus.charging'),
             'consents' => $user->consents()->active()->oldest('id')->get()
                 ->map(fn (Consent $consent): string => $consent->kind->value)->unique()->values()->all(),
         ];

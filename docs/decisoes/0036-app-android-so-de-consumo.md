@@ -28,7 +28,7 @@ Isto vale também para textos que venham do servidor para dentro da app (avisos,
 | Limite diário dos Kursos e da Preparação atingido | "Amanhã abre o próximo." |
 | Experiência grátis ("experimenta 1 vez") já gasta | "Não está disponível na tua conta." |
 
-Os menores veem o mesmo. A app não diz porquê.
+As regras de acesso são as do site: os menores mantêm abertas as funcionalidades do [ADR 0024](0024-plano-kaye-plus.md) e têm o limite diário e não recebem certificado ([ADR 0025](0025-kursos-diarios-e-fim-do-tudo-gratis.md)). O que lhes aparece fechado usa os mesmos textos neutros. A app não diz porquê.
 
 ### Quem é Plus vê
 
@@ -36,7 +36,7 @@ Tudo aberto, e em **Eu → A minha conta** o nome do plano e a data até quando 
 
 ### Quem decide é o servidor
 
-- `GET /me` passa a dizer se a conta é Plus e até quando, e se o Kayé já está a cobrar (`PLUS_CHARGING`). A app não usa `VITE_PLUS_ENABLED`: ligar a cobrança não pode exigir uma versão nova na loja.
+- `GET /me` passa a dizer se a conta é Plus e até quando, e se o Kayé já está a cobrar (`PLUS_CHARGING`); quem não tem conta pergunta só isto a `GET /access`. A app não usa `VITE_PLUS_ENABLED`: ligar a cobrança não pode exigir uma versão nova na loja.
 - Com `PLUS_CHARGING` desligado, a app não mostra nada como indisponível.
 - Sem rede, vale a última resposta guardada; um Plus expirado deixa de o ser na data que já vinha nela.
 

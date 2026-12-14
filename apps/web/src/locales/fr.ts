@@ -841,6 +841,9 @@ export const fr: Messages = {
     careers_other: '{{count}} métiers liés',
     backTo: 'Retour à {{name}}',
   },
+  access: {
+    unavailable: 'Ce n’est pas disponible sur ton compte.',
+  },
   plus: {
     title: 'Kayé Plus',
     subtitle: "Explorer est gratuit. Plus est pour ceux qui veulent s'entraîner et se préparer sans limite.",
@@ -4053,6 +4056,7 @@ export const fr: Messages = {
     rulesPoints:
       'Réussir du premier coup vaut plus. Les jours d’affilée donnent un petit bonus, jusqu’à ×1,2.',
     rulesCap: 'Il y a un maximum de points par jour, le même avec ou sans Kayé Plus.',
+    rulesCapApp: 'Il y a un maximum de points par jour, le même pour tout le monde.',
     rulesWeek:
       'La semaine recommence le lundi à 00h00, heure de l’Angola : les 5 premiers montent, les 5 derniers descendent.',
     rulesPublic: 'Seuls le pseudonyme et le score sont affichés. Les moins de 18 ans ne participent pas.',

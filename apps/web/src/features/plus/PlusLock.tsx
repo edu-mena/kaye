@@ -1,13 +1,22 @@
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../../components/icons'
 import { ButtonLink } from '../../components/ui/Button'
+import { Unavailable } from '../../components/Unavailable'
+import { isNativeApp } from '../../lib/platform'
 import { Card } from '../../components/ui/Card'
 import { CardHeading } from '../home/CardHeading'
 import { PlusBenefits } from './PlusBenefits'
 import { usePlusPrice } from './usePlusPrice'
 
-/** What the person sees where a Plus feature is closed: what it includes, the price and the way to know more. */
+/**
+ * What the person sees where a Plus feature is closed: what it includes, the price and the way to know more. In the app
+ * (docs/decisoes/0036), only that it is not available.
+ */
 export function PlusLock() {
+  return isNativeApp() ? <Unavailable card /> : <PlusOffer />
+}
+
+function PlusOffer() {
   const { t } = useTranslation()
   const price = usePlusPrice()
   return (

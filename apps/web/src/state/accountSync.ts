@@ -4,6 +4,7 @@ import {
   deleteAccount,
   completeKursoTopic,
   completePrepTopic,
+  getAccessRules,
   getData,
   getKursoProgress,
   getPrepProgress,
@@ -19,6 +20,8 @@ import {
 import { ApiError } from '../lib/api'
 import { LEGAL_VERSION } from '../data/legalVersion'
 import { todayIso } from '../domain/scholarships'
+import { isNativeApp } from '../lib/platform'
+import { setAccess } from './access'
 import { getUser, replaceUser, subscribeUser, toAccount, userActions, type UserData } from './userStore'
 
 // Offline first (ADR 0019): the app always works on this device's copy (userStore) and sends it to
@@ -81,6 +84,7 @@ function apply(remote: Remote<Partial<UserData>>, user: number) {
 
 function signedOut() {
   writeRecord(null)
+  setAccess({ plusUntil: null })
   setAccount({ status: 'signedOut', me: null })
 }
 
@@ -163,6 +167,7 @@ async function connect() {
     // Blocked storage: nothing was kept.
   }
   if (!me) return signedOut()
+  setAccess({ charging: me.charging === true, plusUntil: me.plus?.until ?? null })
   setAccount({ status: 'signedIn', me })
 
   const record = readRecord()
@@ -218,12 +223,24 @@ export async function reportPrepTopic(subject: string, topic: string, score: num
   }
 }
 
+/** The app has no build-time switch: it asks the server whether anything is charged (ADR 0036). */
+async function pullAccessRules() {
+  if (!isNativeApp()) return
+  try {
+    setAccess({ charging: (await getAccessRules()).charging })
+  } catch {
+    // No network: the last answer holds.
+  }
+}
+
 /** Starts the sync once, at launch, in the build with accounts. */
 export function startAccountSync(): Promise<void> {
   if (!ACCOUNTS || started) return Promise.resolve()
   started = true
   subscribeUser(onUserChange)
+  void pullAccessRules()
   window.addEventListener('online', () => {
+    void pullAccessRules()
     if (account.status === 'checking') void connect().catch(() => {})
     else void send()
   })
