@@ -110,6 +110,7 @@ Cada secção tem 3 níveis, sempre pela mesma ordem:
 | `Button`, `ButtonLink` | Ações e ligações com aspeto de botão | Variantes `primary` (o azul principal: a ação principal do ecrã), `secondary` (contorno), `ghost`, `danger` (como `ghost`, em coral: tirar ou apagar; uma cor de texto passada em `className` perde para a da variante), `onDark` (branco, para fundos escuros) e `onDarkOutline` (a segunda ação ao lado de um `onDark`: contorno e texto brancos). Tamanhos `sm` (36 px), `md` (44 px, o mínimo para o dedo), `lg` (52 px) |
 | `Card` | Agrupar conteúdo | Tons `surface`, `gray` (blocos dentro de um cartão branco), `coal` (bloco escuro, com texto branco), `notice` (aviso com contorno azul, fundo branco). `as="section"` ou `"article"` quando tem título |
 | `Chip` | Etiquetas curtas: procura, encaixe, razões | Contorno fino, sem fundo. Tons `neutral`, `night` (cheio), `success` e `coral` (com um ponto da cor); `white` e `onDark` em fundos escuros |
+| `ThumbBar` | Os botões de um exercício | Na app ficam presos ao fundo, ao alcance do polegar; no site é um `div` sem efeito |
 | `ProgressBar` | Progresso (teste, CV, conquistas) | É um `<progress>` nativo. Azul principal em fundo claro; `gold` ou `white` em fundo escuro |
 | `BarList` | Gráfico de barras horizontais | Ver [Gráficos](#gráficos). `columns={2}`: duas colunas a partir de sm, para listas longas num bloco largo |
 | `Dialog` | Confirmações, listas e o menu do telemóvel | É um `<dialog>` nativo e fecha com Esc. `variant="sheet"`: clara, abre de baixo no telemóvel. `variant="drawer"`: preta, abre da direita (o menu hamburger). `variant="dark"`: um cartão preto ao centro (o desafio do dia em desktop) |
@@ -163,6 +164,15 @@ A home de quem tem perfil é um feed (`features/home/ForYouHome.tsx`). Quem não
 - **Jornada (`Journey`):** Descobrir (teste e valências), Decidir (carreira-destino), Preparar (CV e plano); "Estás aqui" na primeira por cumprir.
 - **`RelatedRail`:** faixa de instituições ou empresas ligadas ao que se lê (onde estudar, quem contrata): scroll lateral com snap no telemóvel, grelha desde `lg`, e nada quando está vazia. Usada nas carreiras, nos cursos e nas áreas (`/areas`, `/areas/:area`).
 - **`PlusGate` e Kayé Plus** ([ADR 0024](decisoes/0024-plano-kaye-plus.md)): tudo atrás de `VITE_PLUS_ENABLED` (desligada: nada muda). `PlusGate` envolve uma funcionalidade do Plus; sem a experiência grátis mostra o cartão de bloqueio (tom `notice`, benefícios, preço, "Ver o Plus"). `PlusBadge` marca o menu. Menores não veem promoção nem cadeados.
+
+## A app Android
+
+Os ecrãs próprios da app vivem em `apps/web/src/mobile/` ([ADR 0036](decisoes/0036-app-android-so-de-consumo.md)); o resto são os ecrãs do site. O acesso decide-se em `usePlus` (e no que o usa), nunca no ecrã.
+
+- **Hoje:** o sino das notificações ao lado do título e quatro blocos em coluna, por esta ordem: o Kurso a meio (`KursoCard`: a foto, a lição a seguir e "Continuar", que abre logo essa lição; com o tópico do dia feito, diz que o próximo abre amanhã; sem Kurso começado, convida a começar), o desafio do dia e a sequência (as mesmas peças da home do site) e os três prazos mais próximos (`DeadlinesCard`: os da pessoa; se não houver, todos).
+- **Praticar:** cada coisa é uma imagem em que se toca, com o nome e uma linha: os Kursos a toda a largura, num cartão preto, e o resto em duas colunas. As imagens são as dos Testes (`StudyScenes`, `testPhotos`); os desenhos são encolhidos para caberem no cartão.
+- **Ecrã inteiro:** ler e fazer exercícios tiram a barra de baixo. O leitor dos Kursos, o psicotécnico, os exames de acesso e as entrevistas já escondem tudo; o teste vocacional, os tópicos e a ronda da Preparação e as simulações ficam só com o "voltar" (`handle: { full: true }` em `mobile/router.tsx`).
+- **Ao alcance do polegar:** os botões de um exercício vão em `ThumbBar`, que na app os prende ao fundo enquanto o conteúdo desliza (no site não muda nada).
 
 ## Primeira visita
 

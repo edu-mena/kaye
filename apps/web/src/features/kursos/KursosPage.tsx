@@ -1,17 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Icon, type IconName } from '../../components/icons'
-import { PhotoImg } from '../../components/PhotoImg'
-import { EnglishScene } from '../../components/StudyScenes'
 import { ButtonLink } from '../../components/ui/Button'
 import { PageHeader } from '../../components/ui/PageHeader'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { ANNOUNCED, KURSOS } from '../../data/kursos'
 import type { Course } from '../../data/kursos/types'
-import { courseState } from '../../domain/kursos'
-import { EMPTY_KURSO, useUser } from '../../state/userStore'
 import { KURSO_GROUPS, KURSO_SHELF, type KursoGroup, shelfOf, type Tile, tilesFor } from './catalogue'
-import { percent, TONE_CLASS, totalMinutes } from './shared'
+import { KursoPicture } from './KursoPicture'
+import { percent, TONE_CLASS, totalMinutes, useCurrentKurso, useKursoShares } from './shared'
 
 const GROUP_ICON: Record<KursoGroup, IconName> = {
   languages: 'globe',
@@ -47,15 +44,6 @@ const SIZES: Record<Tile, string> = {
   small: '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw',
 }
 
-function Picture({ course, sizes }: { course: Course; sizes: string }) {
-  const { photo } = shelfOf(course.id)
-  return photo ? (
-    <PhotoImg photo={{ ...photo, alt: '' }} sizes={sizes} className="size-full object-cover" />
-  ) : (
-    <EnglishScene />
-  )
-}
-
 /** The order of the courses inside an area: as written in KURSO_SHELF (the first one gets the big card). */
 const SHELF_ORDER = Object.keys(KURSO_SHELF)
 const shelfRank = (id: string) => {
@@ -63,22 +51,11 @@ const shelfRank = (id: string) => {
   return at < 0 ? SHELF_ORDER.length : at
 }
 
-/** How far the person is in a course: 0 when never opened. */
-function useShares() {
-  const { kursos } = useUser()
-  return (course: Course) => {
-    const progress = kursos[course.id] ?? EMPTY_KURSO
-    return progress.done.length > 0 ? courseState(course, progress.done).share : 0
-  }
-}
-
 /** The Kursos catalogue (/kursos): the course in progress first, then the courses by area, then the ones to come. */
 export default function KursosPage() {
   const { t } = useTranslation()
-  const shareOf = useShares()
-  const current = KURSOS.map((course) => ({ course, share: shareOf(course) }))
-    .filter(({ share }) => share > 0 && share < 1)
-    .toSorted((a, b) => b.share - a.share)[0]
+  const shareOf = useKursoShares()
+  const current = useCurrentKurso()
 
   return (
     <div className="space-y-8">
@@ -157,7 +134,7 @@ function CourseCard({ course, tile, share }: { course: Course; tile: Tile; share
     >
       <div className={`relative shrink-0 overflow-hidden bg-ash-100 ${PICTURE[tile]}`}>
         <div className="size-full transition-transform duration-500 motion-safe:group-hover:scale-105">
-          <Picture course={course} sizes={SIZES[tile]} />
+          <KursoPicture course={course} sizes={SIZES[tile]} />
         </div>
       </div>
       <div
@@ -206,7 +183,7 @@ function ContinueCard({ course, share }: { course: Course; share: number }) {
       className="flex flex-col overflow-hidden rounded-card bg-coal text-white shadow-lift sm:flex-row-reverse"
     >
       <div className="aspect-video shrink-0 overflow-hidden sm:aspect-auto sm:w-2/5">
-        <Picture course={course} sizes="(min-width: 640px) 40vw, 100vw" />
+        <KursoPicture course={course} sizes="(min-width: 640px) 40vw, 100vw" />
       </div>
       <div className="flex flex-1 flex-col justify-center gap-3 p-6 sm:p-8">
         <p id="kursos-continue" className="text-sm font-semibold text-gold">

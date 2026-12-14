@@ -20,6 +20,10 @@ const BOTTOM = 'pb-[var(--safe-area-inset-bottom,env(safe-area-inset-bottom))]'
 const SIDES =
   'pr-[var(--safe-area-inset-right,env(safe-area-inset-right))] pl-[var(--safe-area-inset-left,env(safe-area-inset-left))]'
 
+const END = 'pb-[calc(1.5rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))]'
+const FOCUS = `max-w-3xl pt-[calc(1.5rem+var(--safe-area-inset-top,env(safe-area-inset-top,0px)))] ${END}`
+const TABBED = 'max-w-5xl pt-3 pb-[calc(6rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))]'
+
 /** For a screen outside the layout (signing in): only the safe areas. */
 export function SafeScreen() {
   return (
@@ -29,13 +33,21 @@ export function SafeScreen() {
   )
 }
 
+/**
+ * What the app adds to a route's `handle`. `full`: an exercise or a reading that takes the whole screen, with only
+ * "back" above it (no tabs at the bottom).
+ */
+export type AppHandle = RouteHandle & { full?: boolean }
+
 /** The app's frame: a header with "back" off the tabs, and the four tabs at the bottom. */
 export function AppLayout() {
   const { t } = useTranslation()
   const user = useUser()
   const navigate = useNavigate()
   const { pathname, key } = useLocation()
-  const reader = useMatches().some((match) => (match.handle as RouteHandle | undefined)?.reader)
+  const handles = useMatches().map((match) => match.handle as AppHandle | undefined)
+  const reader = handles.some((handle) => handle?.reader)
+  const full = handles.some((handle) => handle?.full)
   const focus = useFocusMode() || reader
   const isTab = TABS.some((tab) => tab.path === pathname)
   const current = tabOf(pathname)
@@ -72,17 +84,12 @@ export function AppLayout() {
       )}
       <main
         id="conteudo"
-        className={
-          reader
-            ? TOP
-            : focus
-              ? `mx-auto max-w-3xl px-3 py-6 ${TOP}`
-              : 'mx-auto max-w-5xl px-3 pt-3 pb-[calc(6rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))]'
-        }
+        // The reader brings its own bars, safe areas included.
+        className={reader ? '' : `mx-auto px-3 ${focus ? FOCUS : full ? `max-w-3xl pt-3 ${END}` : TABBED}`}
       >
         <Outlet />
       </main>
-      {!focus && (
+      {!focus && !full && (
         <nav
           aria-label={t('nav.label')}
           className={`fixed inset-x-0 bottom-0 z-20 bg-surface shadow-lift ${BOTTOM} ${SIDES}`}
@@ -113,7 +120,7 @@ export function AppLayout() {
         </nav>
       )}
       <InterestGate />
-      <WhatsNewPopup paused={focus || asksForAreas(user)} />
+      <WhatsNewPopup paused={focus || full || asksForAreas(user)} />
       <AccountPrompt />
       <AppStatus />
       <ScrollRestoration />

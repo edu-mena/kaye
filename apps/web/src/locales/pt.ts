@@ -3,6 +3,23 @@
 export const pt = {
   app: {
     tagline: 'Descobre o teu caminho profissional',
+    today: {
+      startKurso: 'Começa um Kurso',
+      startKursoBody: 'Cursos curtos, grátis, ao teu ritmo.',
+      seeKursos: 'Ver os Kursos',
+      nextLesson: 'A seguir: {{lesson}}',
+      allDeadlines: 'Ver todos',
+      noDeadlines: 'Não há prazos a chegar.',
+    },
+    practice: {
+      kursos: 'Cursos curtos com certificado',
+      preparacao: 'Matemática e Física, 1% por dia',
+      testes: 'Descobre a tua carreira',
+      treino: 'Raciocínio e atenção',
+      exames: 'Treino para as universidades públicas',
+      entrevistas: 'Perguntas da tua área',
+      simulacoes: 'Vive um dia numa profissão',
+    },
   },
   nav: {
     ranking: 'Ranking',

@@ -3,6 +3,23 @@ import type { Messages } from './pt'
 export const en: Messages = {
   app: {
     tagline: 'Find your career path',
+    today: {
+      startKurso: 'Start a Kurso',
+      startKursoBody: 'Short courses, free, at your own pace.',
+      seeKursos: 'See the Kursos',
+      nextLesson: 'Next: {{lesson}}',
+      allDeadlines: 'See all',
+      noDeadlines: 'No deadlines coming up.',
+    },
+    practice: {
+      kursos: 'Short courses with a certificate',
+      preparacao: 'Maths and Physics, 1% a day',
+      testes: 'Find your career',
+      treino: 'Reasoning and attention',
+      exames: 'Practice for the public universities',
+      entrevistas: 'Questions from your area',
+      simulacoes: 'Live a day in a profession',
+    },
   },
   nav: {
     ranking: 'Ranking',

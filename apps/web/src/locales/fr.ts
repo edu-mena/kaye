@@ -3,6 +3,23 @@ import type { Messages } from './pt'
 export const fr: Messages = {
   app: {
     tagline: 'Trouve ta voie professionnelle',
+    today: {
+      startKurso: 'Commence un Kurso',
+      startKursoBody: 'Des cours courts, gratuits, à ton rythme.',
+      seeKursos: 'Voir les Kursos',
+      nextLesson: 'Ensuite : {{lesson}}',
+      allDeadlines: 'Tout voir',
+      noDeadlines: 'Aucune échéance à venir.',
+    },
+    practice: {
+      kursos: 'Des cours courts avec certificat',
+      preparacao: 'Maths et Physique, 1 % par jour',
+      testes: 'Trouve ton métier',
+      treino: 'Raisonnement et attention',
+      exames: 'Entraînement pour les universités publiques',
+      entrevistas: 'Des questions de ton domaine',
+      simulacoes: 'Vis une journée dans un métier',
+    },
   },
   nav: {
     ranking: 'Classement',

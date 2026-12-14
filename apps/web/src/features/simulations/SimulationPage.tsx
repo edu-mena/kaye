@@ -6,6 +6,7 @@ import { NotFoundState } from '../../components/PageStates'
 import { Button, ButtonLink } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { ProgressBar } from '../../components/ui/ProgressBar'
+import { ThumbBar } from '../../components/ui/ThumbBar'
 import { SIMULATIONS } from '../../data/demo/simulations'
 import { useCareers } from '../../data/queries'
 import type { Simulation, SimulationMoment, SimulationOption } from '../../data/types'
@@ -172,10 +173,12 @@ function MomentView({ moment, position, total, picked, onPick, onNext, last }: M
           </div>
         )}
 
-        <Button className="mt-5" disabled={waiting} onClick={onNext}>
-          {last ? t('simulations.asksTitle') : t('simulations.continue')}
-          <Icon name="arrowRight" className="size-4" />
-        </Button>
+        <ThumbBar className="mt-5">
+          <Button disabled={waiting} onClick={onNext}>
+            {last ? t('simulations.asksTitle') : t('simulations.continue')}
+            <Icon name="arrowRight" className="size-4" />
+          </Button>
+        </ThumbBar>
       </Card>
     </section>
   )

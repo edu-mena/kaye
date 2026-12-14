@@ -140,11 +140,7 @@ export default function CourseOverviewPage() {
                       {locked ? t('kursos.topicLockedChip') : t(`kursos.${STATUS_LABEL[status]}`)}
                     </Chip>
                   </div>
-                  {locked && (
-                    <p className="mt-3 text-sm text-muted">
-                      {gate.promotable ? t('kursos.topicLocked') : t('kursos.topicLockedMinor')}
-                    </p>
-                  )}
+                  {locked && <p className="mt-3 text-sm text-muted">{t(gate.lockedNote)}</p>}
                   {unit.load && !locked && (
                     <ul className="mt-3 space-y-1">
                       {[

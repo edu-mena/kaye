@@ -31,7 +31,7 @@ export function Reader({ course, progress, title, share, current, footer, childr
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-surface pt-[env(safe-area-inset-top)]">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface pt-[var(--safe-area-inset-top,env(safe-area-inset-top))]">
         <div className="flex items-center gap-3 px-3 py-2.5 lg:px-5">
           <Link
             to={`/kursos/${course.id}`}
@@ -73,7 +73,7 @@ export function Reader({ course, progress, title, share, current, footer, childr
         <article className="mx-auto w-full max-w-[70ch] px-4 pt-6 pb-32 sm:px-6 lg:pt-10">{children}</article>
       </div>
 
-      <footer className="sticky bottom-0 z-20 border-t border-line bg-surface px-3 pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
+      <footer className="sticky bottom-0 z-20 border-t border-line bg-surface px-3 pt-3 pb-[max(var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)),0.75rem)]">
         <div className="mx-auto flex max-w-[70ch] items-center justify-between gap-3">{footer}</div>
       </footer>
 
