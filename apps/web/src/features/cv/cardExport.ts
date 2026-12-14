@@ -32,7 +32,7 @@ export async function downloadCardPdf({ details, style, model, photo, qr }: Card
   for (const op of front) drawCvOp(doc, op, family)
   doc.addPage([CARD_WIDTH, CARD_HEIGHT], 'landscape')
   for (const op of back) drawCvOp(doc, op, family)
-  saveFile(doc.output('blob'), `cartao-${personSlug(details)}.pdf`)
+  await saveFile(doc.output('blob'), `cartao-${personSlug(details)}.pdf`)
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -114,7 +114,7 @@ export async function downloadCardPng(
   const measure = createMeasure(files ? style.font : null)
   const faces = layoutCard({ details, style, model, measure, photo, qr })
   const blob = await toPng(faces[side], CARD_WIDTH, CARD_HEIGHT, PNG_SCALE, cvFontFamily(style.font))
-  if (blob) saveFile(blob, `cartao-${personSlug(details)}-${side === 'front' ? 'frente' : 'verso'}.png`)
+  if (blob) await saveFile(blob, `cartao-${personSlug(details)}-${side === 'front' ? 'frente' : 'verso'}.png`)
 }
 
 /** The QR on its own, with the white margin scanners need. */
@@ -126,5 +126,5 @@ export async function downloadQrPng(modules: boolean[][], name: string) {
     ...qrOps(modules, quiet, quiet, modules.length),
   ]
   const blob = await toPng(ops, size, size, Math.ceil(QR_PNG_SIZE / size), 'sans-serif')
-  if (blob) saveFile(blob, `qr-${personSlug({ name })}.png`)
+  if (blob) await saveFile(blob, `qr-${personSlug({ name })}.png`)
 }

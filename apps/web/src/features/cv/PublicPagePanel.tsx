@@ -15,7 +15,9 @@ import {
   type PublicField,
 } from '../../domain/publicCard'
 import { ApiError } from '../../lib/api'
+import { isNativeApp } from '../../lib/platform'
 import { qrModules } from '../../lib/qr'
+import { siteOrigin } from '../../lib/siteOrigin'
 import { userActions, useUser } from '../../state/userStore'
 import { downloadQrPng } from './cardExport'
 import { cvFontFamily } from './cvFonts'
@@ -44,7 +46,7 @@ export function PublicPagePanel({ details, accent }: PublicPagePanelProps) {
   const [copied, setCopied] = useState(false)
   const [confirming, setConfirming] = useState(false)
 
-  const url = publicPage ? publicUrl(publicPage.slug) : null
+  const url = publicPage ? publicUrl(publicPage.slug, siteOrigin()) : null
   const modules = useMemo(() => (url ? qrModules(url) : null), [url])
 
   const toggle = (field: PublicField, on: boolean) => {
@@ -153,14 +155,19 @@ export function PublicPagePanel({ details, accent }: PublicPagePanelProps) {
             <Icon name="check" className="size-4" />
             {t('cv.publicActive')}
           </p>
-          <a
-            href={url}
-            target="_blank"
-            rel="noreferrer"
-            className="block text-sm break-all text-blue underline"
-          >
-            {url}
-          </a>
+          {isNativeApp() ? (
+            // Not a link in the app: the website's public page leads on to pages that may sell (ADR 0036).
+            <p className="text-sm break-all text-night select-all">{url}</p>
+          ) : (
+            <a
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              className="block text-sm break-all text-blue underline"
+            >
+              {url}
+            </a>
+          )}
           <div className="w-32 bg-white p-2">
             <OpsSvg
               ops={qrOps(modules, 0, 0, modules.length)}

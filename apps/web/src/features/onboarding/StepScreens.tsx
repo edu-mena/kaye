@@ -26,6 +26,7 @@ import {
   type AreaAnswers,
   type Reaction,
 } from '../../domain/discovery'
+import { isNativeApp } from '../../lib/platform'
 import { VOICES } from '../../lib/voices'
 import { LanguagePicker } from '../settings/SettingsParts'
 import { AREA_ICONS, GOAL_ICONS, INTEREST_ICONS, SITUATION_ICONS } from '../../components/areaIcons'
@@ -54,6 +55,8 @@ const FLY: Record<Reaction, string> = {
   yes: 'animate-fly-right',
 }
 const LEGAL_LINK = 'font-normal text-night underline underline-offset-2 hover:text-blue'
+/** In the app a new tab would reload the whole app: the legal texts open there as any other screen. */
+const legalTarget = () => (isNativeApp() ? undefined : '_blank')
 
 const toggled = <T,>(list: readonly T[], item: T, max: number): T[] => {
   if (list.includes(item)) return list.filter((entry) => entry !== item)
@@ -547,11 +550,11 @@ function SignupStep({ draft, change, heading, speaking, onFinish }: StepProps) {
               tab keeps what was already filled in here. */}
           <p className="mt-1 pl-8 text-xs font-light text-muted">
             {t('onboarding.termsRead')}{' '}
-            <Link to="/termos" target="_blank" className={LEGAL_LINK}>
+            <Link to="/termos" target={legalTarget()} className={LEGAL_LINK}>
               {t('legal.terms')}
             </Link>
             {' · '}
-            <Link to="/privacidade" target="_blank" className={LEGAL_LINK}>
+            <Link to="/privacidade" target={legalTarget()} className={LEGAL_LINK}>
               {t('legal.privacy')}
             </Link>
           </p>

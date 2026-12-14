@@ -8,6 +8,11 @@ const phone = vi.hoisted(() => ({
   storage: new Map<string, string>(),
   signIn: vi.fn<() => Promise<{ idToken: string }>>(),
   signOut: vi.fn<() => Promise<void>>(),
+  rmdir: vi.fn<(options: { path: string }) => Promise<void>>(),
+}))
+vi.mock('@capacitor/filesystem', () => ({
+  Directory: { Cache: 'CACHE' },
+  Filesystem: { rmdir: phone.rmdir },
 }))
 vi.mock('@aparajita/capacitor-secure-storage', () => ({
   SecureStorage: {
@@ -121,6 +126,7 @@ describe('account sync', () => {
     phone.storage.clear()
     phone.signIn.mockReset()
     phone.signOut.mockReset()
+    phone.rmdir.mockReset()
   })
 
   it('does nothing on the demo site, which has no accounts', async () => {
@@ -586,6 +592,7 @@ describe('account sync', () => {
       expect(sent('POST', '/auth/logout')[0]?.bearer).toBe('Bearer t1')
       expect(stored()).toBeUndefined()
       expect(phone.signOut).toHaveBeenCalledOnce()
+      expect(phone.rmdir).toHaveBeenCalledWith(expect.objectContaining({ path: 'share' }))
       expect(sync.getAccount().status).toBe('signedOut')
     })
 
@@ -608,6 +615,8 @@ describe('account sync', () => {
       expect(stored()).toBeUndefined()
       expect(store.getUser().profile).toBeNull()
       expect(phone.signOut).toHaveBeenCalledOnce()
+      // The CV or the export handed over earlier goes too.
+      expect(phone.rmdir).toHaveBeenCalledWith(expect.objectContaining({ path: 'share' }))
     })
 
     it.each([

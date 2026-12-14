@@ -1,10 +1,12 @@
+import { isNativeApp } from './platform'
 import { saveFile } from './saveFile'
 
 /**
  * Hands a file over: the phone's share sheet (WhatsApp, Instagram stories) when it takes files,
- * otherwise a download.
+ * otherwise a download. The Android app always has the share sheet (saveFile).
  */
 export async function shareFile(blob: Blob, name: string, title: string): Promise<void> {
+  if (isNativeApp()) return saveFile(blob, name, title)
   const file = new File([blob], name, { type: blob.type })
   if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
     try {
@@ -15,5 +17,5 @@ export async function shareFile(blob: Blob, name: string, title: string): Promis
       if (error instanceof DOMException && error.name === 'AbortError') return
     }
   }
-  saveFile(blob, name)
+  await saveFile(blob, name)
 }

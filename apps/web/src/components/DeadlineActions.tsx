@@ -19,7 +19,7 @@ type CalendarButtonProps = {
 /** "Adicionar ao calendário": an .ics with a reminder 3 days before. */
 export function CalendarButton({ event, label, path, compact = false }: CalendarButtonProps) {
   const { t } = useTranslation()
-  const add = () => addToCalendar(event, label, path)
+  const add = () => void addToCalendar(event, label, path)
   if (compact)
     return (
       <button
