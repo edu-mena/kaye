@@ -264,6 +264,13 @@ Uma conta apagada no painel (*soft delete*) não volta pelo login. `POST /auth/l
 
 **Sem conta** vê-se só a página de entrada, os termos e a política de privacidade. Tudo o resto pede conta.
 
+**O que a app faz de outra maneira** (o WebView não descarrega ficheiros nem tem a folha de partilha do browser):
+
+- **Ficheiros** (CV, certificado, cartão, figurinha, evento de calendário, "os meus dados"): `lib/saveFile.ts` escreve-os na cache privada da app (`share/`, um de cada vez) e abre a folha de partilha do Android (plugins Filesystem e Share). Sair e apagar a conta apagam essa pasta.
+- **Ligações:** as que saem do telemóvel (partilha, QR, calendário) apontam para o site (`lib/siteOrigin.ts`), nunca para o `https://localhost` da app. O Capacitor abre fora da app os endereços externos, `mailto:` e WhatsApp. Uma ligação para o próprio site fica dentro da app, e uma página que a app não tem acaba em Hoje, para nada levar a um pagamento ([ADR 0036](decisoes/0036-app-android-so-de-consumo.md)).
+- **Sem rede:** a app não tem service worker. O código e as imagens vão dentro dela; o conteúdo público lido da API fica guardado no telemóvel (`lib/offlineCopy.ts`, Cache API) e é usado quando o servidor não responde. Dados da conta não são guardados aí.
+
+
 ### 5.2 Recolha e tratamento de vagas
 
 ```mermaid

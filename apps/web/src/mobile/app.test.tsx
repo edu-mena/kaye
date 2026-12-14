@@ -95,6 +95,21 @@ async function pressBack(canGoBack = true) {
   await act(async () => phone.back?.({ canGoBack }))
 }
 
+/** Clicks a link as a notice from the server would bring it; true when the app took it over. */
+function click(href: string) {
+  const link = Object.assign(document.createElement('a'), { href, textContent: 'ver' })
+  let taken = false
+  link.addEventListener('click', (event) => {
+    taken = event.defaultPrevented
+    // jsdom would try to open the address.
+    event.preventDefault()
+  })
+  document.body.append(link)
+  act(() => void link.click())
+  link.remove()
+  return taken
+}
+
 /** Nothing on the screen sells: no price, no "Plus", no link to it. */
 function expectNothingForSale() {
   expect(document.body.textContent).not.toMatch(/Plus|1\.999|Kz por mês|\bpag(ar|amento)/i)
@@ -247,5 +262,24 @@ describe('the native build', () => {
     const { App } = await import('../app/App')
     render(<App />)
     expect(await heading('Hoje')).toBeInTheDocument()
+  })
+
+  it('keeps a link to the website inside the app, and leaves the others to the phone', async () => {
+    vi.stubEnv('VITE_API_URL', 'https://kayeangola.com/api/v1')
+    setAccess({ charging: true, plusUntil: null })
+    seedUser({ profile: ADULT })
+    const router = open('/suporte')
+    await screen.findByRole('button', { name: 'Voltar' })
+    expect(click('https://example.com/vaga')).toBe(false)
+    expect(at(router)).toBe('/suporte')
+    expect(click('mailto:ola@kayeangola.com')).toBe(false)
+
+    expect(click('https://kayeangola.com/kursos?ref=aviso')).toBe(true)
+    await waitFor(() => expect(at(router)).toBe('/kursos?ref=aviso'))
+
+    // A page only the website has, such as the one that sells, ends on Hoje.
+    expect(click('https://kayeangola.com/plus')).toBe(true)
+    await waitFor(() => expect(at(router)).toBe('/'))
+    expectNothingForSale()
   })
 })

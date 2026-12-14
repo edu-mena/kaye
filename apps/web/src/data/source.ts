@@ -3,7 +3,8 @@ import type { PublicAd } from './ads'
 import type { GroupSessionItem, PublishedPost } from './mentor'
 import { api, ApiError } from '../lib/api'
 import { withBuiltAssets } from './assets'
-import type { Locale } from '../lib/i18n'
+import { i18n, type Locale } from '../lib/i18n'
+import { offlineCopy } from '../lib/offlineCopy'
 import type {
   CareerTraits,
   Academy,
@@ -53,8 +54,11 @@ async function orNull<T>(request: Promise<T>): Promise<T | null> {
 }
 
 /** A read of the content, with the photos pointing to this build (data/assets.ts). */
-const read = async <T>(route: string, init?: RequestInit): Promise<T> =>
-  withBuiltAssets(await api<T>(route, init))
+const read = async <T>(route: string, init?: RequestInit): Promise<T> => {
+  const locale = new Headers(init?.headers).get('Accept-Language') ?? i18n.language
+  // Kept as the server sent it: the photos' URLs change with each version of the app.
+  return withBuiltAssets(await offlineCopy(`/__content/${locale}${route}`, () => api<T>(route, init)))
+}
 
 const path = (base: string, slug: string) => `${base}/${encodeURIComponent(slug)}`
 /** A detail (null = 404). No slug is no record: `/occupations/` would be the whole list. */

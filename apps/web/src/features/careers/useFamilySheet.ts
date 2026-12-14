@@ -4,6 +4,7 @@ import type { Career } from '../../data/types'
 import { paybackMonths } from '../../domain/fees'
 import type { Fit } from '../../domain/fit'
 import { formatKz } from '../../domain/format'
+import { appUrl } from '../../lib/share'
 import { useDuration } from '../../lib/useFormat'
 import { familyFacts } from './familyFacts'
 import type { FamilySection, FamilySheet } from './familySheet'
@@ -168,7 +169,7 @@ export function useFamilySheet(career: Career, { firstName = '', showSalary, fit
         }),
         sourcesLabel: k('sources'),
         sources: unique([...sources, k('sourceKaye')]),
-        url: `${window.location.origin}/carreiras/${career.slug}`,
+        url: appUrl(`/carreiras/${career.slug}`),
         scan: k('scan'),
       },
     }

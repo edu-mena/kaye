@@ -6,6 +6,7 @@ import { resolveCvStyle } from '../../domain/cvStyle'
 import { isMinor } from '../../domain/education'
 import { publicUrl } from '../../domain/publicCard'
 import { qrModules } from '../../lib/qr'
+import { siteOrigin } from '../../lib/siteOrigin'
 import { useUser } from '../../state/userStore'
 import { layoutCard } from './cardLayout'
 import { cvFontFamily, useCvMeasure } from './cvFonts'
@@ -27,7 +28,7 @@ export function useCardFaces(document: CvDocument) {
   const placeholder = t('cv.empty')
   const photo = user.photo
   const qr = useMemo(
-    () => (!minor && user.publicPage ? qrModules(publicUrl(user.publicPage.slug)) : null),
+    () => (!minor && user.publicPage ? qrModules(publicUrl(user.publicPage.slug, siteOrigin())) : null),
     [minor, user.publicPage],
   )
   const faces = useMemo(

@@ -129,4 +129,29 @@ describe('API data source and the demo module', () => {
 
     expect(loaded).not.toHaveBeenCalled()
   })
+
+  it('in the Android app opens what was seen, without network', async () => {
+    const kept = new Map<string, Response>()
+    vi.stubGlobal('caches', {
+      open: async () => ({
+        put: async (key: string, response: Response) => void kept.set(key, response),
+        match: async (key: string) => kept.get(key)?.clone(),
+      }),
+    })
+    vi.doMock('../lib/platform', () => ({ isNativeApp: () => true }))
+    try {
+      const app = await apiSource()
+      mockFetchJson([{ id: 'seen' }])
+      await app.listNews()
+
+      vi.stubGlobal(
+        'fetch',
+        vi.fn<typeof fetch>(async () => Promise.reject(new TypeError('Failed to fetch'))),
+      )
+      await expect(app.listNews()).resolves.toEqual([{ id: 'seen' }])
+      await expect(app.listCourses()).rejects.toThrow('Failed to fetch')
+    } finally {
+      vi.doUnmock('../lib/platform')
+    }
+  })
 })

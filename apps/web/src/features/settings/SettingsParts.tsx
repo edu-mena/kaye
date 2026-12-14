@@ -77,7 +77,10 @@ async function downloadMyData(signedIn: boolean) {
     return
   }
   const data = signedIn ? await getExport() : getUser()
-  saveFile(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'kaye-os-meus-dados.json')
+  await saveFile(
+    new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),
+    'kaye-os-meus-dados.json',
+  )
 }
 
 export function ExportButton() {

@@ -319,7 +319,7 @@ Regra no [ADR 0036](decisoes/0036-app-android-so-de-consumo.md), passos em [prom
 - [ ] 3. Login nativo e dados reais
 - [ ] 4. Hoje e Praticar
 - [ ] 5. Explorar e Eu
-- [ ] 6. Ficheiros, partilha e sem rede
+- [x] 6. Ficheiros, partilha e sem rede (14/12/2026; por confirmar num telemóvel depois do passo 7)
 - [ ] 7. Compilar na CI
 - [ ] 8. Loja e publicação
 

@@ -236,5 +236,5 @@ export async function downloadCertificate(data: CertificateData) {
     { y: 192, lineHeight: 5, maxWidth: BAND - LEFT - 6 },
   )
 
-  saveFile(doc.output('blob'), data.file)
+  await saveFile(doc.output('blob'), data.file)
 }

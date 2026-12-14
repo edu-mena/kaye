@@ -23,6 +23,7 @@ import { LEGAL_VERSION } from '../data/legalVersion'
 import { todayIso } from '../domain/scholarships'
 import { forgetGoogleAccount, googleIdToken } from '../lib/googleSignIn'
 import { isNativeApp } from '../lib/platform'
+import { clearSharedFiles } from '../lib/saveFile'
 import { clearSession, endSession, onSessionEnd, readToken, saveSession } from '../lib/session'
 import { setAccess } from './access'
 import { getUser, replaceUser, subscribeUser, toAccount, userActions, type UserData } from './userStore'
@@ -320,6 +321,7 @@ export async function signOut() {
     await logout()
   } finally {
     await signedOut()
+    await clearSharedFiles()
     if (isNativeApp()) await forgetGoogleAccount()
   }
 }
@@ -334,6 +336,7 @@ export async function eraseEverything() {
     await signedOut()
     if (isNativeApp()) await forgetGoogleAccount()
   }
+  await clearSharedFiles()
   userActions.eraseAll()
 }
 

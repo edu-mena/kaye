@@ -43,7 +43,7 @@ export function publicCardFrom(draft: PublicDraft, chosen: PublicField[], accent
   return card
 }
 
-/** The address of a public page on this site. */
-export function publicUrl(slug: string): string {
-  return `${window.location.origin}/c/${slug}`
+/** The address of a public page on the website (`origin`: lib/siteOrigin.ts). */
+export function publicUrl(slug: string, origin: string): string {
+  return `${origin}/c/${slug}`
 }

@@ -142,5 +142,5 @@ export async function downloadCvPdf(
     for (const op of page) drawCvOp(doc, op, files ? FAMILY : 'helvetica')
   })
   // Our own download, not doc.save(): the same in every environment (and in tests).
-  saveFile(doc.output('blob'), `cv-${personSlug(cv)}.pdf`)
+  await saveFile(doc.output('blob'), `cv-${personSlug(cv)}.pdf`)
 }
