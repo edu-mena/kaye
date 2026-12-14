@@ -25,7 +25,7 @@ function parse(raw: string): Access {
 }
 
 /** The same object while nothing changed, as useSyncExternalStore needs. */
-export function getAccess(): Access {
+function getAccess(): Access {
   let raw: string | null = null
   try {
     raw = localStorage.getItem(KEY)
