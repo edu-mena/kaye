@@ -8,6 +8,7 @@ import { TextAreaField, TextField } from '../../components/ui/Field'
 import { ACCOUNTS } from '../../data/account'
 import { listMyClaims, sendClaim } from '../../data/institution'
 import { ApiError } from '../../lib/api'
+import { isNativeApp } from '../../lib/platform'
 import { useAccount } from '../../state/accountSync'
 import { useInstitution } from '../ads/useInstitution'
 
@@ -31,6 +32,8 @@ export function ClaimThisPage({ id, name }: { id: string; name: string }) {
   if (!ACCOUNTS || account.me?.minor) return null
   // Until the server says which institution the account speaks for, nothing: it may be another.
   if (isPending || (institution && institution.id !== id)) return null
+  // The institution's own screen is not in the Android app.
+  if (institution && isNativeApp()) return null
 
   const claim = claims.data?.find((item) => item.institution.id === id)
   const body = institution ? (

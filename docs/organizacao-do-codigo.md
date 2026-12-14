@@ -44,7 +44,8 @@ Quando a lógica de negócio crescer (por exemplo, a fórmula das recomendaçõe
 
 | Pasta | O que vai lá |
 |---|---|
-| `src/app` | Arranque: `App` (providers), `router` (rotas com `lazy` e `withProfile`), `Layout` |
+| `src/app` | Arranque: `App` (providers; escolhe as rotas do site ou as da app), `router` (rotas com `lazy`; `screens` são os ecrãs comuns ao site e à app), `Layout` (o do site) |
+| `src/mobile` | O esqueleto da app Android ([ADR 0036](decisoes/0036-app-android-so-de-consumo.md)), usado no build `--mode native`: rotas e layout próprios, os separadores Hoje · Praticar · Explorar · Eu (`tabs.ts`) e o botão "voltar" do Android (`AppRoot.tsx`). Os ecrãs são os de `features/` |
 | `src/features/<área>` | Um ecrã e o que só ele usa. Áreas: `home`, `onboarding`, `assessment`, `careers`, `training` (a secção Cursos), `cv`, `profile`, `settings` (Configurações; as suas peças também servem o Perfil), `legal` (Termos e Política de privacidade), `search` (Pesquisa), `market` (Mercado), `news` (Novidades), `notifications` (Notificações), `support` (Suporte) |
 | `src/components/ui` | Peças base sem regras de negócio: `Button`, `Card`, `Chip`, `Dialog`, `Field`… Ver [design.md](design.md#peças-base-srccomponentsui) |
 | `src/components` | Peças do produto usadas por mais de uma área: `CareerCard`, `AreaPicker` (uma área de cada vez, nas Carreiras e nos Cursos), `Navigation`, `QueryState`, `RequireProfile`, `icons` |
@@ -96,7 +97,7 @@ O `domain` sem React quer dizer que as regras se testam sem ecrãs e que, quando
 ### Novo ecrã
 
 1. Cria `src/features/<área>/<Nome>Page.tsx` com `export default`. Usa as peças de `components/ui` e os padrões de [design.md](design.md#padrões) antes de criar novas.
-2. Regista-o em `src/app/router.tsx` com `page()` (carrega só quando é aberto) ou `withProfile()` (se precisar de perfil).
+2. Regista-o em `src/app/router.tsx` com `page()` (carrega só quando é aberto) ou `personalPage()` (se precisar de perfil). Em `screens`, entra no site e na app: acrescenta-o também a um separador em `src/mobile/tabs.ts`. Se for só do site, regista-o em `createWebRouter`.
 3. Dados novos: o tipo em `data/types.ts`, a função em `data/source.ts` (com o endpoint no comentário) e o hook em `data/queries.ts`. As regras vão para `domain/`, com testes.
 4. Põe os textos em `pt.ts`. O TypeScript obriga a pô-los também em `en.ts` e `fr.ts`.
 5. Escreve o teste com `renderWithApp` (e `seedUser` para começar com dados) e, se for um percurso novo, um teste em `e2e/journeys.spec.ts`.

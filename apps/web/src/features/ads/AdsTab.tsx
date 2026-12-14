@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Icon } from '../../components/icons'
 import { ButtonLink } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
+import { isNativeApp } from '../../lib/platform'
 import { useIsMentor } from '../mentors/useIsMentor'
 import { AdsList } from './AdsList'
 import { useInstitution } from './useInstitution'
@@ -14,7 +15,14 @@ export function AdsTab() {
   const { t } = useTranslation()
   const { institution } = useInstitution()
   const { isMentor } = useIsMentor()
-  const announceAt = institution ? '/instituicao' : isMentor ? '/mentor/revisoes' : null
+  // Both screens are only on the website.
+  const announceAt = isNativeApp()
+    ? null
+    : institution
+      ? '/instituicao'
+      : isMentor
+        ? '/mentor/revisoes'
+        : null
 
   return (
     <div className="space-y-4">
