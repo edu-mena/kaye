@@ -1,16 +1,33 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import { screens, signInRoute } from '../app/router'
 import { AppLoading } from '../components/AppLoading'
-import { AppLayout, SafeScreen } from './AppLayout'
+import { AppLayout, SafeScreen, type AppHandle } from './AppLayout'
 import { AppRoot } from './AppRoot'
+import { PracticePage } from './PracticePage'
 import { TabPage } from './TabPage'
 import { TABS, type Tab } from './tabs'
 import { TodayPage } from './TodayPage'
 
-const tabRoute = (tab: Tab): RouteObject =>
-  tab.path === '/'
-    ? { index: true, element: <TodayPage tab={tab} /> }
-    : { path: tab.path.slice(1), element: <TabPage tab={tab} /> }
+function tabRoute(tab: Tab): RouteObject {
+  if (tab.path === '/') return { index: true, element: <TodayPage /> }
+  const element = tab.path === '/praticar' ? <PracticePage tab={tab} /> : <TabPage tab={tab} />
+  return { path: tab.path.slice(1), element }
+}
+
+/** Exercises and readings without focus mode of their own: in the app they take the whole screen. */
+const FULL_SCREEN = new Set([
+  'teste',
+  'teste/valencias',
+  'preparacao/:cadeira/ronda',
+  'preparacao/:cadeira/:topico',
+  'simulacoes/:id',
+])
+
+const appScreens: RouteObject[] = screens.map((route) =>
+  route.path && FULL_SCREEN.has(route.path)
+    ? (Object.assign({}, route, { handle: { full: true } satisfies AppHandle }) as RouteObject)
+    : route,
+)
 
 /**
  * The Android app (docs/decisoes/0036): the website's screens in four tabs. The landing page, the public card and
@@ -25,7 +42,7 @@ export const appRoutes: RouteObject[] = [
       { Component: SafeScreen, children: [signInRoute] },
       {
         Component: AppLayout,
-        children: [...TABS.map(tabRoute), ...screens, { path: '*', element: <Navigate to="/" replace /> }],
+        children: [...TABS.map(tabRoute), ...appScreens, { path: '*', element: <Navigate to="/" replace /> }],
       },
     ],
   },

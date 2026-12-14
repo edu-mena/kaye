@@ -3,6 +3,7 @@ import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { KURSOS } from '../data/kursos'
 import { setAccess } from '../state/access'
 import { seedUser } from '../test/user'
 import { appRoutes } from './router'
@@ -36,7 +37,6 @@ const ADULT = {
 }
 
 const TAB_LINKS = {
-  Hoje: ['/kursos', '/preparacao', '/prazos', '/notificacoes'],
   Praticar: [
     '/kursos',
     '/preparacao',
@@ -101,7 +101,8 @@ describe('the Android app', () => {
     const router = open()
     await heading('Hoje')
     expect(at(router)).toBe('/')
-    expect(links('Hoje')).toEqual(TAB_LINKS.Hoje)
+    expect(screen.getByRole('link', { name: 'Ver os Kursos' })).toHaveAttribute('href', '/kursos')
+    expect(screen.getByRole('link', { name: 'Notificações' })).toHaveAttribute('href', '/notificacoes')
     expect(
       within(tabs())
         .getAllByRole('link')
@@ -110,11 +111,12 @@ describe('the Android app', () => {
     expect(screen.queryByRole('button', { name: 'Voltar' })).not.toBeInTheDocument()
   })
 
-  it('has four tabs, each a list of what it holds, and sells nothing to a free account being charged', async () => {
+  it('has four tabs, Hoje with its cards and the others with what they hold, and sells nothing to a free account being charged', async () => {
     setAccess({ charging: true, plusUntil: null })
     seedUser({ profile: ADULT })
     open()
     await heading('Hoje')
+    expectNothingForSale()
     for (const [name, expected] of Object.entries(TAB_LINKS)) {
       await userEvent.click(within(tabs()).getByRole('link', { name }))
       await heading(name)
@@ -143,9 +145,7 @@ describe('the Android app', () => {
 
   it('keeps the tab of a screen lit and goes back from its header', async () => {
     const router = open()
-    await userEvent.click(
-      within(await screen.findByRole('list', { name: 'Hoje' })).getByRole('link', { name: 'Notificações' }),
-    )
+    await userEvent.click(await screen.findByRole('link', { name: 'Notificações' }))
     await waitFor(() => expect(at(router)).toBe('/entrar?next=%2Fnotificacoes'))
     await act(() => router.navigate('/suporte'))
     expect(await screen.findByRole('button', { name: 'Voltar' })).toBeInTheDocument()
@@ -200,6 +200,26 @@ describe('the Android app', () => {
     expect(phone.exits).toBe(0)
     await pressBack()
     expect(phone.exits).toBe(1)
+  })
+
+  it.each([
+    '/teste',
+    '/teste/valencias',
+    '/preparacao/matematica-engenharia/ronda',
+    '/preparacao/matematica-engenharia/t01',
+  ])('gives %s the whole screen, with only the way back', async (path) => {
+    seedUser({ profile: ADULT })
+    open(path)
+    expect(await screen.findByRole('button', { name: 'Voltar' })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Navegação principal' })).not.toBeInTheDocument()
+  })
+
+  it('leaves a Kurso lesson to the reader’s own bars', async () => {
+    seedUser({ profile: ADULT })
+    open(`/kursos/${KURSOS[0]!.id}/u1/l1`)
+    await waitFor(() => expect(screen.getByRole('link', { name: 'Voltar' })).toBeInTheDocument())
+    expect(screen.queryByRole('button', { name: 'Voltar' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Navegação principal' })).not.toBeInTheDocument()
   })
 
   it('puts a screen reached from a tab under that tab', () => {

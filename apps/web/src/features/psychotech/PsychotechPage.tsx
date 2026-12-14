@@ -9,6 +9,7 @@ import { PageHeader } from '../../components/ui/PageHeader'
 import { Panel } from '../../components/ui/Panel'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { Segmented } from '../../components/ui/Segmented'
+import { ThumbBar } from '../../components/ui/ThumbBar'
 import {
   ATTENTION_SECONDS,
   averageSeconds,
@@ -324,7 +325,7 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
           outcome={feedback}
         />
       )}
-      <div className="mt-6 flex flex-wrap gap-3">
+      <ThumbBar className="mt-6 flex flex-wrap gap-3">
         {feedback && (
           <Button onClick={() => record(feedback)}>
             {answers.length + 1 === questions.length ? t('psychotech.finish') : t('psychotech.next')}
@@ -334,7 +335,7 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
         <Button variant="ghost" size="sm" onClick={onQuit}>
           {t('psychotech.quit')}
         </Button>
-      </div>
+      </ThumbBar>
     </Panel>
   )
 }

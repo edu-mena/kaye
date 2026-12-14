@@ -5,10 +5,12 @@ import { Icon } from '../../components/icons'
 import { Button, ButtonLink } from '../../components/ui/Button'
 import { Card } from '../../components/ui/Card'
 import { PageHeader } from '../../components/ui/PageHeader'
+import { ThumbBar } from '../../components/ui/ThumbBar'
 import { loadTopic, writtenTopics } from '../../data/prep'
 import type { Exercise } from '../../domain/exercises/types'
 import { ROUND_SECONDS, roundPicks } from '../../domain/prep'
 import { todayIso } from '../../domain/scholarships'
+import { isNativeApp } from '../../lib/platform'
 import { userActions } from '../../state/userStore'
 import { PracticeCard } from '../kursos/ExerciseCard'
 import { VerdictReport } from '../kursos/verdictReport'
@@ -101,6 +103,14 @@ export default function RoundPage() {
     )
 
   const ready = items.length > 0 && (checked.size >= items.length || left === 0)
+  // On the website the count and the clock stay above the exercises; in the app they sit by the button.
+  const native = isNativeApp()
+  const counter = (
+    <p className="flex flex-wrap gap-4 text-sm font-semibold text-night" aria-live="polite">
+      <span>{t('prep.roundAnswered', { done: checked.size, total: items.length })}</span>
+      <span>{t('prep.roundTime', { time: clock(left) })}</span>
+    </p>
+  )
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <PageHeader
@@ -109,18 +119,18 @@ export default function RoundPage() {
         back={{ to: back, label: subject.title }}
       />
       {progress.doneOn.length === 0 && <p className="text-sm text-muted">{t('prep.roundFirst')}</p>}
-      <p className="flex flex-wrap gap-4 text-sm font-semibold text-night" aria-live="polite">
-        <span>{t('prep.roundAnswered', { done: checked.size, total: items.length })}</span>
-        <span>{t('prep.roundTime', { time: clock(left) })}</span>
-      </p>
+      {!native && counter}
       {items.map((item) => (
         <VerdictReport.Provider key={item.id} value={item.report}>
           <PracticeCard make={item.make} />
         </VerdictReport.Provider>
       ))}
-      <Button disabled={!ready} onClick={() => userActions.finishPrepRound(subject.id)}>
-        {t('prep.roundFinish')}
-      </Button>
+      <ThumbBar className="flex flex-wrap items-center justify-between gap-3">
+        {native && counter}
+        <Button disabled={!ready} onClick={() => userActions.finishPrepRound(subject.id)}>
+          {t('prep.roundFinish')}
+        </Button>
+      </ThumbBar>
     </div>
   )
 }

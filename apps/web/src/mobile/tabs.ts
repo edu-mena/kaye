@@ -18,12 +18,12 @@ const WEB_LINKS: TabLink[] = [...NAV_GROUPS.flatMap((group) => group.items), ...
 const fromMenu = (...paths: string[]): TabLink[] =>
   paths.flatMap((path) => WEB_LINKS.filter((item) => item.to === path))
 
-// Each tab is a plain list for now; Hoje and Praticar get their design in step 4, Explorar and Eu in step 5.
+// Hoje and Praticar have their own screens; Explorar and Eu are plain lists until step 5.
 const TODAY: Tab = {
   path: '/',
   label: 'tabToday',
   icon: 'home',
-  links: fromMenu('/kursos', '/preparacao', '/prazos', '/notificacoes'),
+  links: [],
 }
 
 export const TABS: Tab[] = [

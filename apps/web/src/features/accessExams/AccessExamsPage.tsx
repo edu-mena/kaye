@@ -8,6 +8,7 @@ import { Card } from '../../components/ui/Card'
 import { Chip } from '../../components/ui/Chip'
 import { SelectField } from '../../components/ui/Field'
 import { PageHeader } from '../../components/ui/PageHeader'
+import { ThumbBar } from '../../components/ui/ThumbBar'
 import { Panel } from '../../components/ui/Panel'
 import { ProgressBar } from '../../components/ui/ProgressBar'
 import { EXAM_SUBJECTS, type ExamSubject, type ExamTopic } from '../../data/demo/accessExams'
@@ -510,7 +511,7 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
           outcome={chosen === null ? null : { correct: chosen === item.answer, points }}
         />
       )}
-      <div className="mt-6 flex flex-wrap gap-3">
+      <ThumbBar className="mt-6 flex flex-wrap gap-3">
         {chosen !== null && (
           <Button onClick={() => advance(chosen)}>
             {picks.length + 1 === items.length ? t('accessExams.finish') : t('accessExams.next')}
@@ -520,7 +521,7 @@ function Runner({ session, onFinish, onQuit }: RunnerProps) {
         <Button variant="ghost" size="sm" onClick={onQuit}>
           {t('accessExams.quit')}
         </Button>
-      </div>
+      </ThumbBar>
     </Panel>
   )
 }

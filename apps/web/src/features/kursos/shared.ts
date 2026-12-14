@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
-import { courseSteps, findCourse, stepKey, type Step } from '../../data/kursos'
+import { courseSteps, findCourse, KURSOS, stepKey, type Step } from '../../data/kursos'
 import type { Course, CourseTone, Unit, UnitContent } from '../../data/kursos/types'
 import { exerciseSeed } from '../../domain/exercises/generators'
 import { canStartTopic, dailyLimit } from '../../domain/dailyTopic'
+import { courseState } from '../../domain/kursos'
 import { todayIso } from '../../domain/scholarships'
 import { usePlus } from '../../lib/plan'
 import { EMPTY_KURSO, userActions, useUser, type KursoProgress } from '../../state/userStore'
@@ -13,6 +14,28 @@ export function useCourse(): { course: Course | undefined; progress: KursoProgre
   const course = findCourse(curso)
   const { kursos } = useUser()
   return { course, progress: (course && kursos[course.id]) || EMPTY_KURSO }
+}
+
+/** How far the person is in a course: 0 when never opened. */
+export function useKursoShares() {
+  const { kursos } = useUser()
+  return (course: Course) => {
+    const progress = kursos[course.id] ?? EMPTY_KURSO
+    return progress.done.length > 0 ? courseState(course, progress.done).share : 0
+  }
+}
+
+/** "Continua onde paraste": the course started, not finished, with the most progress. */
+export function useCurrentKurso(): { course: Course; share: number; progress: KursoProgress } | undefined {
+  const { kursos } = useUser()
+  const shareOf = useKursoShares()
+  return KURSOS.map((course) => ({
+    course,
+    share: shareOf(course),
+    progress: kursos[course.id] ?? EMPTY_KURSO,
+  }))
+    .filter(({ share }) => share > 0 && share < 1)
+    .toSorted((a, b) => b.share - a.share)[0]
 }
 
 export const stepHref = (course: Course, step: Step) => `/kursos/${course.id}/${step.unit}/${step.lesson}`
@@ -99,6 +122,8 @@ export function useTopicGate() {
     open: canStartTopic(completions, todayIso(), limit),
     /** The Plus may be mentioned (adults only, and never in the app). */
     promotable,
+    /** What a unit closed for today says. */
+    lockedNote: promotable ? ('kursos.topicLocked' as const) : ('kursos.topicLockedMinor' as const),
     /** What the certificate and the exam say when they are closed to this person. */
     closedNote: native
       ? ('access.unavailable' as const)
