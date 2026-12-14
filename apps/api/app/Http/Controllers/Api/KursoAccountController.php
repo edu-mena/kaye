@@ -13,6 +13,7 @@ use App\Support\Communities;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -130,7 +131,7 @@ class KursoAccountController extends Controller
     /** With `PLUS_CHARGING` off everything is open (ADR 0025); on, only to the Plus, which is for adults. */
     private function plusOpen(User $user): bool
     {
-        return true;
+        return ! Config::boolean('kaye.plus.charging') || $user->can('kursos.unlimited');
     }
 
     private function finishedOn(User $user, Carbon $day): int
