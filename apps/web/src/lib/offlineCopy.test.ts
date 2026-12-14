@@ -1,7 +1,7 @@
 import { onlineManager } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from './api'
-import { offlineCopy } from './offlineCopy'
+import { keepForOffline, offlineCopy } from './offlineCopy'
 import { createQueryClient } from './queryClient'
 
 // Without network, what the Android app already showed opens again.
@@ -23,6 +23,7 @@ const refused = (status: number) => () => Promise.reject(new ApiError(status, 'r
 
 beforeEach(() => {
   native.value = true
+  keepForOffline()
   kept.clear()
   open.mockClear()
   vi.stubGlobal('caches', { open })
@@ -64,6 +65,7 @@ describe('offline copy', () => {
 
   it('is only the app’s: the website has its own offline rules', async () => {
     native.value = false
+    createQueryClient()
 
     await offlineCopy('/news', async () => ['a'])
 

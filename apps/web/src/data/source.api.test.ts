@@ -138,20 +138,18 @@ describe('API data source and the demo module', () => {
         match: async (key: string) => kept.get(key)?.clone(),
       }),
     })
-    vi.doMock('../lib/platform', () => ({ isNativeApp: () => true }))
-    try {
-      const app = await apiSource()
-      mockFetchJson([{ id: 'seen' }])
-      await app.listNews()
+    const app = await apiSource()
+    // The same fresh module the source just loaded: the app turns it on at launch.
+    const { keepForOffline } = await import('../lib/offlineCopy')
+    keepForOffline()
+    mockFetchJson([{ id: 'seen' }])
+    await app.listNews()
 
-      vi.stubGlobal(
-        'fetch',
-        vi.fn<typeof fetch>(async () => Promise.reject(new TypeError('Failed to fetch'))),
-      )
-      await expect(app.listNews()).resolves.toEqual([{ id: 'seen' }])
-      await expect(app.listCourses()).rejects.toThrow('Failed to fetch')
-    } finally {
-      vi.doUnmock('../lib/platform')
-    }
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<typeof fetch>(async () => Promise.reject(new TypeError('Failed to fetch'))),
+    )
+    await expect(app.listNews()).resolves.toEqual([{ id: 'seen' }])
+    await expect(app.listCourses()).rejects.toThrow('Failed to fetch')
   })
 })
