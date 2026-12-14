@@ -45,7 +45,7 @@ export async function saveSession(next: Session): Promise<void> {
 export async function clearSession(): Promise<void> {
   session = null
   try {
-    await SecureStorage.getItem(KEY) // MUTATION: the token stays
+    await SecureStorage.removeItem(KEY)
   } catch {
     // Nothing more to do: the token is no longer used by this run of the app.
   }
@@ -65,6 +65,6 @@ export async function readToken(): Promise<string | null> {
     if (session === undefined) session = stored
   }
   // Written this way so that a date that cannot be read counts as expired.
-  // MUTATION: no expiry check
+  if (session && !(Date.parse(session.expiresAt) > Date.now())) await endSession()
   return session?.token ?? null
 }
