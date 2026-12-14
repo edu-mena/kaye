@@ -39,7 +39,7 @@ Este roadmap não tem datas: cada fase termina quando cumpre o seu **critério d
 ### 0.1 Base técnica
 - [x] Repositório único (`apps/api`, `apps/web`, `scrapers`, `docs`) em `C:\Projects\kaye`
 - [x] Laravel + MySQL local, com o Filament instalado
-- [x] React + TypeScript + Vite + Tailwind + i18n (pt/en/fr) + Capacitor Android (projeto Android criado; falta compilar no Android Studio)
+- [x] React + TypeScript + Vite + Tailwind + i18n (pt/en/fr) + Capacitor Android (projeto Android criado; desde 14/12/2026 compila na CI)
 - [x] Metodologia DevOps ([engenharia.md](engenharia.md)):
   - portões de qualidade, Definição de Pronto e hooks do git;
   - documentação de código, base de dados, segurança, observabilidade e infraestrutura.
@@ -320,7 +320,7 @@ Regra no [ADR 0036](decisoes/0036-app-android-so-de-consumo.md), passos em [prom
 - [ ] 4. Hoje e Praticar
 - [ ] 5. Explorar e Eu
 - [x] 6. Ficheiros, partilha e sem rede (14/12/2026; por confirmar num telemóvel depois do passo 7)
-- [ ] 7. Compilar na CI
+- [x] 7. Compilar na CI: APK de teste em cada PR e AAB assinado a pedido (14/12/2026; o AAB só depois do merge e da chave de envio)
 - [ ] 8. Loja e publicação
 
 ## Fase 3 — Monetização

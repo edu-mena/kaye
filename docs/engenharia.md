@@ -76,6 +76,7 @@ Uma tarefa só está pronta quando cumpre **tudo**:
 | Testes web | Vitest + Testing Library | CI | Um teste falha ou a cobertura fica abaixo do mínimo: 90% depois do prompt 10, até lá o calendário do [ADR 0020](decisoes/0020-cobertura-do-frontend-temporaria.md) |
 | Código duplicado | jscpd (`.jscpd.json`) | CI | Mais de 3% duplicado |
 | End-to-end | Playwright: Pixel 7 em pt-AO, contra o container de produção, com axe | CI | Um fluxo falha, há um erro na consola (CSP incluída) ou há um problema de acessibilidade sério |
+| App Android | Gradle (`.github/workflows/android.yml`) | CI, em PRs que mexam em `apps/web/` | O APK de teste não compila ou não fica assinado ([infraestrutura.md](infraestrutura.md#app-android-na-ci)) |
 | Segredos | Gitleaks, em todo o histórico | CI | Encontra uma chave ou senha |
 | Padrões inseguros | Semgrep (OWASP Top 10, PHP, TS, React, Dockerfile) | CI | Encontra um padrão |
 | Dependências vulneráveis | `composer audit`, `npm audit`, Trivy | CI | Há uma vulnerabilidade conhecida |
