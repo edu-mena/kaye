@@ -1,4 +1,6 @@
 import { i18n } from './i18n'
+import { isNativeApp } from './platform'
+import { endSession, readToken } from './session'
 
 // The web app talks to the API on the same domain; the native apps need the full URL.
 const BASE_URL = import.meta.env.VITE_API_URL ?? '/api/v1'
@@ -47,13 +49,24 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (init.body !== undefined && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
-  const token = SAFE_METHODS.has((init.method ?? 'GET').toUpperCase()) ? null : csrfToken()
-  if (token) headers.set('X-XSRF-TOKEN', token)
+  // The Android app sends its token (ADR 0003); the website its session cookie and the CSRF token.
+  const native = isNativeApp()
+  let bearer: string | null = null
+  if (native) {
+    bearer = await readToken()
+    if (bearer) headers.set('Authorization', `Bearer ${bearer}`)
+  } else if (!SAFE_METHODS.has((init.method ?? 'GET').toUpperCase())) {
+    const token = csrfToken()
+    if (token) headers.set('X-XSRF-TOKEN', token)
+  }
 
-  // The session cookie goes only to this site, never to another origin.
-  const response = await fetch(`${BASE_URL}${path}`, { credentials: 'same-origin', ...init, headers })
+  // The session cookie goes only to this site, never to another origin; the app has none to send.
+  const credentials = native ? 'omit' : 'same-origin'
+  const response = await fetch(`${BASE_URL}${path}`, { credentials, ...init, headers })
 
   if (!response.ok) {
+    // The server no longer accepts this token (revoked, account closed): the session is over.
+    if (response.status === 401 && bearer && bearer === (await readToken())) await endSession()
     throw new ApiError(
       response.status,
       `${init.method ?? 'GET'} ${path} failed with ${response.status}`,

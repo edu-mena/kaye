@@ -9,7 +9,9 @@ import { changeLocale, LOCALE_NAMES, LOCALES } from '../../lib/i18n'
 import { saveFile } from '../../lib/saveFile'
 import { useApiHealth } from '../../lib/useApiHealth'
 import { deviceSavesData, setDataSaver, useDataSaver, useDataSaverChoice } from '../../lib/useDataSaver'
-import { EXPORT_URL } from '../../data/account'
+import { EXPORT_URL, getExport } from '../../data/account'
+import { ApiError } from '../../lib/api'
+import { isNativeApp } from '../../lib/platform'
 import { eraseEverything, signOut, useAccount } from '../../state/accountSync'
 import { getUser } from '../../state/userStore'
 
@@ -69,25 +71,37 @@ export function ServiceStatus() {
  * A JSON copy of everything Kayé keeps about the person: with an account, the server's export (the
  * account, the data and the consents); without one, this device's copy.
  */
-function downloadMyData(signedIn: boolean) {
-  if (signedIn) {
+async function downloadMyData(signedIn: boolean) {
+  if (signedIn && !isNativeApp()) {
     window.location.assign(EXPORT_URL)
     return
   }
-  saveFile(
-    new Blob([JSON.stringify(getUser(), null, 2)], { type: 'application/json' }),
-    'kaye-os-meus-dados.json',
-  )
+  const data = signedIn ? await getExport() : getUser()
+  saveFile(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'kaye-os-meus-dados.json')
 }
 
 export function ExportButton() {
   const { t } = useTranslation()
   const { status } = useAccount()
+  const [failed, setFailed] = useState(false)
+
+  function download() {
+    setFailed(false)
+    downloadMyData(status === 'signedIn').catch(() => setFailed(true))
+  }
+
   return (
-    <Button variant="secondary" size="sm" onClick={() => downloadMyData(status === 'signedIn')}>
-      <Icon name="download" className="size-4" />
-      {t('profile.export')}
-    </Button>
+    <>
+      <Button variant="secondary" size="sm" onClick={download}>
+        <Icon name="download" className="size-4" />
+        {t('profile.export')}
+      </Button>
+      {failed && (
+        <p role="alert" className="text-sm text-coral">
+          {t('common.loadError')}
+        </p>
+      )}
+    </>
   )
 }
 
@@ -114,19 +128,19 @@ export function EraseButton({ onErased }: { onErased?: () => void }) {
   const { t } = useTranslation()
   const { status } = useAccount()
   const [confirming, setConfirming] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [failed, setFailed] = useState<'eraseFailed' | 'eraseExpired' | null>(null)
   const [erasing, setErasing] = useState(false)
 
   async function erase() {
     setErasing(true)
-    setFailed(false)
+    setFailed(null)
     try {
       await eraseEverything()
       setConfirming(false)
       onErased?.()
-    } catch {
-      // The account could not be deleted (no network): nothing was erased, the person can try again.
-      setFailed(true)
+    } catch (error) {
+      // The account could not be deleted (no network, or the session ended): nothing was erased.
+      setFailed(error instanceof ApiError && error.status === 401 ? 'eraseExpired' : 'eraseFailed')
     } finally {
       setErasing(false)
     }
@@ -158,7 +172,7 @@ export function EraseButton({ onErased }: { onErased?: () => void }) {
         </p>
         {failed && (
           <p role="alert" className="mt-3 text-sm text-coral">
-            {t('profile.eraseFailed')}
+            {t(`profile.${failed}`)}
           </p>
         )}
       </Dialog>

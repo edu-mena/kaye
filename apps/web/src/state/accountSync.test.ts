@@ -3,6 +3,24 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const native = vi.hoisted(() => ({ value: false }))
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => native.value } }))
 
+// The phone's secure storage and Google's sign-in screen, which only exist on the phone.
+const phone = vi.hoisted(() => ({
+  storage: new Map<string, string>(),
+  signIn: vi.fn<() => Promise<{ idToken: string }>>(),
+  signOut: vi.fn<() => Promise<void>>(),
+}))
+vi.mock('@aparajita/capacitor-secure-storage', () => ({
+  SecureStorage: {
+    getItem: async (key: string) => phone.storage.get(key) ?? null,
+    setItem: async (key: string, value: string) => void phone.storage.set(key, value),
+    removeItem: async (key: string) => void phone.storage.delete(key),
+  },
+}))
+vi.mock('@capawesome/capacitor-google-sign-in', () => ({
+  ErrorCode: { SignInCanceled: 'SIGN_IN_CANCELED' },
+  GoogleSignIn: { initialize: async () => {}, signIn: phone.signIn, signOut: phone.signOut },
+}))
+
 // The sync with the account (VITE_DATA_SOURCE=api): offline first, merged at the first login, then each
 // change goes up with its version; a 409 is merged, never overwritten. Each test loads fresh modules,
 // so the store and the sync start as they do when the app opens.
@@ -12,7 +30,7 @@ type Modules = {
   store: typeof import('./userStore')
 }
 
-type Call = { method: string; path: string; body: unknown }
+type Call = { method: string; path: string; body: unknown; bearer: string | null }
 type Reply = { status?: number; body?: unknown } | 'offline'
 type Routes = Record<string, Reply | Reply[]>
 
@@ -43,7 +61,8 @@ function serve(routes: Routes) {
     vi.fn(async (url: string, init: RequestInit = {}) => {
       const method = init.method ?? 'GET'
       const path = url.replace('/api/v1', '')
-      calls.push({ method, path, body: init.body ? JSON.parse(init.body as string) : undefined })
+      const bearer = new Headers(init.headers).get('Authorization')
+      calls.push({ method, path, bearer, body: init.body ? JSON.parse(init.body as string) : undefined })
       const route = routes[`${method} ${path}`]
       const reply = Array.isArray(route) ? (route.length > 1 ? route.shift() : route[0]) : route
       if (reply === 'offline') throw new TypeError('Failed to fetch')
@@ -69,6 +88,17 @@ function seedDevice(data: Record<string, unknown>) {
 const access = () => JSON.parse(localStorage.getItem('kaye.access.v1') ?? 'null') as unknown
 const record = () => JSON.parse(localStorage.getItem('kaye.sync.v1') ?? 'null') as unknown
 
+const SESSION_KEY = 'kaye.session'
+const day = 24 * 60 * 60 * 1000
+const session = (token: string, inMs = 30 * day) => ({
+  token,
+  expiresAt: new Date(Date.now() + inMs).toISOString(),
+})
+const stored = () => phone.storage.get(SESSION_KEY)
+const keep = (value: { token: string; expiresAt: string }) =>
+  phone.storage.set(SESSION_KEY, JSON.stringify(value))
+const synced = () =>
+  localStorage.setItem('kaye.sync.v1', JSON.stringify({ user: 7, version: 3, dirty: false }))
 describe('account sync', () => {
   // Each test's fresh module listens for "online" on the same window: removed after each test.
   let onlineListeners: EventListenerOrEventListenerObject[] = []
@@ -88,6 +118,9 @@ describe('account sync', () => {
     vi.useRealTimers()
     vi.unstubAllEnvs()
     native.value = false
+    phone.storage.clear()
+    phone.signIn.mockReset()
+    phone.signOut.mockReset()
   })
 
   it('does nothing on the demo site, which has no accounts', async () => {
@@ -393,5 +426,211 @@ describe('account sync', () => {
     await sync.startAccountSync()
 
     expect(sent('GET', '/access')).toEqual([])
+  })
+
+  describe('in the Android app (ADR 0003)', () => {
+    const ADULT = { ...ME, minor: false, consents: ['terms'] }
+    const SIGNED_IN: Routes = {
+      'GET /access': { body: { charging: false } },
+      'GET /me': { body: ADULT },
+      'GET /me/data': { body: { version: 3, data: null } },
+    }
+
+    beforeEach(() => {
+      native.value = true
+      phone.signIn.mockResolvedValue({ idToken: 'google-id' })
+      phone.signOut.mockResolvedValue()
+    })
+
+    async function signIn(routes: Routes) {
+      serve({ 'GET /access': { body: { charging: false } }, ...routes })
+      const modules = await load()
+      await modules.sync.startAccountSync()
+      modules.sync.beginSignIn('/plano')
+      return modules
+    }
+
+    async function open(routes: Routes = SIGNED_IN) {
+      synced()
+      keep(session('t1'))
+      serve(routes)
+      const modules = await load()
+      await modules.sync.startAccountSync()
+      return modules
+    }
+
+    it('trades Google’s ID token for the server’s and keeps it in secure storage only', async () => {
+      seedDevice({ profile: PROFILE })
+      const { sync } = await signIn({
+        'POST /auth/google': { body: session('secret-token') },
+        'GET /me': { body: ADULT },
+        'POST /me/data/merge': { body: { version: 1, data: null } },
+      })
+
+      await vi.waitFor(() => expect(record()).toEqual({ user: 7, version: 1, dirty: false }))
+
+      expect(sync.getAccount().status).toBe('signedIn')
+      expect(sent('POST', '/auth/google')[0]?.body).toEqual({ id_token: 'google-id', device_name: 'android' })
+      expect(sent('GET', '/me')[0]?.bearer).toBe('Bearer secret-token')
+      expect(stored()).toContain('secret-token')
+      expect(JSON.stringify({ ...localStorage })).not.toContain('secret-token')
+    })
+
+    it('opens Google once, however many times the button is pressed', async () => {
+      phone.signIn.mockReturnValue(new Promise(() => {}))
+      const { sync } = await signIn({})
+
+      sync.beginSignIn()
+
+      await vi.waitFor(() => expect(phone.signIn).toHaveBeenCalled())
+      expect(phone.signIn).toHaveBeenCalledOnce()
+    })
+
+    it('does nothing when the person gives up on Google’s screen', async () => {
+      vi.spyOn(console, 'warn').mockImplementation(() => {})
+      phone.signIn.mockRejectedValue(Object.assign(new Error('cancelled'), { code: 'SIGN_IN_CANCELED' }))
+      const { sync } = await signIn({})
+
+      await vi.waitFor(() => expect(console.warn).toHaveBeenCalled())
+
+      expect(sent('POST', '/auth/google')).toEqual([])
+      expect(sync.getAccount().status).toBe('signedOut')
+      expect(stored()).toBeUndefined()
+    })
+
+    it.each([
+      ['there is no network', 'offline' as const, 'offline'],
+      ['the account was closed', { status: 403 }, 'closed'],
+      ['the server refuses Google’s token', { status: 401 }, 'failed'],
+    ])('stays signed out and says why when %s', async (_case, reply, problem) => {
+      const { sync } = await signIn({ 'POST /auth/google': reply })
+      const { renderHook } = await import('@testing-library/react')
+      const { result, rerender } = renderHook(() => sync.useSignInProblem())
+
+      await vi.waitFor(() => {
+        rerender()
+        expect(result.current).toBe(problem)
+      })
+      expect(sync.getAccount().status).toBe('signedOut')
+      expect(stored()).toBeUndefined()
+    })
+
+    it('the next launch sends the kept token', async () => {
+      const { sync } = await open()
+
+      expect(sync.getAccount().status).toBe('signedIn')
+      expect(sent('GET', '/me')[0]?.bearer).toBe('Bearer t1')
+    })
+
+    it('an expired token is forgotten without being sent', async () => {
+      synced()
+      keep(session('old', -1000))
+      serve({ 'GET /access': { body: { charging: false } }, 'GET /me': { status: 401 } })
+      const { sync } = await load()
+
+      await sync.startAccountSync()
+
+      await vi.waitFor(() => expect(stored()).toBeUndefined())
+      expect(calls.filter((call) => call.bearer !== null)).toEqual([])
+      expect(sync.getAccount().status).toBe('signedOut')
+      expect(record()).toBeNull()
+    })
+
+    it.each([
+      ['at launch', { 'GET /me': { status: 401 } }],
+      ['later, on another request', { 'GET /me': { body: ADULT }, 'GET /me/data': { status: 401 } }],
+    ])('a token the server refuses %s ends the session', async (_case, routes: Routes) => {
+      synced()
+      keep(session('revoked'))
+      serve(routes)
+      const { sync } = await load()
+
+      await sync.startAccountSync()
+
+      expect(sync.getAccount().status).toBe('signedOut')
+      expect(stored()).toBeUndefined()
+    })
+
+    it('without network at launch keeps the token and signs in when the network is back', async () => {
+      const { sync } = await open({
+        'GET /me': ['offline', { body: ADULT }],
+        'GET /me/data': { body: { version: 3 } },
+      })
+      expect(sync.getAccount().status).toBe('checking')
+      expect(stored()).toBeDefined()
+
+      window.dispatchEvent(new Event('online'))
+
+      await vi.waitFor(() => expect(sync.getAccount().status).toBe('signedIn'))
+    })
+
+    it('a first merge that failed without network is done when the network is back', async () => {
+      const { sync } = await signIn({
+        'POST /auth/google': { body: session('t1') },
+        'GET /me': { body: ADULT },
+        'POST /me/data/merge': ['offline', { body: { version: 1, data: null } }],
+      })
+      await vi.waitFor(() => expect(sent('POST', '/me/data/merge')).toHaveLength(1))
+      expect(sync.getAccount().status).toBe('signedIn')
+
+      window.dispatchEvent(new Event('online'))
+
+      await vi.waitFor(() => expect(record()).toMatchObject({ user: 7 }))
+    })
+
+    it('signing out revokes the token on the server and forgets it and the Google account', async () => {
+      const { sync } = await open({ ...SIGNED_IN, 'POST /auth/logout': { status: 204 } })
+
+      await sync.signOut()
+
+      expect(sent('POST', '/auth/logout')[0]?.bearer).toBe('Bearer t1')
+      expect(stored()).toBeUndefined()
+      expect(phone.signOut).toHaveBeenCalledOnce()
+      expect(sync.getAccount().status).toBe('signedOut')
+    })
+
+    it('signing out without network still forgets the token', async () => {
+      const { sync } = await open({ ...SIGNED_IN, 'POST /auth/logout': 'offline' })
+
+      await expect(sync.signOut()).rejects.toThrow('Failed to fetch')
+
+      expect(stored()).toBeUndefined()
+      expect(sync.getAccount().status).toBe('signedOut')
+    })
+
+    it('deleting the account erases it on the server, then the token and this device', async () => {
+      seedDevice({ profile: PROFILE })
+      const { sync, store } = await open({ ...SIGNED_IN, 'DELETE /me': { status: 204 } })
+
+      await sync.eraseEverything()
+
+      expect(sent('DELETE', '/me')[0]?.bearer).toBe('Bearer t1')
+      expect(stored()).toBeUndefined()
+      expect(store.getUser().profile).toBeNull()
+      expect(phone.signOut).toHaveBeenCalledOnce()
+    })
+
+    it.each([
+      ['the app opened without network', { 'GET /me': 'offline', 'DELETE /me': 'offline' } as Routes],
+      ['the network drops', { ...SIGNED_IN, 'DELETE /me': 'offline' } as Routes],
+    ])('erases nothing when the account cannot be deleted because %s', async (_case, routes) => {
+      seedDevice({ profile: PROFILE })
+      const { sync, store } = await open(routes)
+
+      await expect(sync.eraseEverything()).rejects.toThrow('Failed to fetch')
+
+      expect(store.getUser().profile).not.toBeNull()
+      expect(stored()).toBeDefined()
+    })
+
+    it('erases nothing when the token expired before the account could be deleted', async () => {
+      seedDevice({ profile: PROFILE })
+      const { sync, store } = await open({ ...SIGNED_IN, 'DELETE /me': { status: 401 } })
+
+      await expect(sync.eraseEverything()).rejects.toMatchObject({ status: 401 })
+
+      expect(store.getUser().profile).not.toBeNull()
+      expect(stored()).toBeUndefined()
+    })
   })
 })

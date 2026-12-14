@@ -45,7 +45,7 @@ Quando a lógica de negócio crescer (por exemplo, a fórmula das recomendaçõe
 | Pasta | O que vai lá |
 |---|---|
 | `src/app` | Arranque: `App` (providers; escolhe as rotas do site ou as da app), `router` (rotas com `lazy`; `screens` são os ecrãs comuns ao site e à app), `Layout` (o do site) |
-| `src/mobile` | O esqueleto da app Android ([ADR 0036](decisoes/0036-app-android-so-de-consumo.md)), usado no build `--mode native`: rotas e layout próprios, os separadores Hoje · Praticar · Explorar · Eu (`tabs.ts`) e o botão "voltar" do Android (`AppRoot.tsx`). Os ecrãs são os de `features/` |
+| `src/mobile` | O esqueleto da app Android ([ADR 0036](decisoes/0036-app-android-so-de-consumo.md)), usado no build `--mode native`: rotas e layout próprios, os separadores Hoje · Praticar · Explorar · Eu (`tabs.ts`) e o botão "voltar" do Android (`AppRoot.tsx`) e o aviso de login falhado (`SignInNotice.tsx`). Os ecrãs são os de `features/`; o login é o nativo do Google (`lib/googleSignIn.ts`) e o token fica em `lib/session.ts` |
 | `src/features/<área>` | Um ecrã e o que só ele usa. Áreas: `home`, `onboarding`, `assessment`, `careers`, `training` (a secção Cursos), `cv`, `profile`, `settings` (Configurações; as suas peças também servem o Perfil), `legal` (Termos e Política de privacidade), `search` (Pesquisa), `market` (Mercado), `news` (Novidades), `notifications` (Notificações), `support` (Suporte) |
 | `src/components/ui` | Peças base sem regras de negócio: `Button`, `Card`, `Chip`, `Dialog`, `Field`… Ver [design.md](design.md#peças-base-srccomponentsui) |
 | `src/components` | Peças do produto usadas por mais de uma área: `CareerCard`, `AreaPicker` (uma área de cada vez, nas Carreiras e nos Cursos), `Navigation`, `QueryState`, `RequireProfile`, `icons` |

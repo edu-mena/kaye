@@ -1,9 +1,10 @@
-import { screen, within } from '@testing-library/react'
+import { screen, within, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getUser } from '../../state/userStore'
 import { mockFetchJson, renderWithApp } from '../../test/render'
 import { seedUser } from '../../test/user'
+import { ApiError } from '../../lib/api'
 import SettingsPage from './SettingsPage'
 
 // The settings with an account (state/accountSync.ts has its own tests): who is signed in, signing out,
@@ -17,6 +18,9 @@ const account = vi.hoisted(() => ({
   eraseEverything: vi.fn<() => Promise<void>>(),
   signOut: vi.fn<() => Promise<void>>(),
 }))
+
+const native = vi.hoisted(() => ({ value: false }))
+vi.mock('../../lib/platform', () => ({ isNativeApp: () => native.value }))
 
 vi.mock('../../state/accountSync', () => ({
   useAccount: () => account.state,
@@ -38,6 +42,7 @@ describe('SettingsPage with an account', () => {
     account.state = { status: 'signedIn', me: { id: 7, email: 'joana@example.com' } }
     account.eraseEverything.mockReset().mockResolvedValue()
     account.signOut.mockReset().mockResolvedValue()
+    native.value = false
     mockFetchJson({ status: 'ok' })
     seedUser()
   })
@@ -70,6 +75,27 @@ describe('SettingsPage with an account', () => {
     expect(await within(dialog).findByRole('alert')).toHaveTextContent('Não conseguimos apagar a conta agora')
     expect(getUser().profile).not.toBeNull()
     expect(within(dataSection()).getByRole('status')).toBeEmptyDOMElement()
+  })
+
+  it('says to sign in again when the session ended before the account was deleted', async () => {
+    account.eraseEverything.mockRejectedValue(new ApiError(401, 'DELETE /me failed with 401'))
+    renderWithApp(<SettingsPage />)
+
+    const dialog = await confirmErase()
+
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('Entra outra vez')
+  })
+
+  it('in the Android app fetches the export with the token, and says when it cannot', async () => {
+    native.value = true
+    const fetchMock = vi.fn<typeof fetch>().mockRejectedValue(new TypeError('Failed to fetch'))
+    vi.stubGlobal('fetch', fetchMock)
+    renderWithApp(<SettingsPage />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Descarregar os meus dados' }))
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledWith('/api/v1/me/export', expect.any(Object)))
+    expect(await screen.findByText(/Não foi possível carregar/)).toBeInTheDocument()
   })
 
   it('downloads the export from the server', async () => {

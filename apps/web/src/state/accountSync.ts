@@ -14,13 +14,16 @@ import {
   mergeData,
   putData,
   signInUrl,
+  signInWithIdToken,
   type Me,
   type Remote,
 } from '../data/account'
 import { ApiError } from '../lib/api'
 import { LEGAL_VERSION } from '../data/legalVersion'
 import { todayIso } from '../domain/scholarships'
+import { forgetGoogleAccount, googleIdToken } from '../lib/googleSignIn'
 import { isNativeApp } from '../lib/platform'
+import { clearSession, onSessionEnd, readToken, saveSession } from '../lib/session'
 import { setAccess } from './access'
 import { getUser, replaceUser, subscribeUser, toAccount, userActions, type UserData } from './userStore'
 
@@ -30,6 +33,9 @@ import { getUser, replaceUser, subscribeUser, toAccount, userActions, type UserD
 // based on; when another device wrote first (409), the server merges the two and both keep everything.
 
 export type AccountState = { status: 'off' | 'checking' | 'signedOut' | 'signedIn'; me: Me | null }
+
+/** Why the app's sign-in did not happen: no network, a closed account, or anything else. */
+export type SignInProblem = 'offline' | 'closed' | 'failed'
 
 /** Which account this device's copy belongs to, the account version it matches, and if it has changed since. */
 type SyncRecord = { user: number; version: number; dirty: boolean }
@@ -47,6 +53,8 @@ let changes = 0
 let timer: ReturnType<typeof setTimeout> | undefined
 let sending: Promise<void> | null = null
 let sendAgain = false
+let problem: SignInProblem | null = null
+let choosingAccount = false
 
 function readRecord(): SyncRecord | null {
   try {
@@ -82,10 +90,11 @@ function apply(remote: Remote<Partial<UserData>>, user: number) {
   writeRecord({ user, version: remote.version, dirty: false })
 }
 
-function signedOut() {
+async function signedOut() {
   writeRecord(null)
   setAccess({ plusUntil: null })
   setAccount({ status: 'signedOut', me: null })
+  if (isNativeApp()) await clearSession()
 }
 
 /** Sends this device's copy; one request at a time, and a change made meanwhile goes right after. */
@@ -104,7 +113,7 @@ function send(): Promise<void> {
     } catch (error) {
       if (error instanceof ApiError && error.status === 409)
         apply(await mergeData<Partial<UserData>>(toAccount(getUser())), record.user)
-      else if (error instanceof ApiError && error.status === 401) signedOut()
+      else if (error instanceof ApiError && error.status === 401) await signedOut()
       // Anything else (no network): the copy stays marked and goes later.
     }
   })()
@@ -150,10 +159,16 @@ function signingIn(): boolean {
   }
 }
 
+/** Whether there may be a session: an account's copy, the app's token, or the way back from Google. */
+async function mayHaveSession(): Promise<boolean> {
+  if (readRecord()) return true
+  return isNativeApp() ? (await readToken()) !== null : signingIn()
+}
+
 async function connect() {
   // Only a device that signed in, or is coming back from Google, asks who it is: a visitor
   // without an account never gets a 401 (which the browser logs as an error).
-  if (!readRecord() && !signingIn()) return signedOut()
+  if (!(await mayHaveSession())) return signedOut()
   let me: Me | null
   try {
     me = await getMe()
@@ -238,17 +253,56 @@ export function startAccountSync(): Promise<void> {
   if (!ACCOUNTS || started) return Promise.resolve()
   started = true
   subscribeUser(onUserChange)
+  // Before the first request: an expired or refused token signs the app out.
+  if (isNativeApp()) onSessionEnd(() => void signedOut())
   void pullAccessRules()
   window.addEventListener('online', () => {
     void pullAccessRules()
-    if (account.status === 'checking') void connect().catch(() => {})
+    // Signed in without a record: the first merge of this device is still to be done.
+    if (account.status === 'checking' || (account.status === 'signedIn' && !readRecord()))
+      void connect().catch(() => {})
     else void send()
   })
   return connect().catch(() => {})
 }
 
-/** Goes to Google's login; it comes back to `next` in this app, with the session. */
+function signInProblem(error: unknown): SignInProblem {
+  // fetch() fails with a TypeError when the server cannot be reached; Google's own screen with a plain error.
+  if (error instanceof TypeError || !navigator.onLine) return 'offline'
+  return error instanceof ApiError && error.status === 403 ? 'closed' : 'failed'
+}
+
+function setProblem(next: SignInProblem | null) {
+  problem = next
+  listeners.forEach((listener) => listener())
+}
+
+/** The Android app's sign-in: the phone's Google accounts, then the server's token (ADR 0003). */
+async function signInOnPhone() {
+  if (choosingAccount) return
+  choosingAccount = true
+  setProblem(null)
+  try {
+    const idToken = await googleIdToken()
+    if (!idToken) return
+    await saveSession(await signInWithIdToken(idToken))
+  } catch (error) {
+    setProblem(signInProblem(error))
+    return
+  } finally {
+    choosingAccount = false
+  }
+  // Until the server says who this is; if the network drops now, "online" asks again.
+  setAccount({ status: 'checking', me: null })
+  await connect().catch(() => {})
+}
+
+/**
+ * Starts Google's login. The website leaves for it and comes back to `next` with the session; the Android
+ * app stays on the screen the person is on, which updates once signed in.
+ */
 export function beginSignIn(next = '/') {
+  if (isNativeApp()) return void signInOnPhone()
   try {
     localStorage.setItem(SIGNING_IN, '1')
   } catch {
@@ -262,15 +316,20 @@ export async function signOut() {
   try {
     await logout()
   } finally {
-    signedOut()
+    await signedOut()
+    if (isNativeApp()) await forgetGoogleAccount()
   }
 }
 
 /** "Apagar os meus dados": with an account, the account goes first; if that fails, nothing is erased. */
 export async function eraseEverything() {
-  if (account.status === 'signedIn') {
+  // Also when the server has not answered yet (the app opened without network): the account exists.
+  const hasAccount =
+    account.status === 'signedIn' || (account.status === 'checking' && (await mayHaveSession()))
+  if (hasAccount) {
     await deleteAccount()
-    signedOut()
+    await signedOut()
+    if (isNativeApp()) await forgetGoogleAccount()
   }
   userActions.eraseAll()
 }
@@ -298,4 +357,12 @@ function subscribe(listener: () => void) {
 
 export function useAccount(): AccountState {
   return useSyncExternalStore(subscribe, getAccount)
+}
+
+export function useSignInProblem(): SignInProblem | null {
+  return useSyncExternalStore(subscribe, () => problem)
+}
+
+export function dismissSignInProblem() {
+  setProblem(null)
 }
