@@ -10,8 +10,18 @@ export function signInUrl(next = '/'): string {
   return `/auth/google/redirect?next=${encodeURIComponent(next)}`
 }
 
-/** "Os meus dados" from the server: a JSON file, downloaded with the session cookie. */
+/** "Os meus dados" from the server: a JSON file, downloaded with the session cookie (the website). */
 export const EXPORT_URL = '/api/v1/me/export'
+
+/** The same file for the Android app, which has no cookie to download it with. */
+export const getExport = () => api<unknown>('/me/export')
+
+/** Android: Google's ID token in, the app's token out (ADR 0003). */
+export const signInWithIdToken = (idToken: string) =>
+  api<{ token: string; expiresAt: string }>('/auth/google', {
+    method: 'POST',
+    ...json({ id_token: idToken, device_name: 'android' }),
+  })
 
 export type Me = {
   id: number

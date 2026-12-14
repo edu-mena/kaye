@@ -55,6 +55,8 @@ describe('api', () => {
     expect(new Headers(write?.headers).get('X-XSRF-TOKEN')).toBe('abc==')
     expect(new Headers(read?.headers).has('X-XSRF-TOKEN')).toBe(false)
     expect(write?.credentials).toBe('same-origin')
+    // The website has no token: its session is the HttpOnly cookie (ADR 0003).
+    expect(new Headers(write?.headers).has('Authorization')).toBe(false)
     document.cookie = 'XSRF-TOKEN=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
   })
 

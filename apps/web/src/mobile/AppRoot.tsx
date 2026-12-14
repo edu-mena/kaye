@@ -1,6 +1,7 @@
 import { App } from '@capacitor/app'
 import { useEffect } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
+import { SignInNotice } from './SignInNotice'
 import { TABS } from './tabs'
 
 /**
@@ -25,5 +26,10 @@ export function AppRoot() {
     }
   }, [navigate, pathname])
 
-  return <Outlet />
+  return (
+    <>
+      <Outlet />
+      <SignInNotice />
+    </>
+  )
 }

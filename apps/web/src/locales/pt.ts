@@ -55,6 +55,11 @@ export const pt = {
     tabMe: 'Eu',
     label: 'Navegação principal',
   },
+  signInProblem: {
+    offline: 'Sem ligação. Liga os dados ou o Wi-Fi e tenta entrar outra vez.',
+    closed: 'Esta conta foi fechada e não pode voltar a entrar.',
+    failed: 'Não foi possível entrar. Tenta outra vez.',
+  },
   common: {
     close: 'Fechar',
     back: 'Voltar',
@@ -2118,6 +2123,7 @@ export const pt = {
       'A tua conta e tudo o que o Kayé guarda sobre ti, no servidor e neste aparelho. Não dá para desfazer.',
     eraseFailed:
       'Não conseguimos apagar a conta agora. Verifica a ligação e tenta outra vez; nada foi apagado.',
+    eraseExpired: 'A tua sessão terminou. Entra outra vez para apagares a conta.',
     eraseBody: 'O perfil, o teste, as competências e o CV são apagados deste aparelho. Não dá para desfazer.',
     eraseConfirm: 'Sim, apagar',
     about: 'Sobre o Kayé',

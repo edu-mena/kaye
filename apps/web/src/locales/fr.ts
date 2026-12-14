@@ -55,6 +55,11 @@ export const fr: Messages = {
     tabMe: 'Moi',
     label: 'Navigation principale',
   },
+  signInProblem: {
+    offline: 'Pas de connexion. Active les données mobiles ou le Wi-Fi et réessaie.',
+    closed: 'Ce compte a été fermé et ne peut plus se connecter.',
+    failed: 'Connexion impossible. Réessaie.',
+  },
   common: {
     close: 'Fermer',
     back: 'Retour',
@@ -2153,6 +2158,7 @@ export const fr: Messages = {
       'Ton compte et tout ce que Kayé garde sur toi, sur le serveur et sur cet appareil. Impossible d’annuler.',
     eraseFailed:
       'Nous n’avons pas pu supprimer le compte maintenant. Vérifie ta connexion et réessaie ; rien n’a été supprimé.',
+    eraseExpired: 'Ta session a expiré. Reconnecte-toi pour supprimer ton compte.',
     eraseBody:
       'Ton profil, ton test, tes compétences et ton CV sont effacés de cet appareil. C’est irréversible.',
     eraseConfirm: 'Oui, effacer',

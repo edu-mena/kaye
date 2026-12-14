@@ -39,6 +39,19 @@ function csrfToken(): string | null {
   return cookie ? decodeURIComponent(cookie.slice('XSRF-TOKEN='.length)) : null
 }
 
+/** The Android app's token (ADR 0003): where to read it, and what to do when the server refuses it. */
+export type TokenSession = { read: () => Promise<string | null>; end: () => Promise<void> }
+
+let tokenSession: TokenSession | null = null
+
+/**
+ * Switches the client to token sign-in: the app does it at launch (state/accountSync.ts). Handed in rather
+ * than imported, so this module, which the content loads early, does not depend on the platform.
+ */
+export function setTokenSession(session: TokenSession) {
+  tokenSession = session
+}
+
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers)
   headers.set('Accept', 'application/json')
@@ -47,13 +60,24 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (init.body !== undefined && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
-  const token = SAFE_METHODS.has((init.method ?? 'GET').toUpperCase()) ? null : csrfToken()
-  if (token) headers.set('X-XSRF-TOKEN', token)
+  // The Android app sends its token (ADR 0003); the website its session cookie and the CSRF token.
+  const app = tokenSession
+  let bearer: string | null = null
+  if (app) {
+    bearer = await app.read()
+    if (bearer) headers.set('Authorization', `Bearer ${bearer}`)
+  } else if (!SAFE_METHODS.has((init.method ?? 'GET').toUpperCase())) {
+    const token = csrfToken()
+    if (token) headers.set('X-XSRF-TOKEN', token)
+  }
 
-  // The session cookie goes only to this site, never to another origin.
-  const response = await fetch(`${BASE_URL}${path}`, { credentials: 'same-origin', ...init, headers })
+  // The session cookie goes only to this site, never to another origin; the app has none to send.
+  const credentials = app ? 'omit' : 'same-origin'
+  const response = await fetch(`${BASE_URL}${path}`, { credentials, ...init, headers })
 
   if (!response.ok) {
+    // The server no longer accepts this token (revoked, account closed): the session is over.
+    if (app && bearer && response.status === 401 && bearer === (await app.read())) await app.end()
     throw new ApiError(
       response.status,
       `${init.method ?? 'GET'} ${path} failed with ${response.status}`,

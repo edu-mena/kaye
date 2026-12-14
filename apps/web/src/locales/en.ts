@@ -55,6 +55,11 @@ export const en: Messages = {
     tabMe: 'Me',
     label: 'Main navigation',
   },
+  signInProblem: {
+    offline: 'No connection. Turn on mobile data or Wi-Fi and sign in again.',
+    closed: 'This account was closed and cannot sign in again.',
+    failed: 'Could not sign in. Please try again.',
+  },
   common: {
     close: 'Close',
     back: 'Back',
@@ -2119,6 +2124,7 @@ export const en: Messages = {
       'Your account and everything Kayé keeps about you, on the server and on this device. This cannot be undone.',
     eraseFailed:
       'We could not delete the account right now. Check your connection and try again; nothing was deleted.',
+    eraseExpired: 'Your session ended. Sign in again to delete your account.',
     eraseBody: 'Your profile, test, skills and CV are deleted from this device. This cannot be undone.',
     eraseConfirm: 'Yes, delete',
     about: 'About Kayé',
