@@ -1,0 +1,1 @@
+import{t as e}from"./platform-bkhK-Zhm.js";var t=()=>e()?new URL(``,window.location.origin).origin:window.location.origin;export{t};
