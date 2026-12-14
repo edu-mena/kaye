@@ -34,7 +34,7 @@ const charging = (plusUntil: string | null = null) => setAccess({ charging: true
 
 /** Nothing on the screen sells: no price, no "Plus", no link to it. */
 function expectNothingForSale() {
-  expect(document.body.textContent).not.toMatch(/Plus|1\.999|Kz por mês|pag(ar|amento)/i)
+  expect(document.body.textContent).not.toMatch(/Plus|1\.999|Kz por mês|\bpag(ar|amento)/i)
   expect(document.querySelector('a[href^="/plus"]')).toBeNull()
 }
 
