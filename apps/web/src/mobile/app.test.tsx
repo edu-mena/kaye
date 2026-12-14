@@ -161,6 +161,7 @@ describe('the Android app', () => {
   })
 
   it('answers Android’s back: one screen back, then Hoje, then out', async () => {
+    seedUser({ profile: ADULT })
     const router = open()
     await heading('Hoje')
     await userEvent.click(within(tabs()).getByRole('link', { name: 'Eu' }))
@@ -178,6 +179,7 @@ describe('the Android app', () => {
   })
 
   it('goes to Hoje from a screen with nothing behind it', async () => {
+    seedUser({ profile: ADULT })
     const router = open('/suporte')
     await screen.findByRole('button', { name: 'Voltar' })
     await pressBack(false)
@@ -186,15 +188,14 @@ describe('the Android app', () => {
   })
 
   it('closes an open dialog before leaving the screen', async () => {
+    // Nothing saved yet: the question about the areas is open over Hoje.
     open()
-    await heading('Hoje')
-    const dialog = document.createElement('dialog')
-    dialog.open = true
-    document.body.append(dialog)
+    const question = await screen.findByRole('dialog')
     await pressBack()
-    expect(dialog.open).toBe(false)
+    expect(question).not.toHaveAttribute('open')
     expect(phone.exits).toBe(0)
-    dialog.remove()
+    await pressBack()
+    expect(phone.exits).toBe(1)
   })
 
   it('puts a screen reached from a tab under that tab', () => {
