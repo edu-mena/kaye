@@ -308,6 +308,21 @@ Decisão do Eduardo: os primeiros utilizadores passam a **Fundadores do Kayé**:
 - [ ] Selo de Fundador com número e Certificado de Fundador Kayé; o preço de 1999 Kz guardado na conta para quando o Plus for cobrado
 - [ ] Reativar quem está parado há 7 dias ou mais, com algo da sua área (só com consentimento; nada de marketing para menores)
 
+## App Android (14/12/2026)
+
+Regra no [ADR 0036](decisoes/0036-app-android-so-de-consumo.md), passos em [prompts-app-android.md](prompts-app-android.md).
+
+- [x] Definir a app: só consumo, sem paywall, fluxo próprio, o que entra na primeira versão
+- [ ] Conta de programador da Google Play e 12 pessoas para o teste (Eduardo)
+- [ ] 1. Acesso decidido pelo servidor
+- [ ] 2. Esqueleto da app: Hoje, Praticar, Explorar, Eu
+- [ ] 3. Login nativo e dados reais
+- [ ] 4. Hoje e Praticar
+- [ ] 5. Explorar e Eu
+- [ ] 6. Ficheiros, partilha e sem rede
+- [ ] 7. Compilar na CI
+- [ ] 8. Loja e publicação
+
 ## Fase 3 — Monetização
 
 O primeiro passo está decidido no [ADR 0024](decisoes/0024-plano-kaye-plus.md): Kayé Plus a 1.999 Kz/mês, atrás de uma flag, ainda sem cobrar.
