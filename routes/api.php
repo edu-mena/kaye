@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AccessController;
 use App\Http\Controllers\Api\AccessExamController;
 use App\Http\Controllers\Api\AdController;
 use App\Http\Controllers\Api\AdmissionController;
@@ -73,6 +74,9 @@ use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 
 // Public: only whether it works. With HEALTH_TOKEN: every check (docs/observabilidade.md).
 Route::get('/health', HealthController::class);
+
+// Public: whether the Plus is being charged, so the Android app knows without a new version (ADR 0036).
+Route::get('/access', AccessController::class);
 
 Route::get('/areas', [AreaController::class, 'index']);
 Route::get('/areas/{area}/community', [AreaCommunityController::class, 'show']);

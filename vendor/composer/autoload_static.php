@@ -1188,6 +1188,7 @@ class ComposerStaticInitbd9f22aecd8ecd97de84d3b9837765de
         'App\\Filament\\Widgets\\MissingFields' => __DIR__ . '/../..' . '/app/Filament/Widgets/MissingFields.php',
         'App\\Filament\\Widgets\\OverviewStats' => __DIR__ . '/../..' . '/app/Filament/Widgets/OverviewStats.php',
         'App\\Filament\\Widgets\\SystemStatus' => __DIR__ . '/../..' . '/app/Filament/Widgets/SystemStatus.php',
+        'App\\Http\\Controllers\\Api\\AccessController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/AccessController.php',
         'App\\Http\\Controllers\\Api\\AccessExamController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/AccessExamController.php',
         'App\\Http\\Controllers\\Api\\AdController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/AdController.php',
         'App\\Http\\Controllers\\Api\\AdmissionController' => __DIR__ . '/../..' . '/app/Http/Controllers/Api/AdmissionController.php',

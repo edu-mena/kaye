@@ -290,6 +290,7 @@ return array(
     'App\\Filament\\Widgets\\MissingFields' => $baseDir . '/app/Filament/Widgets/MissingFields.php',
     'App\\Filament\\Widgets\\OverviewStats' => $baseDir . '/app/Filament/Widgets/OverviewStats.php',
     'App\\Filament\\Widgets\\SystemStatus' => $baseDir . '/app/Filament/Widgets/SystemStatus.php',
+    'App\\Http\\Controllers\\Api\\AccessController' => $baseDir . '/app/Http/Controllers/Api/AccessController.php',
     'App\\Http\\Controllers\\Api\\AccessExamController' => $baseDir . '/app/Http/Controllers/Api/AccessExamController.php',
     'App\\Http\\Controllers\\Api\\AdController' => $baseDir . '/app/Http/Controllers/Api/AdController.php',
     'App\\Http\\Controllers\\Api\\AdmissionController' => $baseDir . '/app/Http/Controllers/Api/AdmissionController.php',
