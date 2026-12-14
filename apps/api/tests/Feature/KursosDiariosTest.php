@@ -19,8 +19,8 @@ use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
- * ADR 0025: one topic a day without Plus once it is charged (enforced on the server), the certificate only for adults
- * with Plus, and anonymous per-question counters.
+ * ADR 0025: once the Plus is charged, one topic a day without it (enforced on the server) and the exam and the
+ * certificate only for adults with Plus; anonymous per-question counters.
  */
 class KursosDiariosTest extends TestCase
 {
@@ -105,6 +105,29 @@ class KursosDiariosTest extends TestCase
         $this->complete('exam', score: 0.8)->assertOk();
         $this->getJson('/api/v1/kursos/contabilidade/certificate')->assertOk()
             ->assertJsonPath('name', $plus->name)->assertJsonStructure(['name', 'course', 'date', 'code']);
+    }
+
+    public function test_once_charged_the_exam_is_refused_without_plus(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+        $this->complete('exam', score: 0.8)->assertForbidden();
+
+        Sanctum::actingAs(User::factory()->minor()->create(['plus_until' => now()->addMonth()]));
+        $this->complete('exam', score: 0.8)->assertForbidden();
+
+        $this->assertSame(0, KursoCompletion::query()->count());
+    }
+
+    public function test_while_nothing_is_charged_the_exam_and_the_certificate_are_open_to_minors_too(): void
+    {
+        Config::set('kaye.plus.charging', false);
+
+        foreach ([User::factory()->create(), User::factory()->minor()->create()] as $user) {
+            Sanctum::actingAs($user);
+            $this->getJson('/api/v1/kursos/contabilidade/certificate')->assertStatus(409);
+            $this->complete('exam', score: 0.8)->assertOk();
+            $this->getJson('/api/v1/kursos/contabilidade/certificate')->assertOk()->assertJsonPath('name', $user->name);
+        }
     }
 
     public function test_the_answer_statistics_keep_no_trace_of_the_person(): void

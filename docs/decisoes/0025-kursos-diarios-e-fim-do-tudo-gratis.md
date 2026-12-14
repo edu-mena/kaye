@@ -2,6 +2,8 @@
 
 24 de novembro de 2026 · Estado: Aceite
 
+**Revisão de 14 de dezembro de 2026:** as regras do Plus e dos menores abaixo (limite diário, exame final e certificado) só valem com o Plus a ser cobrado (`PLUS_CHARGING`). Até lá está tudo aberto a toda a gente, menores incluídos, na app e no servidor, como diz o [ADR 0033](0033-ranking-figurinha-e-preparacao.md).
+
 ## Contexto
 
 - O [ADR 0015](0015-catalogo-largo.md) dizia que o Kayé é grátis no MVP, e o [ADR 0024](0024-plano-kaye-plus.md) manteve a promessa para tudo o que não fosse o Plus. O Eduardo decidiu que não é viável sustentar o Kayé assim: quem quer o Kayé todos os dias paga.

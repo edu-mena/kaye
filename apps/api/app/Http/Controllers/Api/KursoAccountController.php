@@ -66,9 +66,9 @@ class KursoAccountController extends Controller
         }
 
         if ($topic === KursoCompletion::EXAM) {
-            abort_unless($user->can('kursos.unlimited'), 403);
+            abort_unless($this->plusOpen($user), 403);
             abort_unless($score !== null && $score >= self::EXAM_PASS, 422, 'The exam was not passed.');
-        } elseif (Config::boolean('kaye.plus.charging') && ! $user->can('kursos.unlimited') && $this->finishedOn($user, $day) >= 1) {
+        } elseif (! $this->plusOpen($user) && $this->finishedOn($user, $day) >= 1) {
             return response()->json(['code' => 'daily_limit', 'opensOn' => $day->copy()->addDay()->toDateString()], 409);
         }
 
@@ -85,11 +85,11 @@ class KursoAccountController extends Controller
         return response()->json(['completedOn' => $day->toDateString()]);
     }
 
-    /** The certificate's data, never the PDF (made on the device). Plus, adult, exam passed. */
+    /** The certificate's data, never the PDF (made on the device). Exam passed and, once charged, Plus (adults). */
     public function certificate(Request $request, string $course): JsonResponse
     {
         $user = MeController::user($request);
-        abort_unless($user->isAdult() && $user->can('kursos.unlimited'), 403);
+        abort_unless($this->plusOpen($user), 403);
         $kurso = Kurso::query()->where('slug', $course)->where('status', ContentStatus::Published->value)->firstOrFail();
         $exam = KursoCompletion::query()->where(['user_id' => $user->getKey(), 'course' => $course, 'topic' => KursoCompletion::EXAM])->first();
         if (! $exam instanceof KursoCompletion) {
@@ -126,6 +126,12 @@ class KursoAccountController extends Controller
         ]);
 
         return response()->json(null, 204);
+    }
+
+    /** With `PLUS_CHARGING` off everything is open (ADR 0025); on, only to the Plus, which is for adults. */
+    private function plusOpen(User $user): bool
+    {
+        return ! Config::boolean('kaye.plus.charging') || $user->can('kursos.unlimited');
     }
 
     private function finishedOn(User $user, Carbon $day): int
