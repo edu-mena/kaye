@@ -44,30 +44,13 @@ URL: `https://kayeangola.com/privacidade`. Abre sem conta, em pt, en e fr, e diz
 
 ## 3. Acesso à app (*App access*)
 
-Escolhe **"All or some functionality is restricted"** e junta as instruções:
+Escolhe **"All or some functionality is restricted"**. A Console tem campos à parte para o utilizador e a palavra-passe (`revisao@kayeangola.com` e a senha da conta Google), e um campo de instruções com **limite de 500 caracteres**. Cola isto nas instruções (tem 435):
 
 ```text
-Kayé is a career guidance app. Most of it works without an account: Explore (careers, courses, institutes, companies, market, opportunities, news), the tests, and the Kursos and exercises can be opened right after the first launch.
-
-An account is needed to save progress, write comments, appear in the weekly ranking and sync between devices. Sign-in is with Google only (no password in the app).
-
-Test account for review:
-  Google account: revisao@kayeangola.com
-  Password: [PASSWORD]
-This account has no two-step verification. If Google asks to confirm a new device, please use the recovery option we added to the account: [TELEMÓVEL OU EMAIL DE RECUPERAÇÃO].
-
-To sign in: open the app, tap the "Eu" tab (bottom right; "Me" if the phone is in English), tap the "Entrar com Google" button ("Sign in with Google") on the account card and choose the account. The app follows the phone's language (Portuguese, English or French). The first time, the app asks for first name, birth year, province and education level, and for acceptance of the Terms and Privacy Policy.
-
-Where to find the main features:
-  Today: continue a Kurso, daily challenge, deadlines.
-  Practice: Kursos, Preparation, tests, practice, access exams, interviews, simulations.
-  Explore: search, careers, courses, institutes, companies, market, opportunities, news.
-  Me: profile, plan, CV, deadlines, ranking, settings and "Delete my data".
-
-The app sells nothing and has no purchases; there are no paid features inside it.
+Most of Kayé works without an account (Explore, tests, Kursos). Sign-in is Google only. To sign in: tap the "Eu" tab (bottom right; "Me" if the phone is in English), then "Entrar com Google" ("Sign in with Google"), and choose the test account from the fields above. On first sign-in the app asks for first name, birth year (please use 2000), province and education, and to accept the Terms. The app sells nothing and has no purchases.
 ```
 
-Antes de submeter: entra tu na app com essa conta num telemóvel, para o Google não pedir uma confirmação que a equipa de revisão não consegue dar. Desliga a verificação em dois passos nessa conta de teste, ou deixa um método de recuperação que consigas atender durante a revisão.
+Antes de submeter: entra tu na app com essa conta num telemóvel (já feito a 15/12/2026, com o APK da CI), para a Google não pedir uma confirmação que a equipa de revisão não consegue dar. Não ligues a verificação em dois passos nessa conta.
 
 ## 4. Anúncios (*Ads*)
 
