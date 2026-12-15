@@ -174,6 +174,15 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
         return ! Config::boolean('kaye.plus.charging') || $this->hasPlus() || ! $this->isAdult();
     }
 
+    /**
+     * The Kursos' daily topic, the exam and the certificate close only once the Plus is charged
+     * (`kaye.plus.charging`, ADR 0033) and this account has no Plus. With the switch off everything is open.
+     */
+    public function isLimitedByPlus(): bool
+    {
+        return Config::boolean('kaye.plus.charging') && ! $this->can('kursos.unlimited');
+    }
+
     public function canReceiveMarketing(): bool
     {
         return $this->isAdult();
