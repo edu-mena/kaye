@@ -181,7 +181,8 @@ Sem brecha: os modelos só recebem campos limpos um a um (o `User` não aceita `
 - Os consentimentos ficam registados com a versão e a data (tabela `consents`): no primeiro login, a app regista os termos, a privacidade e, nos menores, a confirmação do encarregado de educação. Retirar guarda a prova (`revoked_at`). Um menor, ou quem não tem ano de nascimento, não consegue dar um consentimento de marketing (422).
 - **Menores (14–17):** sem perfil público, sem relatos de salário e com uma confirmação de que o encarregado de educação tem conhecimento.
 - **Apagar a conta** (`DELETE /api/v1/me`) apaga a pessoa de vez (não é *soft delete*), com `user_data`, `consents`, as subscrições push, as entregas de mensagens, os tokens e as sessões web. **Exportar os dados** (`GET /api/v1/me/export`) devolve tudo o que temos sobre a pessoa num JSON: a conta, os dados da app, os consentimentos (com a origem e o IP truncado), as subscrições push, as mensagens recebidas e os aparelhos com sessão.
-- **A foto e a capa do perfil nunca saem do aparelho:** a app não as envia e o servidor tira-as se chegarem.
+- **A foto e a capa do perfil não sincronizam:** a app não as envia com a conta e o servidor tira-as se chegarem. A única cópia que sai do aparelho é a foto da página pública do cartão, se a pessoa a escolher mostrar.
+- **Bloquear:** quem lê comentários pode bloquear o autor (`user_blocks`); deixa de ver o que essa pessoa escreve e ela não é avisada. A lista pública é a mesma para todos (vem da cache), por isso é a app que os tira (`CommentsTest`, `Comments.test.tsx`).
 - **Logs:** não registam emails, nomes nem tokens. Ficam guardados 14 dias.
 - Nada sai para terceiros: as instituições e os anunciantes só veem números agregados de 5 ou mais pessoas.
 

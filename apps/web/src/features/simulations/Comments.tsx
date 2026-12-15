@@ -7,12 +7,15 @@ import { Card } from '../../components/ui/Card'
 import { TextAreaField } from '../../components/ui/Field'
 import { ACCOUNTS } from '../../data/account'
 import {
+  blockAuthor,
   deleteComment,
   listComments,
   MAX_COMMENT,
+  myBlocks,
   myComments,
   postComment,
   reportComment,
+  unblock,
   type CommentItem,
   type CommentSubject,
 } from '../../data/comments'
@@ -25,7 +28,7 @@ type Props = { type: CommentSubject; id: string }
 /**
  * What people say about a simulation, a piece of news or a company. Comments live on the server (accounts), so the
  * demo site shows nothing here. Writing asks for an account; the server filters, hides after three reports and
- * shows only the first name of minors.
+ * shows only the first name of minors. Whoever the person blocked is left out here.
  */
 export function Comments(props: Props) {
   return ACCOUNTS ? <CommentsList {...props} /> : null
@@ -38,8 +41,9 @@ function CommentsList({ type, id }: Props) {
   const key = ['comments', type, id]
   const list = useQuery({ queryKey: key, queryFn: () => listComments(type, id) })
   const mine = useQuery({ queryKey: ['comments', 'mine'], queryFn: myComments, enabled: profile !== null })
+  const blocks = useQuery({ queryKey: ['comments', 'blocks'], queryFn: myBlocks, enabled: profile !== null })
   const [body, setBody] = useState('')
-  const [notice, setNotice] = useState<'refused' | 'failed' | 'reported' | null>(null)
+  const [notice, setNotice] = useState<'refused' | 'failed' | 'reported' | 'blocked' | null>(null)
 
   const send = useMutation({
     mutationFn: () => postComment(type, id, body),
@@ -65,13 +69,33 @@ function CommentsList({ type, id }: Props) {
     onError: () => setNotice('failed'),
   })
 
+  const reloadBlocks = () => client.invalidateQueries({ queryKey: ['comments', 'blocks'] })
+  const block = useMutation({
+    mutationFn: blockAuthor,
+    onSuccess: () => {
+      setNotice('blocked')
+      return reloadBlocks()
+    },
+    onError: () => setNotice('failed'),
+  })
+  const allow = useMutation({
+    mutationFn: unblock,
+    onSuccess: () => {
+      setNotice(null)
+      return reloadBlocks()
+    },
+    onError: () => setNotice('failed'),
+  })
+
   const submit = needsAccount(() => send.mutate())
   const onSubmit = (event: SyntheticEvent) => {
     event.preventDefault()
     if (body.trim().length > 0) submit()
   }
   const date = new Intl.DateTimeFormat(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' })
-  const comments = list.data ?? []
+  const hidden = blocks.data?.comments ?? []
+  const comments = (list.data ?? []).filter((comment) => !hidden.includes(comment.id))
+  const people = blocks.data?.people ?? []
 
   return (
     <section aria-labelledby={`comments-${id}`} className="mt-8">
@@ -124,19 +148,49 @@ function CommentsList({ type, id }: Props) {
                       {t('simulations.comments.delete')}
                     </button>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={needsAccount(() => report.mutate(comment.id))}
-                      className="font-normal text-night underline underline-offset-2"
-                    >
-                      {t('simulations.comments.report')}
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={needsAccount(() => report.mutate(comment.id))}
+                        className="font-normal text-night underline underline-offset-2"
+                      >
+                        {t('simulations.comments.report')}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={needsAccount(() => block.mutate(comment.id))}
+                        className="font-normal text-night underline underline-offset-2"
+                      >
+                        {t('simulations.comments.block')}
+                      </button>
+                    </>
                   )}
                 </div>
               </Card>
             </li>
           ))}
         </ul>
+      )}
+      {people.length > 0 && (
+        <details className="mt-4 text-sm">
+          <summary className="cursor-pointer font-normal text-night">
+            {t('simulations.comments.blockedPeople', { n: people.length })}
+          </summary>
+          <ul className="mt-2 space-y-2">
+            {people.map((person) => (
+              <li key={person.id} className="flex items-center justify-between gap-3">
+                <span className="font-light text-copy">{person.name}</span>
+                <button
+                  type="button"
+                  onClick={() => allow.mutate(person.id)}
+                  className="font-normal text-night underline underline-offset-2"
+                >
+                  {t('simulations.comments.unblock')}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
     </section>
   )

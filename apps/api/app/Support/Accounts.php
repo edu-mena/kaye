@@ -180,6 +180,10 @@ class Accounts
                 'at' => $comment->created_at->toIso8601String(),
                 'hidden' => $comment->hidden_at !== null,
             ])->all(),
+            'blocked' => DB::table('user_blocks')->join('users', 'users.id', '=', 'user_blocks.blocked_user_id')
+                ->where('user_blocks.user_id', $user->getKey())->orderBy('user_blocks.id')
+                ->get(['users.name', 'user_blocks.created_at as at'])
+                ->map(fn (object $block): array => (array) $block)->all(),
             'surveys' => SurveyAnswer::query()->where('user_id', $user->getKey())->oldest('id')->get()->map(fn (SurveyAnswer $answer): array => [
                 'survey' => $answer->survey,
                 'goal' => $answer->goal,
@@ -219,6 +223,8 @@ class Accounts
             Comment::query()->where('user_id', $user->getKey())->delete();
             SurveyAnswer::query()->where('user_id', $user->getKey())->delete();
             DB::table('comment_reports')->where('user_id', $user->getKey())->delete();
+            // Both sides: who this person blocked, and who blocked them.
+            DB::table('user_blocks')->where('user_id', $user->getKey())->orWhere('blocked_user_id', $user->getKey())->delete();
             // A morph relation: no foreign key deletes them by itself.
             $user->pushSubscriptions()->delete();
             AuditLog::forget($user);
