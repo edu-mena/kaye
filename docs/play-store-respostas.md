@@ -158,14 +158,14 @@ Fontes: [seguranca.md](seguranca.md), [legal.md](legal.md), Política de privaci
 
 | Declaração | Resposta | Porquê |
 | --- | --- | --- |
-| ID de publicidade (*Advertising ID*) | **Não** | O APK só pede `INTERNET` e `USE_BIOMETRIC`; nenhuma biblioteca de anúncios nem de análise |
+| ID de publicidade (*Advertising ID*) | **Não** | O AAB 1.0 não declara `AD_ID` (manifesto lido a 15/12/2026): só `INTERNET`, `USE_BIOMETRIC`, `USE_FINGERPRINT` e `DUMP`; nenhuma biblioteca de anúncios nem de análise |
 | App do Governo | **Não** | O Kayé é privado. A ficha diz que não representa o Governo nem instituições, e que se confirmem os prazos na fonte oficial |
 | Funcionalidades financeiras | **Nenhuma** | Mostra propinas e salários típicos como informação, sem empréstimos, pagamentos ou carteiras |
 | Apps de saúde | **Nenhuma** | Há carreiras da saúde no catálogo, mas a app não faz diagnóstico, nem acompanha saúde |
 | App de notícias | **Não** | "Novidades" é uma parte pequena, com ligação à fonte |
 | COVID-19 | Não se aplica | |
 | Conteúdo gerado por IA | **Sem funcionalidade de IA para o utilizador** | Não há chat nem geração de texto na app. No servidor, a IA só pode resumir notícias públicas e preparar propostas para o catálogo, que a equipa revê; confirma em Painel → Definições se a chave da IA está ligada |
-| Permissões sensíveis (SMS, chamadas, localização, câmara, microfone, contactos, ficheiros em segundo plano, acessibilidade, serviços em primeiro plano, alarmes exatos) | **Nenhuma** | O APK declara `INTERNET`, `USE_BIOMETRIC` e `USE_FINGERPRINT` (armazenamento seguro). A partilha e os PDFs usam o seletor e a partilha do Android, sem pedir acesso a ficheiros |
+| Permissões sensíveis (SMS, chamadas, localização, câmara, microfone, contactos, ficheiros em segundo plano, acessibilidade, serviços em primeiro plano, alarmes exatos) | **Nenhuma** | O AAB declara `INTERNET`, `USE_BIOMETRIC` e `USE_FINGERPRINT` (armazenamento seguro) e `DUMP` (da biblioteca `androidx`, só para diagnóstico do sistema). A partilha e os PDFs usam o seletor e a partilha do Android, sem pedir acesso a ficheiros |
 | Notificações | Não pede `POST_NOTIFICATIONS` | A app não envia notificações; os avisos vão por email |
 | `QUERY_ALL_PACKAGES`, VPN, SMS | Não se aplica | |
 | Criptografia (leis de exportação dos EUA) | Aceita: só HTTPS e o armazenamento do sistema | |
