@@ -22,6 +22,7 @@ const MINE = { ...COMMENT, id: 8, author: 'Joana', body: 'O meu comentário.' }
 
 type Call = { url: string; method: string; body?: string }
 const calls: Call[] = []
+let blocks: { people: { id: number; name: string }[]; comments: number[] } = { people: [], comments: [] }
 
 /** The API: the comments of the simulation, the ids of the person's own, and the answers to writes. */
 function api(write: Response = Response.json(MINE, { status: 201 })) {
@@ -33,12 +34,16 @@ function api(write: Response = Response.json(MINE, { status: 201 })) {
       const method = init?.method ?? 'GET'
       calls.push({ url, method, body: typeof init?.body === 'string' ? init.body : undefined })
       if (method !== 'GET') return write.clone()
+      if (url.includes('/me/blocks')) return Response.json(blocks)
       return url.includes('/me/comments') ? Response.json([8]) : Response.json([COMMENT, MINE])
     }),
   )
 }
 
-beforeEach(() => seedUser())
+beforeEach(() => {
+  blocks = { people: [], comments: [] }
+  seedUser()
+})
 afterEach(() => vi.unstubAllGlobals())
 
 const show = () => renderWithApp(<Comments type="simulation" id="dia" />)
@@ -90,6 +95,31 @@ describe('Comments', () => {
     await user.click(await screen.findByRole('button', { name: 'Apagar' }))
     await vi.waitFor(() => expect(calls.some((call) => call.method === 'DELETE')).toBe(true))
     expect(screen.queryByText('O meu comentário.')).not.toBeInTheDocument()
+  })
+
+  it('blocks the author of a comment, which then leaves the list', async () => {
+    api(Response.json({ ok: true }))
+    const user = userEvent.setup()
+    show()
+    const button = await screen.findByRole('button', { name: 'Bloquear' })
+    blocks = { people: [{ id: 3, name: 'Ana' }], comments: [7] }
+    await user.click(button)
+    expect(await screen.findByText(/Já não vês os comentários dessa pessoa/)).toBeInTheDocument()
+    expect(calls.some((call) => call.method === 'POST' && call.url.endsWith('/comments/7/block'))).toBe(true)
+    await vi.waitFor(() => expect(screen.queryByText('Gostei muito.')).not.toBeInTheDocument())
+    expect(screen.getByText('O meu comentário.')).toBeInTheDocument()
+  })
+
+  it('unblocks from the list of blocked people', async () => {
+    blocks = { people: [{ id: 3, name: 'Ana' }], comments: [7] }
+    api(new Response(null, { status: 204 }))
+    const user = userEvent.setup()
+    show()
+    await user.click(await screen.findByText('Pessoas bloqueadas (1)'))
+    blocks = { people: [], comments: [] }
+    await user.click(screen.getByRole('button', { name: 'Desbloquear' }))
+    expect(await screen.findByText('Gostei muito.')).toBeInTheDocument()
+    expect(calls.some((call) => call.method === 'DELETE' && call.url.endsWith('/me/blocks/3'))).toBe(true)
   })
 
   it('asks for an account before sending, and sends nothing without one', async () => {

@@ -28,5 +28,19 @@ export const reportComment = (id: number) => api<{ ok: true }>(`/comments/${id}/
 
 export const deleteComment = (id: number) => api<void>(`/comments/${id}`, { method: 'DELETE' })
 
+type Blocks = {
+  /** Who the person blocked; `id` is what unblocks. */
+  people: { id: number; name: string }[]
+  /** The comments to leave out of every list. */
+  comments: number[]
+}
+
+export const blockAuthor = (commentId: number) =>
+  api<{ ok: true }>(`/comments/${commentId}/block`, { method: 'POST' })
+
+export const myBlocks = () => api<Blocks>('/me/blocks')
+
+export const unblock = (id: number) => api<void>(`/me/blocks/${id}`, { method: 'DELETE' })
+
 /** The ids of the person's own comments, so the app shows "Apagar" on them. */
 export const myComments = () => api<number[]>('/me/comments')

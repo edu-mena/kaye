@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\DB;
  * name, the first one only for minors); writing, reporting and deleting need an account.
  *
  * GET /comments?type=&id= | POST /comments | POST /comments/{comment}/report | DELETE /comments/{comment} | GET /me/comments
+ * POST /comments/{comment}/block | GET /me/blocks | DELETE /me/blocks/{block}
  */
 class CommentController extends Controller
 {
@@ -99,6 +100,48 @@ class CommentController extends Controller
     public function mine(Request $request): JsonResponse
     {
         return response()->json(Comment::query()->where('user_id', MeController::user($request)->id)->pluck('id')->all());
+    }
+
+    /**
+     * Blocks whoever wrote the comment: the person stops seeing what they write. The one blocked is never told.
+     */
+    public function block(Request $request, Comment $comment): JsonResponse
+    {
+        $user = MeController::user($request);
+        if ($comment->user_id !== $user->id) {
+            // The unique key makes a second block of the same person a no-op.
+            DB::table('user_blocks')->insertOrIgnore(['user_id' => $user->id, 'blocked_user_id' => $comment->user_id, 'created_at' => now(), 'updated_at' => now()]);
+        }
+
+        return Submission::json(['ok' => true]);
+    }
+
+    /**
+     * Who the person blocked, and the ids of the comments to leave out: the public list is cached and the same for
+     * everyone, so the app does the leaving out.
+     */
+    public function blocks(Request $request): JsonResponse
+    {
+        $blocked = User::query()->withTrashed()
+            ->join('user_blocks', 'user_blocks.blocked_user_id', '=', 'users.id')
+            ->where('user_blocks.user_id', MeController::user($request)->id)
+            ->latest('user_blocks.id')
+            ->get(['users.id', 'users.name', 'users.birth_year', 'user_blocks.id as block_id']);
+
+        return response()->json([
+            'people' => $blocked->map(fn (User $person): array => ['id' => $person->getAttribute('block_id'), 'name' => self::displayName($person)])->all(),
+            'comments' => Comment::query()->whereIn('user_id', $blocked->modelKeys())->pluck('id')->all(),
+        ])->header('Cache-Control', 'no-store');
+    }
+
+    /**
+     * Removes one of the person's own blocks; anyone else's id changes nothing.
+     */
+    public function unblock(Request $request, int $block): Response
+    {
+        DB::table('user_blocks')->where('id', $block)->where('user_id', MeController::user($request)->id)->delete();
+
+        return response()->noContent();
     }
 
     /**

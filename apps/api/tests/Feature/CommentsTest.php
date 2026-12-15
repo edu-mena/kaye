@@ -164,6 +164,61 @@ class CommentsTest extends TestCase
         $this->assertSame(0, Comment::query()->count());
     }
 
+    public function test_blocking_an_author_lists_their_comments_to_leave_out_until_unblocked(): void
+    {
+        $author = User::factory()->create(['name' => 'Rui Costa', 'birth_year' => 1990]);
+        $first = Comment::factory()->for($author)->create();
+        $second = Comment::factory()->for($author)->create();
+        $other = Comment::factory()->create();
+        $reader = User::factory()->create();
+        Sanctum::actingAs($reader);
+
+        $this->postJson("/api/v1/comments/{$first->id}/block")->assertOk();
+        $this->postJson("/api/v1/comments/{$second->id}/block")->assertOk();
+
+        $blocks = $this->getJson('/api/v1/me/blocks')->assertOk()->assertJsonCount(1, 'people')->assertJsonPath('people.0.name', 'Rui Costa');
+        $this->assertEqualsCanonicalizing([$first->id, $second->id], $blocks->json('comments'));
+        $this->assertNotContains($other->id, (array) $blocks->json('comments'));
+        $block = $blocks->json('people.0.id');
+        $this->assertIsInt($block);
+
+        // Someone else's id changes nothing.
+        Sanctum::actingAs(User::factory()->create());
+        $this->deleteJson("/api/v1/me/blocks/{$block}")->assertNoContent();
+        $this->assertDatabaseCount('user_blocks', 1);
+
+        Sanctum::actingAs($reader);
+        $this->deleteJson("/api/v1/me/blocks/{$block}")->assertNoContent();
+        $this->getJson('/api/v1/me/blocks')->assertExactJson(['people' => [], 'comments' => []]);
+    }
+
+    public function test_nobody_blocks_themselves_and_blocking_needs_an_account(): void
+    {
+        $comment = Comment::factory()->create();
+        $this->postJson("/api/v1/comments/{$comment->id}/block")->assertUnauthorized();
+        $this->getJson('/api/v1/me/blocks')->assertUnauthorized();
+        $this->deleteJson('/api/v1/me/blocks/1')->assertUnauthorized();
+
+        Sanctum::actingAs($comment->user()->firstOrFail());
+        $this->postJson("/api/v1/comments/{$comment->id}/block")->assertOk();
+        $this->assertDatabaseCount('user_blocks', 0);
+    }
+
+    public function test_blocks_are_in_the_export_and_go_with_either_account(): void
+    {
+        $author = User::factory()->create(['name' => 'Rui Costa']);
+        $comment = Comment::factory()->for($author)->create();
+        $reader = User::factory()->create();
+        Sanctum::actingAs($reader);
+        $this->postJson("/api/v1/comments/{$comment->id}/block")->assertOk();
+
+        $this->getJson('/api/v1/me/export')->assertOk()->assertJsonPath('blocked.0.name', 'Rui Costa');
+
+        Sanctum::actingAs($author);
+        $this->deleteJson('/api/v1/me')->assertSuccessful();
+        $this->assertDatabaseCount('user_blocks', 0);
+    }
+
     public function test_writing_is_limited_to_20_an_hour_per_account(): void
     {
         $user = User::factory()->create();

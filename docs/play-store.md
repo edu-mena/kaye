@@ -146,16 +146,15 @@ Kayé est disponible en portugais, anglais et français ; certains contenus n'ex
 Kayé est une initiative privée. Elle ne représente ni le gouvernement angolais ni aucune école ou entreprise, et ne garantit ni places, ni bourses, ni emploi. Confirme toujours les dates à la source officielle.
 ```
 
-### Imagens (falta fazer)
+### Imagens
 
-| Imagem | Tamanho | Estado |
+| Imagem | Tamanho | Ficheiro |
 | --- | --- | --- |
-| Ícone da loja | 512 × 512, PNG | Há `apps/web/public/pwa-512.png`; confirmar que serve |
-| Ícone da app no telemóvel | `apps/web/android/app/src/main/res/mipmap-*` | **Ainda é o ícone padrão do Capacitor: trocar antes de publicar** |
-| Imagem de destaque | 1024 × 500 | Falta |
-| Capturas de telemóvel | 2 a 8, de 9:16 | Falta: Hoje, Praticar, Explorar, uma carreira, o CV |
+| Ícone da loja | 512 × 512 | [play-store/icon-512.png](play-store/icon-512.png) |
+| Imagem de destaque | 1024 × 500 | [play-store/feature-1024x500.png](play-store/feature-1024x500.png) |
+| Capturas de telemóvel | 1080 × 1920 | [play-store/screens/](play-store/screens/): Hoje, Praticar, Explorar, uma carreira, uma lição e o CV |
 
-As capturas também não podem mostrar preços, "Plus" nem dados de uma pessoa real.
+O ícone no telemóvel e o ecrã de arranque (`apps/web/android/app/src/main/res/`) saem do mesmo logótipo. Tudo se volta a gerar com [play-store/make-images.mjs](play-store/make-images.mjs) (as instruções estão no topo do ficheiro). As capturas usam uma pessoa inventada e o conteúdo público do site, e não podem mostrar preços, "Plus" nem dados de uma pessoa real. A ficha em inglês e francês pode usar as mesmas capturas.
 
 ## Conteúdo da app (*App content*)
 
@@ -181,7 +180,7 @@ Email: `ola@kayeangola.com`. Categoria: a que não é jogo nem rede social (*All
 | --- | --- |
 | Violência, medo, sexualidade, linguagem imprópria, drogas, álcool, tabaco | Não |
 | Jogo a dinheiro ou simulado | Não |
-| Os utilizadores podem interagir ou trocar conteúdo? | **Sim**: comentários (com filtro automático e denúncia) e pseudónimos no ranking |
+| Os utilizadores podem interagir ou trocar conteúdo? | **Sim**: comentários (com filtro automático, denúncia e bloqueio) e pseudónimos no ranking |
 | Partilha a localização da pessoa com outros? | Não |
 | Permite comprar coisas digitais? | Não |
 | É um browser ou dá acesso livre à Internet? | Não |
@@ -213,6 +212,7 @@ Fontes: [seguranca.md](seguranca.md), [legal.md](legal.md) e a Política de priv
 | Informações pessoais: IDs de utilizador | Identificador do Google e da conta | Opcional | Gestão da conta |
 | Informações pessoais: Número de telefone | WhatsApp que a pessoa escreva no CV, no cartão ou num pedido | Opcional | Funcionalidade |
 | Informações pessoais: Outras informações | Ano de nascimento, província, escolaridade, curso que faz | Opcional | Funcionalidade, personalização |
+| Atividade na app: Outras ações | Pessoas bloqueadas nos comentários | Opcional | Funcionalidade |
 | Fotografias e vídeos: Fotografias | A foto, só se a pessoa a puser na página pública do cartão | Opcional | Funcionalidade |
 | Atividade na app: Interações | Progresso, resultados, respostas, pontos, último dia de uso | Opcional | Funcionalidade, personalização, analítica |
 | Atividade na app: Histórico de pesquisas na app | Pesquisas recentes | Opcional | Funcionalidade, personalização |
@@ -225,12 +225,10 @@ Não se recolhe: localização, contactos, ficheiros, mensagens, áudio, calend�
 
 A página pública é `/eliminar-conta` (`apps/web/src/features/legal/deletion.ts`, em pt, en e fr). Na app, o mesmo faz-se em Eu → Configurações → "Apagar os meus dados". A Google exige [os dois caminhos](https://support.google.com/googleplay/android-developer/answer/13327111). Os pedidos por email respondem-se em 30 dias, e apagam-se no painel em *Pessoas*, procurando pelo email completo.
 
-## Por resolver antes de submeter
+## Antes de submeter
 
-1. **Bloquear utilizadores.** A [política de conteúdo de utilizadores](https://support.google.com/googleplay/android-developer/answer/9876937) pede denunciar **e bloquear** pessoas e conteúdo. Os comentários têm denúncia, filtro e moderação, mas não há bloquear. Pode levar a uma recusa.
-2. **Foto na política de privacidade.** A política diz que a foto do perfil nunca sai do aparelho, mas publicar a página do cartão com foto envia-a ao servidor. Corrigir o texto (nova `LEGAL_VERSION`, [legal.md](legal.md#como-mudar-os-textos)).
-3. **Ícone da app** (ver [Imagens](#imagens-falta-fazer)).
-4. **Cópias de segurança:** a política diz "até 4 semanas" e guardam-se 30 dias. Acertar na mesma alteração do ponto 2.
+- A [política de conteúdo de utilizadores](https://support.google.com/googleplay/android-developer/answer/9876937) pede denunciar e bloquear. Nos comentários há as duas. O pseudónimo do ranking não tem denúncia nem bloqueio; se a revisão da Google o apontar, junta-se.
+- A Política de privacidade e os Termos estão na versão de 15/12/2026. Publica o site (merge no `main`) antes de submeter, para a ficha e a política baterem certo.
 
 ## Passos na Play Console
 

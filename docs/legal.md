@@ -24,7 +24,7 @@ Cada promessa abaixo está nos textos e tem de continuar verdadeira. Se mudares 
 | Promessa                                                                                                             | Como a app a cumpre                                                                                        |
 | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Pedir só nome próprio, ano de nascimento, província e escolaridade (e, só se a pessoa quiser, o curso que faz agora) | `Profile` em `state/userStore.ts` (`studying` é opcional)                                                  |
-| A foto e a capa nunca saem do aparelho                                                                               | `toAccount()` tira-as; o servidor também                                                                   |
+| A foto e a capa ficam no aparelho (salvo a foto escolhida para a página do cartão)                                                                               | `toAccount()` tira-as; o servidor também; `PublicPagePanel` só envia uma cópia pequena a pedido                                                                   |
 | Menores: sem perfil público, sem salários, sem promoções, sem pagamento                                              | `useShowsSalaries`, `usePlus().promotable`, `Consents::allows` (marketing só a maiores)                    |
 | Apagar a conta apaga tudo de vez                                                                                     | `DELETE /api/v1/me`                                                                                        |
 | Descarregar uma cópia dos dados                                                                                      | `GET /api/v1/me/export`                                                                                    |
@@ -34,7 +34,7 @@ Cada promessa abaixo está nos textos e tem de continuar verdadeira. Se mudares 
 | Registos técnicos apagados ao fim de 14 dias                                                                         | Configuração dos logs                                                                                      |
 | O Sentry nunca recebe dados pessoais                                                                                 | `send_default_pii = false`                                                                                 |
 | Responder a pedidos de dados em 30 dias                                                                              | Compromisso do texto: tem de haver quem leia `ola@kayeangola.com`                                          |
-| Cópias de segurança até 4 semanas                                                                                    | Cópias da Hostinger e cópia semanal fora dela ([infraestrutura.md](infraestrutura.md#cópias-de-segurança)) |
+| Cópias de segurança até 30 dias                                                                                    | Cópias da Hostinger e cópia semanal fora dela ([infraestrutura.md](infraestrutura.md#cópias-de-segurança)) |
 
 ### A acrescentar: o pseudónimo do ranking ([ADR 0033](decisoes/0033-ranking-figurinha-e-preparacao.md))
 
