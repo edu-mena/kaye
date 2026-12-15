@@ -180,7 +180,7 @@ class User extends Authenticatable implements FilamentUser, HasAppAuthentication
      */
     public function isLimitedByPlus(): bool
     {
-        return false;
+        return Config::boolean('kaye.plus.charging') && ! $this->can('kursos.unlimited');
     }
 
     public function canReceiveMarketing(): bool
