@@ -13,7 +13,7 @@ A ficha (nome, descrições, imagens) e os passos para publicar estão em [play-
 | Tipo de conta de programador | Pessoal ou organização. Pessoal nova: 12 testadores durante 14 dias seguidos |
 | Nome do programador, morada, telefone | Os teus (ficam públicos o email e o nome; a morada só aparece em certas lojas) `[PREENCHER]` |
 | Email público de contacto | `ola@kayeangola.com` |
-| Conta Google de teste para os revisores | Cria uma conta Google nova só para isto. A palavra-passe escreve-se na Console, nunca aqui nem no repositório `[PREENCHER]` |
+| Conta Google de teste para os revisores | `revisao@kayeangola.com`, uma conta Google normal (nunca de equipa). A palavra-passe escreve-se só na Console, nunca aqui nem no repositório |
 | Emails dos 12 testadores | `[PREENCHER]` |
 | Número de testadores, datas do teste, o que disseram | Os verdadeiros. Não inventes números |
 
@@ -52,7 +52,7 @@ Kayé is a career guidance app. Most of it works without an account: Explore (ca
 An account is needed to save progress, write comments, appear in the weekly ranking and sync between devices. Sign-in is with Google only (no password in the app).
 
 Test account for review:
-  Google account: [EMAIL DA CONTA DE TESTE]
+  Google account: revisao@kayeangola.com
   Password: [PASSWORD]
 This account has no two-step verification. If Google asks to confirm a new device, please use the recovery option we added to the account: [TELEMÓVEL OU EMAIL DE RECUPERAÇÃO].
 
@@ -292,7 +292,7 @@ Mensagens prontas. Responde sempre pela Console, com factos e, se ajudar, captur
 
 | Motivo provável | Resposta |
 | --- | --- |
-| Não conseguem entrar | "The test account in App access is [EMAIL]. Sign-in is Google only: Me → Sign in with Google. Please see the steps in App access. We have verified this account on a device today." Confirma tu o acesso antes |
+| Não conseguem entrar | "The test account in App access is revisao@kayeangola.com. Sign-in is Google only: Me → Sign in with Google. Please see the steps in App access. We have verified this account on a device today." Confirma tu o acesso antes |
 | Falta bloquear ou denunciar | Parte 10: cada comentário tem "Denunciar" e "Bloquear" ("Report" e "Block" em inglês) |
 | Ficha com preço ou "grátis" | A ficha não fala de preço; verifica as imagens e a descrição e tira o que sobrar |
 | Políticas de dados desencontradas | A política está na versão de 15/12/2026, a Data safety diz o mesmo; aponta a secção da política que cobre o ponto |
