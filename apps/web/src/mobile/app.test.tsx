@@ -274,7 +274,8 @@ describe('the native build', () => {
     expect(at(router)).toBe('/suporte')
     expect(click('mailto:ola@kayeangola.com')).toBe(false)
 
-    expect(click('https://kayeangola.com/kursos?ref=aviso')).toBe(true)
+    // The listener is attached by an effect, which can run after the screen shows: wait for it.
+    await waitFor(() => expect(click('https://kayeangola.com/kursos?ref=aviso')).toBe(true))
     await waitFor(() => expect(at(router)).toBe('/kursos?ref=aviso'))
 
     // A page only the website has, such as the one that sells, ends on Hoje.
