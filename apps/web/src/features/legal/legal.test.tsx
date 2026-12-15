@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { operatorDetails } from '../../data/operator'
 import { changeLocale, LOCALES } from '../../lib/i18n'
 import { renderWithApp } from '../../test/render'
+import { DELETION } from './deletion'
+import DeletionPage from './DeletionPage'
 import { PRIVACY } from './privacy'
 import PrivacyPage from './PrivacyPage'
 import { TERMS } from './terms'
@@ -13,6 +15,7 @@ describe('legal texts', () => {
   it.each([
     ['terms', TERMS],
     ['privacy', PRIVACY],
+    ['deletion', DELETION],
   ])('%s say the same thing in every language, with nothing empty', (_, doc) => {
     const shape = (locale: (typeof LOCALES)[number]) => ({
       summary: doc[locale].summary.length,
@@ -91,6 +94,35 @@ describe('PrivacyPage', () => {
     expect(within(rights).getByRole('link', { name: 'ola@kayeangola.com' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Termos de uso' }))
     expect(screen.getByTestId('location')).toHaveTextContent('/termos')
+  })
+})
+
+describe('DeletionPage', () => {
+  it('says how to delete without the app: the steps, the email and what stays', () => {
+    renderWithApp(<DeletionPage />)
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Eliminar a tua conta' })).toBeInTheDocument()
+    const steps = screen.getByRole('region', { name: /Apagar tu a conta$/ })
+    expect(within(steps).getAllByRole('listitem')).toHaveLength(2)
+    const email = screen.getByRole('region', { name: /Pedir por email$/ })
+    expect(within(email).getByRole('link', { name: 'ola@kayeangola.com' })).toHaveAttribute(
+      'href',
+      'mailto:ola@kayeangola.com',
+    )
+    expect(screen.getByRole('region', { name: /O que fica, e por quanto tempo$/ })).toHaveTextContent(
+      '12 meses',
+    )
+    expect(screen.getByRole('link', { name: 'Política de privacidade' })).toHaveAttribute(
+      'href',
+      '/privacidade',
+    )
+  })
+
+  it('has no version and no way back to the settings, which need a profile', () => {
+    renderWithApp(<DeletionPage />)
+
+    expect(screen.queryByText(/Versão de/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Voltar às configurações/ })).not.toBeInTheDocument()
   })
 })
 

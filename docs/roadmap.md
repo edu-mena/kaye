@@ -316,11 +316,11 @@ Regra no [ADR 0036](decisoes/0036-app-android-so-de-consumo.md), passos em [prom
 - [ ] Conta de programador da Google Play e 12 pessoas para o teste (Eduardo)
 - [x] 1. Acesso decidido pelo servidor (14/12/2026)
 - [x] 2. Esqueleto da app: Hoje, Praticar, Explorar, Eu (14/12/2026)
-- [ ] 3. Login nativo e dados reais
-- [ ] 4. Hoje e Praticar
-- [ ] 5. Explorar e Eu
+- [x] 3. Login nativo e dados reais (14/12/2026; por confirmar num telemóvel)
+- [x] 4. Hoje e Praticar (14/12/2026; por confirmar num telemóvel)
+- [x] 5. Explorar e Eu (14/12/2026; por confirmar num telemóvel)
 - [x] 6. Ficheiros, partilha e sem rede (14/12/2026; por confirmar num telemóvel depois do passo 7)
-- [x] 7. Compilar na CI: APK de teste em cada PR e AAB assinado a pedido (14/12/2026; o AAB só depois do merge e da chave de envio)
+- [x] 7. Compilar na CI: APK de teste em cada PR e AAB assinado a pedido (14/12/2026; primeiro AAB assinado a 15/12/2026)
 - [ ] 8. Loja e publicação
 
 ## Fase 3 — Monetização

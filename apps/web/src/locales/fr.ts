@@ -2838,6 +2838,7 @@ export const fr: Messages = {
   legal: {
     terms: 'Conditions d’utilisation',
     privacy: 'Politique de confidentialité',
+    deletion: 'Supprimer ton compte',
     version: 'Version du {{date}}',
     summary: 'En quelques mots',
     contents: 'Sur cette page',

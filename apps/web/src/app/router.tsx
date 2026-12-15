@@ -181,6 +181,7 @@ export const createWebRouter = () =>
         { index: true, Component: IndexPage, handle: { bare: true, wide: true } satisfies RouteHandle },
         ...screens,
         // Only on the website (docs/decisoes/0036).
+        { path: 'eliminar-conta', lazy: publicPage(() => import('../features/legal/DeletionPage')) },
         { path: 'instituicao', lazy: personalPage(() => import('../features/ads/InstitutionPage')) },
         { path: 'mentor/revisoes', lazy: personalPage(() => import('../features/mentors/MentorReviewPage')) },
         { path: 'plus', lazy: page(() => import('../features/plus/PlusPage')) },
