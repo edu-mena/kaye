@@ -1,0 +1,1 @@
+import{n as e}from"./useInterestFilter-DXmuSwX8.js";function t(){return e().areas}export{t};

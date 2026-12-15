@@ -197,6 +197,9 @@ Route::middleware(EnsureFrontendRequestsAreStateful::class)->group(function (): 
         Route::post('/comments/{comment}/report', [CommentController::class, 'report'])->middleware('throttle:comments');
         Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
         Route::get('/me/comments', [CommentController::class, 'mine']);
+        Route::post('/comments/{comment}/block', [CommentController::class, 'block'])->middleware('throttle:comments');
+        Route::get('/me/blocks', [CommentController::class, 'blocks']);
+        Route::delete('/me/blocks/{block}', [CommentController::class, 'unblock'])->whereNumber('block');
         Route::delete('/me', [MeController::class, 'destroy']);
         Route::get('/me/export', [MeController::class, 'export']);
         Route::get('/me/data', [MeDataController::class, 'show']);
