@@ -1,0 +1,1 @@
+import{t as e}from"./useQuery-CMOyFij4.js";import"./account-BtqjCJ_I.js";import{t}from"./ads-DiY_wRqa.js";import{d as n}from"./accountSync-DsjZAq8R.js";function r(){let r=n(),i=r.status===`signedIn`,a=e({queryKey:[`institution`,`me`,r.me?.id],queryFn:t,enabled:i});return{institution:i?a.data??null:null,isPending:i&&a.isPending}}export{r as t};
