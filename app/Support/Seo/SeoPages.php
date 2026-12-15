@@ -68,6 +68,7 @@ final class SeoPages
         'suporte' => ['Ajuda e contactos', 'Fala com a equipa do Kayé.'],
         'privacidade' => ['Política de privacidade', 'Como o Kayé trata os teus dados.'],
         'termos' => ['Termos de utilização', 'As regras de utilização do Kayé.'],
+        'eliminar-conta' => ['Eliminar a tua conta', 'Como apagar a tua conta Kayé e os dados dela.'],
     ];
 
     /**
