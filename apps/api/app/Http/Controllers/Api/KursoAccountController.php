@@ -16,7 +16,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 /**
- * The Kursos on the account (ADR 0025): the topics finished (one a day without Plus, enforced here and
+ * The Kursos on the account (ADR 0025): the topics finished (one a day without Plus once the Plus is charged, enforced here and
  * not only on the device), the certificate's data, and the anonymous per-question counters.
  */
 class KursoAccountController extends Controller
@@ -65,9 +65,9 @@ class KursoAccountController extends Controller
         }
 
         if ($topic === KursoCompletion::EXAM) {
-            abort_unless($user->can('kursos.unlimited'), 403);
+            abort_if($user->isLimitedByPlus(), 403);
             abort_unless($score !== null && $score >= self::EXAM_PASS, 422, 'The exam was not passed.');
-        } elseif (! $user->can('kursos.unlimited') && $this->finishedOn($user, $day) >= 1) {
+        } elseif ($user->isLimitedByPlus() && $this->finishedOn($user, $day) >= 1) {
             return response()->json(['code' => 'daily_limit', 'opensOn' => $day->copy()->addDay()->toDateString()], 409);
         }
 
@@ -84,11 +84,11 @@ class KursoAccountController extends Controller
         return response()->json(['completedOn' => $day->toDateString()]);
     }
 
-    /** The certificate's data, never the PDF (made on the device). Plus, adult, exam passed. */
+    /** The certificate's data, never the PDF (made on the device). Adult, exam passed, and Plus once it is charged. */
     public function certificate(Request $request, string $course): JsonResponse
     {
         $user = MeController::user($request);
-        abort_unless($user->isAdult() && $user->can('kursos.unlimited'), 403);
+        abort_unless($user->isAdult() && ! $user->isLimitedByPlus(), 403);
         $kurso = Kurso::query()->where('slug', $course)->where('status', ContentStatus::Published->value)->firstOrFail();
         $exam = KursoCompletion::query()->where(['user_id' => $user->getKey(), 'course' => $course, 'topic' => KursoCompletion::EXAM])->first();
         if (! $exam instanceof KursoCompletion) {

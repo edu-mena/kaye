@@ -8,7 +8,6 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Config;
 
 /**
  * The Preparação on the account (ADR 0033): the topics finished in each subject. Without Plus, once the Plus is
@@ -60,7 +59,7 @@ class PrepAccountController extends Controller
             return response()->json(['completedOn' => $existing->completed_on->toDateString()]);
         }
 
-        if ($this->limited($user) && $this->finishedOn($user, $day) >= 1) {
+        if ($user->isLimitedByPlus() && $this->finishedOn($user, $day) >= 1) {
             return response()->json(['code' => 'daily_limit', 'opensOn' => $day->copy()->addDay()->toDateString()], 409);
         }
 
@@ -73,12 +72,6 @@ class PrepAccountController extends Controller
         ]);
 
         return response()->json(['completedOn' => $day->toDateString()]);
-    }
-
-    /** With `PLUS_CHARGING` off everything is open (ADR 0033); on, only the Plus (adults) has no limit. */
-    private function limited(User $user): bool
-    {
-        return Config::boolean('kaye.plus.charging') && ! $user->can('kursos.unlimited');
     }
 
     private function finishedOn(User $user, Carbon $day): int
