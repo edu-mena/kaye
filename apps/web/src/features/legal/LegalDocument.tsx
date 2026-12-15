@@ -44,14 +44,17 @@ function withEmail(text: string, locale: Locale): ReactNode {
   )
 }
 
-type LegalDocumentProps = { kind: 'terms' | 'privacy'; doc: LegalDoc }
+type LegalDocumentProps = { kind: 'terms' | 'privacy' | 'deletion'; doc: LegalDoc }
 
 /** A legal text: the version, the summary in plain words, then the full text with its contents. */
 export function LegalDocument({ kind, doc }: LegalDocumentProps) {
   const { t, i18n } = useTranslation()
   const locale = i18n.language as Locale
   const text = doc[locale]
-  const other = kind === 'terms' ? 'privacy' : 'terms'
+  const other = kind === 'privacy' ? 'terms' : 'privacy'
+  // The deletion page is read by people without the app or a profile: nobody accepts it, so it has no
+  // version, and there are no settings to go back to.
+  const isDeletion = kind === 'deletion'
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long' }).format(
     new Date(`${LEGAL_VERSION}T12:00:00`),
   )
@@ -61,9 +64,11 @@ export function LegalDocument({ kind, doc }: LegalDocumentProps) {
       <PageHeader
         title={t(`legal.${kind}`)}
         subtitle={text.intro}
-        back={{ to: '/configuracoes', label: t('legal.back') }}
+        back={isDeletion ? undefined : { to: '/configuracoes', label: t('legal.back') }}
       />
-      <p className="-mt-5 mb-6 text-sm font-light text-muted">{t('legal.version', { date })}</p>
+      {!isDeletion && (
+        <p className="-mt-5 mb-6 text-sm font-light text-muted">{t('legal.version', { date })}</p>
+      )}
 
       <section aria-labelledby="summary" className="rise rounded-card bg-night p-6 text-white sm:p-10">
         <h2 id="summary" className="text-xl font-extrabold sm:text-2xl">

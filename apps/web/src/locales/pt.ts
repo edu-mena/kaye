@@ -2792,6 +2792,7 @@ export const pt = {
   legal: {
     terms: 'Termos de uso',
     privacy: 'Política de privacidade',
+    deletion: 'Eliminar a tua conta',
     version: 'Versão de {{date}}',
     summary: 'Em poucas palavras',
     contents: 'Nesta página',

@@ -2793,6 +2793,7 @@ export const en: Messages = {
   legal: {
     terms: 'Terms of use',
     privacy: 'Privacy policy',
+    deletion: 'Delete your account',
     version: 'Version of {{date}}',
     summary: 'In a few words',
     contents: 'On this page',
