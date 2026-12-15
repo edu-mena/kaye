@@ -18,8 +18,8 @@ use Livewire\Livewire;
 use Tests\TestCase;
 
 /**
- * ADR 0025: one topic a day without Plus (enforced on the server), the certificate only for adults with Plus,
- * and anonymous per-question counters.
+ * ADR 0025: one topic a day without Plus (enforced on the server), the exam and the certificate only for adults
+ * with Plus, and anonymous per-question counters. All of it only while `PLUS_CHARGING` is on (ADR 0033, 0036).
  */
 class KursosDiariosTest extends TestCase
 {
@@ -28,6 +28,7 @@ class KursosDiariosTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['kaye.plus.charging' => true]);
         $kurso = Kurso::factory()->create(['slug' => 'contabilidade', 'status' => 'published']);
         foreach (['t1', 't2'] as $slug) {
             $unit = KursoUnit::factory()->create(['kurso_id' => $kurso->id, 'slug' => $slug, 'status' => 'published']);
@@ -93,6 +94,40 @@ class KursosDiariosTest extends TestCase
         $this->complete('exam', score: 0.8)->assertOk();
         $this->getJson('/api/v1/kursos/contabilidade/certificate')->assertOk()
             ->assertJsonPath('name', $plus->name)->assertJsonStructure(['name', 'course', 'date', 'code']);
+    }
+
+    public function test_with_charging_on_a_free_account_has_no_exam_and_no_certificate(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->complete('exam', score: 0.9)->assertForbidden();
+        $this->getJson('/api/v1/kursos/contabilidade/certificate')->assertForbidden();
+        $this->assertSame(0, KursoCompletion::query()->count());
+    }
+
+    public function test_with_charging_off_everything_is_open_to_a_free_account(): void
+    {
+        config(['kaye.plus.charging' => false]);
+        $user = User::factory()->create();
+        Sanctum::actingAs($user);
+
+        $this->complete('t1')->assertOk();
+        $this->complete('t2')->assertOk();
+        $this->complete('exam', score: 0.5)->assertUnprocessable();
+        $this->complete('exam', score: 0.8)->assertOk();
+        $this->getJson('/api/v1/kursos/contabilidade/certificate')->assertOk()
+            ->assertJsonPath('name', $user->name)->assertJsonStructure(['name', 'course', 'date', 'code']);
+    }
+
+    public function test_with_charging_off_a_minor_has_no_limit_but_still_no_certificate(): void
+    {
+        config(['kaye.plus.charging' => false]);
+        Sanctum::actingAs(User::factory()->minor()->create());
+
+        $this->complete('t1')->assertOk();
+        $this->complete('t2')->assertOk();
+        $this->complete('exam', score: 0.8)->assertOk();
+        $this->getJson('/api/v1/kursos/contabilidade/certificate')->assertForbidden();
     }
 
     public function test_the_answer_statistics_keep_no_trace_of_the_person(): void
