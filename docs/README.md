@@ -24,7 +24,8 @@
 | [ia.md](ia.md) | Como ligar o Claude ao catálogo (MCP), pedir pesquisas no painel e rever as propostas da IA |
 | [prompts-ranking-e-preparacao.md](prompts-ranking-e-preparacao.md) | Os prompts, por ordem, para construir o Ranking Kayé, a figurinha e a Preparação para a Universidade e o Trabalho |
 | [prompts-app-android.md](prompts-app-android.md) | Os passos, por ordem, para preparar a app Android e publicá-la na Google Play |
-| [play-store.md](play-store.md) | A ficha da Google Play (pt, en, fr), as respostas aos formulários e os passos na Play Console |
+| [play-store.md](play-store.md) | A ficha da Google Play (pt, en, fr), as imagens e os passos na Play Console |
+| [play-store-respostas.md](play-store-respostas.md) | As respostas, uma a uma, a todos os formulários da Google Play: acesso, anúncios, idades, segurança dos dados, declarações e pedido de produção |
 | [decisoes/](decisoes/README.md) | Porque decidimos o que decidimos (ADR) |
 
 Para pôr o projeto a correr, vê o [README](../README.md) na raiz.
